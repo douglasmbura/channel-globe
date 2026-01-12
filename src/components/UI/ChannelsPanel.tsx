@@ -33,11 +33,8 @@ export const ChannelsPanel = ({ country, onClose, onPlayChannel }: ChannelsPanel
         const response = await fetch(country.url);
         if (!response.ok) throw new Error('Failed to fetch channels');
         
-        // Verify content-type is text-based
-        const contentType = response.headers.get('content-type') || '';
-        if (!contentType.includes('text/') && !contentType.includes('application/')) {
-          throw new Error('Invalid content type');
-        }
+        // Note: Some servers may not set proper content-type headers for M3U files
+        // We'll validate the content structure in parseM3U instead
         
         const content = await response.text();
         const parsedChannels = parseM3U(content);
