@@ -32,6 +32,13 @@ export const ChannelsPanel = ({ country, onClose, onPlayChannel }: ChannelsPanel
       try {
         const response = await fetch(country.url);
         if (!response.ok) throw new Error('Failed to fetch channels');
+        
+        // Verify content-type is text-based
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.includes('text/') && !contentType.includes('application/')) {
+          throw new Error('Invalid content type');
+        }
+        
         const content = await response.text();
         const parsedChannels = parseM3U(content);
         setChannels(parsedChannels);
