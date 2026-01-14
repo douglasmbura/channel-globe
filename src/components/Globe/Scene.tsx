@@ -1,5 +1,5 @@
-import { Suspense, useRef, useImperativeHandle, forwardRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Suspense, useRef, useImperativeHandle, forwardRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Preload } from '@react-three/drei';
 import * as THREE from 'three';
 import { Earth } from './Earth';
@@ -9,13 +9,14 @@ import { countries, Country } from '@/data/countries';
 interface GlobeContentProps {
   selectedCountry: Country | null;
   onSelectCountry: (country: Country | null) => void;
+  isPaused: boolean;
 }
 
-const GlobeContent = ({ selectedCountry, onSelectCountry }: GlobeContentProps) => {
+const GlobeContent = ({ selectedCountry, onSelectCountry, isPaused }: GlobeContentProps) => {
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame(() => {
-    if (groupRef.current && !selectedCountry) {
+    if (groupRef.current && !selectedCountry && !isPaused) {
       groupRef.current.rotation.y += 0.001;
     }
   });
@@ -46,6 +47,7 @@ export interface SceneHandle {
   zoomIn: () => void;
   zoomOut: () => void;
   reset: () => void;
+  pauseRotation: () => void;
 }
 
 interface SceneProps {
@@ -104,11 +106,26 @@ ControlsWrapper.displayName = 'ControlsWrapper';
 export const Scene = forwardRef<SceneHandle, SceneProps>(
   ({ selectedCountry, onSelectCountry }, ref) => {
     const controlsRef = useRef<any>(null);
+    const [isPaused, setIsPaused] = useState(false);
+    const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+    const pauseRotation = () => {
+      setIsPaused(true);
+      // Clear any existing timeout
+      if (pauseTimeoutRef.current) {
+        clearTimeout(pauseTimeoutRef.current);
+      }
+      // Resume rotation after 5 seconds of inactivity
+      pauseTimeoutRef.current = setTimeout(() => {
+        setIsPaused(false);
+      }, 5000);
+    };
 
     useImperativeHandle(ref, () => ({
       zoomIn: () => controlsRef.current?.zoomIn(),
       zoomOut: () => controlsRef.current?.zoomOut(),
       reset: () => controlsRef.current?.reset(),
+      pauseRotation,
     }));
 
     return (
@@ -116,6 +133,7 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
         camera={{ position: [0, 0, 2.5], fov: 45 }}
         gl={{ antialias: true, alpha: true }}
         style={{ background: 'transparent' }}
+        onPointerDown={pauseRotation}
       >
         <Suspense fallback={<LoadingFallback />}>
           {/* Lighting */}
@@ -137,7 +155,8 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
           {/* Main globe content */}
           <GlobeContent 
             selectedCountry={selectedCountry} 
-            onSelectCountry={onSelectCountry} 
+            onSelectCountry={onSelectCountry}
+            isPaused={isPaused}
           />
 
           {/* Controls */}
