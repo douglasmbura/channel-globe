@@ -5,6 +5,7 @@ import { ChannelsPanel } from '@/components/UI/ChannelsPanel';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { ZoomControls } from '@/components/UI/ZoomControls';
 import { Instructions } from '@/components/UI/Instructions';
+import { SideMenu } from '@/components/UI/SideMenu';
 import { Country, Channel } from '@/data/countries';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -53,6 +54,7 @@ const Index = () => {
       </div>
 
       {/* UI Overlays */}
+      <SideMenu />
       <Header onPlayChannel={handlePlayChannel} />
       
       <ChannelsPanel

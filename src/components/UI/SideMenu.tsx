@@ -1,0 +1,100 @@
+import { useState } from 'react';
+import { Menu, X, Users, FileText, Shield, Twitter, Facebook, Youtube } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+
+export const SideMenu = () => {
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleNavigate = (path: string) => {
+    setOpen(false);
+    navigate(path);
+  };
+
+  const menuItems = [
+    { icon: Users, label: 'Who We Are', path: '/who-we-are' },
+    { icon: FileText, label: 'Terms of Service', path: '/terms' },
+    { icon: Shield, label: 'Privacy Policy', path: '/privacy' },
+  ];
+
+  const TikTokIcon = () => (
+    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+    </svg>
+  );
+
+  const socialLinks = [
+    { icon: Twitter, label: 'Twitter/X', url: 'https://twitter.com/cartotvs' },
+    { icon: Facebook, label: 'Facebook', url: 'https://facebook.com/cartotv' },
+    { icon: Youtube, label: 'YouTube', url: 'https://youtube.com/@cartotv' },
+    { icon: TikTokIcon, label: 'TikTok', url: 'https://tiktok.com/@cartotv' },
+  ];
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <Button
+          variant="outline"
+          size="icon"
+          className="fixed top-4 left-4 z-50 glass-panel border-0 h-10 w-10"
+        >
+          <Menu className="w-5 h-5" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-[300px] bg-card/95 backdrop-blur-xl border-border/50">
+        <SheetHeader className="text-left">
+          <SheetTitle className="gradient-text text-xl">Menu</SheetTitle>
+        </SheetHeader>
+        
+        <div className="mt-8 space-y-6">
+          {/* Navigation Links */}
+          <nav className="space-y-2">
+            {menuItems.map((item) => (
+              <button
+                key={item.path}
+                onClick={() => handleNavigate(item.path)}
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/50 transition-colors text-left text-foreground"
+              >
+                <item.icon className="w-5 h-5 text-primary" />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </nav>
+
+          {/* Divider */}
+          <div className="border-t border-border/50" />
+
+          {/* Social Links */}
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground px-4">Follow Us</p>
+            <div className="flex flex-wrap gap-2 px-4">
+              {socialLinks.map((social) => {
+                const IconComponent = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary/30 hover:bg-secondary/60 transition-colors text-sm text-foreground"
+                  >
+                    <IconComponent className="w-4 h-4" />
+                    <span className="hidden sm:inline">{social.label}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+};

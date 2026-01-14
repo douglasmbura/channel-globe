@@ -121,14 +121,41 @@ export const VideoPlayer = ({ channel, onClose }: VideoPlayerProps) => {
     setIsMuted(vol === 0);
   };
 
-  const toggleFullscreen = () => {
+  const toggleFullscreen = async () => {
     if (!containerRef.current) return;
+    
+    const container = containerRef.current;
+    
     if (!document.fullscreenElement) {
-      containerRef.current.requestFullscreen();
-      setIsFullscreen(true);
+      try {
+        // Try to lock screen orientation to landscape on mobile
+        if ('orientation' in screen && 'lock' in (screen.orientation as any)) {
+          try {
+            await (screen.orientation as any).lock('landscape');
+          } catch (e) {
+            // Orientation lock may not be supported or allowed
+          }
+        }
+        await container.requestFullscreen();
+        setIsFullscreen(true);
+      } catch (e) {
+        console.error('Fullscreen failed:', e);
+      }
     } else {
-      document.exitFullscreen();
-      setIsFullscreen(false);
+      try {
+        // Unlock orientation when exiting fullscreen
+        if ('orientation' in screen && 'unlock' in (screen.orientation as any)) {
+          try {
+            (screen.orientation as any).unlock();
+          } catch (e) {
+            // Ignore unlock errors
+          }
+        }
+        await document.exitFullscreen();
+        setIsFullscreen(false);
+      } catch (e) {
+        console.error('Exit fullscreen failed:', e);
+      }
     }
   };
 
