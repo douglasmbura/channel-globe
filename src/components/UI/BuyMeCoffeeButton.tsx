@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import bmcButtonGif from '@/assets/bmc-button.gif';
 
 export const BuyMeCoffeeButton = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,13 +10,13 @@ export const BuyMeCoffeeButton = () => {
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed right-4 bottom-44 z-40 hover:scale-110 transition-transform duration-200 rounded-full shadow-lg"
+        className="fixed right-4 bottom-44 z-40 hover:scale-110 transition-transform duration-200"
         aria-label="Buy me a coffee"
       >
         <img
-          src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg"
+          src={bmcButtonGif}
           alt="Buy Me A Coffee"
-          className="w-12 h-12 rounded-full bg-[#FFDD00] p-2"
+          className="w-16 h-16"
         />
       </button>
 
