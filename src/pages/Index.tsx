@@ -6,6 +6,7 @@ import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { ZoomControls } from '@/components/UI/ZoomControls';
 import { Instructions } from '@/components/UI/Instructions';
 import { SideMenu } from '@/components/UI/SideMenu';
+import { BuyMeCoffeeButton } from '@/components/UI/BuyMeCoffeeButton';
 import { Country, Channel } from '@/data/countries';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -62,6 +63,8 @@ const Index = () => {
         onClose={() => setSelectedCountry(null)}
         onPlayChannel={handlePlayChannel}
       />
+
+      <BuyMeCoffeeButton />
 
       <ZoomControls
         onZoomIn={handleZoomIn}
