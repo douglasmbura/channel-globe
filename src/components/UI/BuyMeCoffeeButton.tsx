@@ -16,7 +16,7 @@ export const BuyMeCoffeeButton = () => {
         <img
           src={bmcButtonGif}
           alt="Buy Me A Coffee"
-          className="w-16 h-16"
+          className="w-24 h-24 drop-shadow-lg"
         />
       </button>
 
