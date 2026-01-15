@@ -19,9 +19,10 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/who-we-are" element={<WhoWeAre />} />
-          <Route path="/terms" element={<TermsOfService />} />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
+          {/* Allow trailing slashes on static pages (prevents refresh -> 404) */}
+          <Route path="/who-we-are/*" element={<WhoWeAre />} />
+          <Route path="/terms/*" element={<TermsOfService />} />
+          <Route path="/privacy/*" element={<PrivacyPolicy />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

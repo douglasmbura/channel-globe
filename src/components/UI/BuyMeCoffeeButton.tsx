@@ -10,13 +10,14 @@ export const BuyMeCoffeeButton = () => {
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed right-4 bottom-44 z-40 hover:scale-110 transition-transform duration-200"
+        className="fixed right-4 bottom-44 z-40 hover:scale-110 transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         aria-label="Buy me a coffee"
       >
         <img
           src={bmcButtonGif}
           alt="Buy Me A Coffee"
-          className="w-24 h-24 drop-shadow-lg"
+          className="w-28 h-28 drop-shadow-lg animate-spin hover:[animation-play-state:paused]"
+          style={{ animationDuration: '10s' }}
         />
       </button>
 
