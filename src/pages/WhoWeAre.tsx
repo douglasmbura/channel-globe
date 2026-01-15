@@ -1,4 +1,4 @@
-import { ArrowLeft, Mail, Twitter, Facebook, Youtube } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 
@@ -43,60 +43,6 @@ const WhoWeAre = () => {
               <li>No registration required - completely free</li>
               <li>Ad-free viewing experience</li>
             </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-xl font-semibold text-foreground">Connect With Us</h2>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="https://twitter.com/cartotvs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-foreground"
-              >
-                <Twitter className="w-5 h-5" />
-                <span>@cartotvs</span>
-              </a>
-              <a
-                href="https://facebook.com/cartotv"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-foreground"
-              >
-                <Facebook className="w-5 h-5" />
-                <span>Facebook</span>
-              </a>
-              <a
-                href="https://youtube.com/@cartotv"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-foreground"
-              >
-                <Youtube className="w-5 h-5" />
-                <span>YouTube</span>
-              </a>
-              <a
-                href="https://tiktok.com/@cartotv"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-foreground"
-              >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
-                </svg>
-                <span>TikTok</span>
-              </a>
-            </div>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-xl font-semibold text-foreground">Contact Us</h2>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Mail className="w-5 h-5" />
-              <a href="mailto:hello@cartotv.com" className="hover:text-primary transition-colors">
-                hello@cartotv.com
-              </a>
-            </div>
           </section>
         </div>
       </div>
