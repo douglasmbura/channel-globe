@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "title": "Carto TV - Runinga za TV Moja kwa Moja Ulimwenguni",
+    "description": "Tazama zaidi ya chaneli 10,000 za TV bure kutoka nchi 179. Vinjari kwenye globu ya 3D inayoingiliana Habari, Michezo, Burudani unayoipenda."
+  },
+  "header": {
+    "tagline": "Matangazo ya moja kwa moja duniani",
+    "countries": "Nchi",
+    "channels": "Chaneli",
+    "favorites": "Vipendwa",
+    "noFavorites": "Hakuna vipendwa bado"
+  },
+  "instructions": {
+    "title": "Bofya nchi yoyote kuchunguza chaneli",
+    "subtitle": "Zungusha globu kugundua TV kutoka duniani kote"
+  },
+  "controls": {
+    "zoomIn": "Kuza Ndani",
+    "zoomOut": "Kuza Nje",
+    "reset": "Rejesha Mtazamo"
+  },
+  "channelsPanel": {
+    "channels": "Chaneli",
+    "search": "Tafuta chaneli...",
+    "allCategories": "Kategoria Zote",
+    "noChannels": "Hakuna chaneli zilizopatikana",
+    "loading": "Inapakia chaneli...",
+    "viewers": "watazamaji"
+  },
+  "videoPlayer": {
+    "close": "Funga",
+    "loading": "Inapakia mkondo...",
+    "error": "Mkondo haupatikani"
+  },
+  "footer": {
+    "whoWeAre": "Sisi ni Nani",
+    "terms": "Masharti ya Huduma",
+    "privacy": "Sera ya Faragha"
+  },
+  "whoWeAre": {
+    "title": "Sisi ni Nani",
+    "subtitle": "Kuleta televisheni ya ulimwengu mikononi mwako",
+    "backToGlobe": "Rudi kwenye Globu",
+    "missionTitle": "Dhamira Yetu",
+    "missionText": "Carto TV imejitolea kutoa ufikiaji wa bure kwa chaneli za televisheni za moja kwa moja kutoka duniani kote. Kiolesura chetu cha globu ya 3D inayoingiliana kinafanya ugunduzi wa maudhui ya kimataifa kuwa uzoefu wa kuvutia na wa kuzama. Tunaamini kwamba ufikiaji wa vyombo vya habari vya kimataifa unapaswa kuwa bure na kupatikana kwa kila mtu.",
+    "offerTitle": "Tunachotoa",
+    "offer1": "Zaidi ya chaneli 10,000 za TV bure kutoka nchi 179",
+    "offer2": "Urambazaji wa globu ya satelaiti ya 3D inayoingiliana",
+    "offer3": "Habari, Michezo, Burudani na zaidi",
+    "offer4": "Hakuna usajili unaohitajika - bure kabisa",
+    "offer5": "Uzoefu wa kutazama bila matangazo"
+  },
+  "terms": {
+    "title": "Masharti ya Huduma",
+    "lastUpdated": "Ilisasishwa mwisho: Januari 2025",
+    "backToGlobe": "Rudi kwenye Globu",
+    "acceptance": {
+      "title": "1. Kukubali Masharti",
+      "text": "Kwa kufikia na kutumia Carto TV (\"Huduma\"), unakubali na kukubaliana kufungwa na Masharti haya ya Huduma. Ikiwa hukubaliani na masharti haya, tafadhali usitumie Huduma yetu."
+    },
+    "description": {
+      "title": "2. Maelezo ya Huduma",
+      "text": "Carto TV inatoa jukwaa la bure la kufikia mikondo ya televisheni ya moja kwa moja inayopatikana kwa umma kutoka duniani kote kupitia kiolesura cha globu ya 3D inayoingiliana. Tunakusanya na kupanga mikondo inayopatikana kwa umma lakini hatuwekei wala kuzalisha maudhui yoyote sisi wenyewe."
+    },
+    "disclaimer": {
+      "title": "3. Kanusho la Maudhui",
+      "text": "Mikondo yote ya televisheni inayopatikana kupitia Carto TV inapatikana kwa umma kwenye mtandao. Hatudhibiti, hatuidhinishi, wala hatuchukui jukumu la maudhui ya mikondo hii. Upatikanaji na ubora wa mikondo unaweza kutofautiana kwani tunategemea vyanzo vya wahusika wengine."
+    },
+    "conduct": {
+      "title": "4. Mwenendo wa Mtumiaji",
+      "intro": "Unakubali kutofanya:",
+      "item1": "Kutumia Huduma kwa madhumuni yoyote yasiyokuwa halali",
+      "item2": "Kujaribu kuingilia au kusumbua Huduma",
+      "item3": "Kunakili, kurudia au kuuza tena sehemu yoyote ya Huduma",
+      "item4": "Kufikia Huduma kupitia njia za kiotomatiki au boti"
+    },
+    "ip": {
+      "title": "5. Haki za Mali ya Kiakili",
+      "text": "Kiolesura, muundo na nembo ya Carto TV ni mali ya Carto TV. Maudhui ya televisheni ni mali ya watangazaji husika na watoa maudhui. Tunaheshimu haki za mali ya kiakili na tutajibu maombi halali ya kuondolewa."
+    },
+    "liability": {
+      "title": "6. Kikomo cha Dhima",
+      "text": "Carto TV inatolewa \"kama ilivyo\" bila dhamana za aina yoyote. Hatutawajibika kwa uharibifu wowote unaotokana na matumizi au kutoweza kutumia Huduma, ikiwa ni pamoja na lakini sio tu kutopatikana kwa mikondo, usahihi wa maudhui, au matatizo ya kiufundi."
+    },
+    "changes": {
+      "title": "7. Mabadiliko ya Masharti",
+      "text": "Tunahifadhi haki ya kubadilisha Masharti haya wakati wowote. Kuendelea kutumia Huduma baada ya mabadiliko kunaashiria kukubali Masharti mapya."
+    },
+    "contact": {
+      "title": "8. Wasiliana Nasi",
+      "text": "Kwa maswali kuhusu Masharti haya, tafadhali wasiliana nasi kupitia"
+    }
+  },
+  "privacy": {
+    "title": "Sera ya Faragha",
+    "lastUpdated": "Ilisasishwa mwisho: Januari 2025",
+    "backToGlobe": "Rudi kwenye Globu",
+    "collection": {
+      "title": "1. Taarifa Tunazokusanya",
+      "intro": "Carto TV imeundwa kwa kuzingatia faragha. Tunakusanya taarifa ndogo zinazohitajika kutoa Huduma yetu:",
+      "usage": "Data ya Matumizi: Uchanganuzi usio na utambulisho kuhusu jinsi Huduma yetu inavyotumika (mitazamo ya kurasa, vipengele vilivyofikiwa)",
+      "localStorage": "Hifadhi ya Ndani: Chaneli zako unazopenda zinahifadhiwa ndani ya kivinjari chako, si kwenye seva zetu",
+      "technical": "Data ya Kiufundi: Kumbukumbu za kawaida za seva ikiwa ni pamoja na anwani za IP kwa madhumuni ya usalama"
+    },
+    "noAccount": {
+      "title": "2. Hakuna Akaunti Inayohitajika",
+      "text": "Carto TV haihitaji usajili wa mtumiaji au akaunti. Hatukusanyi taarifa za kibinafsi kama majina, anwani za barua pepe au taarifa za malipo."
+    },
+    "cookies": {
+      "title": "3. Vidakuzi na Ufuatiliaji",
+      "intro": "Tunatumia vidakuzi vichache kwa:",
+      "analytics": "Uchanganuzi usio na utambulisho (Google Analytics) kuelewa matumizi ya Huduma",
+      "preferences": "Kuhifadhi mapendeleo yako ndani ya kivinjari chako",
+      "note": "Unaweza kuzima vidakuzi katika mipangilio ya kivinjari chako, ingawa baadhi ya vipengele vinaweza kutofanya kazi vizuri."
+    },
+    "thirdParty": {
+      "title": "4. Huduma za Wahusika Wengine",
+      "intro": "Huduma yetu inatumia huduma za wahusika wengine ambazo zinaweza kukusanya taarifa:",
+      "google": "Google Analytics: Kwa takwimu za matumizi zisizo na utambulisho",
+      "bmc": "Buy Me a Coffee: Kwa michango ya hiari (sera yao ya faragha inatumika)",
+      "streams": "Watoa Mikondo: Mikondo ya TV ya nje inaweza kuwa na ufuatiliaji wao wenyewe"
+    },
+    "security": {
+      "title": "5. Usalama wa Data",
+      "text": "Tunatekeleza hatua za usalama zinazofaa kulinda data yoyote tunayokusanya. Hata hivyo, hakuna uhamishaji wa mtandao ambao ni salama kabisa, na hatuwezi kudhamini usalama kamili."
+    },
+    "children": {
+      "title": "6. Faragha ya Watoto",
+      "text": "Huduma yetu haieleweki kwa watoto chini ya umri wa miaka 13. Hatukusanyi kwa makusudi taarifa kutoka kwa watoto chini ya miaka 13."
+    },
+    "rights": {
+      "title": "7. Haki Zako",
+      "text": "Kwa kuwa tunakusanya data ndogo na hakuna taarifa za kibinafsi, kwa ujumla hakuna data za kibinafsi za kufikia, kusahihisha au kufuta. Vipendwa vyako vilivyohifadhiwa ndani vinaweza kufutwa kwa kusafisha hifadhi ya ndani ya kivinjari chako."
+    },
+    "policyChanges": {
+      "title": "8. Mabadiliko ya Sera ya Faragha",
+      "text": "Tunaweza kusasisha Sera hii ya Faragha mara kwa mara. Tutawajulisha watumiaji kuhusu mabadiliko yoyote muhimu kwa kusasisha tarehe ya \"Ilisasishwa mwisho\"."
+    },
+    "contact": {
+      "title": "9. Wasiliana Nasi",
+      "text": "Kwa maswali kuhusu Sera hii ya Faragha, tafadhali wasiliana nasi kupitia"
+    }
+  },
+  "language": {
+    "select": "Lugha",
+    "current": "Kiswahili"
+  }
+}
