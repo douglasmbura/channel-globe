@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "title": "Carto TV - Streaming TV Langsung di Seluruh Dunia",
+    "description": "Tonton lebih dari 10.000 saluran TV gratis dari 179 negara. Jelajahi di globe 3D interaktif Berita, Olahraga, Hiburan favorit Anda."
+  },
+  "header": {
+    "tagline": "Streaming langsung di seluruh dunia",
+    "countries": "Negara",
+    "channels": "Saluran",
+    "favorites": "Favorit",
+    "noFavorites": "Belum ada favorit"
+  },
+  "instructions": {
+    "title": "Klik negara mana saja untuk menjelajahi saluran",
+    "subtitle": "Putar globe untuk menemukan TV dari seluruh dunia"
+  },
+  "controls": {
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "reset": "Atur Ulang Tampilan"
+  },
+  "channelsPanel": {
+    "channels": "Saluran",
+    "search": "Cari saluran...",
+    "allCategories": "Semua Kategori",
+    "noChannels": "Tidak ada saluran ditemukan",
+    "loading": "Memuat saluran...",
+    "viewers": "penonton"
+  },
+  "videoPlayer": {
+    "close": "Tutup",
+    "loading": "Memuat streaming...",
+    "error": "Streaming tidak tersedia"
+  },
+  "footer": {
+    "whoWeAre": "Tentang Kami",
+    "terms": "Ketentuan Layanan",
+    "privacy": "Kebijakan Privasi"
+  },
+  "whoWeAre": {
+    "title": "Tentang Kami",
+    "subtitle": "Membawa televisi dunia ke ujung jari Anda",
+    "backToGlobe": "Kembali ke Globe",
+    "missionTitle": "Misi Kami",
+    "missionText": "Carto TV didedikasikan untuk menyediakan akses gratis ke saluran televisi langsung dari seluruh dunia. Antarmuka globe 3D interaktif kami membuat penemuan konten internasional menjadi pengalaman yang menarik dan imersif. Kami percaya bahwa akses ke media global harus gratis dan dapat diakses oleh semua orang.",
+    "offerTitle": "Yang Kami Tawarkan",
+    "offer1": "Lebih dari 10.000 saluran TV gratis dari 179 negara",
+    "offer2": "Navigasi globe satelit 3D interaktif",
+    "offer3": "Berita, Olahraga, Hiburan, dan lainnya",
+    "offer4": "Tidak perlu pendaftaran - sepenuhnya gratis",
+    "offer5": "Pengalaman menonton bebas iklan"
+  },
+  "terms": {
+    "title": "Ketentuan Layanan",
+    "lastUpdated": "Terakhir diperbarui: Januari 2025",
+    "backToGlobe": "Kembali ke Globe",
+    "acceptance": {
+      "title": "1. Penerimaan Ketentuan",
+      "text": "Dengan mengakses dan menggunakan Carto TV (\"Layanan\"), Anda menerima dan setuju untuk terikat oleh Ketentuan Layanan ini. Jika Anda tidak setuju dengan ketentuan ini, mohon jangan gunakan Layanan kami."
+    },
+    "description": {
+      "title": "2. Deskripsi Layanan",
+      "text": "Carto TV menyediakan platform gratis untuk mengakses streaming televisi langsung yang tersedia secara publik dari seluruh dunia melalui antarmuka globe 3D interaktif. Kami mengumpulkan dan mengorganisir streaming yang tersedia secara publik tetapi tidak meng-host atau memproduksi konten apa pun sendiri."
+    },
+    "disclaimer": {
+      "title": "3. Penafian Konten",
+      "text": "Semua streaming televisi yang dapat diakses melalui Carto TV tersedia secara publik di internet. Kami tidak mengontrol, mendukung, atau bertanggung jawab atas konten streaming ini. Ketersediaan dan kualitas streaming dapat bervariasi karena kami bergantung pada sumber pihak ketiga."
+    },
+    "conduct": {
+      "title": "4. Perilaku Pengguna",
+      "intro": "Anda setuju untuk tidak:",
+      "item1": "Menggunakan Layanan untuk tujuan yang melanggar hukum",
+      "item2": "Mencoba mengganggu atau merusak Layanan",
+      "item3": "Mereproduksi, menduplikasi, atau menjual kembali bagian mana pun dari Layanan",
+      "item4": "Mengakses Layanan melalui cara otomatis atau bot"
+    },
+    "ip": {
+      "title": "5. Kekayaan Intelektual",
+      "text": "Antarmuka, desain, dan logo Carto TV adalah milik Carto TV. Konten televisi adalah milik penyiar dan penyedia konten masing-masing. Kami menghormati hak kekayaan intelektual dan akan merespons permintaan penghapusan yang valid."
+    },
+    "liability": {
+      "title": "6. Batasan Tanggung Jawab",
+      "text": "Carto TV disediakan \"sebagaimana adanya\" tanpa jaminan apa pun. Kami tidak bertanggung jawab atas kerusakan apa pun yang timbul dari penggunaan atau ketidakmampuan untuk menggunakan Layanan, termasuk namun tidak terbatas pada ketidaktersediaan streaming, ketidakakuratan konten, atau masalah teknis."
+    },
+    "changes": {
+      "title": "7. Perubahan Ketentuan",
+      "text": "Kami berhak untuk mengubah Ketentuan ini kapan saja. Penggunaan Layanan yang berkelanjutan setelah perubahan merupakan penerimaan terhadap Ketentuan baru."
+    },
+    "contact": {
+      "title": "8. Kontak",
+      "text": "Untuk pertanyaan tentang Ketentuan ini, silakan hubungi kami di"
+    }
+  },
+  "privacy": {
+    "title": "Kebijakan Privasi",
+    "lastUpdated": "Terakhir diperbarui: Januari 2025",
+    "backToGlobe": "Kembali ke Globe",
+    "collection": {
+      "title": "1. Informasi yang Kami Kumpulkan",
+      "intro": "Carto TV dirancang dengan memperhatikan privasi. Kami mengumpulkan informasi minimal yang diperlukan untuk menyediakan Layanan kami:",
+      "usage": "Data Penggunaan: Analitik anonim tentang bagaimana Layanan kami digunakan (tampilan halaman, fitur yang diakses)",
+      "localStorage": "Penyimpanan Lokal: Saluran favorit Anda disimpan secara lokal di browser Anda, bukan di server kami",
+      "technical": "Data Teknis: Log server standar termasuk alamat IP untuk tujuan keamanan"
+    },
+    "noAccount": {
+      "title": "2. Tidak Perlu Akun",
+      "text": "Carto TV tidak memerlukan pendaftaran pengguna atau akun. Kami tidak mengumpulkan informasi pribadi seperti nama, alamat email, atau informasi pembayaran."
+    },
+    "cookies": {
+      "title": "3. Cookie dan Pelacakan",
+      "intro": "Kami menggunakan cookie minimal untuk:",
+      "analytics": "Analitik anonim (Google Analytics) untuk memahami penggunaan Layanan",
+      "preferences": "Menyimpan preferensi Anda secara lokal di browser Anda",
+      "note": "Anda dapat menonaktifkan cookie di pengaturan browser Anda, meskipun beberapa fitur mungkin tidak berfungsi dengan baik."
+    },
+    "thirdParty": {
+      "title": "4. Layanan Pihak Ketiga",
+      "intro": "Layanan kami menggunakan layanan pihak ketiga yang mungkin mengumpulkan informasi:",
+      "google": "Google Analytics: Untuk statistik penggunaan anonim",
+      "bmc": "Buy Me a Coffee: Untuk donasi sukarela (kebijakan privasi mereka berlaku)",
+      "streams": "Penyedia Streaming: Streaming TV eksternal mungkin memiliki pelacakan mereka sendiri"
+    },
+    "security": {
+      "title": "5. Keamanan Data",
+      "text": "Kami menerapkan langkah-langkah keamanan yang wajar untuk melindungi data apa pun yang kami kumpulkan. Namun, tidak ada transmisi internet yang sepenuhnya aman, dan kami tidak dapat menjamin keamanan mutlak."
+    },
+    "children": {
+      "title": "6. Privasi Anak-anak",
+      "text": "Layanan kami tidak ditujukan untuk anak-anak di bawah 13 tahun. Kami tidak secara sadar mengumpulkan informasi dari anak-anak di bawah 13 tahun."
+    },
+    "rights": {
+      "title": "7. Hak Anda",
+      "text": "Karena kami mengumpulkan data minimal dan tidak ada informasi pribadi, umumnya tidak ada data pribadi untuk diakses, diperbaiki, atau dihapus. Favorit yang disimpan secara lokal dapat dihapus dengan membersihkan penyimpanan lokal browser Anda."
+    },
+    "policyChanges": {
+      "title": "8. Perubahan Kebijakan Privasi",
+      "text": "Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Kami akan memberi tahu pengguna tentang perubahan material apa pun dengan memperbarui tanggal \"Terakhir diperbarui\"."
+    },
+    "contact": {
+      "title": "9. Hubungi Kami",
+      "text": "Untuk pertanyaan tentang Kebijakan Privasi ini, silakan hubungi kami di"
+    }
+  },
+  "language": {
+    "select": "Bahasa",
+    "current": "Bahasa Indonesia"
+  }
+}

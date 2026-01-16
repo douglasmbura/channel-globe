@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "title": "Carto TV - Live TV Streaming Worldwide",
+    "description": "Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe your favorite News, Sports, Entertainment."
+  },
+  "header": {
+    "tagline": "Live streaming worldwide",
+    "countries": "Countries",
+    "channels": "Channels",
+    "favorites": "Favorites",
+    "noFavorites": "No favorites yet"
+  },
+  "instructions": {
+    "title": "Click on any country to explore channels",
+    "subtitle": "Rotate the globe to discover TV from around the world"
+  },
+  "controls": {
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out",
+    "reset": "Reset View"
+  },
+  "channelsPanel": {
+    "channels": "Channels",
+    "search": "Search channels...",
+    "allCategories": "All Categories",
+    "noChannels": "No channels found",
+    "loading": "Loading channels...",
+    "viewers": "viewers"
+  },
+  "videoPlayer": {
+    "close": "Close",
+    "loading": "Loading stream...",
+    "error": "Stream unavailable"
+  },
+  "footer": {
+    "whoWeAre": "Who We Are",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
+  },
+  "whoWeAre": {
+    "title": "Who We Are",
+    "subtitle": "Bringing the world's television to your fingertips",
+    "backToGlobe": "Back to Globe",
+    "missionTitle": "Our Mission",
+    "missionText": "Carto TV is dedicated to providing free access to live television channels from around the world. Our interactive 3D globe interface makes discovering international content an engaging and immersive experience. We believe that access to global media should be free and accessible to everyone.",
+    "offerTitle": "What We Offer",
+    "offer1": "10,000+ free TV channels from 179 countries",
+    "offer2": "Interactive 3D satellite globe navigation",
+    "offer3": "News, Sports, Entertainment, and more",
+    "offer4": "No registration required - completely free",
+    "offer5": "Ad-free viewing experience"
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: January 2025",
+    "backToGlobe": "Back to Globe",
+    "acceptance": {
+      "title": "1. Acceptance of Terms",
+      "text": "By accessing and using Carto TV (\"the Service\"), you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our Service."
+    },
+    "description": {
+      "title": "2. Description of Service",
+      "text": "Carto TV provides a free platform to access publicly available live television streams from around the world through an interactive 3D globe interface. We aggregate and organize publicly available streams but do not host or produce any content ourselves."
+    },
+    "disclaimer": {
+      "title": "3. Content Disclaimer",
+      "text": "All television streams accessible through Carto TV are publicly available on the internet. We do not control, endorse, or take responsibility for the content of these streams. Stream availability and quality may vary as we rely on third-party sources."
+    },
+    "conduct": {
+      "title": "4. User Conduct",
+      "intro": "You agree not to:",
+      "item1": "Use the Service for any unlawful purpose",
+      "item2": "Attempt to interfere with or disrupt the Service",
+      "item3": "Reproduce, duplicate, or resell any part of the Service",
+      "item4": "Access the Service through automated means or bots"
+    },
+    "ip": {
+      "title": "5. Intellectual Property",
+      "text": "The Carto TV interface, design, and logo are proprietary to Carto TV. Television content is owned by the respective broadcasters and content providers. We respect intellectual property rights and will respond to valid takedown requests."
+    },
+    "liability": {
+      "title": "6. Limitation of Liability",
+      "text": "Carto TV is provided \"as is\" without warranties of any kind. We shall not be liable for any damages arising from the use or inability to use the Service, including but not limited to stream unavailability, content inaccuracies, or technical issues."
+    },
+    "changes": {
+      "title": "7. Changes to Terms",
+      "text": "We reserve the right to modify these Terms at any time. Continued use of the Service after changes constitutes acceptance of the new Terms."
+    },
+    "contact": {
+      "title": "8. Contact",
+      "text": "For questions about these Terms, please contact us at"
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: January 2025",
+    "backToGlobe": "Back to Globe",
+    "collection": {
+      "title": "1. Information We Collect",
+      "intro": "Carto TV is designed with privacy in mind. We collect minimal information necessary to provide our Service:",
+      "usage": "Usage Data: Anonymous analytics about how our Service is used (page views, features accessed)",
+      "localStorage": "Local Storage: Your favorite channels are stored locally in your browser, not on our servers",
+      "technical": "Technical Data: Standard server logs including IP addresses for security purposes"
+    },
+    "noAccount": {
+      "title": "2. No Account Required",
+      "text": "Carto TV does not require user registration or accounts. We do not collect personal information such as names, email addresses, or payment information."
+    },
+    "cookies": {
+      "title": "3. Cookies and Tracking",
+      "intro": "We use minimal cookies for:",
+      "analytics": "Anonymous analytics (Google Analytics) to understand Service usage",
+      "preferences": "Storing your preferences locally in your browser",
+      "note": "You can disable cookies in your browser settings, though some features may not work properly."
+    },
+    "thirdParty": {
+      "title": "4. Third-Party Services",
+      "intro": "Our Service uses third-party services that may collect information:",
+      "google": "Google Analytics: For anonymous usage statistics",
+      "bmc": "Buy Me a Coffee: For voluntary donations (their privacy policy applies)",
+      "streams": "Stream Providers: External TV streams may have their own tracking"
+    },
+    "security": {
+      "title": "5. Data Security",
+      "text": "We implement reasonable security measures to protect any data we collect. However, no internet transmission is completely secure, and we cannot guarantee absolute security."
+    },
+    "children": {
+      "title": "6. Children's Privacy",
+      "text": "Our Service is not directed to children under 13. We do not knowingly collect information from children under 13."
+    },
+    "rights": {
+      "title": "7. Your Rights",
+      "text": "Since we collect minimal data and no personal information, there is generally no personal data to access, correct, or delete. Your locally stored favorites can be cleared by clearing your browser's local storage."
+    },
+    "policyChanges": {
+      "title": "8. Changes to Privacy Policy",
+      "text": "We may update this Privacy Policy from time to time. We will notify users of any material changes by updating the \"Last updated\" date."
+    },
+    "contact": {
+      "title": "9. Contact Us",
+      "text": "For questions about this Privacy Policy, please contact us at"
+    }
+  },
+  "language": {
+    "select": "Language",
+    "current": "English"
+  }
+}

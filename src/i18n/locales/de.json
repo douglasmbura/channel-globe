@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "title": "Carto TV - Live-TV-Streaming Weltweit",
+    "description": "Schauen Sie über 10.000 kostenlose TV-Sender aus 179 Ländern. Durchstöbern Sie auf einem interaktiven 3D-Globus Ihre Lieblingsnachrichten, Sport und Unterhaltung."
+  },
+  "header": {
+    "tagline": "Live-Streaming weltweit",
+    "countries": "Länder",
+    "channels": "Sender",
+    "favorites": "Favoriten",
+    "noFavorites": "Noch keine Favoriten"
+  },
+  "instructions": {
+    "title": "Klicken Sie auf ein beliebiges Land, um Sender zu erkunden",
+    "subtitle": "Drehen Sie den Globus, um TV aus aller Welt zu entdecken"
+  },
+  "controls": {
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "reset": "Ansicht zurücksetzen"
+  },
+  "channelsPanel": {
+    "channels": "Sender",
+    "search": "Sender suchen...",
+    "allCategories": "Alle Kategorien",
+    "noChannels": "Keine Sender gefunden",
+    "loading": "Sender werden geladen...",
+    "viewers": "Zuschauer"
+  },
+  "videoPlayer": {
+    "close": "Schließen",
+    "loading": "Stream wird geladen...",
+    "error": "Stream nicht verfügbar"
+  },
+  "footer": {
+    "whoWeAre": "Über Uns",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzrichtlinie"
+  },
+  "whoWeAre": {
+    "title": "Über Uns",
+    "subtitle": "Wir bringen das Fernsehen der Welt zu Ihnen",
+    "backToGlobe": "Zurück zum Globus",
+    "missionTitle": "Unsere Mission",
+    "missionText": "Carto TV widmet sich der kostenlosen Bereitstellung von Live-Fernsehsendern aus aller Welt. Unsere interaktive 3D-Globus-Oberfläche macht die Entdeckung internationaler Inhalte zu einem fesselnden und immersiven Erlebnis. Wir glauben, dass der Zugang zu globalen Medien kostenlos und für alle zugänglich sein sollte.",
+    "offerTitle": "Was Wir Bieten",
+    "offer1": "Über 10.000 kostenlose TV-Sender aus 179 Ländern",
+    "offer2": "Interaktive 3D-Satellitenglobus-Navigation",
+    "offer3": "Nachrichten, Sport, Unterhaltung und mehr",
+    "offer4": "Keine Registrierung erforderlich - komplett kostenlos",
+    "offer5": "Werbefreies Seherlebnis"
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "lastUpdated": "Letzte Aktualisierung: Januar 2025",
+    "backToGlobe": "Zurück zum Globus",
+    "acceptance": {
+      "title": "1. Annahme der Bedingungen",
+      "text": "Durch den Zugriff auf und die Nutzung von Carto TV (\"der Dienst\") akzeptieren Sie und erklären sich bereit, an diese Nutzungsbedingungen gebunden zu sein. Wenn Sie diesen Bedingungen nicht zustimmen, nutzen Sie bitte unseren Dienst nicht."
+    },
+    "description": {
+      "title": "2. Beschreibung des Dienstes",
+      "text": "Carto TV bietet eine kostenlose Plattform für den Zugriff auf öffentlich verfügbare Live-Fernsehstreams aus aller Welt über eine interaktive 3D-Globus-Oberfläche. Wir aggregieren und organisieren öffentlich verfügbare Streams, hosten oder produzieren jedoch selbst keine Inhalte."
+    },
+    "disclaimer": {
+      "title": "3. Haftungsausschluss für Inhalte",
+      "text": "Alle über Carto TV zugänglichen Fernsehstreams sind öffentlich im Internet verfügbar. Wir kontrollieren, befürworten oder übernehmen keine Verantwortung für den Inhalt dieser Streams. Die Verfügbarkeit und Qualität der Streams kann variieren, da wir auf Drittanbieter angewiesen sind."
+    },
+    "conduct": {
+      "title": "4. Nutzerverhalten",
+      "intro": "Sie erklären sich damit einverstanden, nicht:",
+      "item1": "Den Dienst für illegale Zwecke zu nutzen",
+      "item2": "Zu versuchen, den Dienst zu stören oder zu beeinträchtigen",
+      "item3": "Teile des Dienstes zu reproduzieren, zu duplizieren oder weiterzuverkaufen",
+      "item4": "Auf den Dienst durch automatisierte Mittel oder Bots zuzugreifen"
+    },
+    "ip": {
+      "title": "5. Geistiges Eigentum",
+      "text": "Die Carto TV-Oberfläche, das Design und das Logo sind Eigentum von Carto TV. Fernsehinhalte gehören den jeweiligen Sendern und Inhaltsanbietern. Wir respektieren geistige Eigentumsrechte und werden auf gültige Entfernungsanfragen reagieren."
+    },
+    "liability": {
+      "title": "6. Haftungsbeschränkung",
+      "text": "Carto TV wird \"wie besehen\" ohne jegliche Garantien bereitgestellt. Wir haften nicht für Schäden, die aus der Nutzung oder Unmöglichkeit der Nutzung des Dienstes entstehen, einschließlich, aber nicht beschränkt auf Stream-Nichtverfügbarkeit, Inhaltungenauigkeiten oder technische Probleme."
+    },
+    "changes": {
+      "title": "7. Änderungen der Bedingungen",
+      "text": "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern. Die fortgesetzte Nutzung des Dienstes nach Änderungen stellt die Annahme der neuen Bedingungen dar."
+    },
+    "contact": {
+      "title": "8. Kontakt",
+      "text": "Bei Fragen zu diesen Bedingungen kontaktieren Sie uns bitte unter"
+    }
+  },
+  "privacy": {
+    "title": "Datenschutzrichtlinie",
+    "lastUpdated": "Letzte Aktualisierung: Januar 2025",
+    "backToGlobe": "Zurück zum Globus",
+    "collection": {
+      "title": "1. Informationen, die wir sammeln",
+      "intro": "Carto TV wurde mit Blick auf Datenschutz entwickelt. Wir sammeln minimale Informationen, die für die Bereitstellung unseres Dienstes erforderlich sind:",
+      "usage": "Nutzungsdaten: Anonyme Analysen darüber, wie unser Dienst genutzt wird (Seitenaufrufe, genutzte Funktionen)",
+      "localStorage": "Lokaler Speicher: Ihre Lieblingssender werden lokal in Ihrem Browser gespeichert, nicht auf unseren Servern",
+      "technical": "Technische Daten: Standard-Serverprotokolle einschließlich IP-Adressen für Sicherheitszwecke"
+    },
+    "noAccount": {
+      "title": "2. Kein Konto erforderlich",
+      "text": "Carto TV erfordert keine Benutzerregistrierung oder Konten. Wir sammeln keine persönlichen Informationen wie Namen, E-Mail-Adressen oder Zahlungsinformationen."
+    },
+    "cookies": {
+      "title": "3. Cookies und Tracking",
+      "intro": "Wir verwenden minimale Cookies für:",
+      "analytics": "Anonyme Analysen (Google Analytics), um die Dienstnutzung zu verstehen",
+      "preferences": "Speicherung Ihrer Präferenzen lokal in Ihrem Browser",
+      "note": "Sie können Cookies in Ihren Browsereinstellungen deaktivieren, obwohl einige Funktionen möglicherweise nicht ordnungsgemäß funktionieren."
+    },
+    "thirdParty": {
+      "title": "4. Drittanbieter-Dienste",
+      "intro": "Unser Dienst nutzt Drittanbieter-Dienste, die möglicherweise Informationen sammeln:",
+      "google": "Google Analytics: Für anonyme Nutzungsstatistiken",
+      "bmc": "Buy Me a Coffee: Für freiwillige Spenden (deren Datenschutzrichtlinie gilt)",
+      "streams": "Stream-Anbieter: Externe TV-Streams können eigenes Tracking haben"
+    },
+    "security": {
+      "title": "5. Datensicherheit",
+      "text": "Wir implementieren angemessene Sicherheitsmaßnahmen zum Schutz aller von uns gesammelten Daten. Jedoch ist keine Internetübertragung vollständig sicher, und wir können keine absolute Sicherheit garantieren."
+    },
+    "children": {
+      "title": "6. Datenschutz für Kinder",
+      "text": "Unser Dienst richtet sich nicht an Kinder unter 13 Jahren. Wir sammeln wissentlich keine Informationen von Kindern unter 13 Jahren."
+    },
+    "rights": {
+      "title": "7. Ihre Rechte",
+      "text": "Da wir minimale Daten und keine persönlichen Informationen sammeln, gibt es im Allgemeinen keine persönlichen Daten zum Zugreifen, Korrigieren oder Löschen. Ihre lokal gespeicherten Favoriten können durch Löschen des lokalen Speichers Ihres Browsers gelöscht werden."
+    },
+    "policyChanges": {
+      "title": "8. Änderungen der Datenschutzrichtlinie",
+      "text": "Wir können diese Datenschutzrichtlinie von Zeit zu Zeit aktualisieren. Wir werden Benutzer über wesentliche Änderungen informieren, indem wir das Datum \"Letzte Aktualisierung\" aktualisieren."
+    },
+    "contact": {
+      "title": "9. Kontaktieren Sie uns",
+      "text": "Bei Fragen zu dieser Datenschutzrichtlinie kontaktieren Sie uns bitte unter"
+    }
+  },
+  "language": {
+    "select": "Sprache",
+    "current": "Deutsch"
+  }
+}
