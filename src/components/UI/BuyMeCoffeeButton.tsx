@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
-import bmcButtonGif from '@/assets/bmc-button.gif';
+import { X, Coffee } from 'lucide-react';
 
 export const BuyMeCoffeeButton = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,15 +9,11 @@ export const BuyMeCoffeeButton = () => {
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed right-4 bottom-44 z-40 hover:scale-110 transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="fixed right-4 bottom-44 z-40 flex items-center gap-2 px-4 py-2.5 bg-[#FFDD00] hover:bg-[#FFD000] text-gray-900 font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDD00]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         aria-label="Buy me a coffee"
       >
-        <img
-          src={bmcButtonGif}
-          alt="Buy Me A Coffee"
-          className="w-28 h-28 drop-shadow-lg animate-spin hover:[animation-play-state:paused]"
-          style={{ animationDuration: '10s' }}
-        />
+        <Coffee className="w-5 h-5" />
+        <span className="text-sm">Support</span>
       </button>
 
       {/* Modal Overlay */}
@@ -53,11 +48,7 @@ export const BuyMeCoffeeButton = () => {
                 className="block w-full py-3 px-6 bg-[#FFDD00] hover:bg-[#FFD000] text-gray-900 font-semibold rounded-lg text-center transition-colors"
               >
                 <span className="flex items-center justify-center gap-2">
-                  <img
-                    src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg"
-                    alt=""
-                    className="w-6 h-6"
-                  />
+                  <Coffee className="w-6 h-6" />
                   Buy me a coffee
                 </span>
               </a>
