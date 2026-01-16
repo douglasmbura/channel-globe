@@ -23,8 +23,8 @@ const App = () => (
           <Route path="/who-we-are/*" element={<WhoWeAre />} />
           <Route path="/terms/*" element={<TermsOfService />} />
           <Route path="/privacy/*" element={<PrivacyPolicy />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
+          {/* Redirect all unknown routes to homepage */}
+          <Route path="*" element={<Index />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
