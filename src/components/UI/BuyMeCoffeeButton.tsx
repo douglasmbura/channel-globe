@@ -9,11 +9,10 @@ export const BuyMeCoffeeButton = () => {
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed right-4 bottom-44 z-40 flex items-center gap-2 px-4 py-2.5 bg-[#FFDD00] hover:bg-[#FFD000] text-gray-900 font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDD00]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="fixed right-4 bottom-44 z-40 flex items-center justify-center w-12 h-12 bg-[#FFDD00] hover:bg-[#FFD000] text-gray-900 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFDD00]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         aria-label="Buy me a coffee"
       >
-        <Coffee className="w-5 h-5" />
-        <span className="text-sm">Support</span>
+        <Coffee className="w-6 h-6" />
       </button>
 
       {/* Modal Overlay */}
