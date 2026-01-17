@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Menu, X, Users, FileText, Shield, Twitter, Facebook, Youtube } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 import {
   Sheet,
   SheetContent,
@@ -12,7 +13,8 @@ import {
 
 export const SideMenu = () => {
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const navigate = useLocalizedNavigate();
 
   const handleNavigate = (path: string) => {
     setOpen(false);
@@ -20,9 +22,9 @@ export const SideMenu = () => {
   };
 
   const menuItems = [
-    { icon: Users, label: 'Who We Are', path: '/who-we-are' },
-    { icon: FileText, label: 'Terms of Service', path: '/terms' },
-    { icon: Shield, label: 'Privacy Policy', path: '/privacy' },
+    { icon: Users, labelKey: 'menu.whoWeAre', path: '/who-we-are' },
+    { icon: FileText, labelKey: 'menu.terms', path: '/terms' },
+    { icon: Shield, labelKey: 'menu.privacy', path: '/privacy' },
   ];
 
   const TikTokIcon = () => (
@@ -51,7 +53,7 @@ export const SideMenu = () => {
       </SheetTrigger>
       <SheetContent side="left" className="w-[300px] bg-card/95 backdrop-blur-xl border-border/50">
         <SheetHeader className="text-left">
-          <SheetTitle className="gradient-text text-xl">Menu</SheetTitle>
+          <SheetTitle className="gradient-text text-xl">{t('menu.title')}</SheetTitle>
         </SheetHeader>
         
         <div className="mt-8 space-y-6">
@@ -64,7 +66,7 @@ export const SideMenu = () => {
                 className="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-secondary/50 transition-colors text-left text-foreground"
               >
                 <item.icon className="w-5 h-5 text-primary" />
-                <span>{item.label}</span>
+                <span>{t(item.labelKey)}</span>
               </button>
             ))}
           </nav>
@@ -74,7 +76,7 @@ export const SideMenu = () => {
 
           {/* Social Links */}
           <div className="space-y-3">
-            <p className="text-sm text-muted-foreground px-4">Follow Us</p>
+            <p className="text-sm text-muted-foreground px-4">{t('menu.followUs')}</p>
             <div className="flex flex-wrap gap-2 px-4">
               {socialLinks.map((social) => {
                 const IconComponent = social.icon;

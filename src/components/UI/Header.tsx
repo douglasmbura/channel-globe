@@ -1,7 +1,9 @@
 import { Tv, MapPin, Heart } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { countries, Channel } from '@/data/countries';
 import { Button } from '@/components/ui/button';
 import { useFavorites } from '@/hooks/useFavorites';
+import { LanguageSelector } from '@/components/UI/LanguageSelector';
 import cartoTvLogo from '@/assets/carto-tv-logo.png';
 import {
   Sheet,
@@ -17,6 +19,7 @@ interface HeaderProps {
 }
 
 export const Header = ({ onPlayChannel }: HeaderProps) => {
+  const { t } = useTranslation();
   const { favorites, removeFavorite } = useFavorites();
   const totalCountries = countries.length;
 
@@ -29,7 +32,7 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
             <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
               Carto TV
             </h1>
-            <p className="text-xs text-muted-foreground">Live streaming worldwide</p>
+            <p className="text-xs text-muted-foreground">{t('header.tagline')}</p>
           </div>
         </div>
 
@@ -38,21 +41,23 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium">{totalCountries}</span>
-              <span className="text-xs text-muted-foreground">Countries</span>
+              <span className="text-xs text-muted-foreground">{t('header.countries')}</span>
             </div>
             <div className="w-px h-6 bg-border" />
             <div className="flex items-center gap-2">
               <Tv className="w-4 h-4 text-accent" />
               <span className="text-sm font-medium">10K+</span>
-              <span className="text-xs text-muted-foreground">Channels</span>
+              <span className="text-xs text-muted-foreground">{t('header.channels')}</span>
             </div>
           </div>
+
+          <LanguageSelector />
 
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" className="glass-panel border-0 gap-2">
                 <Heart className={`w-4 h-4 ${favorites.length > 0 ? 'fill-red-500 text-red-500' : ''}`} />
-                <span className="hidden sm:inline">Favorites</span>
+                <span className="hidden sm:inline">{t('header.favorites')}</span>
                 {favorites.length > 0 && (
                   <span className="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-xs">{favorites.length}</span>
                 )}
@@ -62,14 +67,14 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
               <SheetHeader>
                 <SheetTitle className="flex items-center gap-2">
                   <Heart className="w-5 h-5 fill-red-500 text-red-500" />
-                  Favorites ({favorites.length})
+                  {t('header.favorites')} ({favorites.length})
                 </SheetTitle>
               </SheetHeader>
               <ScrollArea className="h-[calc(100vh-100px)] mt-4">
                 {favorites.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <Heart className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                    <p>No favorites yet</p>
+                    <p>{t('header.noFavorites')}</p>
                   </div>
                 ) : (
                   <div className="space-y-2 pr-4">

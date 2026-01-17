@@ -2,14 +2,34 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { LanguageWrapper } from "@/components/Layout/LanguageWrapper";
+import { languages, defaultLanguage } from "@/i18n/config";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
 import WhoWeAre from "./pages/WhoWeAre";
 import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 const queryClient = new QueryClient();
+
+// Component to handle root redirect based on detected language
+const RootRedirect = () => {
+  const { i18n } = useTranslation();
+  const lang = languages.some(l => l.code === i18n.language) 
+    ? i18n.language 
+    : defaultLanguage;
+  return <Navigate to={`/${lang}`} replace />;
+};
+
+// Component to handle old URL redirects to localized versions
+const LegacyRedirect = ({ to }: { to: string }) => {
+  const { i18n } = useTranslation();
+  const lang = languages.some(l => l.code === i18n.language) 
+    ? i18n.language 
+    : defaultLanguage;
+  return <Navigate to={`/${lang}${to}`} replace />;
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -18,13 +38,24 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          {/* Allow trailing slashes on static pages (prevents refresh -> 404) */}
-          <Route path="/who-we-are/*" element={<WhoWeAre />} />
-          <Route path="/terms/*" element={<TermsOfService />} />
-          <Route path="/privacy/*" element={<PrivacyPolicy />} />
-          {/* Redirect all unknown routes to homepage */}
-          <Route path="*" element={<Index />} />
+          {/* Root redirect to detected language */}
+          <Route path="/" element={<RootRedirect />} />
+          
+          {/* Legacy URLs redirect to localized versions */}
+          <Route path="/who-we-are" element={<LegacyRedirect to="/who-we-are" />} />
+          <Route path="/terms" element={<LegacyRedirect to="/terms" />} />
+          <Route path="/privacy" element={<LegacyRedirect to="/privacy" />} />
+          
+          {/* Language-prefixed routes */}
+          <Route path="/:lang" element={<LanguageWrapper />}>
+            <Route index element={<Index />} />
+            <Route path="who-we-are" element={<WhoWeAre />} />
+            <Route path="terms" element={<TermsOfService />} />
+            <Route path="privacy" element={<PrivacyPolicy />} />
+          </Route>
+          
+          {/* Catch-all redirect to homepage */}
+          <Route path="*" element={<RootRedirect />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
