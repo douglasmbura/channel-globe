@@ -8,6 +8,7 @@ import { ZoomControls } from '@/components/UI/ZoomControls';
 import { Instructions } from '@/components/UI/Instructions';
 import { SideMenu } from '@/components/UI/SideMenu';
 import { BuyMeCoffeeButton } from '@/components/UI/BuyMeCoffeeButton';
+import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Country, Channel } from '@/data/countries';
 import { Toaster } from '@/components/ui/toaster';
@@ -72,6 +73,7 @@ const Index = () => {
         onPlayChannel={handlePlayChannel}
       />
 
+      <AffiliateButtons />
       <BuyMeCoffeeButton />
 
       <ZoomControls
