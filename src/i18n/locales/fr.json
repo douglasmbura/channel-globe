@@ -1,7 +1,11 @@
 {
-  "meta": {
+  "seo": {
     "title": "Carto TV - Télévision en Direct dans le Monde Entier",
     "description": "Regardez plus de 10 000 chaînes TV gratuites de 179 pays. Parcourez sur un globe 3D interactif vos Actualités, Sports et Divertissements préférés."
+  },
+  "common": {
+    "backToGlobe": "Retour au Globe",
+    "close": "Fermer"
   },
   "header": {
     "tagline": "Diffusion en direct mondiale",
@@ -10,139 +14,158 @@
     "favorites": "Favoris",
     "noFavorites": "Pas encore de favoris"
   },
-  "instructions": {
-    "title": "Cliquez sur n'importe quel pays pour explorer les chaînes",
-    "subtitle": "Faites tourner le globe pour découvrir la TV du monde entier"
-  },
-  "controls": {
-    "zoomIn": "Zoom Avant",
-    "zoomOut": "Zoom Arrière",
-    "reset": "Réinitialiser la Vue"
-  },
-  "channelsPanel": {
-    "channels": "Chaînes",
-    "search": "Rechercher des chaînes...",
-    "allCategories": "Toutes les Catégories",
-    "noChannels": "Aucune chaîne trouvée",
-    "loading": "Chargement des chaînes...",
-    "viewers": "spectateurs"
-  },
-  "videoPlayer": {
-    "close": "Fermer",
-    "loading": "Chargement du flux...",
-    "error": "Flux indisponible"
-  },
-  "footer": {
+  "menu": {
+    "title": "Menu",
     "whoWeAre": "Qui Sommes-Nous",
     "terms": "Conditions d'Utilisation",
-    "privacy": "Politique de Confidentialité"
+    "privacy": "Politique de Confidentialité",
+    "followUs": "Suivez-nous"
   },
-  "whoWeAre": {
+  "instructions": {
+    "drag": "Glissez pour tourner",
+    "scroll": "Défilez pour zoomer",
+    "click": "Cliquez sur le marqueur"
+  },
+  "channels": {
+    "loading": "Chargement...",
+    "count": "{{filtered}} sur {{total}} chaînes",
+    "searchPlaceholder": "Rechercher des chaînes...",
+    "all": "Toutes",
+    "noChannels": "Aucune chaîne trouvée",
+    "error": "Impossible de charger les chaînes",
+    "shareText": "Regardez {{name}} de {{country}} sur Carto TV!",
+    "linkCopied": "Lien copié!",
+    "linkCopiedDesc": "Le lien a été copié dans le presse-papiers.",
+    "addedToFavorites": "Ajouté aux favoris",
+    "removedFromFavorites": "Retiré des favoris",
+    "addFavorite": "Ajouter aux favoris",
+    "removeFavorite": "Retirer des favoris",
+    "share": "Partager la chaîne",
+    "play": "Lire la chaîne"
+  },
+  "about": {
+    "seo": {
+      "title": "Qui Sommes-Nous - Carto TV",
+      "description": "Découvrez la mission de Carto TV d'apporter la télévision mondiale gratuite à tous."
+    },
     "title": "Qui Sommes-Nous",
     "subtitle": "Apporter la télévision du monde à portée de main",
-    "backToGlobe": "Retour au Globe",
-    "missionTitle": "Notre Mission",
-    "missionText": "Carto TV se consacre à fournir un accès gratuit aux chaînes de télévision en direct du monde entier. Notre interface de globe 3D interactif rend la découverte de contenu international une expérience engageante et immersive. Nous croyons que l'accès aux médias mondiaux devrait être gratuit et accessible à tous.",
-    "offerTitle": "Ce Que Nous Offrons",
-    "offer1": "Plus de 10 000 chaînes TV gratuites de 179 pays",
-    "offer2": "Navigation interactive avec globe satellite 3D",
-    "offer3": "Actualités, Sports, Divertissement et plus",
-    "offer4": "Aucune inscription requise - entièrement gratuit",
-    "offer5": "Expérience de visionnage sans publicité"
+    "mission": {
+      "title": "Notre Mission",
+      "text": "Carto TV se consacre à fournir un accès gratuit aux chaînes de télévision en direct du monde entier. Notre interface de globe 3D interactif rend la découverte de contenu international une expérience engageante et immersive. Nous croyons que l'accès aux médias mondiaux devrait être gratuit et accessible à tous."
+    },
+    "offer": {
+      "title": "Ce Que Nous Offrons",
+      "items": {
+        "channels": "Plus de 10 000 chaînes TV gratuites de 179 pays",
+        "globe": "Navigation interactive avec globe satellite 3D",
+        "content": "Actualités, Sports, Divertissement et plus",
+        "free": "Aucune inscription requise - entièrement gratuit",
+        "adFree": "Expérience de visionnage sans publicité"
+      }
+    }
   },
   "terms": {
+    "seo": {
+      "title": "Conditions d'Utilisation - Carto TV",
+      "description": "Lisez les conditions d'utilisation et politiques de Carto TV."
+    },
     "title": "Conditions d'Utilisation",
-    "lastUpdated": "Dernière mise à jour : Janvier 2025",
-    "backToGlobe": "Retour au Globe",
-    "acceptance": {
-      "title": "1. Acceptation des Conditions",
-      "text": "En accédant et en utilisant Carto TV (\"le Service\"), vous acceptez et vous engagez à respecter ces Conditions d'Utilisation. Si vous n'êtes pas d'accord avec ces conditions, veuillez ne pas utiliser notre Service."
-    },
-    "description": {
-      "title": "2. Description du Service",
-      "text": "Carto TV fournit une plateforme gratuite pour accéder aux flux de télévision en direct disponibles publiquement du monde entier via une interface de globe 3D interactif. Nous agrégeons et organisons les flux disponibles publiquement mais n'hébergeons ni ne produisons aucun contenu nous-mêmes."
-    },
-    "disclaimer": {
-      "title": "3. Avertissement sur le Contenu",
-      "text": "Tous les flux de télévision accessibles via Carto TV sont disponibles publiquement sur internet. Nous ne contrôlons pas, n'approuvons pas et n'assumons aucune responsabilité pour le contenu de ces flux. La disponibilité et la qualité des flux peuvent varier car nous dépendons de sources tierces."
-    },
-    "conduct": {
-      "title": "4. Conduite de l'Utilisateur",
-      "intro": "Vous acceptez de ne pas :",
-      "item1": "Utiliser le Service à des fins illégales",
-      "item2": "Tenter d'interférer avec ou de perturber le Service",
-      "item3": "Reproduire, dupliquer ou revendre toute partie du Service",
-      "item4": "Accéder au Service par des moyens automatisés ou des bots"
-    },
-    "ip": {
-      "title": "5. Propriété Intellectuelle",
-      "text": "L'interface, le design et le logo de Carto TV sont la propriété de Carto TV. Le contenu télévisuel appartient aux diffuseurs et fournisseurs de contenu respectifs. Nous respectons les droits de propriété intellectuelle et répondrons aux demandes de retrait valides."
-    },
-    "liability": {
-      "title": "6. Limitation de Responsabilité",
-      "text": "Carto TV est fourni \"tel quel\" sans garantie d'aucune sorte. Nous ne serons pas responsables des dommages résultant de l'utilisation ou de l'impossibilité d'utiliser le Service, y compris mais sans s'y limiter l'indisponibilité des flux, les inexactitudes de contenu ou les problèmes techniques."
-    },
-    "changes": {
-      "title": "7. Modifications des Conditions",
-      "text": "Nous nous réservons le droit de modifier ces Conditions à tout moment. L'utilisation continue du Service après les modifications constitue l'acceptation des nouvelles Conditions."
-    },
-    "contact": {
-      "title": "8. Contact",
-      "text": "Pour toute question concernant ces Conditions, veuillez nous contacter à"
+    "lastUpdated": "Dernière mise à jour: Janvier 2025",
+    "sections": {
+      "acceptance": {
+        "title": "1. Acceptation des Conditions",
+        "text": "En accédant et en utilisant Carto TV (\"le Service\"), vous acceptez et vous engagez à respecter ces Conditions d'Utilisation. Si vous n'êtes pas d'accord avec ces conditions, veuillez ne pas utiliser notre Service."
+      },
+      "description": {
+        "title": "2. Description du Service",
+        "text": "Carto TV fournit une plateforme gratuite pour accéder aux flux de télévision en direct disponibles publiquement du monde entier via une interface de globe 3D interactif."
+      },
+      "content": {
+        "title": "3. Avertissement sur le Contenu",
+        "text": "Tous les flux de télévision accessibles via Carto TV sont disponibles publiquement sur internet. Nous ne contrôlons pas, n'approuvons pas et n'assumons aucune responsabilité pour le contenu de ces flux."
+      },
+      "conduct": {
+        "title": "4. Conduite de l'Utilisateur",
+        "intro": "Vous acceptez de ne pas:",
+        "items": {
+          "unlawful": "Utiliser le Service à des fins illégales",
+          "interfere": "Tenter d'interférer avec ou de perturber le Service",
+          "reproduce": "Reproduire, dupliquer ou revendre toute partie du Service",
+          "automated": "Accéder au Service par des moyens automatisés ou des bots"
+        }
+      },
+      "ip": {
+        "title": "5. Propriété Intellectuelle",
+        "text": "L'interface, le design et le logo de Carto TV sont la propriété de Carto TV. Le contenu télévisuel appartient aux diffuseurs respectifs."
+      },
+      "liability": {
+        "title": "6. Limitation de Responsabilité",
+        "text": "Carto TV est fourni \"tel quel\" sans garantie d'aucune sorte."
+      },
+      "changes": {
+        "title": "7. Modifications des Conditions",
+        "text": "Nous nous réservons le droit de modifier ces Conditions à tout moment."
+      },
+      "contact": {
+        "title": "8. Contact",
+        "text": "Pour toute question concernant ces Conditions, veuillez nous contacter à"
+      }
     }
   },
   "privacy": {
+    "seo": {
+      "title": "Politique de Confidentialité - Carto TV",
+      "description": "Découvrez comment Carto TV protège votre vie privée et gère les données."
+    },
     "title": "Politique de Confidentialité",
-    "lastUpdated": "Dernière mise à jour : Janvier 2025",
-    "backToGlobe": "Retour au Globe",
-    "collection": {
-      "title": "1. Informations que Nous Collectons",
-      "intro": "Carto TV est conçu avec la confidentialité à l'esprit. Nous collectons les informations minimales nécessaires pour fournir notre Service :",
-      "usage": "Données d'Utilisation : Analyses anonymes sur la façon dont notre Service est utilisé (pages vues, fonctionnalités accédées)",
-      "localStorage": "Stockage Local : Vos chaînes favorites sont stockées localement dans votre navigateur, pas sur nos serveurs",
-      "technical": "Données Techniques : Journaux serveur standard incluant les adresses IP à des fins de sécurité"
-    },
-    "noAccount": {
-      "title": "2. Aucun Compte Requis",
-      "text": "Carto TV ne nécessite pas d'inscription ou de compte utilisateur. Nous ne collectons pas d'informations personnelles telles que noms, adresses e-mail ou informations de paiement."
-    },
-    "cookies": {
-      "title": "3. Cookies et Suivi",
-      "intro": "Nous utilisons des cookies minimaux pour :",
-      "analytics": "Analyses anonymes (Google Analytics) pour comprendre l'utilisation du Service",
-      "preferences": "Stocker vos préférences localement dans votre navigateur",
-      "note": "Vous pouvez désactiver les cookies dans les paramètres de votre navigateur, bien que certaines fonctionnalités puissent ne pas fonctionner correctement."
-    },
-    "thirdParty": {
-      "title": "4. Services Tiers",
-      "intro": "Notre Service utilise des services tiers qui peuvent collecter des informations :",
-      "google": "Google Analytics : Pour des statistiques d'utilisation anonymes",
-      "bmc": "Buy Me a Coffee : Pour les dons volontaires (leur politique de confidentialité s'applique)",
-      "streams": "Fournisseurs de Flux : Les flux TV externes peuvent avoir leur propre suivi"
-    },
-    "security": {
-      "title": "5. Sécurité des Données",
-      "text": "Nous mettons en œuvre des mesures de sécurité raisonnables pour protéger toutes les données que nous collectons. Cependant, aucune transmission internet n'est complètement sécurisée, et nous ne pouvons garantir une sécurité absolue."
-    },
-    "children": {
-      "title": "6. Confidentialité des Enfants",
-      "text": "Notre Service n'est pas destiné aux enfants de moins de 13 ans. Nous ne collectons pas sciemment d'informations auprès d'enfants de moins de 13 ans."
-    },
-    "rights": {
-      "title": "7. Vos Droits",
-      "text": "Puisque nous collectons des données minimales et aucune information personnelle, il n'y a généralement pas de données personnelles à accéder, corriger ou supprimer. Vos favoris stockés localement peuvent être effacés en vidant le stockage local de votre navigateur."
-    },
-    "policyChanges": {
-      "title": "8. Modifications de la Politique de Confidentialité",
-      "text": "Nous pouvons mettre à jour cette Politique de Confidentialité de temps en temps. Nous informerons les utilisateurs de tout changement important en mettant à jour la date de \"Dernière mise à jour\"."
-    },
-    "contact": {
-      "title": "9. Nous Contacter",
-      "text": "Pour toute question concernant cette Politique de Confidentialité, veuillez nous contacter à"
+    "lastUpdated": "Dernière mise à jour: Janvier 2025",
+    "sections": {
+      "collect": {
+        "title": "1. Informations que Nous Collectons",
+        "intro": "Carto TV est conçu avec la confidentialité à l'esprit. Nous collectons des informations minimales:",
+        "usage": { "label": "Données d'Utilisation", "text": "Analyses anonymes sur la façon dont notre Service est utilisé" },
+        "localStorage": { "label": "Stockage Local", "text": "Vos favoris sont stockés localement dans votre navigateur" },
+        "technical": { "label": "Données Techniques", "text": "Journaux serveur standard à des fins de sécurité" }
+      },
+      "noAccount": {
+        "title": "2. Aucun Compte Requis",
+        "text": "Carto TV ne nécessite pas d'inscription. Nous ne collectons pas d'informations personnelles."
+      },
+      "cookies": {
+        "title": "3. Cookies et Suivi",
+        "intro": "Nous utilisons des cookies minimaux pour:",
+        "analytics": "Analyses anonymes (Google Analytics)",
+        "preferences": "Stocker vos préférences localement",
+        "disable": "Vous pouvez désactiver les cookies dans les paramètres de votre navigateur."
+      },
+      "thirdParty": {
+        "title": "4. Services Tiers",
+        "intro": "Notre Service utilise des services tiers:",
+        "google": { "label": "Google Analytics", "text": "Pour des statistiques d'utilisation anonymes" },
+        "coffee": { "label": "Buy Me a Coffee", "text": "Pour les dons volontaires" },
+        "streams": { "label": "Fournisseurs de Flux", "text": "Les flux externes peuvent avoir leur propre suivi" }
+      },
+      "security": {
+        "title": "5. Sécurité des Données",
+        "text": "Nous mettons en œuvre des mesures de sécurité raisonnables pour protéger toutes les données que nous collectons."
+      },
+      "children": {
+        "title": "6. Confidentialité des Enfants",
+        "text": "Notre Service n'est pas destiné aux enfants de moins de 13 ans."
+      },
+      "rights": {
+        "title": "7. Vos Droits",
+        "text": "Puisque nous collectons des données minimales, il n'y a généralement pas de données personnelles à accéder ou supprimer."
+      },
+      "changes": {
+        "title": "8. Modifications de la Politique",
+        "text": "Nous pouvons mettre à jour cette Politique de Confidentialité de temps en temps."
+      },
+      "contact": {
+        "title": "9. Nous Contacter",
+        "text": "Pour toute question concernant cette Politique de Confidentialité, veuillez nous contacter à"
+      }
     }
-  },
-  "language": {
-    "select": "Langue",
-    "current": "Français"
   }
 }
