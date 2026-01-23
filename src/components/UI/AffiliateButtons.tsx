@@ -1,6 +1,6 @@
 import flikiLogo from '@/assets/fliki.png';
 import vidiqLogo from '@/assets/vidiq.png';
-import vidiqLogo from '@/assets/surfshark.png';
+import surfsharkLogo from '@/assets/surfshark.png';
 
 export const AffiliateButtons = () => {
   return (
