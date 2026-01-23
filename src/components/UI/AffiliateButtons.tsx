@@ -14,7 +14,7 @@ export const AffiliateButtons = () => {
         aria-label="Fast VPN bundle for unlimited devices"
       >
         <img 
-          src={sufsharkLogo} 
+          src={surfsharkLogo} 
           alt="SurfShark" 
           className="w-full h-full object-cover"
         />
