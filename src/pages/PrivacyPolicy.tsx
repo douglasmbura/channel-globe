@@ -112,6 +112,7 @@ const PrivacyPolicy = () => {
                 hello@cartotv.com
               </a>
             </p>
+            <a href="/sitemap.html">Sitemap</a>
           </section>
         </div>
       </div>
