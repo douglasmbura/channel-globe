@@ -13,6 +13,7 @@ const TermsOfService = () => {
       <SEOHead 
         titleKey="terms.seo.title"
         descriptionKey="terms.seo.description"
+        pageType="terms"
       />
       
       <div className="max-w-4xl mx-auto px-4 py-8">
