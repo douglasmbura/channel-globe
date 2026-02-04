@@ -23,22 +23,40 @@ const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
   home: {
     jsonLdType: 'WebApplication',
     breadcrumbName: 'Home',
-    keywords: ['live tv', 'streaming', 'tv channels', 'global tv', 'free tv', 'international channels']
+    keywords: [
+      'live tv streaming', 'free tv channels', 'watch tv online free', 'international tv channels',
+      'global live tv', 'online television', 'free streaming tv', 'world tv channels',
+      'live news streaming', 'sports channels free', 'entertainment tv online', 'movie channels',
+      '3D globe tv', 'satellite tv streaming', 'tv from any country', 'multilingual tv',
+      'no registration tv', 'free live broadcast', '10000 channels', '179 countries tv'
+    ]
   },
   about: {
     jsonLdType: 'AboutPage',
     breadcrumbName: 'Who We Are',
-    keywords: ['about carto tv', 'mission', 'global television', 'free streaming']
+    keywords: [
+      'about carto tv', 'carto tv mission', 'free global television platform', 'international streaming service',
+      'world tv access', 'free tv provider', 'global media platform', '3D globe tv interface',
+      'interactive tv map', 'worldwide television access', 'no subscription tv', 'free broadcast platform'
+    ]
   },
   terms: {
     jsonLdType: 'WebPage',
     breadcrumbName: 'Terms of Service',
-    keywords: ['terms of service', 'legal', 'usage policy']
+    keywords: [
+      'carto tv terms of service', 'streaming terms and conditions', 'tv service agreement',
+      'user conduct policy', 'content disclaimer', 'intellectual property rights', 'service usage terms',
+      'free tv legal terms', 'streaming platform policy', 'liability disclaimer'
+    ]
   },
   privacy: {
     jsonLdType: 'WebPage',
     breadcrumbName: 'Privacy Policy',
-    keywords: ['privacy policy', 'data protection', 'cookies']
+    keywords: [
+      'carto tv privacy policy', 'streaming privacy', 'data protection policy', 'cookie policy',
+      'no registration privacy', 'anonymous streaming', 'user data protection', 'gdpr compliance',
+      'minimal data collection', 'privacy-first streaming', 'secure tv streaming', 'browser storage policy'
+    ]
   }
 };
 
@@ -160,10 +178,28 @@ export const SEOHead = ({
           "name": title,
           "description": description,
           "url": canonicalUrl,
+          "datePublished": "2024-01-01",
+          "dateModified": "2025-01-01",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Carto TV",
+            "url": baseUrl,
+            "logo": {
+              "@type": "ImageObject",
+              "url": `${baseUrl}/favicon.png`
+            }
+          },
           "mainEntity": {
             "@type": "Organization",
             "name": "Carto TV",
-            "description": "A platform dedicated to providing free access to live television channels from around the world."
+            "description": "A platform dedicated to providing free access to live television channels from around the world through an innovative 3D globe interface.",
+            "foundingDate": "2024",
+            "knowsAbout": ["Live TV Streaming", "International Television", "Free Broadcasting", "Global Media Access"],
+            "slogan": "Live streaming worldwide"
+          },
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": ["h1", "h2", ".mission-text"]
           },
           "inLanguage": currentLang
         };
@@ -176,12 +212,27 @@ export const SEOHead = ({
           "name": title,
           "description": description,
           "url": canonicalUrl,
+          "datePublished": "2024-01-01",
           "dateModified": "2025-01-01",
           "inLanguage": currentLang,
           "isPartOf": {
             "@type": "WebSite",
             "name": "Carto TV",
             "url": baseUrl
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Carto TV"
+          },
+          "mainContentOfPage": {
+            "@type": "WebPageElement",
+            "cssSelector": ".glass-panel"
+          },
+          "specialty": "Terms and Conditions for Free TV Streaming Service",
+          "about": {
+            "@type": "Thing",
+            "name": "Terms of Service",
+            "description": "Legal agreement governing use of Carto TV free streaming platform"
           }
         };
         break;
@@ -193,13 +244,34 @@ export const SEOHead = ({
           "name": title,
           "description": description,
           "url": canonicalUrl,
+          "datePublished": "2024-01-01",
           "dateModified": "2025-01-01",
           "inLanguage": currentLang,
           "isPartOf": {
             "@type": "WebSite",
             "name": "Carto TV",
             "url": baseUrl
-          }
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Carto TV"
+          },
+          "mainContentOfPage": {
+            "@type": "WebPageElement",
+            "cssSelector": ".glass-panel"
+          },
+          "specialty": "Privacy and Data Protection Policy",
+          "about": {
+            "@type": "Thing",
+            "name": "Privacy Policy",
+            "description": "How Carto TV protects user privacy with minimal data collection and no registration requirements"
+          },
+          "mentions": [
+            { "@type": "Thing", "name": "Cookie Policy" },
+            { "@type": "Thing", "name": "Data Protection" },
+            { "@type": "Thing", "name": "GDPR" },
+            { "@type": "Thing", "name": "User Rights" }
+          ]
         };
         break;
       
@@ -214,7 +286,43 @@ export const SEOHead = ({
         };
     }
 
-    return [organizationSchema, breadcrumbSchema, pageSchema];
+    // Add FAQPage schema for about page
+    const additionalSchemas: object[] = [];
+    
+    if (pageType === 'about') {
+      additionalSchemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Carto TV free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Carto TV is completely free. No registration or subscription is required to watch any of our 10,000+ channels from 179 countries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Carto TV work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Carto TV uses an interactive 3D satellite globe interface. Simply click on any country marker to browse and stream live TV channels from that location."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What content is available on Carto TV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We offer live streaming of News, Sports, Entertainment, Movies across genres including Action, Horror, Sci-Fi, Crime, Comedy and more from around the world."
+            }
+          }
+        ]
+      });
+    }
+
+    return [organizationSchema, breadcrumbSchema, pageSchema, ...additionalSchemas];
   }, [t, titleKey, descriptionKey, defaultTitle, defaultDescription, pageType, canonicalUrl, currentLang, pageConfig.breadcrumbName]);
 
   useEffect(() => {
