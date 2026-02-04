@@ -35,9 +35,9 @@ export const SideMenu = () => {
 
   const socialLinks = [
     { icon: Twitter, label: 'Twitter/X', url: 'https://twitter.com/cartotvs' },
-    { icon: Facebook, label: 'Facebook', url: 'https://facebook.com/cartotv' },
-    { icon: Youtube, label: 'YouTube', url: 'https://youtube.com/@cartotv' },
-    { icon: TikTokIcon, label: 'TikTok', url: 'https://tiktok.com/@cartotv' },
+    { icon: Facebook, label: 'Facebook', url: 'https://facebook.com/dakulia' },
+    { icon: Youtube, label: 'YouTube', url: 'https://youtube.com/@CartoTVs' },
+    { icon: TikTokIcon, label: 'TikTok', url: 'https://tiktok.com/@cartotv.com' },
   ];
 
   return (
