@@ -49,6 +49,7 @@ const Index = () => {
       <SEOHead 
         titleKey="seo.title"
         descriptionKey="seo.description"
+        pageType="home"
       />
       
       {/* Background gradient */}
