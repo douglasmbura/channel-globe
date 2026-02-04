@@ -23,22 +23,40 @@ const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
   home: {
     jsonLdType: 'WebApplication',
     breadcrumbName: 'Home',
-    keywords: ['live tv', 'streaming', 'tv channels', 'global tv', 'free tv', 'international channels']
+    keywords: [
+      'live tv streaming', 'free tv channels', 'watch tv online free', 'international tv channels',
+      'global live tv', 'online television', 'free streaming tv', 'world tv channels',
+      'live news streaming', 'sports channels free', 'entertainment tv online', 'movie channels',
+      '3D globe tv', 'satellite tv streaming', 'tv from any country', 'multilingual tv',
+      'no registration tv', 'free live broadcast', '10000 channels', '179 countries tv'
+    ]
   },
   about: {
     jsonLdType: 'AboutPage',
     breadcrumbName: 'Who We Are',
-    keywords: ['about carto tv', 'mission', 'global television', 'free streaming']
+    keywords: [
+      'about carto tv', 'carto tv mission', 'free global television platform', 'international streaming service',
+      'world tv access', 'free tv provider', 'global media platform', '3D globe tv interface',
+      'interactive tv map', 'worldwide television access', 'no subscription tv', 'free broadcast platform'
+    ]
   },
   terms: {
     jsonLdType: 'WebPage',
     breadcrumbName: 'Terms of Service',
-    keywords: ['terms of service', 'legal', 'usage policy']
+    keywords: [
+      'carto tv terms of service', 'streaming terms and conditions', 'tv service agreement',
+      'user conduct policy', 'content disclaimer', 'intellectual property rights', 'service usage terms',
+      'free tv legal terms', 'streaming platform policy', 'liability disclaimer'
+    ]
   },
   privacy: {
     jsonLdType: 'WebPage',
     breadcrumbName: 'Privacy Policy',
-    keywords: ['privacy policy', 'data protection', 'cookies']
+    keywords: [
+      'carto tv privacy policy', 'streaming privacy', 'data protection policy', 'cookie policy',
+      'no registration privacy', 'anonymous streaming', 'user data protection', 'gdpr compliance',
+      'minimal data collection', 'privacy-first streaming', 'secure tv streaming', 'browser storage policy'
+    ]
   }
 };
 
