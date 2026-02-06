@@ -70,7 +70,8 @@ const LANGUAGE_NAMES: Record<string, string> = {
   hi: 'हिन्दी',
   zh: '中文',
   sw: 'Kiswahili',
-  id: 'Bahasa Indonesia'
+  id: 'Bahasa Indonesia',
+  ru: 'Русский'
 };
 
 export const SEOHead = ({ 

@@ -12,6 +12,7 @@ import hi from './locales/hi.json';
 import zh from './locales/zh.json';
 import sw from './locales/sw.json';
 import id from './locales/id.json';
+import ru from './locales/ru.json';
 
 export const languages = [
   { code: 'en', name: 'English', nativeName: 'English', dir: 'ltr' },
@@ -24,6 +25,7 @@ export const languages = [
   { code: 'zh', name: 'Chinese', nativeName: '中文', dir: 'ltr' },
   { code: 'sw', name: 'Swahili', nativeName: 'Kiswahili', dir: 'ltr' },
   { code: 'id', name: 'Indonesian', nativeName: 'Bahasa Indonesia', dir: 'ltr' },
+  { code: 'ru', name: 'Russian', nativeName: 'Русский', dir: 'ltr' },
 ] as const;
 
 export type LanguageCode = typeof languages[number]['code'];
@@ -41,6 +43,7 @@ export const resources = {
   zh: { translation: zh },
   sw: { translation: sw },
   id: { translation: id },
+  ru: { translation: ru },
 };
 
 i18n
