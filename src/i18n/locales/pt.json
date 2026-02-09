@@ -144,5 +144,34 @@
   "language": {
     "select": "Idioma",
     "current": "Português"
+  },
+  "crawler": {
+    "home": {
+      "streamingTitle": "Televisão ao Vivo Grátis",
+      "streamingText": "Carto TV oferece acesso gratuito a mais de 10.000 canais de televisão ao vivo de 179 países. Navegue pelos canais usando nosso globo 3D interativo. Assista Notícias, Esportes, Entretenimento, Filmes, Música, Conteúdo Infantil e Documentários — sem registro ou assinatura.",
+      "categoriesTitle": "Categorias Disponíveis",
+      "news": "Canais de Notícias ao Vivo",
+      "sports": "Streaming de Esportes",
+      "entertainment": "Entretenimento e Filmes",
+      "kids": "Infantil e Família",
+      "music": "Canais de Música",
+      "documentary": "Canais de Documentários"
+    },
+    "about": {
+      "missionText": "Carto TV é dedicado a fornecer acesso gratuito à televisão ao vivo de todo o mundo. Nosso inovador globo 3D permite explorar e assistir canais de TV de 179 países sem registro."
+    },
+    "terms": {
+      "text": "Estes termos regem o uso da plataforma de streaming de televisão gratuita Carto TV. Ao usar nosso serviço, você concorda com estes termos."
+    },
+    "privacy": {
+      "text": "Carto TV está comprometido em proteger sua privacidade. Coletamos dados mínimos e não exigimos registro. Conheça nossa política de cookies, práticas de proteção de dados e seus direitos."
+    },
+    "nav": {
+      "about": "Sobre o Carto TV",
+      "terms": "Termos de Serviço",
+      "privacy": "Política de Privacidade",
+      "home": "Início",
+      "backToGlobe": "Voltar ao Globo"
+    }
   }
 }

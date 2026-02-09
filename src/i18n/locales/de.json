@@ -144,5 +144,34 @@
   "language": {
     "select": "Sprache",
     "current": "Deutsch"
+  },
+  "crawler": {
+    "home": {
+      "streamingTitle": "Kostenloses Live-TV-Streaming",
+      "streamingText": "Carto TV bietet kostenlosen Zugang zu über 10.000 Live-Fernsehsendern aus 179 Ländern weltweit. Durchstöbern Sie Sender mit unserem interaktiven 3D-Globus. Schauen Sie Nachrichten, Sport, Unterhaltung, Filme, Musik, Kinderinhalte und Dokumentationen — ohne Registrierung oder Abonnement.",
+      "categoriesTitle": "Verfügbare Kategorien",
+      "news": "Live-Nachrichtensender",
+      "sports": "Sport-Streaming",
+      "entertainment": "Unterhaltung & Filme",
+      "kids": "Kinder & Familie",
+      "music": "Musiksender",
+      "documentary": "Dokumentationssender"
+    },
+    "about": {
+      "missionText": "Carto TV widmet sich der kostenlosen Bereitstellung von Live-Fernsehen aus aller Welt. Unser innovativer 3D-Globus ermöglicht es Ihnen, TV-Sender aus 179 Ländern ohne Registrierung zu erkunden und anzusehen."
+    },
+    "terms": {
+      "text": "Diese Bedingungen regeln die Nutzung der kostenlosen TV-Streaming-Plattform Carto TV. Durch die Nutzung unseres Dienstes stimmen Sie diesen Bedingungen zu."
+    },
+    "privacy": {
+      "text": "Carto TV verpflichtet sich zum Schutz Ihrer Privatsphäre. Wir erheben minimale Daten und benötigen keine Registrierung. Erfahren Sie mehr über unsere Cookie-Richtlinie, Datenschutzpraktiken und Ihre Rechte."
+    },
+    "nav": {
+      "about": "Über Carto TV",
+      "terms": "Nutzungsbedingungen",
+      "privacy": "Datenschutzrichtlinie",
+      "home": "Startseite",
+      "backToGlobe": "Zurück zum Globus"
+    }
   }
 }

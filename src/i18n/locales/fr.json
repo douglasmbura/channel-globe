@@ -167,5 +167,34 @@
         "text": "Pour toute question concernant cette Politique de Confidentialité, veuillez nous contacter à"
       }
     }
+  },
+  "crawler": {
+    "home": {
+      "streamingTitle": "Télévision en Direct Gratuite",
+      "streamingText": "Carto TV offre un accès gratuit à plus de 10 000 chaînes de télévision en direct de 179 pays. Parcourez les chaînes grâce à notre globe 3D interactif. Regardez Actualités, Sports, Divertissement, Films, Musique, Contenu pour Enfants et Documentaires — sans inscription ni abonnement.",
+      "categoriesTitle": "Catégories Disponibles",
+      "news": "Chaînes d'Actualités en Direct",
+      "sports": "Streaming Sportif",
+      "entertainment": "Divertissement et Films",
+      "kids": "Enfants et Famille",
+      "music": "Chaînes Musicales",
+      "documentary": "Chaînes Documentaires"
+    },
+    "about": {
+      "missionText": "Carto TV se consacre à offrir un accès gratuit à la télévision en direct du monde entier. Notre globe 3D innovant vous permet d'explorer et de regarder des chaînes TV de 179 pays sans inscription."
+    },
+    "terms": {
+      "text": "Ces conditions régissent votre utilisation de la plateforme de streaming TV gratuite Carto TV. En utilisant notre service, vous acceptez ces conditions."
+    },
+    "privacy": {
+      "text": "Carto TV s'engage à protéger votre vie privée. Nous collectons un minimum de données et ne demandons aucune inscription. Découvrez notre politique de cookies, nos pratiques de protection des données et vos droits."
+    },
+    "nav": {
+      "about": "À propos de Carto TV",
+      "terms": "Conditions d'Utilisation",
+      "privacy": "Politique de Confidentialité",
+      "home": "Accueil",
+      "backToGlobe": "Retour au Globe"
+    }
   }
 }

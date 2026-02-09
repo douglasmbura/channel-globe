@@ -144,5 +144,34 @@
   "language": {
     "select": "Lugha",
     "current": "Kiswahili"
+  },
+  "crawler": {
+    "home": {
+      "streamingTitle": "TV ya Moja kwa Moja Bure",
+      "streamingText": "Carto TV inatoa ufikiaji wa bure kwa zaidi ya chaneli 10,000 za televisheni ya moja kwa moja kutoka nchi 179 duniani kote. Vinjari chaneli kwa kutumia globu yetu ya 3D inayoingiliana. Tazama Habari, Michezo, Burudani, Filamu, Muziki, Maudhui ya Watoto na Makala — bila usajili au malipo.",
+      "categoriesTitle": "Kategoria Zinazopatikana",
+      "news": "Chaneli za Habari za Moja kwa Moja",
+      "sports": "Matangazo ya Michezo",
+      "entertainment": "Burudani na Filamu",
+      "kids": "Watoto na Familia",
+      "music": "Chaneli za Muziki",
+      "documentary": "Chaneli za Makala"
+    },
+    "about": {
+      "missionText": "Carto TV imejitolea kutoa ufikiaji wa bure kwa televisheni ya moja kwa moja kutoka duniani kote. Globu yetu ya 3D ya ubunifu inakuwezesha kuchunguza na kutazama chaneli za TV kutoka nchi 179 bila usajili."
+    },
+    "terms": {
+      "text": "Masharti haya yanasimamia matumizi yako ya jukwaa la Carto TV la utiririshaji wa televisheni ya moja kwa moja bure. Kwa kutumia huduma yetu, unakubali masharti haya."
+    },
+    "privacy": {
+      "text": "Carto TV imejitolea kulinda faragha yako. Tunakusanya data ndogo na hatuhitaji usajili. Jifunze kuhusu sera yetu ya vidakuzi, mazoea ya ulinzi wa data na haki zako."
+    },
+    "nav": {
+      "about": "Kuhusu Carto TV",
+      "terms": "Masharti ya Huduma",
+      "privacy": "Sera ya Faragha",
+      "home": "Nyumbani",
+      "backToGlobe": "Rudi kwenye Globu"
+    }
   }
 }

@@ -167,5 +167,34 @@
         "text": "For questions about this Privacy Policy, please contact us at"
       }
     }
+  },
+  "crawler": {
+    "home": {
+      "streamingTitle": "Free Live TV Streaming",
+      "streamingText": "Carto TV offers free access to over 10,000 live television channels from 179 countries worldwide. Browse channels using our interactive 3D satellite globe interface. Watch News, Sports, Entertainment, Movies, Music, Kids content, and Documentaries — no registration or subscription required.",
+      "categoriesTitle": "Available Categories",
+      "news": "Live News Channels",
+      "sports": "Sports Streaming",
+      "entertainment": "Entertainment & Movies",
+      "kids": "Kids & Family",
+      "music": "Music Channels",
+      "documentary": "Documentary Channels"
+    },
+    "about": {
+      "missionText": "Carto TV is dedicated to providing free access to live television from around the world. Our innovative 3D globe interface lets you explore and watch TV channels from 179 countries without registration."
+    },
+    "terms": {
+      "text": "These terms govern your use of the Carto TV free live television streaming platform. By using our service, you agree to these terms."
+    },
+    "privacy": {
+      "text": "Carto TV is committed to protecting your privacy. We collect minimal data and require no registration. Learn about our cookie policy, data protection practices, and your rights."
+    },
+    "nav": {
+      "about": "About Carto TV",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "home": "Home",
+      "backToGlobe": "Back to Globe"
+    }
   }
 }

@@ -167,5 +167,34 @@
         "text": "Para preguntas sobre esta Política de Privacidad, por favor contáctenos en"
       }
     }
+  },
+  "crawler": {
+    "home": {
+      "streamingTitle": "Televisión en Vivo Gratis",
+      "streamingText": "Carto TV ofrece acceso gratuito a más de 10,000 canales de televisión en vivo de 179 países. Navega por los canales usando nuestro globo 3D interactivo. Mira Noticias, Deportes, Entretenimiento, Películas, Música, Contenido Infantil y Documentales — sin registro ni suscripción.",
+      "categoriesTitle": "Categorías Disponibles",
+      "news": "Canales de Noticias en Vivo",
+      "sports": "Transmisión de Deportes",
+      "entertainment": "Entretenimiento y Películas",
+      "kids": "Infantil y Familia",
+      "music": "Canales de Música",
+      "documentary": "Canales de Documentales"
+    },
+    "about": {
+      "missionText": "Carto TV se dedica a ofrecer acceso gratuito a televisión en vivo de todo el mundo. Nuestro innovador globo 3D te permite explorar y ver canales de TV de 179 países sin registro."
+    },
+    "terms": {
+      "text": "Estos términos rigen el uso de la plataforma de transmisión de televisión en vivo gratuita Carto TV. Al usar nuestro servicio, aceptas estos términos."
+    },
+    "privacy": {
+      "text": "Carto TV se compromete a proteger tu privacidad. Recopilamos datos mínimos y no requerimos registro. Conoce nuestra política de cookies, prácticas de protección de datos y tus derechos."
+    },
+    "nav": {
+      "about": "Sobre Carto TV",
+      "terms": "Términos de Servicio",
+      "privacy": "Política de Privacidad",
+      "home": "Inicio",
+      "backToGlobe": "Volver al Globo"
+    }
   }
 }
