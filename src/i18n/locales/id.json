@@ -144,5 +144,34 @@
   "language": {
     "select": "Bahasa",
     "current": "Bahasa Indonesia"
+  },
+  "crawler": {
+    "home": {
+      "streamingTitle": "Streaming TV Langsung Gratis",
+      "streamingText": "Carto TV menawarkan akses gratis ke lebih dari 10.000 saluran televisi langsung dari 179 negara di seluruh dunia. Jelajahi saluran menggunakan globe 3D interaktif kami. Tonton Berita, Olahraga, Hiburan, Film, Musik, Konten Anak-anak, dan Dokumenter — tanpa pendaftaran atau langganan.",
+      "categoriesTitle": "Kategori Tersedia",
+      "news": "Saluran Berita Langsung",
+      "sports": "Streaming Olahraga",
+      "entertainment": "Hiburan & Film",
+      "kids": "Anak-anak & Keluarga",
+      "music": "Saluran Musik",
+      "documentary": "Saluran Dokumenter"
+    },
+    "about": {
+      "missionText": "Carto TV didedikasikan untuk menyediakan akses gratis ke televisi langsung dari seluruh dunia. Globe 3D inovatif kami memungkinkan Anda menjelajahi dan menonton saluran TV dari 179 negara tanpa pendaftaran."
+    },
+    "terms": {
+      "text": "Ketentuan ini mengatur penggunaan Anda atas platform streaming televisi langsung gratis Carto TV. Dengan menggunakan layanan kami, Anda menyetujui ketentuan ini."
+    },
+    "privacy": {
+      "text": "Carto TV berkomitmen untuk melindungi privasi Anda. Kami mengumpulkan data minimal dan tidak memerlukan pendaftaran. Pelajari tentang kebijakan cookie kami, praktik perlindungan data, dan hak Anda."
+    },
+    "nav": {
+      "about": "Tentang Carto TV",
+      "terms": "Ketentuan Layanan",
+      "privacy": "Kebijakan Privasi",
+      "home": "Beranda",
+      "backToGlobe": "Kembali ke Globe"
+    }
   }
 }

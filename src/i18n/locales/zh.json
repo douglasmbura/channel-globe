@@ -167,5 +167,34 @@
         "text": "如对本隐私政策有疑问，请通过以下方式联系我们"
       }
     }
+  },
+  "crawler": {
+    "home": {
+      "streamingTitle": "免费直播电视",
+      "streamingText": "Carto TV提供来自全球179个国家的10,000多个直播电视频道的免费访问。使用我们的交互式3D卫星地球仪浏览频道。观看新闻、体育、娱乐、电影、音乐、儿童内容和纪录片——无需注册或订阅。",
+      "categoriesTitle": "可用分类",
+      "news": "直播新闻频道",
+      "sports": "体育直播",
+      "entertainment": "娱乐与电影",
+      "kids": "少儿与家庭",
+      "music": "音乐频道",
+      "documentary": "纪录片频道"
+    },
+    "about": {
+      "missionText": "Carto TV致力于提供全球直播电视的免费访问。我们创新的3D地球仪界面让您无需注册即可探索和观看179个国家的电视频道。"
+    },
+    "terms": {
+      "text": "这些条款规范您对Carto TV免费直播电视平台的使用。使用我们的服务即表示您同意这些条款。"
+    },
+    "privacy": {
+      "text": "Carto TV致力于保护您的隐私。我们收集最少的数据，不需要注册。了解我们的Cookie政策、数据保护实践和您的权利。"
+    },
+    "nav": {
+      "about": "关于Carto TV",
+      "terms": "服务条款",
+      "privacy": "隐私政策",
+      "home": "首页",
+      "backToGlobe": "返回地球仪"
+    }
   }
 }
