@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { CrawlerContent } from '@/components/SEO/CrawlerContent';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 
 const PrivacyPolicy = () => {
@@ -15,6 +16,7 @@ const PrivacyPolicy = () => {
         descriptionKey="privacy.seo.description"
         pageType="privacy"
       />
+      <CrawlerContent pageType="privacy" />
       
       <div className="max-w-4xl mx-auto px-4 py-8">
         <Button

@@ -10,6 +10,7 @@ import { SideMenu } from '@/components/UI/SideMenu';
 import { BuyMeCoffeeButton } from '@/components/UI/BuyMeCoffeeButton';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { CrawlerContent } from '@/components/SEO/CrawlerContent';
 import { Country, Channel } from '@/data/countries';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -51,6 +52,7 @@ const Index = () => {
         descriptionKey="seo.description"
         pageType="home"
       />
+      <CrawlerContent pageType="home" />
       
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-[hsl(var(--space-dark))]" />
