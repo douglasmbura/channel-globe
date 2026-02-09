@@ -16,6 +16,7 @@ const PrivacyPolicy = () => {
         descriptionKey="privacy.seo.description"
         pageType="privacy"
       />
+      <CrawlerContent pageType="privacy" />
       
       <div className="max-w-4xl mx-auto px-4 py-8">
         <Button

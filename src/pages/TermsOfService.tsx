@@ -16,6 +16,7 @@ const TermsOfService = () => {
         descriptionKey="terms.seo.description"
         pageType="terms"
       />
+      <CrawlerContent pageType="terms" />
       
       <div className="max-w-4xl mx-auto px-4 py-8">
         <Button
