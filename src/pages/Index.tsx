@@ -52,6 +52,7 @@ const Index = () => {
         descriptionKey="seo.description"
         pageType="home"
       />
+      <CrawlerContent pageType="home" />
       
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-[hsl(var(--space-dark))]" />
