@@ -1,5 +1,5 @@
 # Robots.txt for CartoTV - Global Live TV Streaming
-# https://globe-channels-bloom.lovable.app
+# https://cartotv.com
 
 # Allow all major search engines
 User-agent: Googlebot
@@ -34,22 +34,11 @@ Crawl-delay: 2
 
 # Disallow non-public paths
 Disallow: /api/
-Disallow: /_*
 Disallow: /admin/
 Disallow: /private/
-Disallow: /*.json$
-Disallow: /*.js$
-Disallow: /*.css$
-
-# Allow important files
-Allow: /sitemap.xml
-Allow: /robots.txt
-Allow: /og-image.png
-Allow: /favicon.ico
-Allow: /favicon.png
 
 # Sitemap location
-Sitemap: https://globe-channels-bloom.lovable.app/sitemap.xml
+Sitemap: https://cartotv.com/sitemap.xml
 
 # Host directive (for Yandex and some other crawlers)
-Host: https://globe-channels-bloom.lovable.app
+Host: https://cartotv.com
