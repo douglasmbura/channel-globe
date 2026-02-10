@@ -16,47 +16,24 @@ interface SEOHeadProps {
 interface PageSEOConfig {
   jsonLdType: string;
   breadcrumbName: string;
-  keywords: string[];
 }
 
 const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
   home: {
     jsonLdType: 'WebApplication',
     breadcrumbName: 'Home',
-    keywords: [
-      'live tv streaming', 'free tv channels', 'watch tv online free', 'international tv channels',
-      'global live tv', 'online television', 'free streaming tv', 'world tv channels',
-      'live news streaming', 'sports channels free', 'entertainment tv online', 'movie channels',
-      '3D globe tv', 'satellite tv streaming', 'tv from any country', 'multilingual tv',
-      'no registration tv', 'free live broadcast', '10000 channels', '179 countries tv'
-    ]
   },
   about: {
     jsonLdType: 'AboutPage',
     breadcrumbName: 'Who We Are',
-    keywords: [
-      'about carto tv', 'carto tv mission', 'free global television platform', 'international streaming service',
-      'world tv access', 'free tv provider', 'global media platform', '3D globe tv interface',
-      'interactive tv map', 'worldwide television access', 'no subscription tv', 'free broadcast platform'
-    ]
   },
   terms: {
     jsonLdType: 'WebPage',
     breadcrumbName: 'Terms of Service',
-    keywords: [
-      'carto tv terms of service', 'streaming terms and conditions', 'tv service agreement',
-      'user conduct policy', 'content disclaimer', 'intellectual property rights', 'service usage terms',
-      'free tv legal terms', 'streaming platform policy', 'liability disclaimer'
-    ]
   },
   privacy: {
     jsonLdType: 'WebPage',
     breadcrumbName: 'Privacy Policy',
-    keywords: [
-      'carto tv privacy policy', 'streaming privacy', 'data protection policy', 'cookie policy',
-      'no registration privacy', 'anonymous streaming', 'user data protection', 'gdpr compliance',
-      'minimal data collection', 'privacy-first streaming', 'secure tv streaming', 'browser storage policy'
-    ]
   }
 };
 
@@ -343,7 +320,7 @@ export const SEOHead = ({
 
     // Standard meta tags
     updateMetaTag('meta[name="description"]', description);
-    updateMetaTag('meta[name="keywords"]', pageConfig.keywords.join(', '));
+    
 
     // Open Graph tags
     updateMetaTag('meta[property="og:title"]', title);
@@ -404,7 +381,7 @@ export const SEOHead = ({
       document.querySelector('link[rel="canonical"]')?.remove();
       document.querySelectorAll('script[data-seo-jsonld]').forEach(el => el.remove());
     };
-  }, [currentLang, location.pathname, t, titleKey, descriptionKey, defaultTitle, defaultDescription, canonicalUrl, pathWithoutLang, pageConfig.keywords, generateJsonLd, pageType, ogImageUrl]);
+  }, [currentLang, location.pathname, t, titleKey, descriptionKey, defaultTitle, defaultDescription, canonicalUrl, pathWithoutLang, generateJsonLd, pageType, ogImageUrl]);
 
   return null;
 };
