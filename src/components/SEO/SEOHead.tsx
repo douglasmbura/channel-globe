@@ -16,7 +16,6 @@ interface SEOHeadProps {
 interface PageSEOConfig {
   jsonLdType: string;
   breadcrumbName: string;
-  keywords: string[];
 }
 
 const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
