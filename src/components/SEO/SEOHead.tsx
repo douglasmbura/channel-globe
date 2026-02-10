@@ -381,7 +381,7 @@ export const SEOHead = ({
       document.querySelector('link[rel="canonical"]')?.remove();
       document.querySelectorAll('script[data-seo-jsonld]').forEach(el => el.remove());
     };
-  }, [currentLang, location.pathname, t, titleKey, descriptionKey, defaultTitle, defaultDescription, canonicalUrl, pathWithoutLang, pageConfig.keywords, generateJsonLd, pageType, ogImageUrl]);
+  }, [currentLang, location.pathname, t, titleKey, descriptionKey, defaultTitle, defaultDescription, canonicalUrl, pathWithoutLang, generateJsonLd, pageType, ogImageUrl]);
 
   return null;
 };
