@@ -34,11 +34,6 @@ const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
   privacy: {
     jsonLdType: 'WebPage',
     breadcrumbName: 'Privacy Policy',
-    keywords: [
-      'carto tv privacy policy', 'streaming privacy', 'data protection policy', 'cookie policy',
-      'no registration privacy', 'anonymous streaming', 'user data protection', 'gdpr compliance',
-      'minimal data collection', 'privacy-first streaming', 'secure tv streaming', 'browser storage policy'
-    ]
   }
 };
 
