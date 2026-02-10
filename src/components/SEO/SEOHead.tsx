@@ -320,7 +320,7 @@ export const SEOHead = ({
 
     // Standard meta tags
     updateMetaTag('meta[name="description"]', description);
-    updateMetaTag('meta[name="keywords"]', pageConfig.keywords.join(', '));
+    
 
     // Open Graph tags
     updateMetaTag('meta[property="og:title"]', title);
