@@ -16,6 +16,7 @@
   },
   "menu": {
     "title": "Menu",
+    "watchByCountry": "Watch by Country",
     "whoWeAre": "Who We Are",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
