@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import WhoWeAre from "./pages/WhoWeAre";
 import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import WatchCountry from "./pages/WatchCountry";
 
 const queryClient = new QueryClient();
 
