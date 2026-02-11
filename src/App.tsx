@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import WhoWeAre from "./pages/WhoWeAre";
 import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import WatchCountry from "./pages/WatchCountry";
 
 const queryClient = new QueryClient();
 
@@ -49,6 +50,8 @@ const App = () => (
           {/* Language-prefixed routes */}
           <Route path="/:lang" element={<LanguageWrapper />}>
             <Route index element={<Index />} />
+            <Route path="watch" element={<WatchCountry />} />
+            <Route path="watch/:country" element={<WatchCountry />} />
             <Route path="who-we-are" element={<WhoWeAre />} />
             <Route path="terms" element={<TermsOfService />} />
             <Route path="privacy" element={<PrivacyPolicy />} />
