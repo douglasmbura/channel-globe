@@ -16,6 +16,7 @@
   },
   "menu": {
     "title": "菜单",
+    "watchByCountry": "按国家观看",
     "whoWeAre": "关于我们",
     "terms": "服务条款",
     "privacy": "隐私政策",
