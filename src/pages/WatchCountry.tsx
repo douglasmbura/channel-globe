@@ -10,6 +10,7 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Toaster } from '@/components/ui/toaster';
+import { getCountrySEO } from '@/data/seo';
 
 const WatchCountry = () => {
   const { lang, country: countrySlug } = useParams();
