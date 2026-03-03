@@ -9,6 +9,14 @@ const WhoWeAre = () => {
   const { t } = useTranslation();
   const navigate = useLocalizedNavigate();
 
+  // Support both key structures (about.* for en/es/fr/zh/ru and whoWeAre.* for others)
+  const tAbout = (key: string) => {
+    const aboutKey = `about.${key}`;
+    const whoWeAreKey = `whoWeAre.${key.replace('team.', '').replace('title', 'teamTitle')}`;
+    const result = t(aboutKey);
+    return result === aboutKey ? t(whoWeAreKey) : result;
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <SEOHead 
@@ -52,6 +60,31 @@ const WhoWeAre = () => {
               <li>{t('about.offer.items.free')}</li>
               <li>{t('about.offer.items.adFree')}</li>
             </ul>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="text-xl font-semibold text-foreground">{tAbout('team.title')}</h2>
+            <div className="text-muted-foreground leading-relaxed space-y-4">
+              <p>{tAbout('team.builtBy')}</p>
+              <p>{tAbout('team.driven')}</p>
+              <p>{tAbout('team.commitment')}</p>
+              <p>{tAbout('team.collaborate')}</p>
+              <p>
+                {tAbout('team.contact').includes('hello@cartotv.com') 
+                  ? tAbout('team.contact').split('hello@cartotv.com').map((part, i, arr) => (
+                      <span key={i}>
+                        {part}
+                        {i < arr.length - 1 && (
+                          <a href="mailto:hello@cartotv.com" className="text-primary hover:underline font-medium">
+                            hello@cartotv.com
+                          </a>
+                        )}
+                      </span>
+                    ))
+                  : tAbout('team.contact')
+                }
+              </p>
+            </div>
           </section>
         </div>
       </div>
