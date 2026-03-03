@@ -63,6 +63,14 @@
         "content": "Noticias, Deportes, Entretenimiento y más",
         "free": "Sin registro requerido - completamente gratis",
         "adFree": "Experiencia de visualización sin anuncios"
+      },
+      "team": {
+        "title": "Creado por Geo-Appsmith",
+        "builtBy": "CartoTV está orgullosamente construido por Geo-Appsmith, una empresa de consultoría en servicios de localización impulsada por un equipo dedicado de Desarrolladores e Ingenieros GIS apasionados por crear herramientas, aplicaciones y sistemas geoespaciales que realmente deleitan.",
+        "driven": "Nos impulsa la curiosidad y la innovación — empujando constantemente los límites y resolviendo problemas de maneras creativas y no convencionales. Nos encanta entender cómo funcionan las cosas, hacer las preguntas difíciles y diseñar soluciones inteligentes que generen un impacto real.",
+        "commitment": "En nuestra esencia, estamos especialmente comprometidos con el desarrollo de soluciones geoespaciales que sirvan a comunidades desatendidas en todo el mundo. Creemos que los mapas y la inteligencia de ubicación son herramientas poderosas para la inclusión, el acceso y las oportunidades.",
+        "collaborate": "Ya sea que tengas una tarea de mapeo, un proyecto GIS, o cualquier idea que involucre mapas — grande o pequeña — nos encantaría colaborar.",
+        "contact": "No dudes en contactarnos en hello@cartotv.com y exploremos cómo podemos trabajar juntos para dar vida a tu visión."
       }
     }
   },
