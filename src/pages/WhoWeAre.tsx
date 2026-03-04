@@ -9,14 +9,6 @@ const WhoWeAre = () => {
   const { t } = useTranslation();
   const navigate = useLocalizedNavigate();
 
-  // Support both key structures (about.* for en/es/fr/zh/ru and whoWeAre.* for others)
-  const tAbout = (key: string) => {
-    const aboutKey = `about.${key}`;
-    const whoWeAreKey = `whoWeAre.${key.replace('team.', '').replace('title', 'teamTitle')}`;
-    const result = t(aboutKey);
-    return result === aboutKey ? t(whoWeAreKey) : result;
-  };
-
   return (
     <div className="min-h-screen bg-background">
       <SEOHead 
@@ -39,16 +31,12 @@ const WhoWeAre = () => {
         <div className="glass-panel p-8 space-y-8">
           <div className="text-center">
             <h1 className="text-3xl font-bold gradient-text mb-4">{t('about.title')}</h1>
-            <p className="text-muted-foreground">
-              {t('about.subtitle')}
-            </p>
+            <p className="text-muted-foreground">{t('about.subtitle')}</p>
           </div>
 
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-foreground">{t('about.mission.title')}</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              {t('about.mission.text')}
-            </p>
+            <p className="text-muted-foreground leading-relaxed">{t('about.mission.text')}</p>
           </section>
 
           <section className="space-y-4">
@@ -63,15 +51,15 @@ const WhoWeAre = () => {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-xl font-semibold text-foreground">{tAbout('team.title')}</h2>
+            <h2 className="text-xl font-semibold text-foreground">{t('about.team.title')}</h2>
             <div className="text-muted-foreground leading-relaxed space-y-4">
-              <p>{tAbout('team.builtBy')}</p>
-              <p>{tAbout('team.driven')}</p>
-              <p>{tAbout('team.commitment')}</p>
-              <p>{tAbout('team.collaborate')}</p>
+              <p>{t('about.team.builtBy')}</p>
+              <p>{t('about.team.driven')}</p>
+              <p>{t('about.team.commitment')}</p>
+              <p>{t('about.team.collaborate')}</p>
               <p>
-                {tAbout('team.contact').includes('hello@cartotv.com') 
-                  ? tAbout('team.contact').split('hello@cartotv.com').map((part, i, arr) => (
+                {t('about.team.contact').includes('hello@cartotv.com') 
+                  ? t('about.team.contact').split('hello@cartotv.com').map((part, i, arr) => (
                       <span key={i}>
                         {part}
                         {i < arr.length - 1 && (
@@ -81,7 +69,7 @@ const WhoWeAre = () => {
                         )}
                       </span>
                     ))
-                  : tAbout('team.contact')
+                  : t('about.team.contact')
                 }
               </p>
             </div>
