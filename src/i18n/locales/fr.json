@@ -59,19 +59,19 @@
       "title": "Ce Que Nous Offrons",
       "items": {
         "channels": "Plus de 10 000 chaînes TV gratuites de 179 pays",
-        "globe": "Navigation interactive avec globe satellite 3D",
-        "content": "Actualités, Sports, Divertissement et plus",
-        "free": "Aucune inscription requise - entièrement gratuit",
+        "globe": "Navigation interactive avec globe satellite 3D en HD sur tout appareil.",
+        "content": "Diffusion en direct d'Actualités, Sports, Divertissement, Films dans des genres comme Action, Horreur, Sci-Fi, Crime, Comédie et bien plus",
+        "free": "Aucune inscription, aucun abonnement requis, jamais - entièrement gratuit.",
         "adFree": "Expérience de visionnage sans publicité"
-      },
-      "team": {
-        "title": "Créé par Geo-Appsmith",
-        "builtBy": "CartoTV est fièrement développé par Geo-Appsmith, une société de conseil en services de localisation animée par une équipe dévouée de Développeurs et Ingénieurs SIG passionnés par la création d'outils, d'applications et de systèmes géospatiaux qui enchantent véritablement.",
-        "driven": "Nous sommes animés par la curiosité et l'innovation — repoussant constamment les limites et résolvant les problèmes de manière créative et non conventionnelle. Nous aimons comprendre comment les choses fonctionnent, poser les questions difficiles et concevoir des solutions intelligentes qui ont un impact réel.",
-        "commitment": "Au cœur de notre mission, nous sommes particulièrement engagés à développer des solutions géospatiales au service des communautés mal desservies dans le monde entier. Nous croyons que les cartes et l'intelligence géographique sont des outils puissants pour l'inclusion, l'accès et les opportunités.",
-        "collaborate": "Que vous ayez un projet de cartographie, un projet SIG, ou toute idée impliquant des cartes — grande ou petite — nous serions ravis de collaborer.",
-        "contact": "N'hésitez pas à nous contacter à hello@cartotv.com et explorons ensemble comment donner vie à votre vision."
       }
+    },
+    "team": {
+      "title": "Créé par Geo-Appsmith",
+      "builtBy": "CartoTV est fièrement développé par Geo-Appsmith, une société de conseil en services de localisation animée par une équipe dévouée de Développeurs et Ingénieurs SIG passionnés par la création d'outils, d'applications et de systèmes géospatiaux qui enchantent véritablement.",
+      "driven": "Nous sommes animés par la curiosité et l'innovation — repoussant constamment les limites et résolvant les problèmes de manière créative et non conventionnelle. Nous aimons comprendre comment les choses fonctionnent, poser les questions difficiles et concevoir des solutions intelligentes qui ont un impact réel.",
+      "commitment": "Au cœur de notre mission, nous sommes particulièrement engagés à développer des solutions géospatiales au service des communautés mal desservies dans le monde entier. Nous croyons que les cartes et l'intelligence géographique sont des outils puissants pour l'inclusion, l'accès et les opportunités.",
+      "collaborate": "Que vous ayez un projet de cartographie, un projet SIG, ou toute idée impliquant des cartes — grande ou petite — nous serions ravis de collaborer.",
+      "contact": "N'hésitez pas à nous contacter à hello@cartotv.com et explorons ensemble comment donner vie à votre vision."
     }
   },
   "terms": {

@@ -1,7 +1,11 @@
 {
-  "meta": {
+  "seo": {
     "title": "Carto TV – Live-TV ansehen | Globale Fernsehsender weltweit streamen",
-    "description": "Schauen Sie über 10.000 kostenlose TV-Sender aus 179 Ländern. Durchstöbern Sie auf einem interaktiven 3D-Globus Ihre Lieblingsnachrichten, Sport und Unterhaltung."
+    "description": "Schauen Sie Tausende kostenlose TV-Sender aus allen Ländern der Welt. Entdecken Sie auf einem interaktiven 3D-Satellitenglobus Ihre Lieblingsnachrichten, Filme, Sport, Kindersendungen, Unterhaltung."
+  },
+  "common": {
+    "backToGlobe": "Zurück zum Globus",
+    "close": "Schließen"
   },
   "header": {
     "tagline": "Live-Streaming weltweit",
@@ -10,141 +14,167 @@
     "favorites": "Favoriten",
     "noFavorites": "Noch keine Favoriten"
   },
-  "instructions": {
-    "title": "Klicken Sie auf ein beliebiges Land, um Sender zu erkunden",
-    "subtitle": "Drehen Sie den Globus, um TV aus aller Welt zu entdecken"
-  },
-  "controls": {
-    "zoomIn": "Vergrößern",
-    "zoomOut": "Verkleinern",
-    "reset": "Ansicht zurücksetzen"
-  },
-  "channelsPanel": {
-    "channels": "Sender",
-    "search": "Sender suchen...",
-    "allCategories": "Alle Kategorien",
-    "noChannels": "Keine Sender gefunden",
-    "loading": "Sender werden geladen...",
-    "viewers": "Zuschauer"
-  },
-  "videoPlayer": {
-    "close": "Schließen",
-    "loading": "Stream wird geladen...",
-    "error": "Stream nicht verfügbar"
-  },
-  "footer": {
+  "menu": {
+    "title": "Menü",
+    "watchByCountry": "Nach Land ansehen",
     "whoWeAre": "Über Uns",
     "terms": "Nutzungsbedingungen",
-    "privacy": "Datenschutzrichtlinie"
+    "privacy": "Datenschutzrichtlinie",
+    "followUs": "Folgen Sie uns"
   },
-  "whoWeAre": {
+  "instructions": {
+    "drag": "Ziehen zum Drehen",
+    "scroll": "Scrollen zum Zoomen",
+    "click": "Markierung anklicken"
+  },
+  "channels": {
+    "loading": "Wird geladen...",
+    "count": "{{filtered}} von {{total}} Sendern",
+    "searchPlaceholder": "Sender suchen...",
+    "all": "Alle",
+    "noChannels": "Keine Sender gefunden",
+    "error": "Sender konnten nicht geladen werden",
+    "shareText": "Schauen Sie {{name}} aus {{country}} auf Carto TV!",
+    "linkCopied": "Link kopiert!",
+    "linkCopiedDesc": "Der Freigabelink wurde in die Zwischenablage kopiert.",
+    "addedToFavorites": "Zu Favoriten hinzugefügt",
+    "removedFromFavorites": "Aus Favoriten entfernt",
+    "addFavorite": "Zu Favoriten hinzufügen",
+    "removeFavorite": "Aus Favoriten entfernen",
+    "share": "Sender teilen",
+    "play": "Sender abspielen"
+  },
+  "about": {
+    "seo": {
+      "title": "Über Uns - Carto TV",
+      "description": "Erfahren Sie mehr über Carto TVs Mission, kostenloses globales Fernsehen für alle bereitzustellen."
+    },
     "title": "Über Uns",
     "subtitle": "Wir bringen das Fernsehen der Welt zu Ihnen",
-    "backToGlobe": "Zurück zum Globus",
-    "missionTitle": "Unsere Mission",
-    "missionText": "Carto TV widmet sich der kostenlosen Bereitstellung von Live-Fernsehsendern aus aller Welt. Unsere interaktive 3D-Globus-Oberfläche macht die Entdeckung internationaler Inhalte zu einem fesselnden und immersiven Erlebnis. Wir glauben, dass der Zugang zu globalen Medien kostenlos und für alle zugänglich sein sollte.",
-    "offerTitle": "Was Wir Bieten",
-    "offer1": "Über 10.000 kostenlose TV-Sender aus 179 Ländern",
-    "offer2": "Interaktive 3D-Satellitenglobus-Navigation",
-    "offer3": "Nachrichten, Sport, Unterhaltung und mehr",
-    "offer4": "Keine Registrierung erforderlich - komplett kostenlos",
-    "offer5": "Werbefreies Seherlebnis",
-    "teamTitle": "Entwickelt von Geo-Appsmith",
-    "builtBy": "CartoTV wird stolz von Geo-Appsmith entwickelt, einem Beratungsunternehmen für Standortdienste, angetrieben von einem engagierten Team aus GIS-Entwicklern und Ingenieuren, die leidenschaftlich daran arbeiten, Werkzeuge, Anwendungen und Geoinformationssysteme zu schaffen, die wirklich begeistern.",
-    "driven": "Wir werden von Neugier und Innovation angetrieben — wir verschieben ständig Grenzen und lösen Probleme auf kreative, unkonventionelle Weise. Wir lieben es zu verstehen, wie Dinge funktionieren, die schwierigen Fragen zu stellen und intelligente Lösungen zu entwerfen, die einen echten Einfluss haben.",
-    "commitment": "Im Kern sind wir besonders der Entwicklung von Geoinformationslösungen verpflichtet, die unterversorgten Gemeinden weltweit dienen. Wir glauben, dass Karten und Standortintelligenz mächtige Werkzeuge für Inklusion, Zugang und Chancen sind.",
-    "collaborate": "Ob Sie eine Kartierungsaufgabe, ein GIS-Projekt oder eine Idee mit Karten haben — groß oder klein — wir würden uns freuen zusammenzuarbeiten.",
-    "contact": "Kontaktieren Sie uns gerne unter hello@cartotv.com und lassen Sie uns gemeinsam erkunden, wie wir Ihre Vision zum Leben erwecken können."
+    "mission": {
+      "title": "Unsere Mission",
+      "text": "Carto TV widmet sich der kostenlosen Bereitstellung von Live-Fernsehsendern aus aller Welt. Unsere interaktive 3D-Globus-Oberfläche macht die Entdeckung internationaler Inhalte zu einem fesselnden und immersiven Erlebnis. Wir glauben, dass der Zugang zu globalen Medien kostenlos und für alle zugänglich sein sollte."
+    },
+    "offer": {
+      "title": "Was Wir Bieten",
+      "items": {
+        "channels": "Über 10.000 kostenlose TV-Sender aus 179 Ländern",
+        "globe": "Interaktive 3D-Satellitenglobus-Navigation in HD auf jedem Gerät.",
+        "content": "Live-Streaming von Nachrichten, Sport, Unterhaltung, Filmen in Genres wie Action, Horror, Sci-Fi, Krimi, Komödie und vielem mehr",
+        "free": "Keine Registrierung, kein Abonnement erforderlich, niemals - komplett kostenlos.",
+        "adFree": "Werbefreies Seherlebnis"
+      }
+    },
+    "team": {
+      "title": "Entwickelt von Geo-Appsmith",
+      "builtBy": "CartoTV wird stolz von Geo-Appsmith entwickelt, einem Beratungsunternehmen für Standortdienste, angetrieben von einem engagierten Team aus GIS-Entwicklern und Ingenieuren, die leidenschaftlich daran arbeiten, Werkzeuge, Anwendungen und Geoinformationssysteme zu schaffen, die wirklich begeistern.",
+      "driven": "Wir werden von Neugier und Innovation angetrieben — wir verschieben ständig Grenzen und lösen Probleme auf kreative, unkonventionelle Weise. Wir lieben es zu verstehen, wie Dinge funktionieren, die schwierigen Fragen zu stellen und intelligente Lösungen zu entwerfen, die einen echten Einfluss haben.",
+      "commitment": "Im Kern sind wir besonders der Entwicklung von Geoinformationslösungen verpflichtet, die unterversorgten Gemeinden weltweit dienen. Wir glauben, dass Karten und Standortintelligenz mächtige Werkzeuge für Inklusion, Zugang und Chancen sind.",
+      "collaborate": "Ob Sie eine Kartierungsaufgabe, ein GIS-Projekt oder eine Idee mit Karten haben — groß oder klein — wir würden uns freuen zusammenzuarbeiten.",
+      "contact": "Kontaktieren Sie uns gerne unter hello@cartotv.com und lassen Sie uns gemeinsam erkunden, wie wir Ihre Vision zum Leben erwecken können."
+    }
   },
   "terms": {
+    "seo": {
+      "title": "Nutzungsbedingungen - Carto TV",
+      "description": "Lesen Sie die Nutzungsbedingungen und Richtlinien von Carto TV."
+    },
     "title": "Nutzungsbedingungen",
-    "lastUpdated": "Letzte Aktualisierung: Januar 2025",
-    "backToGlobe": "Zurück zum Globus",
-    "acceptance": {
-      "title": "1. Annahme der Bedingungen",
-      "text": "Durch den Zugriff auf und die Nutzung von Carto TV (\"der Dienst\") akzeptieren Sie und erklären sich bereit, an diese Nutzungsbedingungen gebunden zu sein. Wenn Sie diesen Bedingungen nicht zustimmen, nutzen Sie bitte unseren Dienst nicht."
-    },
-    "description": {
-      "title": "2. Beschreibung des Dienstes",
-      "text": "Carto TV bietet eine kostenlose Plattform für den Zugriff auf öffentlich verfügbare Live-Fernsehstreams aus aller Welt über eine interaktive 3D-Globus-Oberfläche. Wir aggregieren und organisieren öffentlich verfügbare Streams, hosten oder produzieren jedoch selbst keine Inhalte."
-    },
-    "disclaimer": {
-      "title": "3. Haftungsausschluss für Inhalte",
-      "text": "Alle über Carto TV zugänglichen Fernsehstreams sind öffentlich im Internet verfügbar. Wir kontrollieren, befürworten oder übernehmen keine Verantwortung für den Inhalt dieser Streams. Die Verfügbarkeit und Qualität der Streams kann variieren, da wir auf Drittanbieter angewiesen sind."
-    },
-    "conduct": {
-      "title": "4. Nutzerverhalten",
-      "intro": "Sie erklären sich damit einverstanden, nicht:",
-      "item1": "Den Dienst für illegale Zwecke zu nutzen",
-      "item2": "Zu versuchen, den Dienst zu stören oder zu beeinträchtigen",
-      "item3": "Teile des Dienstes zu reproduzieren, zu duplizieren oder weiterzuverkaufen",
-      "item4": "Auf den Dienst durch automatisierte Mittel oder Bots zuzugreifen"
-    },
-    "ip": {
-      "title": "5. Geistiges Eigentum",
-      "text": "Die Carto TV-Oberfläche, das Design und das Logo sind Eigentum von Carto TV. Fernsehinhalte gehören den jeweiligen Sendern und Inhaltsanbietern. Wir respektieren geistige Eigentumsrechte und werden auf gültige Entfernungsanfragen reagieren."
-    },
-    "liability": {
-      "title": "6. Haftungsbeschränkung",
-      "text": "Carto TV wird \"wie besehen\" ohne jegliche Garantien bereitgestellt. Wir haften nicht für Schäden, die aus der Nutzung oder Unmöglichkeit der Nutzung des Dienstes entstehen, einschließlich, aber nicht beschränkt auf Stream-Nichtverfügbarkeit, Inhaltungenauigkeiten oder technische Probleme."
-    },
-    "changes": {
-      "title": "7. Änderungen der Bedingungen",
-      "text": "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern. Die fortgesetzte Nutzung des Dienstes nach Änderungen stellt die Annahme der neuen Bedingungen dar."
-    },
-    "contact": {
-      "title": "8. Kontakt",
-      "text": "Bei Fragen zu diesen Bedingungen kontaktieren Sie uns bitte unter"
+    "lastUpdated": "Letzte Aktualisierung: Februar 2026",
+    "sections": {
+      "acceptance": {
+        "title": "1. Annahme der Bedingungen",
+        "text": "Durch den Zugriff auf und die Nutzung von Carto TV (\"der Dienst\") akzeptieren Sie und erklären sich bereit, an diese Nutzungsbedingungen gebunden zu sein. Wenn Sie diesen Bedingungen nicht zustimmen, nutzen Sie bitte unseren Dienst nicht."
+      },
+      "description": {
+        "title": "2. Beschreibung des Dienstes",
+        "text": "Carto TV bietet eine kostenlose Plattform für den Zugriff auf öffentlich verfügbare Live-Fernsehstreams aus aller Welt über eine interaktive 3D-Globus-Oberfläche."
+      },
+      "content": {
+        "title": "3. Haftungsausschluss für Inhalte",
+        "text": "Alle über Carto TV zugänglichen Fernsehstreams sind öffentlich im Internet verfügbar. Wir kontrollieren, befürworten oder übernehmen keine Verantwortung für den Inhalt dieser Streams."
+      },
+      "conduct": {
+        "title": "4. Nutzerverhalten",
+        "intro": "Sie erklären sich damit einverstanden, nicht:",
+        "items": {
+          "unlawful": "Den Dienst für illegale Zwecke zu nutzen",
+          "interfere": "Zu versuchen, den Dienst zu stören oder zu beeinträchtigen",
+          "reproduce": "Teile des Dienstes zu reproduzieren, zu duplizieren oder weiterzuverkaufen",
+          "automated": "Auf den Dienst durch automatisierte Mittel oder Bots zuzugreifen"
+        }
+      },
+      "ip": {
+        "title": "5. Geistiges Eigentum",
+        "text": "Die Carto TV-Oberfläche, das Design und das Logo sind Eigentum von Carto TV. Fernsehinhalte gehören den jeweiligen Sendern."
+      },
+      "liability": {
+        "title": "6. Haftungsbeschränkung",
+        "text": "Carto TV wird \"wie besehen\" ohne jegliche Garantien bereitgestellt."
+      },
+      "changes": {
+        "title": "7. Änderungen der Bedingungen",
+        "text": "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern."
+      },
+      "contact": {
+        "title": "8. Kontakt",
+        "text": "Bei Fragen zu diesen Bedingungen kontaktieren Sie uns bitte unter"
+      }
     }
   },
   "privacy": {
+    "seo": {
+      "title": "Datenschutzrichtlinie - Carto TV",
+      "description": "Erfahren Sie, wie Carto TV Ihre Privatsphäre schützt und mit Daten umgeht."
+    },
     "title": "Datenschutzrichtlinie",
     "lastUpdated": "Letzte Aktualisierung: Januar 2025",
-    "backToGlobe": "Zurück zum Globus",
-    "collection": {
-      "title": "1. Informationen, die wir sammeln",
-      "intro": "Carto TV wurde mit Blick auf Datenschutz entwickelt. Wir sammeln minimale Informationen, die für die Bereitstellung unseres Dienstes erforderlich sind:",
-      "usage": "Nutzungsdaten: Anonyme Analysen darüber, wie unser Dienst genutzt wird (Seitenaufrufe, genutzte Funktionen)",
-      "localStorage": "Lokaler Speicher: Ihre Lieblingssender werden lokal in Ihrem Browser gespeichert, nicht auf unseren Servern",
-      "technical": "Technische Daten: Standard-Serverprotokolle einschließlich IP-Adressen für Sicherheitszwecke"
-    },
-    "noAccount": {
-      "title": "2. Kein Konto erforderlich",
-      "text": "Carto TV erfordert keine Benutzerregistrierung oder Konten. Wir sammeln keine persönlichen Informationen wie Namen, E-Mail-Adressen oder Zahlungsinformationen."
-    },
-    "cookies": {
-      "title": "3. Cookies und Tracking",
-      "intro": "Wir verwenden minimale Cookies für:",
-      "analytics": "Anonyme Analysen (Google Analytics), um die Dienstnutzung zu verstehen",
-      "preferences": "Speicherung Ihrer Präferenzen lokal in Ihrem Browser",
-      "note": "Sie können Cookies in Ihren Browsereinstellungen deaktivieren, obwohl einige Funktionen möglicherweise nicht ordnungsgemäß funktionieren."
-    },
-    "thirdParty": {
-      "title": "4. Drittanbieter-Dienste",
-      "intro": "Unser Dienst nutzt Drittanbieter-Dienste, die möglicherweise Informationen sammeln:",
-      "google": "Google Analytics: Für anonyme Nutzungsstatistiken",
-      "bmc": "Buy Me a Coffee: Für freiwillige Spenden (deren Datenschutzrichtlinie gilt)",
-      "streams": "Stream-Anbieter: Externe TV-Streams können eigenes Tracking haben"
-    },
-    "security": {
-      "title": "5. Datensicherheit",
-      "text": "Wir implementieren angemessene Sicherheitsmaßnahmen zum Schutz aller von uns gesammelten Daten. Jedoch ist keine Internetübertragung vollständig sicher, und wir können keine absolute Sicherheit garantieren."
-    },
-    "children": {
-      "title": "6. Datenschutz für Kinder",
-      "text": "Unser Dienst richtet sich nicht an Kinder unter 13 Jahren. Wir sammeln wissentlich keine Informationen von Kindern unter 13 Jahren."
-    },
-    "rights": {
-      "title": "7. Ihre Rechte",
-      "text": "Da wir minimale Daten und keine persönlichen Informationen sammeln, gibt es im Allgemeinen keine persönlichen Daten zum Zugreifen, Korrigieren oder Löschen. Ihre lokal gespeicherten Favoriten können durch Löschen des lokalen Speichers Ihres Browsers gelöscht werden."
-    },
-    "policyChanges": {
-      "title": "8. Änderungen der Datenschutzrichtlinie",
-      "text": "Wir können diese Datenschutzrichtlinie von Zeit zu Zeit aktualisieren. Wir werden Benutzer über wesentliche Änderungen informieren, indem wir das Datum \"Letzte Aktualisierung\" aktualisieren."
-    },
-    "contact": {
-      "title": "9. Kontaktieren Sie uns",
-      "text": "Bei Fragen zu dieser Datenschutzrichtlinie kontaktieren Sie uns bitte unter"
+    "sections": {
+      "collect": {
+        "title": "1. Informationen, die wir sammeln",
+        "intro": "Carto TV wurde mit Blick auf Datenschutz entwickelt. Wir sammeln minimale Informationen:",
+        "usage": { "label": "Nutzungsdaten", "text": "Anonyme Analysen darüber, wie unser Dienst genutzt wird" },
+        "localStorage": { "label": "Lokaler Speicher", "text": "Ihre Favoriten werden lokal in Ihrem Browser gespeichert" },
+        "technical": { "label": "Technische Daten", "text": "Standard-Serverprotokolle für Sicherheitszwecke" }
+      },
+      "noAccount": {
+        "title": "2. Kein Konto erforderlich",
+        "text": "Carto TV erfordert keine Benutzerregistrierung. Wir sammeln keine persönlichen Informationen."
+      },
+      "cookies": {
+        "title": "3. Cookies und Tracking",
+        "intro": "Wir verwenden minimale Cookies für:",
+        "analytics": "Anonyme Analysen (Google Analytics)",
+        "preferences": "Speicherung Ihrer Präferenzen lokal",
+        "disable": "Sie können Cookies in Ihren Browsereinstellungen deaktivieren."
+      },
+      "thirdParty": {
+        "title": "4. Drittanbieter-Dienste",
+        "intro": "Unser Dienst nutzt Drittanbieter-Dienste:",
+        "google": { "label": "Google Analytics", "text": "Für anonyme Nutzungsstatistiken" },
+        "coffee": { "label": "Buy Me a Coffee", "text": "Für freiwillige Spenden" },
+        "streams": { "label": "Stream-Anbieter", "text": "Externe TV-Streams können eigenes Tracking haben" }
+      },
+      "security": {
+        "title": "5. Datensicherheit",
+        "text": "Wir implementieren angemessene Sicherheitsmaßnahmen zum Schutz aller von uns gesammelten Daten."
+      },
+      "children": {
+        "title": "6. Datenschutz für Kinder",
+        "text": "Unser Dienst richtet sich nicht an Kinder unter 13 Jahren."
+      },
+      "rights": {
+        "title": "7. Ihre Rechte",
+        "text": "Da wir minimale Daten sammeln, gibt es im Allgemeinen keine persönlichen Daten zum Zugreifen oder Löschen."
+      },
+      "changes": {
+        "title": "8. Änderungen der Datenschutzrichtlinie",
+        "text": "Wir können diese Datenschutzrichtlinie von Zeit zu Zeit aktualisieren."
+      },
+      "contact": {
+        "title": "9. Kontaktieren Sie uns",
+        "text": "Bei Fragen zu dieser Datenschutzrichtlinie kontaktieren Sie uns bitte unter"
+      }
     }
   },
   "language": {
