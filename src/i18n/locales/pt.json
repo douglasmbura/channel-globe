@@ -209,5 +209,17 @@
       "home": "Início",
       "backToGlobe": "Voltar ao Globo"
     }
+  },
+  "countryPage": {
+    "watchLiveTV": "Assistir TV ao Vivo por País",
+    "selectCountry": "Selecione um país para explorar canais",
+    "searchCountries": "Pesquisar países...",
+    "countryNotFound": "País não encontrado",
+    "browseAll": "Explorar todos os países",
+    "channelCount": "{{filtered}} / {{total}} canais",
+    "watchTitle": "Assistir Canais de TV de {{country}} Grátis Online",
+    "watchDescription": "Assista televisão ao vivo de {{country}} grátis no Carto TV. Navegue por canais de notícias, esportes, entretenimento e mais — sem cadastro ou assinatura. Basta escolher um canal e começar a assistir instantaneamente.",
+    "howToWatch": "Como Assistir TV de {{country}} Online",
+    "howToWatchText": "Selecione qualquer canal da lista acima e clique em reproduzir. Todos os streams são gratuitos e acessíveis em todo o mundo. Use a barra de pesquisa para encontrar canais específicos ou filtre por categoria."
   }
 }

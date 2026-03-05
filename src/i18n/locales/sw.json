@@ -209,5 +209,17 @@
       "home": "Nyumbani",
       "backToGlobe": "Rudi kwenye Globu"
     }
+  },
+  "countryPage": {
+    "watchLiveTV": "Tazama TV ya Moja kwa Moja kwa Nchi",
+    "selectCountry": "Chagua nchi kutafuta chaneli",
+    "searchCountries": "Tafuta nchi...",
+    "countryNotFound": "Nchi haijapatikana",
+    "browseAll": "Vinjari nchi zote",
+    "channelCount": "{{filtered}} / {{total}} chaneli",
+    "watchTitle": "Tazama Chaneli za TV za {{country}} Bure Mtandaoni",
+    "watchDescription": "Tiririsha televisheni ya moja kwa moja kutoka {{country}} bure kwenye Carto TV. Vinjari chaneli za habari, michezo, burudani na zaidi — bila usajili au malipo. Chagua tu chaneli na uanze kutazama mara moja.",
+    "howToWatch": "Jinsi ya Kutazama TV ya {{country}} Mtandaoni",
+    "howToWatchText": "Chagua chaneli yoyote kutoka orodha hapo juu na ubofye kucheza. Mikondo yote ni bure na inapatikana duniani kote. Tumia upau wa utaftaji kupata chaneli maalum au chuja kwa kategoria."
   }
 }

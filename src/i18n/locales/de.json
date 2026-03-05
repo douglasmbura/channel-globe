@@ -209,5 +209,17 @@
       "home": "Startseite",
       "backToGlobe": "Zurück zum Globus"
     }
+  },
+  "countryPage": {
+    "watchLiveTV": "Live-TV nach Land ansehen",
+    "selectCountry": "Wählen Sie ein Land, um Sender zu durchsuchen",
+    "searchCountries": "Länder suchen...",
+    "countryNotFound": "Land nicht gefunden",
+    "browseAll": "Alle Länder durchsuchen",
+    "channelCount": "{{filtered}} / {{total}} Sender",
+    "watchTitle": "{{country}} TV-Sender kostenlos online ansehen",
+    "watchDescription": "Streamen Sie Live-Fernsehen aus {{country}} kostenlos auf Carto TV. Durchsuchen Sie Nachrichten-, Sport-, Unterhaltungs- und weitere Sender — ohne Registrierung oder Abonnement. Wählen Sie einfach einen Sender und schauen Sie sofort los.",
+    "howToWatch": "So schauen Sie {{country}} TV online",
+    "howToWatchText": "Wählen Sie einen beliebigen Sender aus der Liste oben und klicken Sie auf Abspielen. Alle Streams sind kostenlos und weltweit zugänglich. Verwenden Sie die Suchleiste, um bestimmte Sender zu finden, oder filtern Sie nach Kategorie."
   }
 }

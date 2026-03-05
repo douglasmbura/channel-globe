@@ -207,5 +207,17 @@
       "home": "Home",
       "backToGlobe": "Back to Globe"
     }
+  },
+  "countryPage": {
+    "watchLiveTV": "Watch Live TV by Country",
+    "selectCountry": "Select a country to browse channels",
+    "searchCountries": "Search countries...",
+    "countryNotFound": "Country not found",
+    "browseAll": "Browse all countries",
+    "channelCount": "{{filtered}} / {{total}} channels",
+    "watchTitle": "Watch {{country}} TV Channels Free Online",
+    "watchDescription": "Stream live television from {{country}} for free on Carto TV. Browse through news, sports, entertainment, and more channels — no registration or subscription required. Simply pick a channel and start watching instantly.",
+    "howToWatch": "How to Watch {{country}} TV Online",
+    "howToWatchText": "Select any channel from the list above and click play. All streams are free and accessible worldwide. Use the search bar to find specific channels or filter by category."
   }
 }

@@ -106,8 +106,8 @@ const WatchCountry = () => {
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
-              <h1 className="text-2xl font-bold">{t('common.watchTV', { defaultValue: 'Watch Live TV by Country' })}</h1>
-              <p className="text-sm text-muted-foreground">{t('common.selectCountry', { defaultValue: 'Select a country to browse channels' })}</p>
+              <h1 className="text-2xl font-bold">{t('countryPage.watchLiveTV')}</h1>
+              <p className="text-sm text-muted-foreground">{t('countryPage.selectCountry')}</p>
             </div>
           </div>
 
