@@ -205,5 +205,17 @@
       "home": "Inicio",
       "backToGlobe": "Volver al Globo"
     }
+  },
+  "countryPage": {
+    "watchLiveTV": "Ver TV en Vivo por País",
+    "selectCountry": "Selecciona un país para explorar canales",
+    "searchCountries": "Buscar países...",
+    "countryNotFound": "País no encontrado",
+    "browseAll": "Explorar todos los países",
+    "channelCount": "{{filtered}} / {{total}} canales",
+    "watchTitle": "Ver Canales de TV de {{country}} Gratis en Línea",
+    "watchDescription": "Transmite televisión en vivo de {{country}} gratis en Carto TV. Explora canales de noticias, deportes, entretenimiento y más — sin registro ni suscripción. Simplemente elige un canal y comienza a ver al instante.",
+    "howToWatch": "Cómo Ver TV de {{country}} en Línea",
+    "howToWatchText": "Selecciona cualquier canal de la lista de arriba y haz clic en reproducir. Todas las transmisiones son gratuitas y accesibles en todo el mundo. Usa la barra de búsqueda para encontrar canales específicos o filtra por categoría."
   }
 }

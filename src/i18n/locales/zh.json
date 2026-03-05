@@ -205,5 +205,17 @@
       "home": "首页",
       "backToGlobe": "返回地球仪"
     }
+  },
+  "countryPage": {
+    "watchLiveTV": "按国家观看直播电视",
+    "selectCountry": "选择一个国家来浏览频道",
+    "searchCountries": "搜索国家...",
+    "countryNotFound": "未找到国家",
+    "browseAll": "浏览所有国家",
+    "channelCount": "{{filtered}} / {{total}} 个频道",
+    "watchTitle": "免费在线观看{{country}}电视频道",
+    "watchDescription": "在Carto TV上免费观看{{country}}的直播电视。浏览新闻、体育、娱乐等频道 — 无需注册或订阅。只需选择一个频道即可立即开始观看。",
+    "howToWatch": "如何在线观看{{country}}电视",
+    "howToWatchText": "从上方列表中选择任意频道并点击播放。所有流媒体均免费且全球可访问。使用搜索栏查找特定频道或按类别筛选。"
   }
 }

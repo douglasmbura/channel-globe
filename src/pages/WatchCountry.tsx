@@ -106,15 +106,15 @@ const WatchCountry = () => {
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
-              <h1 className="text-2xl font-bold">{t('common.watchTV', { defaultValue: 'Watch Live TV by Country' })}</h1>
-              <p className="text-sm text-muted-foreground">{t('common.selectCountry', { defaultValue: 'Select a country to browse channels' })}</p>
+              <h1 className="text-2xl font-bold">{t('countryPage.watchLiveTV')}</h1>
+              <p className="text-sm text-muted-foreground">{t('countryPage.selectCountry')}</p>
             </div>
           </div>
 
           <div className="relative mb-6">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Search countries..."
+              placeholder={t('countryPage.searchCountries')}
               value={countrySearch}
               onChange={e => setCountrySearch(e.target.value)}
               className="pl-9"
@@ -145,8 +145,8 @@ const WatchCountry = () => {
       <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <div className="text-center">
           <Globe className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-          <h1 className="text-xl font-bold mb-2">Country not found</h1>
-          <Button onClick={() => navigate(`/${lang}/watch`)}>Browse all countries</Button>
+          <h1 className="text-xl font-bold mb-2">{t('countryPage.countryNotFound')}</h1>
+          <Button onClick={() => navigate(`/${lang}/watch`)}>{t('countryPage.browseAll')}</Button>
         </div>
       </div>
     );
@@ -170,7 +170,7 @@ const WatchCountry = () => {
             <h1 className="text-2xl font-bold">{countryData.name}</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-1">
               <Tv className="w-3 h-3" />
-              {loading ? t('channels.loading') : `${filteredChannels.length} / ${channels.length} channels`}
+              {loading ? t('channels.loading') : t('countryPage.channelCount', { filtered: filteredChannels.length, total: channels.length })}
             </p>
           </div>
         </div>
@@ -261,16 +261,10 @@ const WatchCountry = () => {
             <div dangerouslySetInnerHTML={{ __html: getCountrySEO(countryData.name)! }} />
           ) : (
             <>
-              <h2>Watch {countryData.name} TV Channels Free Online</h2>
-              <p>
-                Stream live television from {countryData.name} for free on Carto TV. Browse through news, sports, entertainment, 
-                and more channels — no registration or subscription required. Simply pick a channel and start watching instantly.
-              </p>
-              <h3>How to Watch {countryData.name} TV Online</h3>
-              <p>
-                Select any channel from the list above and click play. All streams are free and accessible worldwide. 
-                Use the search bar to find specific channels or filter by category.
-              </p>
+              <h2>{t('countryPage.watchTitle', { country: countryData.name })}</h2>
+              <p>{t('countryPage.watchDescription', { country: countryData.name })}</p>
+              <h3>{t('countryPage.howToWatch', { country: countryData.name })}</h3>
+              <p>{t('countryPage.howToWatchText')}</p>
             </>
           )}
         </section>

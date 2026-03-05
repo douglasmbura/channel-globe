@@ -205,5 +205,17 @@
       "home": "Accueil",
       "backToGlobe": "Retour au Globe"
     }
+  },
+  "countryPage": {
+    "watchLiveTV": "Regarder la TV en Direct par Pays",
+    "selectCountry": "Sélectionnez un pays pour parcourir les chaînes",
+    "searchCountries": "Rechercher des pays...",
+    "countryNotFound": "Pays non trouvé",
+    "browseAll": "Parcourir tous les pays",
+    "channelCount": "{{filtered}} / {{total}} chaînes",
+    "watchTitle": "Regarder les Chaînes TV de {{country}} Gratuitement en Ligne",
+    "watchDescription": "Regardez la télévision en direct de {{country}} gratuitement sur Carto TV. Parcourez les chaînes d'actualités, de sports, de divertissement et plus — sans inscription ni abonnement. Choisissez simplement une chaîne et commencez à regarder instantanément.",
+    "howToWatch": "Comment Regarder la TV de {{country}} en Ligne",
+    "howToWatchText": "Sélectionnez n'importe quelle chaîne dans la liste ci-dessus et cliquez sur lecture. Tous les flux sont gratuits et accessibles dans le monde entier. Utilisez la barre de recherche pour trouver des chaînes spécifiques ou filtrez par catégorie."
   }
 }

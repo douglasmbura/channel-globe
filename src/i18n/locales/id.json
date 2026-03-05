@@ -209,5 +209,17 @@
       "home": "Beranda",
       "backToGlobe": "Kembali ke Globe"
     }
+  },
+  "countryPage": {
+    "watchLiveTV": "Tonton TV Langsung per Negara",
+    "selectCountry": "Pilih negara untuk menelusuri saluran",
+    "searchCountries": "Cari negara...",
+    "countryNotFound": "Negara tidak ditemukan",
+    "browseAll": "Telusuri semua negara",
+    "channelCount": "{{filtered}} / {{total}} saluran",
+    "watchTitle": "Tonton Saluran TV {{country}} Gratis Online",
+    "watchDescription": "Streaming televisi langsung dari {{country}} gratis di Carto TV. Telusuri saluran berita, olahraga, hiburan, dan lainnya — tanpa registrasi atau langganan. Cukup pilih saluran dan mulai menonton langsung.",
+    "howToWatch": "Cara Menonton TV {{country}} Online",
+    "howToWatchText": "Pilih saluran mana saja dari daftar di atas dan klik putar. Semua streaming gratis dan dapat diakses di seluruh dunia. Gunakan bilah pencarian untuk menemukan saluran tertentu atau filter berdasarkan kategori."
   }
 }
