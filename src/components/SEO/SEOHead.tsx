@@ -11,6 +11,8 @@ interface SEOHeadProps {
   defaultTitle?: string;
   defaultDescription?: string;
   pageType?: PageType;
+  /** Force canonical URL to point to a specific language version (e.g. 'en' for English-only content) */
+  canonicalLang?: string;
 }
 
 interface PageSEOConfig {
