@@ -79,7 +79,8 @@ export const SEOHead = ({
     return location.pathname;
   }, [location.pathname]);
 
-  const canonicalUrl = `${baseUrl}/${currentLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  const canonicalLangCode = canonicalLang || currentLang;
+  const canonicalUrl = `${baseUrl}/${canonicalLangCode}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   const ogImageUrl = `${baseUrl}/og-image.png`;
   
   const pageConfig = PAGE_CONFIG[pageType];
