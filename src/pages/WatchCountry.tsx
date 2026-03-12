@@ -160,6 +160,7 @@ const WatchCountry = () => {
       <SEOHead
         defaultTitle={`Watch ${countryData.name} TV Free Online | Carto TV`}
         defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports, entertainment and more from ${countryData.name}.`}
+        canonicalLang="en"
       />
 
       <div className="max-w-4xl mx-auto px-4 py-8">
