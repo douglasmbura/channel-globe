@@ -249,7 +249,7 @@ const WatchCountry = () => {
                 <Button variant="ghost" size="icon" className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleShare(ch)}>
                   <Share2 className="w-4 h-4" />
                 </Button>
-                <Button variant="ghost" size="icon" className="h-8 w-8 text-primary" onClick={() => window.open(ch.url, '_blank')}>
+                <Button variant="ghost" size="icon" className="h-8 w-8 text-primary" onClick={() => setSelectedChannel(ch)}>
                   <Play className="w-4 h-4" />
                 </Button>
               </div>
