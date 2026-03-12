@@ -11,6 +11,8 @@ interface SEOHeadProps {
   defaultTitle?: string;
   defaultDescription?: string;
   pageType?: PageType;
+  /** Force canonical URL to point to a specific language version (e.g. 'en' for English-only content) */
+  canonicalLang?: string;
 }
 
 interface PageSEOConfig {
@@ -56,7 +58,8 @@ export const SEOHead = ({
   descriptionKey = 'seo.description',
   defaultTitle = 'Carto TV - Live TV Streaming Worldwide',
   defaultDescription = 'Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe.',
-  pageType = 'home'
+  pageType = 'home',
+  canonicalLang
 }: SEOHeadProps) => {
   const { t, i18n } = useTranslation();
   const location = useLocation();
@@ -76,7 +79,8 @@ export const SEOHead = ({
     return location.pathname;
   }, [location.pathname]);
 
-  const canonicalUrl = `${baseUrl}/${currentLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  const canonicalLangCode = canonicalLang || currentLang;
+  const canonicalUrl = `${baseUrl}/${canonicalLangCode}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   const ogImageUrl = `${baseUrl}/og-image.png`;
   
   const pageConfig = PAGE_CONFIG[pageType];
