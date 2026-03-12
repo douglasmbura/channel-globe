@@ -107,7 +107,7 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
   ({ selectedCountry, onSelectCountry }, ref) => {
     const controlsRef = useRef<any>(null);
     const [isPaused, setIsPaused] = useState(false);
-    const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+    const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const pauseRotation = () => {
       setIsPaused(true);
