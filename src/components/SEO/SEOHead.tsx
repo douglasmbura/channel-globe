@@ -58,7 +58,8 @@ export const SEOHead = ({
   descriptionKey = 'seo.description',
   defaultTitle = 'Carto TV - Live TV Streaming Worldwide',
   defaultDescription = 'Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe.',
-  pageType = 'home'
+  pageType = 'home',
+  canonicalLang
 }: SEOHeadProps) => {
   const { t, i18n } = useTranslation();
   const location = useLocation();
