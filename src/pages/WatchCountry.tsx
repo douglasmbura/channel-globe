@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Search, Tv, Play, Eye, Loader2, Heart, Share2, Filter, ArrowLeft, Globe } from 'lucide-react';
+import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
 import { countries, Country, Channel, parseM3U } from '@/data/countries';
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,7 @@ const WatchCountry = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [countrySearch, setCountrySearch] = useState('');
+  const [selectedChannel, setSelectedChannel] = useState<Channel | null>(null);
 
   const countryData = countrySlug ? getCountryBySlug(countrySlug) : undefined;
 
@@ -247,7 +249,7 @@ const WatchCountry = () => {
                 <Button variant="ghost" size="icon" className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleShare(ch)}>
                   <Share2 className="w-4 h-4" />
                 </Button>
-                <Button variant="ghost" size="icon" className="h-8 w-8 text-primary" onClick={() => window.open(ch.url, '_blank')}>
+                <Button variant="ghost" size="icon" className="h-8 w-8 text-primary" onClick={() => setSelectedChannel(ch)}>
                   <Play className="w-4 h-4" />
                 </Button>
               </div>
@@ -270,6 +272,7 @@ const WatchCountry = () => {
         </section>
       </div>
       <Toaster />
+      <VideoPlayer channel={selectedChannel} onClose={() => setSelectedChannel(null)} />
     </div>
   );
 };
