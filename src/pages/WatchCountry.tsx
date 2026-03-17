@@ -158,7 +158,7 @@ const WatchCountry = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        defaultTitle={`Watch ${countryData.name} TV Free Online | Carto TV`}
+        defaultTitle={`Watch ${countryData.name} TV Channels - Free Live Stream | CartoTV`}
         defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports, entertainment and more from ${countryData.name}.`}
         canonicalLang="en"
       />
@@ -171,7 +171,7 @@ const WatchCountry = () => {
           </Button>
           <img src={countryData.flag} alt={countryData.name} className="w-10 h-7 object-cover rounded shadow-md" />
           <div>
-            <h1 className="text-2xl font-bold">{countryData.name}</h1>
+            <h1 className="text-2xl font-bold">Watch {countryData.name} TV Channels - Free Live Stream</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-1">
               <Tv className="w-3 h-3" />
               {loading ? t('channels.loading') : t('countryPage.channelCount', { filtered: filteredChannels.length, total: channels.length })}
