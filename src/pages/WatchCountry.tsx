@@ -1,9 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Search, Tv, Play, Eye, Loader2, Heart, Share2, Filter, ArrowLeft, Globe } from 'lucide-react';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
+import { toChannelSlug } from '@/utils/channelSlug';
 import { countries, Country, Channel, parseM3U } from '@/data/countries';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
