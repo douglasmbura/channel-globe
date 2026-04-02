@@ -21,7 +21,7 @@ const WatchChannel = () => {
   const [channels, setChannels] = useState<Channel[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [autoPlay, setAutoPlay] = useState(true);
+  
 
   const countryData = countrySlug ? getCountryBySlug(countrySlug) : undefined;
 
