@@ -279,7 +279,6 @@ const WatchCountry = () => {
         </section>
       </div>
       <Toaster />
-      <VideoPlayer channel={selectedChannel} onClose={() => setSelectedChannel(null)} />
     </div>
   );
 };
