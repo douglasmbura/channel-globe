@@ -222,29 +222,31 @@ const WatchCountry = () => {
         <div className="space-y-2">
           {filteredChannels.map((ch, i) => (
             <div key={`${ch.name}-${i}`} className="group flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors">
-              <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                {ch.logo ? (
-                  <img src={ch.logo} alt={ch.name} className="w-full h-full object-cover" loading="lazy"
-                    onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement!.innerHTML = '<svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>'; }}
-                  />
-                ) : (
-                  <Tv className="w-5 h-5 text-primary" />
-                )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium truncate">{ch.name}</p>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <Eye className="w-3 h-3" />
-                    <span className="text-red-400">{formatViews(ch.liveViews)}</span>
-                  </span>
-                  {ch.category && (
-                    <span className="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] truncate max-w-[80px]">
-                      {ch.category}
-                    </span>
+              <Link to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`} className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                  {ch.logo ? (
+                    <img src={ch.logo} alt={ch.name} className="w-full h-full object-cover" loading="lazy"
+                      onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement!.innerHTML = '<svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>'; }}
+                    />
+                  ) : (
+                    <Tv className="w-5 h-5 text-primary" />
                   )}
                 </div>
-              </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium truncate">{ch.name}</p>
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1">
+                      <Eye className="w-3 h-3" />
+                      <span className="text-red-400">{formatViews(ch.liveViews)}</span>
+                    </span>
+                    {ch.category && (
+                      <span className="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] truncate max-w-[80px]">
+                        {ch.category}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Link>
               <div className="flex items-center gap-0.5 flex-shrink-0">
                 <Button variant="ghost" size="icon" className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleFavorite(ch)}>
                   <Heart className={`w-4 h-4 ${isFavorite(ch.url) ? 'fill-red-500 text-red-500' : ''}`} />
@@ -252,9 +254,11 @@ const WatchCountry = () => {
                 <Button variant="ghost" size="icon" className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleShare(ch)}>
                   <Share2 className="w-4 h-4" />
                 </Button>
-                <Button variant="ghost" size="icon" className="h-8 w-8 text-primary" onClick={() => setSelectedChannel(ch)}>
-                  <Play className="w-4 h-4" />
-                </Button>
+                <Link to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 text-primary">
+                    <Play className="w-4 h-4" />
+                  </Button>
+                </Link>
               </div>
             </div>
           ))}
