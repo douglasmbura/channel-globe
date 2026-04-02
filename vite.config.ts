@@ -14,10 +14,17 @@ function sitemapPlugin(): Plugin {
       fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), generateSitemapIndex());
       fs.writeFileSync(path.join(outDir, 'sitemap-pages.xml'), generatePagesSitemap());
       fs.writeFileSync(path.join(outDir, 'sitemap-watch.xml'), generateWatchSitemap());
+      
+      // Generate channel sitemaps from manifest (if available)
+      const channelSitemaps = generateChannelSitemaps();
+      for (const sm of channelSitemaps) {
+        fs.writeFileSync(path.join(outDir, sm.filename), sm.content);
+      }
+      
       // Remove old monolithic sitemap
       const oldSitemap = path.join(outDir, 'sitemap.xml');
       if (fs.existsSync(oldSitemap)) fs.unlinkSync(oldSitemap);
-      console.log('✅ Sitemaps generated: sitemap-index.xml, sitemap-pages.xml, sitemap-watch.xml');
+      console.log(`✅ Sitemaps generated: sitemap-index.xml, sitemap-pages.xml, sitemap-watch.xml, ${channelSitemaps.length} channel sitemaps`);
     }
   };
 }
