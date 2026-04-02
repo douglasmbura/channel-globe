@@ -147,7 +147,7 @@ const WatchChannel = () => {
 
         {/* Player */}
         <div className="mb-6">
-          <VideoPlayer channel={autoPlay ? currentChannel : null} onClose={() => setAutoPlay(false)} />
+          <InlineVideoPlayer channel={currentChannel} />
         </div>
 
         {/* Channel Info */}
