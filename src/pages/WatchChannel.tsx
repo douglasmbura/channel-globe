@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Tv, Heart, Share2, Play, Eye, Loader2, ChevronRight } from 'lucide-react';
-import { VideoPlayer } from '@/components/UI/VideoPlayer';
+import { InlineVideoPlayer } from '@/components/UI/InlineVideoPlayer';
 import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
 import { toChannelSlug, findChannelBySlug } from '@/utils/channelSlug';
 import { Channel, parseM3U } from '@/data/countries';
