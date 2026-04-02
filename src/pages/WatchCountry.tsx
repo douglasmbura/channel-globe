@@ -26,7 +26,7 @@ const WatchCountry = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [countrySearch, setCountrySearch] = useState('');
-  const [selectedChannel, setSelectedChannel] = useState<Channel | null>(null);
+  
 
   const countryData = countrySlug ? getCountryBySlug(countrySlug) : undefined;
 
