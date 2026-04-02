@@ -1,0 +1,257 @@
+import { useState, useEffect, useMemo } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ArrowLeft, Tv, Heart, Share2, Play, Eye, Loader2, ChevronRight } from 'lucide-react';
+import { InlineVideoPlayer } from '@/components/UI/InlineVideoPlayer';
+import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
+import { toChannelSlug, findChannelBySlug } from '@/utils/channelSlug';
+import { Channel, parseM3U } from '@/data/countries';
+import { Button } from '@/components/ui/button';
+import { useFavorites } from '@/hooks/useFavorites';
+import { toast } from '@/hooks/use-toast';
+import { SEOHead } from '@/components/SEO/SEOHead';
+import { Toaster } from '@/components/ui/toaster';
+
+const WatchChannel = () => {
+  const { lang, country: countrySlug, channel: channelSlug } = useParams();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { isFavorite, toggleFavorite } = useFavorites();
+
+  const [channels, setChannels] = useState<Channel[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  
+
+  const countryData = countrySlug ? getCountryBySlug(countrySlug) : undefined;
+
+  useEffect(() => {
+    if (!countryData) return;
+    const fetchChannels = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetch(countryData.url);
+        if (!res.ok) throw new Error('Failed to fetch');
+        const parsed = parseM3U(await res.text());
+        setChannels(parsed);
+      } catch {
+        setError(t('channels.error'));
+        setChannels([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchChannels();
+  }, [countryData, t]);
+
+  const currentChannel = useMemo(() => {
+    if (!channelSlug || channels.length === 0) return null;
+    const idx = findChannelBySlug(channels, channelSlug);
+    return idx >= 0 ? channels[idx] : null;
+  }, [channels, channelSlug]);
+
+  const relatedChannels = useMemo(() => {
+    if (!currentChannel) return channels.slice(0, 12);
+    return channels
+      .filter(ch => ch.name !== currentChannel.name)
+      .filter(ch => ch.category === currentChannel.category)
+      .slice(0, 12);
+  }, [channels, currentChannel]);
+
+  const handleFavorite = (channel: Channel) => {
+    if (!countryData) return;
+    toggleFavorite(channel, countryData.name, countryData.flag);
+    toast({
+      title: isFavorite(channel.url) ? t('channels.removedFromFavorites') : t('channels.addedToFavorites'),
+      description: channel.name,
+    });
+  };
+
+  const handleShare = async (channel: Channel) => {
+    const shareText = `Watch ${channel.name} from ${countryData?.name} free on CartoTV!`;
+    const shareUrl = window.location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: channel.name, text: shareText, url: shareUrl }); } catch {}
+    } else {
+      await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+      toast({ title: t('channels.linkCopied'), description: t('channels.linkCopiedDesc') });
+    }
+  };
+
+  const formatViews = (v: number) => v >= 1000 ? `${(v / 1000).toFixed(0)}K` : v.toString();
+
+  // Not found states
+  if (!countryData) {
+    return (
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
+        <div className="text-center">
+          <Tv className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+          <h1 className="text-xl font-bold mb-2">{t('countryPage.countryNotFound')}</h1>
+          <Button onClick={() => navigate(`/${lang}/watch`)}>{t('countryPage.browseAll')}</Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!currentChannel && !loading) {
+    return (
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
+        <div className="text-center">
+          <Tv className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+          <h1 className="text-xl font-bold mb-2">Channel not found</h1>
+          <p className="text-muted-foreground mb-4">This channel may no longer be available.</p>
+          <Button onClick={() => navigate(`/${lang}/watch/${countrySlug}`)}>
+            Browse {countryData.name} channels
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!currentChannel) return null;
+
+  const channelTitle = `Watch ${currentChannel.name} Live - Free Stream from ${countryData.name} | CartoTV`;
+  const channelDescription = `Watch ${currentChannel.name} live for free from ${countryData.name}. Stream ${currentChannel.category || 'TV'} content online with no registration required on CartoTV.`;
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <SEOHead
+        defaultTitle={channelTitle}
+        defaultDescription={channelDescription}
+        canonicalLang="en"
+      />
+
+      <div className="max-w-5xl mx-auto px-4 py-6">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-4 flex-wrap">
+          <Link to={`/${lang}`} className="hover:text-foreground transition-colors">Home</Link>
+          <ChevronRight className="w-3 h-3" />
+          <Link to={`/${lang}/watch`} className="hover:text-foreground transition-colors">Watch</Link>
+          <ChevronRight className="w-3 h-3" />
+          <Link to={`/${lang}/watch/${countrySlug}`} className="hover:text-foreground transition-colors flex items-center gap-1">
+            <img src={countryData.flag} alt={countryData.name} className="w-5 h-3.5 object-cover rounded" />
+            {countryData.name}
+          </Link>
+          <ChevronRight className="w-3 h-3" />
+          <span className="text-foreground font-medium truncate max-w-[200px]">{currentChannel.name}</span>
+        </nav>
+
+        {/* Player */}
+        <div className="mb-6">
+          <InlineVideoPlayer channel={currentChannel} />
+        </div>
+
+        {/* Channel Info */}
+        <div className="flex items-start gap-4 mb-8">
+          <div className="w-16 h-16 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
+            {currentChannel.logo ? (
+              <img src={currentChannel.logo} alt={currentChannel.name} className="w-full h-full object-cover"
+                onError={e => { e.currentTarget.style.display = 'none'; }} />
+            ) : (
+              <Tv className="w-8 h-8 text-primary" />
+            )}
+          </div>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-2xl font-bold mb-1">Watch {currentChannel.name} Live - Free Stream from {countryData.name}</h1>
+            <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3">
+              <span className="flex items-center gap-1">
+                <Eye className="w-3.5 h-3.5" />
+                <span className="text-red-400">{formatViews(currentChannel.liveViews)} watching</span>
+              </span>
+              {currentChannel.category && (
+                <span className="px-2 py-0.5 rounded bg-primary/20 text-primary text-xs">
+                  {currentChannel.category}
+                </span>
+              )}
+              <span className="flex items-center gap-1">
+                <img src={countryData.flag} alt={countryData.name} className="w-4 h-3 object-cover rounded" />
+                {countryData.name}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="sm" onClick={() => handleFavorite(currentChannel)}>
+                <Heart className={`w-4 h-4 mr-1 ${isFavorite(currentChannel.url) ? 'fill-red-500 text-red-500' : ''}`} />
+                {isFavorite(currentChannel.url) ? 'Saved' : 'Save'}
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => handleShare(currentChannel)}>
+                <Share2 className="w-4 h-4 mr-1" />
+                Share
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => navigate(`/${lang}/watch/${countrySlug}`)}>
+                <ArrowLeft className="w-4 h-4 mr-1" />
+                All channels
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* SEO Content */}
+        <section className="prose prose-sm prose-invert max-w-none mb-8">
+          <h2>About {currentChannel.name}</h2>
+          <p>
+            {currentChannel.name} is a {currentChannel.category?.toLowerCase() || 'television'} channel broadcasting from {countryData.name}. 
+            Watch {currentChannel.name} live online for free on CartoTV — no registration, no subscription, no downloads required.
+          </p>
+          <p>
+            CartoTV provides free access to thousands of live TV channels from {countryData.name} and 178 other countries worldwide. 
+            Whether you're looking for news, sports, entertainment, or cultural programming from {countryData.name}, 
+            CartoTV has you covered with reliable, high-quality streams.
+          </p>
+          <h3>How to Watch {currentChannel.name}</h3>
+          <ol>
+            <li>Click the play button above to start streaming {currentChannel.name} instantly</li>
+            <li>No account creation or payment required — completely free</li>
+            <li>Works on desktop, tablet, and mobile browsers</li>
+            <li>Save this channel to your favorites for quick access later</li>
+          </ol>
+        </section>
+
+        {/* Related Channels */}
+        {relatedChannels.length > 0 && (
+          <section className="mb-8">
+            <h2 className="text-lg font-bold mb-3">
+              More {currentChannel.category || ''} channels from {countryData.name}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {relatedChannels.map((ch, i) => (
+                <Link
+                  key={`${ch.name}-${i}`}
+                  to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}
+                  className="group flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    {ch.logo ? (
+                      <img src={ch.logo} alt={ch.name} className="w-full h-full object-cover" loading="lazy" />
+                    ) : (
+                      <Tv className="w-5 h-5 text-primary" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium truncate">{ch.name}</p>
+                    <p className="text-xs text-muted-foreground flex items-center gap-1">
+                      <Eye className="w-3 h-3" />
+                      <span className="text-red-400">{formatViews(ch.liveViews)}</span>
+                    </p>
+                  </div>
+                  <Play className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+      <Toaster />
+    </div>
+  );
+};
+
+export default WatchChannel;

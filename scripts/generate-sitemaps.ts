@@ -1,11 +1,16 @@
 /**
  * Sitemap generator for CartoTV
- * Used by the Vite plugin to generate sitemap-index.xml, sitemap-pages.xml, and sitemap-watch.xml at build time.
+ * Used by the Vite plugin to generate sitemap-index.xml, sitemap-pages.xml, sitemap-watch.xml,
+ * and sitemap-channels-*.xml (when channel-manifest.json exists) at build time.
  */
+
+import fs from 'fs';
+import path from 'path';
 
 const BASE_URL = 'https://cartotv.com';
 const LANGUAGES = ['en', 'es', 'fr', 'de', 'pt', 'ar', 'zh', 'hi', 'sw', 'id', 'ru'];
 const TODAY = new Date().toISOString().split('T')[0];
+const MAX_URLS_PER_SITEMAP = 45000;
 
 // Country names must match src/data/countries.ts exactly
 const COUNTRY_NAMES = [
@@ -34,6 +39,10 @@ const COUNTRY_NAMES = [
   "Yemen","Zambia","Zimbabwe"
 ];
 
+interface ChannelManifest {
+  countries: Record<string, string[]>;
+}
+
 function toSlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
@@ -60,7 +69,39 @@ function xmlHeader(): string {
         xmlns:xhtml="http://www.w3.org/1999/xhtml">`;
 }
 
+function loadChannelManifest(): ChannelManifest | null {
+  try {
+    const manifestPath = path.resolve(__dirname, 'channel-manifest.json');
+    if (!fs.existsSync(manifestPath)) return null;
+    return JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+  } catch {
+    return null;
+  }
+}
+
+export function getChannelSitemapCount(): number {
+  const manifest = loadChannelManifest();
+  if (!manifest) return 0;
+  
+  let totalUrls = 0;
+  for (const country of Object.keys(manifest.countries)) {
+    totalUrls += manifest.countries[country].length * LANGUAGES.length;
+  }
+  return Math.ceil(totalUrls / MAX_URLS_PER_SITEMAP);
+}
+
 export function generateSitemapIndex(): string {
+  const channelCount = getChannelSitemapCount();
+  
+  let channelEntries = '';
+  for (let i = 1; i <= channelCount; i++) {
+    channelEntries += `
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-channels-${i}.xml</loc>
+    <lastmod>${TODAY}</lastmod>
+  </sitemap>`;
+  }
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
@@ -70,7 +111,7 @@ export function generateSitemapIndex(): string {
   <sitemap>
     <loc>${BASE_URL}/sitemap-watch.xml</loc>
     <lastmod>${TODAY}</lastmod>
-  </sitemap>
+  </sitemap>${channelEntries}
 </sitemapindex>`;
 }
 
@@ -112,4 +153,36 @@ export function generateWatchSitemap(): string {
   }
 
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
+}
+
+export function generateChannelSitemaps(): { filename: string; content: string }[] {
+  const manifest = loadChannelManifest();
+  if (!manifest) return [];
+
+  // Collect all channel URLs
+  const allUrls: string[] = [];
+  
+  for (const [countryName, channelNames] of Object.entries(manifest.countries)) {
+    const countrySlug = toSlug(countryName);
+    for (const channelName of channelNames) {
+      const channelSlug = toSlug(channelName);
+      for (const lang of LANGUAGES) {
+        const priority = lang === 'en' ? '0.6' : '0.5';
+        allUrls.push(urlEntry(lang, `/watch/${countrySlug}/${channelSlug}`, 'weekly', priority));
+      }
+    }
+  }
+
+  // Split into multiple sitemaps if needed
+  const sitemaps: { filename: string; content: string }[] = [];
+  for (let i = 0; i < allUrls.length; i += MAX_URLS_PER_SITEMAP) {
+    const chunk = allUrls.slice(i, i + MAX_URLS_PER_SITEMAP);
+    const index = Math.floor(i / MAX_URLS_PER_SITEMAP) + 1;
+    sitemaps.push({
+      filename: `sitemap-channels-${index}.xml`,
+      content: `${xmlHeader()}\n\n${chunk.join('\n\n')}\n\n</urlset>`,
+    });
+  }
+
+  return sitemaps;
 }
