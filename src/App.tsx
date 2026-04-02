@@ -11,6 +11,7 @@ import WhoWeAre from "./pages/WhoWeAre";
 import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import WatchCountry from "./pages/WatchCountry";
+import WatchChannel from "./pages/WatchChannel";
 
 const queryClient = new QueryClient();
 
