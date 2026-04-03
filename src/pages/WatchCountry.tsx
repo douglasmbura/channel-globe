@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getCountrySEO } from '@/data/seo';
 
