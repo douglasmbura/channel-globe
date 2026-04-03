@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/button';
 import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
+import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 
 const WatchChannel = () => {
@@ -129,6 +131,24 @@ const WatchChannel = () => {
         defaultDescription={channelDescription}
         canonicalLang="en"
       />
+      <ChannelJsonLd
+        channelName={currentChannel.name}
+        countryName={countryData.name}
+        countrySlug={countrySlug || ''}
+        channelSlug={channelSlug || ''}
+        category={currentChannel.category}
+        logo={currentChannel.logo}
+        lang={lang || 'en'}
+      />
+      <ChannelCrawlerContent
+        type="channel"
+        channelName={currentChannel.name}
+        countryName={countryData.name}
+        countrySlug={countrySlug}
+        category={currentChannel.category}
+        lang={lang}
+        relatedChannels={relatedChannels}
+      />
 
       <div className="max-w-5xl mx-auto px-4 py-6">
         {/* Breadcrumb */}
@@ -194,17 +214,18 @@ const WatchChannel = () => {
           </div>
         </div>
 
-        {/* SEO Content */}
+        {/* SEO Content - Unique per channel */}
         <section className="prose prose-sm prose-invert max-w-none mb-8">
           <h2>About {currentChannel.name}</h2>
           <p>
             {currentChannel.name} is a {currentChannel.category?.toLowerCase() || 'television'} channel broadcasting from {countryData.name}. 
             Watch {currentChannel.name} live online for free on CartoTV — no registration, no subscription, no downloads required.
+            {currentChannel.category && ` As a ${currentChannel.category.toLowerCase()} channel, ${currentChannel.name} delivers quality ${currentChannel.category.toLowerCase()} programming to viewers worldwide.`}
           </p>
           <p>
             CartoTV provides free access to thousands of live TV channels from {countryData.name} and 178 other countries worldwide. 
             Whether you're looking for news, sports, entertainment, or cultural programming from {countryData.name}, 
-            CartoTV has you covered with reliable, high-quality streams.
+            CartoTV has you covered with reliable, high-quality streams available 24/7.
           </p>
           <h3>How to Watch {currentChannel.name}</h3>
           <ol>
@@ -213,6 +234,14 @@ const WatchChannel = () => {
             <li>Works on desktop, tablet, and mobile browsers</li>
             <li>Save this channel to your favorites for quick access later</li>
           </ol>
+          <h3>Why Watch {currentChannel.name} on CartoTV?</h3>
+          <p>
+            CartoTV aggregates free-to-air live TV streams from around the globe into one easy-to-use platform. 
+            {currentChannel.name} from {countryData.name} is just one of over 10,000 channels available. 
+            Our platform requires no sign-up, no credit card, and works on any modern browser. 
+            Whether you're an expat missing home TV, a language learner, or simply curious about international media, 
+            CartoTV makes it easy to explore television from every corner of the world.
+          </p>
         </section>
 
         {/* Related Channels */}

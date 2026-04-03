@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getCountrySEO } from '@/data/seo';
 
@@ -162,6 +163,13 @@ const WatchCountry = () => {
         defaultTitle={`Watch ${countryData.name} TV Channels - Free Live Stream | CartoTV`}
         defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports, entertainment and more from ${countryData.name}.`}
         canonicalLang="en"
+      />
+      <ChannelCrawlerContent
+        type="country"
+        countryName={countryData.name}
+        countrySlug={countrySlug}
+        lang={lang}
+        channels={channels}
       />
 
       <div className="max-w-4xl mx-auto px-4 py-8">

@@ -260,7 +260,7 @@ async function main() {
     }
   }
 
-  const outPath = path.resolve(__dirname, 'channel-manifest.json');
+  const outPath = path.resolve(import.meta.dirname || path.dirname(new URL(import.meta.url).pathname), 'channel-manifest.json');
   fs.writeFileSync(outPath, JSON.stringify(manifest, null, 2));
   console.log(`\n✅ Manifest saved to ${outPath}`);
   console.log(`   Total: ${Object.keys(manifest.countries).length} countries, ${manifest.totalChannels} channels`);
