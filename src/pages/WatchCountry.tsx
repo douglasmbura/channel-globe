@@ -164,6 +164,13 @@ const WatchCountry = () => {
         defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports, entertainment and more from ${countryData.name}.`}
         canonicalLang="en"
       />
+      <ChannelCrawlerContent
+        type="country"
+        countryName={countryData.name}
+        countrySlug={countrySlug}
+        lang={lang}
+        channels={channels}
+      />
 
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
