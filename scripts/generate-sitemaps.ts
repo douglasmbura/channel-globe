@@ -71,7 +71,8 @@ function xmlHeader(): string {
 
 function loadChannelManifest(): ChannelManifest | null {
   try {
-    const manifestPath = path.resolve(__dirname, 'channel-manifest.json');
+    const scriptDir = import.meta.dirname || path.dirname(new URL(import.meta.url).pathname);
+    const manifestPath = path.resolve(scriptDir, 'channel-manifest.json');
     if (!fs.existsSync(manifestPath)) return null;
     return JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
   } catch {
