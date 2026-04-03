@@ -131,6 +131,24 @@ const WatchChannel = () => {
         defaultDescription={channelDescription}
         canonicalLang="en"
       />
+      <ChannelJsonLd
+        channelName={currentChannel.name}
+        countryName={countryData.name}
+        countrySlug={countrySlug || ''}
+        channelSlug={channelSlug || ''}
+        category={currentChannel.category}
+        logo={currentChannel.logo}
+        lang={lang || 'en'}
+      />
+      <ChannelCrawlerContent
+        type="channel"
+        channelName={currentChannel.name}
+        countryName={countryData.name}
+        countrySlug={countrySlug}
+        category={currentChannel.category}
+        lang={lang}
+        relatedChannels={relatedChannels}
+      />
 
       <div className="max-w-5xl mx-auto px-4 py-6">
         {/* Breadcrumb */}
