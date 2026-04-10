@@ -4,6 +4,7 @@ import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
 import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemap, generateChannelSitemaps } from "./scripts/generate-sitemaps";
+import { prerender } from "./scripts/prerender";
 
 function sitemapPlugin(): Plugin {
   return {
