@@ -4,6 +4,7 @@ import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
 import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemap, generateChannelSitemaps } from "./scripts/generate-sitemaps";
+import { prerender } from "./scripts/prerender";
 
 function sitemapPlugin(): Plugin {
   return {
@@ -25,6 +26,10 @@ function sitemapPlugin(): Plugin {
       const oldSitemap = path.join(outDir, 'sitemap.xml');
       if (fs.existsSync(oldSitemap)) fs.unlinkSync(oldSitemap);
       console.log(`✅ Sitemaps generated: sitemap-index.xml, sitemap-pages.xml, sitemap-watch.xml, ${channelSitemaps.length} channel sitemaps`);
+
+      // Pre-render static HTML files with baked-in meta tags
+      const prerenderCount = prerender(outDir);
+      console.log(`✅ Pre-rendered ${prerenderCount} static HTML pages`);
     }
   };
 }
