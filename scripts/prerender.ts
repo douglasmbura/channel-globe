@@ -47,8 +47,17 @@ function loadTranslations(): Record<string, Record<string, any>> {
   return translations;
 }
 
+function loadChannelManifest(): Record<string, string[]> {
+  const manifestPath = path.resolve(__dirname, 'channel-manifest.json');
+  if (!fs.existsSync(manifestPath)) {
+    console.warn('⚠️ channel-manifest.json not found, skipping channel prerender.');
+    return {};
+  }
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+  return manifest.countries || {};
+}
+
 function loadCountrySEO(): Record<string, string> {
-  // Parse the SEO content from the TypeScript source files
   const seoContent: Record<string, string> = {};
   const seoFiles = ['africa.ts', 'americas.ts', 'europe.ts', 'asia-oceania.ts'];
   
@@ -187,7 +196,10 @@ interface RouteConfig {
   getBodyContent?: (lang: string, translations: Record<string, any>) => string;
 }
 
-function buildRoutes(countryNames: string[], countrySEO: Record<string, string>): RouteConfig[] {
+const toChannelSlug = (name: string): string =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+function buildRoutes(countryNames: string[], countrySEO: Record<string, string>, channelManifest: Record<string, string[]>): RouteConfig[] {
   const routes: RouteConfig[] = [];
 
   // Static pages
@@ -279,12 +291,56 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>)
         return `<article>${seoHtml}</article>`;
       }
     });
+    // Channel pages for this country
+    const channels = channelManifest[country] || [];
+    for (const channelName of channels) {
+      const channelSlug = toChannelSlug(channelName);
+      if (!channelSlug) continue;
+
+      routes.push({
+        pathWithoutLang: `/watch/${slug}/${channelSlug}`,
+        canonicalLang: 'en',
+        getTitle: (_lang, tr) => {
+          const fallback = `Watch ${channelName} from ${country} - Free Live Stream | Carto TV`;
+          return getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
+        },
+        getDescription: (_lang, tr) => {
+          const fallback = `Stream ${channelName} from ${country} live and free on Carto TV. No registration required — watch news, sports, entertainment instantly.`;
+          return getTranslation(tr, 'channelPage.seoDescription', fallback, { channel: channelName, country }).slice(0, 160);
+        },
+        getJsonLd: (lang, url) => [
+          {
+            "@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/${lang}` },
+              { "@type": "ListItem", "position": 2, "name": "Watch", "item": `${BASE_URL}/${lang}/watch` },
+              { "@type": "ListItem", "position": 3, "name": country, "item": `${BASE_URL}/${lang}/watch/${slug}` },
+              { "@type": "ListItem", "position": 4, "name": channelName, "item": url }
+            ]
+          },
+          {
+            "@context": "https://schema.org", "@type": "VideoObject",
+            "name": channelName,
+            "description": `Live stream of ${channelName} from ${country}`,
+            "thumbnailUrl": `${BASE_URL}/og-image.png`,
+            "uploadDate": "2024-01-01",
+            "publication": {
+              "@type": "BroadcastEvent", "isLiveBroadcast": true,
+              "startDate": "2024-01-01"
+            },
+            "potentialAction": { "@type": "WatchAction", "target": url }
+          }
+        ],
+        getBodyContent: (_lang) =>
+          `<article><h1>Watch ${escapeHtml(channelName)} from ${escapeHtml(country)} - Free Live Stream</h1>` +
+          `<p>Stream ${escapeHtml(channelName)} live from ${escapeHtml(country)} on Carto TV. Completely free, no sign-up required.</p>` +
+          `<nav><a href="/${_lang}/watch/${slug}">← More ${escapeHtml(country)} channels</a></nav></article>`
+      });
+    }
   }
 
   return routes;
 }
-
-// ── Main ─────────────────────────────────────────────────────────────────────
 
 export function prerender(outDir: string) {
   const templatePath = path.join(outDir, 'index.html');
@@ -297,7 +353,8 @@ export function prerender(outDir: string) {
   const countryNames = loadCountryNames();
   const translations = loadTranslations();
   const countrySEO = loadCountrySEO();
-  const routes = buildRoutes(countryNames, countrySEO);
+  const channelManifest = loadChannelManifest();
+  const routes = buildRoutes(countryNames, countrySEO, channelManifest);
 
   let count = 0;
 
