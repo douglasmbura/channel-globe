@@ -47,8 +47,17 @@ function loadTranslations(): Record<string, Record<string, any>> {
   return translations;
 }
 
+function loadChannelManifest(): Record<string, string[]> {
+  const manifestPath = path.resolve(__dirname, 'channel-manifest.json');
+  if (!fs.existsSync(manifestPath)) {
+    console.warn('⚠️ channel-manifest.json not found, skipping channel prerender.');
+    return {};
+  }
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+  return manifest.countries || {};
+}
+
 function loadCountrySEO(): Record<string, string> {
-  // Parse the SEO content from the TypeScript source files
   const seoContent: Record<string, string> = {};
   const seoFiles = ['africa.ts', 'americas.ts', 'europe.ts', 'asia-oceania.ts'];
   
