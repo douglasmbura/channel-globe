@@ -91,6 +91,22 @@ export function getChannelSitemapCount(): number {
   return Math.ceil(totalUrls / MAX_URLS_PER_SITEMAP);
 }
 
+// Blog post slugs — keep in sync with src/data/blog/posts.ts
+const BLOG_SLUGS = [
+  "best-free-tv-channels-from-india", "best-free-tv-channels-from-united-states",
+  "best-free-tv-channels-from-united-kingdom", "best-free-tv-channels-from-france",
+  "best-free-tv-channels-from-brazil", "best-free-tv-channels-from-germany",
+  "best-free-tv-channels-from-japan", "watch-live-news-channels-free-worldwide",
+  "best-free-sports-channels-to-watch-online", "best-free-tv-channels-from-nigeria",
+  "best-free-tv-channels-from-turkey", "best-free-tv-channels-from-south-korea",
+  "best-free-tv-channels-from-mexico", "best-free-arabic-tv-channels-to-watch-online",
+  "best-free-tv-channels-from-italy", "best-free-tv-channels-from-spain",
+  "best-free-tv-channels-from-egypt", "best-free-tv-channels-from-russia",
+  "how-to-watch-free-tv-channels-online-without-cable", "best-free-tv-channels-from-china",
+  "best-free-tv-channels-from-kenya", "best-free-tv-channels-from-indonesia",
+  "best-free-tv-channels-from-pakistan", "best-free-tv-channels-from-argentina",
+];
+
 export function generateSitemapIndex(): string {
   const channelCount = getChannelSitemapCount();
   
@@ -112,6 +128,10 @@ export function generateSitemapIndex(): string {
   <sitemap>
     <loc>${BASE_URL}/sitemap-watch.xml</loc>
     <lastmod>${TODAY}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-blog.xml</loc>
+    <lastmod>${TODAY}</lastmod>
   </sitemap>${channelEntries}
 </sitemapindex>`;
 }
@@ -122,6 +142,7 @@ export function generatePagesSitemap(): string {
     { path: '/who-we-are', changefreq: 'monthly', enPriority: '0.7', otherPriority: '0.6' },
     { path: '/terms', changefreq: 'yearly', enPriority: '0.5', otherPriority: '0.4' },
     { path: '/privacy', changefreq: 'yearly', enPriority: '0.5', otherPriority: '0.4' },
+    { path: '/blog', changefreq: 'weekly', enPriority: '0.8', otherPriority: '0.7' },
   ];
 
   const urls: string[] = [];
@@ -132,6 +153,17 @@ export function generatePagesSitemap(): string {
     }
   }
 
+  return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
+}
+
+export function generateBlogSitemap(): string {
+  const urls: string[] = [];
+  for (const slug of BLOG_SLUGS) {
+    for (const lang of LANGUAGES) {
+      const priority = lang === 'en' ? '0.7' : '0.6';
+      urls.push(urlEntry(lang, `/blog/${slug}`, 'monthly', priority));
+    }
+  }
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
 

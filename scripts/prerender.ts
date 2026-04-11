@@ -27,6 +27,14 @@ const escapeHtml = (str: string): string =>
   str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // ── Load data ────────────────────────────────────────────────────────────────
+
+interface BlogPostMeta {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+}
+
 function loadCountryNames(): string[] {
   const src = fs.readFileSync(path.resolve(__dirname, '../src/data/countries.ts'), 'utf-8');
   const names: string[] = [];
@@ -34,6 +42,18 @@ function loadCountryNames(): string[] {
   let m: RegExpExecArray | null;
   while ((m = re.exec(src)) !== null) names.push(m[1]);
   return names;
+}
+
+function loadBlogPosts(): BlogPostMeta[] {
+  const src = fs.readFileSync(path.resolve(__dirname, '../src/data/blog/posts.ts'), 'utf-8');
+  const posts: BlogPostMeta[] = [];
+  // Match each post object's slug, title, description, date
+  const re = /slug:\s*"([^"]+)",\s*\n\s*title:\s*"([^"]+)",\s*\n\s*description:\s*"([^"]+)",\s*\n\s*date:\s*"([^"]+)"/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src)) !== null) {
+    posts.push({ slug: m[1], title: m[2], description: m[3], date: m[4] });
+  }
+  return posts;
 }
 
 function loadTranslations(): Record<string, Record<string, any>> {
@@ -200,7 +220,7 @@ interface RouteConfig {
 const toChannelSlug = (name: string): string =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-function buildRoutes(countryNames: string[], countrySEO: Record<string, string>, channelManifest: Record<string, string[]>): RouteConfig[] {
+function buildRoutes(countryNames: string[], countrySEO: Record<string, string>, channelManifest: Record<string, string[]>, blogPosts: BlogPostMeta[]): RouteConfig[] {
   const routes: RouteConfig[] = [];
 
   // Static pages
@@ -341,6 +361,44 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     }
   }
 
+  // Blog index page
+  routes.push({
+    pathWithoutLang: '/blog',
+    getTitle: () => 'Carto TV Blog - Free Live TV Streaming Tips & Guides',
+    getDescription: () => 'Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews.',
+    getJsonLd: (lang, url) => [{
+      "@context": "https://schema.org", "@type": "Blog",
+      "name": "Carto TV Blog", "url": url,
+      "publisher": { "@type": "Organization", "name": "Carto TV" }
+    }],
+    getBodyContent: (_lang) => {
+      const links = blogPosts.map(p =>
+        `    <li><a href="/${_lang}/blog/${p.slug}">${escapeHtml(p.title)}</a></li>`
+      ).join('\n');
+      return `<nav aria-label="Blog Posts"><h2>Latest Articles</h2>\n<ul>\n${links}\n</ul></nav>`;
+    }
+  });
+
+  // Individual blog posts
+  for (const post of blogPosts) {
+    routes.push({
+      pathWithoutLang: `/blog/${post.slug}`,
+      getTitle: () => `${post.title} | Carto TV`,
+      getDescription: () => post.description.slice(0, 160),
+      getJsonLd: (lang, url) => [{
+        "@context": "https://schema.org", "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.description,
+        "datePublished": post.date,
+        "author": { "@type": "Organization", "name": "Carto TV" },
+        "publisher": { "@type": "Organization", "name": "Carto TV", "url": BASE_URL },
+        "mainEntityOfPage": url
+      }],
+      getBodyContent: () =>
+        `<article><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.description)}</p></article>`
+    });
+  }
+
   return routes;
 }
 
@@ -356,7 +414,8 @@ export function prerender(outDir: string) {
   const translations = loadTranslations();
   const countrySEO = loadCountrySEO();
   const channelManifest = loadChannelManifest();
-  const routes = buildRoutes(countryNames, countrySEO, channelManifest);
+  const blogPosts = loadBlogPosts();
+  const routes = buildRoutes(countryNames, countrySEO, channelManifest, blogPosts);
 
   let count = 0;
 
