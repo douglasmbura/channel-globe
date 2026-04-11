@@ -27,6 +27,14 @@ const escapeHtml = (str: string): string =>
   str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // ── Load data ────────────────────────────────────────────────────────────────
+
+interface BlogPostMeta {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+}
+
 function loadCountryNames(): string[] {
   const src = fs.readFileSync(path.resolve(__dirname, '../src/data/countries.ts'), 'utf-8');
   const names: string[] = [];
@@ -34,6 +42,18 @@ function loadCountryNames(): string[] {
   let m: RegExpExecArray | null;
   while ((m = re.exec(src)) !== null) names.push(m[1]);
   return names;
+}
+
+function loadBlogPosts(): BlogPostMeta[] {
+  const src = fs.readFileSync(path.resolve(__dirname, '../src/data/blog/posts.ts'), 'utf-8');
+  const posts: BlogPostMeta[] = [];
+  // Match each post object's slug, title, description, date
+  const re = /slug:\s*"([^"]+)",\s*\n\s*title:\s*"([^"]+)",\s*\n\s*description:\s*"([^"]+)",\s*\n\s*date:\s*"([^"]+)"/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src)) !== null) {
+    posts.push({ slug: m[1], title: m[2], description: m[3], date: m[4] });
+  }
+  return posts;
 }
 
 function loadTranslations(): Record<string, Record<string, any>> {
