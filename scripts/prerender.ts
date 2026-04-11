@@ -192,6 +192,7 @@ interface RouteConfig {
   getTitle: (lang: string, translations: Record<string, any>) => string;
   getDescription: (lang: string, translations: Record<string, any>) => string;
   canonicalLang?: string; // defaults to current lang
+  englishOnly?: boolean; // if true, only prerender for English (used for channel pages to reduce file count)
   getJsonLd?: (lang: string, canonicalUrl: string) => object[];
   getBodyContent?: (lang: string, translations: Record<string, any>) => string;
 }
@@ -300,6 +301,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
       routes.push({
         pathWithoutLang: `/watch/${slug}/${channelSlug}`,
         canonicalLang: 'en',
+        englishOnly: true, // Only prerender channel pages in English to keep file count manageable
         getTitle: (_lang, tr) => {
           const fallback = `Watch ${channelName} from ${country} - Free Live Stream | Carto TV`;
           return getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
@@ -362,6 +364,9 @@ export function prerender(outDir: string) {
     const tr = translations[lang.code] || translations['en'] || {};
 
     for (const route of routes) {
+      // Skip non-English languages for English-only routes (e.g., channel pages)
+      if (route.englishOnly && lang.code !== 'en') continue;
+
       const pathWithoutLang = route.pathWithoutLang;
       const canonicalLangCode = route.canonicalLang || lang.code;
       const canonicalUrl = `${BASE_URL}/${canonicalLangCode}${pathWithoutLang}`;
