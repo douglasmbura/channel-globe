@@ -135,7 +135,6 @@ export function generateSitemapIndex(): string {
   </sitemap>${channelEntries}
 </sitemapindex>`;
 }
-}
 
 export function generatePagesSitemap(): string {
   const pages = [
