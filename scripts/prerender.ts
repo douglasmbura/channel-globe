@@ -414,7 +414,8 @@ export function prerender(outDir: string) {
   const translations = loadTranslations();
   const countrySEO = loadCountrySEO();
   const channelManifest = loadChannelManifest();
-  const routes = buildRoutes(countryNames, countrySEO, channelManifest);
+  const blogPosts = loadBlogPosts();
+  const routes = buildRoutes(countryNames, countrySEO, channelManifest, blogPosts);
 
   let count = 0;
 
