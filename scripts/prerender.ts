@@ -361,6 +361,44 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     }
   }
 
+  // Blog index page
+  routes.push({
+    pathWithoutLang: '/blog',
+    getTitle: () => 'Carto TV Blog - Free Live TV Streaming Tips & Guides',
+    getDescription: () => 'Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews.',
+    getJsonLd: (lang, url) => [{
+      "@context": "https://schema.org", "@type": "Blog",
+      "name": "Carto TV Blog", "url": url,
+      "publisher": { "@type": "Organization", "name": "Carto TV" }
+    }],
+    getBodyContent: (_lang) => {
+      const links = blogPosts.map(p =>
+        `    <li><a href="/${_lang}/blog/${p.slug}">${escapeHtml(p.title)}</a></li>`
+      ).join('\n');
+      return `<nav aria-label="Blog Posts"><h2>Latest Articles</h2>\n<ul>\n${links}\n</ul></nav>`;
+    }
+  });
+
+  // Individual blog posts
+  for (const post of blogPosts) {
+    routes.push({
+      pathWithoutLang: `/blog/${post.slug}`,
+      getTitle: () => `${post.title} | Carto TV`,
+      getDescription: () => post.description.slice(0, 160),
+      getJsonLd: (lang, url) => [{
+        "@context": "https://schema.org", "@type": "BlogPosting",
+        "headline": post.title,
+        "description": post.description,
+        "datePublished": post.date,
+        "author": { "@type": "Organization", "name": "Carto TV" },
+        "publisher": { "@type": "Organization", "name": "Carto TV", "url": BASE_URL },
+        "mainEntityOfPage": url
+      }],
+      getBodyContent: () =>
+        `<article><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.description)}</p></article>`
+    });
+  }
+
   return routes;
 }
 
