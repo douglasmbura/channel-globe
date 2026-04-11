@@ -364,6 +364,9 @@ export function prerender(outDir: string) {
     const tr = translations[lang.code] || translations['en'] || {};
 
     for (const route of routes) {
+      // Skip non-English languages for English-only routes (e.g., channel pages)
+      if (route.englishOnly && lang.code !== 'en') continue;
+
       const pathWithoutLang = route.pathWithoutLang;
       const canonicalLangCode = route.canonicalLang || lang.code;
       const canonicalUrl = `${BASE_URL}/${canonicalLangCode}${pathWithoutLang}`;
