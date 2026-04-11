@@ -301,6 +301,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
       routes.push({
         pathWithoutLang: `/watch/${slug}/${channelSlug}`,
         canonicalLang: 'en',
+        englishOnly: true, // Only prerender channel pages in English to keep file count manageable
         getTitle: (_lang, tr) => {
           const fallback = `Watch ${channelName} from ${country} - Free Live Stream | Carto TV`;
           return getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
