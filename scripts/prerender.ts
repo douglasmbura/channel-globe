@@ -192,6 +192,7 @@ interface RouteConfig {
   getTitle: (lang: string, translations: Record<string, any>) => string;
   getDescription: (lang: string, translations: Record<string, any>) => string;
   canonicalLang?: string; // defaults to current lang
+  englishOnly?: boolean; // if true, only prerender for English (used for channel pages to reduce file count)
   getJsonLd?: (lang: string, canonicalUrl: string) => object[];
   getBodyContent?: (lang: string, translations: Record<string, any>) => string;
 }
