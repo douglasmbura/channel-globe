@@ -28,8 +28,8 @@ const BlogPost = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title={`${post.title} | Carto TV`}
-        description={post.description}
+        defaultTitle={`${post.title} | Carto TV`}
+        defaultDescription={post.description}
       />
       <SideMenu />
 

@@ -13,8 +13,8 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="Carto TV Blog - Free Live TV Streaming Tips & Guides"
-        description="Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews to help you find great free television online."
+        defaultTitle="Carto TV Blog - Free Live TV Streaming Tips & Guides"
+        defaultDescription="Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews to help you find great free television online."
       />
       <SideMenu />
       
