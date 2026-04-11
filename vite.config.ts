@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
-import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemap, generateChannelSitemaps } from "./scripts/generate-sitemaps";
+import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemap, generateChannelSitemaps, generateBlogSitemap } from "./scripts/generate-sitemaps";
 import { prerender } from "./scripts/prerender";
 
 function sitemapPlugin(): Plugin {
@@ -15,6 +15,7 @@ function sitemapPlugin(): Plugin {
       fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), generateSitemapIndex());
       fs.writeFileSync(path.join(outDir, 'sitemap-pages.xml'), generatePagesSitemap());
       fs.writeFileSync(path.join(outDir, 'sitemap-watch.xml'), generateWatchSitemap());
+      fs.writeFileSync(path.join(outDir, 'sitemap-blog.xml'), generateBlogSitemap());
       
       // Generate channel sitemaps from manifest (if available)
       const channelSitemaps = generateChannelSitemaps();
