@@ -220,7 +220,7 @@ interface RouteConfig {
 const toChannelSlug = (name: string): string =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-function buildRoutes(countryNames: string[], countrySEO: Record<string, string>, channelManifest: Record<string, string[]>): RouteConfig[] {
+function buildRoutes(countryNames: string[], countrySEO: Record<string, string>, channelManifest: Record<string, string[]>, blogPosts: BlogPostMeta[]): RouteConfig[] {
   const routes: RouteConfig[] = [];
 
   // Static pages
