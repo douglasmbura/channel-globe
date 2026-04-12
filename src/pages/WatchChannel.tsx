@@ -129,7 +129,6 @@ const WatchChannel = () => {
       <SEOHead
         defaultTitle={channelTitle}
         defaultDescription={channelDescription}
-        canonicalLang="en"
       />
       <ChannelJsonLd
         channelName={currentChannel.name}
