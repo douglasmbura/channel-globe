@@ -10,7 +10,7 @@ import path from 'path';
 const BASE_URL = 'https://cartotv.com';
 const LANGUAGES = ['en', 'es', 'fr', 'de', 'pt', 'ar', 'zh', 'hi', 'sw', 'id', 'ru'];
 const TODAY = new Date().toISOString().split('T')[0];
-const MAX_URLS_PER_SITEMAP = 45000;
+const MAX_URLS_PER_SITEMAP = 15000;
 
 // Country names must match src/data/countries.ts exactly
 const COUNTRY_NAMES = [
