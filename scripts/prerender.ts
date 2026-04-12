@@ -282,7 +282,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
 
     routes.push({
       pathWithoutLang: `/watch/${slug}`,
-      canonicalLang: 'en', // All country pages canonicalize to English
+      // Each language version self-canonicalizes for independent indexing
       getTitle: (_lang, tr) => getTranslation(tr, 'countryPage.watchTitle', `Watch ${country} TV Channels Free Online`, { country }) + ' | Carto TV',
       getDescription: (_lang, tr) => {
         const translated = getTranslation(tr, 'countryPage.watchDescription', '', { country });
@@ -320,7 +320,6 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
 
       routes.push({
         pathWithoutLang: `/watch/${slug}/${channelSlug}`,
-        canonicalLang: 'en',
         englishOnly: true, // Only prerender channel pages in English to keep file count manageable
         getTitle: (_lang, tr) => {
           const fallback = `Watch ${channelName} from ${country} - Free Live Stream | Carto TV`;
