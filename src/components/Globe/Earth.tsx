@@ -9,10 +9,10 @@ export const Earth = () => {
 
   // Use reliable texture sources with fallback approach
   const textures = useTexture({
-    map: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg',
-    bumpMap: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_normal_2048.jpg',
-    specularMap: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_specular_2048.jpg',
-    cloudsMap: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_clouds_1024.png',
+    map: '/textures/earth_atmos_2048.jpg',
+    bumpMap: '/textures/earth_normal_2048.jpg',
+    specularMap: '/textures/earth_specular_2048.jpg',
+    cloudsMap: '/textures/earth_clouds_1024.png',
   });
 
   useFrame(() => {
