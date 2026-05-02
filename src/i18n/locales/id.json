@@ -134,9 +134,18 @@
       "collect": {
         "title": "1. Informasi yang Kami Kumpulkan",
         "intro": "Carto TV dirancang dengan memperhatikan privasi. Kami mengumpulkan informasi minimal:",
-        "usage": { "label": "Data Penggunaan", "text": "Analitik anonim tentang bagaimana Layanan kami digunakan" },
-        "localStorage": { "label": "Penyimpanan Lokal", "text": "Favorit Anda disimpan secara lokal di browser Anda" },
-        "technical": { "label": "Data Teknis", "text": "Log server standar untuk tujuan keamanan" }
+        "usage": {
+          "label": "Data Penggunaan",
+          "text": "Analitik anonim tentang bagaimana Layanan kami digunakan"
+        },
+        "localStorage": {
+          "label": "Penyimpanan Lokal",
+          "text": "Favorit Anda disimpan secara lokal di browser Anda"
+        },
+        "technical": {
+          "label": "Data Teknis",
+          "text": "Log server standar untuk tujuan keamanan"
+        }
       },
       "noAccount": {
         "title": "2. Tidak Perlu Akun",
@@ -152,9 +161,18 @@
       "thirdParty": {
         "title": "4. Layanan Pihak Ketiga",
         "intro": "Layanan kami menggunakan layanan pihak ketiga:",
-        "google": { "label": "Google Analytics", "text": "Untuk statistik penggunaan anonim" },
-        "coffee": { "label": "Buy Me a Coffee", "text": "Untuk donasi sukarela" },
-        "streams": { "label": "Penyedia Streaming", "text": "Streaming TV eksternal mungkin memiliki pelacakan mereka sendiri" }
+        "google": {
+          "label": "Google Analytics",
+          "text": "Untuk statistik penggunaan anonim"
+        },
+        "coffee": {
+          "label": "Buy Me a Coffee",
+          "text": "Untuk donasi sukarela"
+        },
+        "streams": {
+          "label": "Penyedia Streaming",
+          "text": "Streaming TV eksternal mungkin memiliki pelacakan mereka sendiri"
+        }
       },
       "security": {
         "title": "5. Keamanan Data",
@@ -222,5 +240,37 @@
     "watchDescription": "Streaming televisi langsung dari {{country}} gratis di Carto TV. Telusuri saluran berita, olahraga, hiburan, dan lainnya — tanpa registrasi atau langganan. Cukup pilih saluran dan mulai menonton langsung.",
     "howToWatch": "Cara Menonton TV {{country}} Online",
     "howToWatchText": "Pilih saluran mana saja dari daftar di atas dan klik putar. Semua streaming gratis dan dapat diakses di seluruh dunia. Gunakan bilah pencarian untuk menemukan saluran tertentu atau filter berdasarkan kategori."
+  },
+  "genrePage": {
+    "breadcrumbWatch": "Tonton",
+    "breadcrumbGenres": "Genre",
+    "channelCount": "{{count}} saluran",
+    "searchPlaceholder": "Cari saluran {{genre}}...",
+    "browseAll": "Jelajahi semua genre",
+    "loading": "Memuat…",
+    "genres": {
+      "news": "Berita",
+      "sports": "Olahraga",
+      "kids": "Anak",
+      "entertainment": "Hiburan",
+      "music": "Musik",
+      "movies": "Film"
+    },
+    "titles": {
+      "news": "Tonton Saluran Berita Langsung Gratis Online | CartoTV",
+      "sports": "Tonton Saluran Olahraga Langsung Gratis | CartoTV",
+      "kids": "Saluran TV Anak Gratis - Tonton Online | CartoTV",
+      "entertainment": "Saluran TV Hiburan Gratis Online | CartoTV",
+      "music": "Saluran TV Musik Gratis - Streaming Langsung | CartoTV",
+      "movies": "Saluran Film Gratis - Tonton Film Langsung | CartoTV"
+    },
+    "descriptions": {
+      "news": "Streaming saluran berita langsung dari seluruh dunia gratis. Tanpa pendaftaran.",
+      "sports": "Saluran olahraga gratis — sepak bola, basket, tenis, dan lainnya. Tonton langsung.",
+      "kids": "Saluran anak gratis — kartun, anime, dan program keluarga langsung.",
+      "entertainment": "Hiburan TV gratis — variety, gaya hidup, reality, dan talk show langsung.",
+      "music": "Saluran musik gratis — pop, rock, hip hop, dan hit global langsung.",
+      "movies": "Saluran film gratis — klasik, aksi, drama, komedi, horor, dan sinema dunia."
+    }
   }
 }

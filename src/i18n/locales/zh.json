@@ -134,9 +134,18 @@
       "collect": {
         "title": "1. 我们收集的信息",
         "intro": "Carto TV的设计以隐私为本。我们只收集提供服务所需的最少信息：",
-        "usage": { "label": "使用数据", "text": "关于我们服务如何被使用的匿名分析" },
-        "localStorage": { "label": "本地存储", "text": "您的收藏存储在您的浏览器本地" },
-        "technical": { "label": "技术数据", "text": "用于安全目的的标准服务器日志" }
+        "usage": {
+          "label": "使用数据",
+          "text": "关于我们服务如何被使用的匿名分析"
+        },
+        "localStorage": {
+          "label": "本地存储",
+          "text": "您的收藏存储在您的浏览器本地"
+        },
+        "technical": {
+          "label": "技术数据",
+          "text": "用于安全目的的标准服务器日志"
+        }
       },
       "noAccount": {
         "title": "2. 无需账户",
@@ -152,9 +161,18 @@
       "thirdParty": {
         "title": "4. 第三方服务",
         "intro": "我们的服务使用第三方服务：",
-        "google": { "label": "Google Analytics", "text": "用于匿名使用统计" },
-        "coffee": { "label": "Buy Me a Coffee", "text": "用于自愿捐赠" },
-        "streams": { "label": "流媒体提供商", "text": "外部电视流可能有自己的跟踪" }
+        "google": {
+          "label": "Google Analytics",
+          "text": "用于匿名使用统计"
+        },
+        "coffee": {
+          "label": "Buy Me a Coffee",
+          "text": "用于自愿捐赠"
+        },
+        "streams": {
+          "label": "流媒体提供商",
+          "text": "外部电视流可能有自己的跟踪"
+        }
       },
       "security": {
         "title": "5. 数据安全",
@@ -218,5 +236,37 @@
     "watchDescription": "在Carto TV上免费观看{{country}}的直播电视。浏览新闻、体育、娱乐等频道 — 无需注册或订阅。只需选择一个频道即可立即开始观看。",
     "howToWatch": "如何在线观看{{country}}电视",
     "howToWatchText": "从上方列表中选择任意频道并点击播放。所有流媒体均免费且全球可访问。使用搜索栏查找特定频道或按类别筛选。"
+  },
+  "genrePage": {
+    "breadcrumbWatch": "观看",
+    "breadcrumbGenres": "类型",
+    "channelCount": "{{count}} 个频道",
+    "searchPlaceholder": "搜索 {{genre}} 频道...",
+    "browseAll": "浏览所有类型",
+    "loading": "加载中…",
+    "genres": {
+      "news": "新闻",
+      "sports": "体育",
+      "kids": "少儿",
+      "entertainment": "娱乐",
+      "music": "音乐",
+      "movies": "电影"
+    },
+    "titles": {
+      "news": "免费在线观看直播新闻频道 | CartoTV",
+      "sports": "免费在线观看直播体育频道 | CartoTV",
+      "kids": "免费少儿电视频道 - 在线观看 | CartoTV",
+      "entertainment": "免费娱乐电视频道在线观看 | CartoTV",
+      "music": "免费音乐电视频道 - 直播流媒体 | CartoTV",
+      "movies": "免费电影频道 - 直播观看影片 | CartoTV"
+    },
+    "descriptions": {
+      "news": "免费观看全球直播新闻频道。突发新闻和政治资讯，无需注册。",
+      "sports": "免费体育频道——足球、篮球、网球等。立即观看直播。",
+      "kids": "免费少儿频道——卡通、动漫和家庭节目直播。",
+      "entertainment": "免费娱乐电视——综艺、生活方式、真人秀和脱口秀直播。",
+      "music": "免费音乐频道——流行、摇滚、嘻哈和全球热门音乐直播。",
+      "movies": "免费电影频道——经典、动作、剧情、喜剧、恐怖和世界电影。"
+    }
   }
 }

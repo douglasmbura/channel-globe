@@ -134,9 +134,18 @@
       "collect": {
         "title": "1. Información que Recopilamos",
         "intro": "Carto TV está diseñado con la privacidad en mente. Recopilamos información mínima:",
-        "usage": { "label": "Datos de Uso", "text": "Análisis anónimos sobre cómo se usa nuestro Servicio" },
-        "localStorage": { "label": "Almacenamiento Local", "text": "Tus favoritos se almacenan localmente en tu navegador" },
-        "technical": { "label": "Datos Técnicos", "text": "Registros estándar del servidor para propósitos de seguridad" }
+        "usage": {
+          "label": "Datos de Uso",
+          "text": "Análisis anónimos sobre cómo se usa nuestro Servicio"
+        },
+        "localStorage": {
+          "label": "Almacenamiento Local",
+          "text": "Tus favoritos se almacenan localmente en tu navegador"
+        },
+        "technical": {
+          "label": "Datos Técnicos",
+          "text": "Registros estándar del servidor para propósitos de seguridad"
+        }
       },
       "noAccount": {
         "title": "2. No se Requiere Cuenta",
@@ -152,9 +161,18 @@
       "thirdParty": {
         "title": "4. Servicios de Terceros",
         "intro": "Nuestro Servicio utiliza servicios de terceros:",
-        "google": { "label": "Google Analytics", "text": "Para estadísticas de uso anónimas" },
-        "coffee": { "label": "Buy Me a Coffee", "text": "Para donaciones voluntarias" },
-        "streams": { "label": "Proveedores de Transmisiones", "text": "Las transmisiones externas pueden tener su propio seguimiento" }
+        "google": {
+          "label": "Google Analytics",
+          "text": "Para estadísticas de uso anónimas"
+        },
+        "coffee": {
+          "label": "Buy Me a Coffee",
+          "text": "Para donaciones voluntarias"
+        },
+        "streams": {
+          "label": "Proveedores de Transmisiones",
+          "text": "Las transmisiones externas pueden tener su propio seguimiento"
+        }
       },
       "security": {
         "title": "5. Seguridad de Datos",
@@ -218,5 +236,37 @@
     "watchDescription": "Transmite televisión en vivo de {{country}} gratis en Carto TV. Explora canales de noticias, deportes, entretenimiento y más — sin registro ni suscripción. Simplemente elige un canal y comienza a ver al instante.",
     "howToWatch": "Cómo Ver TV de {{country}} en Línea",
     "howToWatchText": "Selecciona cualquier canal de la lista de arriba y haz clic en reproducir. Todas las transmisiones son gratuitas y accesibles en todo el mundo. Usa la barra de búsqueda para encontrar canales específicos o filtra por categoría."
+  },
+  "genrePage": {
+    "breadcrumbWatch": "Ver",
+    "breadcrumbGenres": "Géneros",
+    "channelCount": "{{count}} canales",
+    "searchPlaceholder": "Buscar canales de {{genre}}...",
+    "browseAll": "Ver todos los géneros",
+    "loading": "Cargando…",
+    "genres": {
+      "news": "Noticias",
+      "sports": "Deportes",
+      "kids": "Infantil",
+      "entertainment": "Entretenimiento",
+      "music": "Música",
+      "movies": "Películas"
+    },
+    "titles": {
+      "news": "Ver Canales de Noticias en Vivo Gratis Online | CartoTV",
+      "sports": "Ver Canales de Deportes en Vivo Gratis Online | CartoTV",
+      "kids": "Canales Infantiles Gratis - Ver Online | CartoTV",
+      "entertainment": "Canales de Entretenimiento Gratis Online | CartoTV",
+      "music": "Canales de Música Gratis - Streaming en Vivo | CartoTV",
+      "movies": "Canales de Películas Gratis - Ver Films en Vivo | CartoTV"
+    },
+    "descriptions": {
+      "news": "Transmite canales de noticias en vivo de todo el mundo gratis. Noticias de última hora y política sin registro.",
+      "sports": "Canales de deportes gratis — fútbol, baloncesto, tenis y más. Mira en vivo al instante.",
+      "kids": "Canales infantiles gratis — dibujos animados, anime y programación familiar en vivo.",
+      "entertainment": "Entretenimiento TV gratis — variedades, lifestyle, reality y talk shows en vivo.",
+      "music": "Canales de música gratis — pop, rock, hip hop, latina y éxitos globales en vivo.",
+      "movies": "Canales de cine gratis — clásicos, acción, drama, comedia, terror y cine mundial en vivo."
+    }
   }
 }

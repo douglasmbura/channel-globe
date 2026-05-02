@@ -134,9 +134,18 @@
       "collect": {
         "title": "1. Informações que Coletamos",
         "intro": "Carto TV é projetado com a privacidade em mente. Coletamos informações mínimas:",
-        "usage": { "label": "Dados de Uso", "text": "Análises anônimas sobre como nosso Serviço é usado" },
-        "localStorage": { "label": "Armazenamento Local", "text": "Seus favoritos são armazenados localmente no seu navegador" },
-        "technical": { "label": "Dados Técnicos", "text": "Logs padrão do servidor para fins de segurança" }
+        "usage": {
+          "label": "Dados de Uso",
+          "text": "Análises anônimas sobre como nosso Serviço é usado"
+        },
+        "localStorage": {
+          "label": "Armazenamento Local",
+          "text": "Seus favoritos são armazenados localmente no seu navegador"
+        },
+        "technical": {
+          "label": "Dados Técnicos",
+          "text": "Logs padrão do servidor para fins de segurança"
+        }
       },
       "noAccount": {
         "title": "2. Nenhuma Conta Necessária",
@@ -152,9 +161,18 @@
       "thirdParty": {
         "title": "4. Serviços de Terceiros",
         "intro": "Nosso Serviço usa serviços de terceiros:",
-        "google": { "label": "Google Analytics", "text": "Para estatísticas de uso anônimas" },
-        "coffee": { "label": "Buy Me a Coffee", "text": "Para doações voluntárias" },
-        "streams": { "label": "Provedores de Transmissões", "text": "Transmissões externas de TV podem ter seu próprio rastreamento" }
+        "google": {
+          "label": "Google Analytics",
+          "text": "Para estatísticas de uso anônimas"
+        },
+        "coffee": {
+          "label": "Buy Me a Coffee",
+          "text": "Para doações voluntárias"
+        },
+        "streams": {
+          "label": "Provedores de Transmissões",
+          "text": "Transmissões externas de TV podem ter seu próprio rastreamento"
+        }
       },
       "security": {
         "title": "5. Segurança de Dados",
@@ -222,5 +240,37 @@
     "watchDescription": "Assista televisão ao vivo de {{country}} grátis no Carto TV. Navegue por canais de notícias, esportes, entretenimento e mais — sem cadastro ou assinatura. Basta escolher um canal e começar a assistir instantaneamente.",
     "howToWatch": "Como Assistir TV de {{country}} Online",
     "howToWatchText": "Selecione qualquer canal da lista acima e clique em reproduzir. Todos os streams são gratuitos e acessíveis em todo o mundo. Use a barra de pesquisa para encontrar canais específicos ou filtre por categoria."
+  },
+  "genrePage": {
+    "breadcrumbWatch": "Assistir",
+    "breadcrumbGenres": "Gêneros",
+    "channelCount": "{{count}} canais",
+    "searchPlaceholder": "Buscar canais de {{genre}}...",
+    "browseAll": "Ver todos os gêneros",
+    "loading": "Carregando…",
+    "genres": {
+      "news": "Notícias",
+      "sports": "Esportes",
+      "kids": "Infantil",
+      "entertainment": "Entretenimento",
+      "music": "Música",
+      "movies": "Filmes"
+    },
+    "titles": {
+      "news": "Assistir Canais de Notícias ao Vivo Grátis Online | CartoTV",
+      "sports": "Assistir Canais de Esportes ao Vivo Grátis | CartoTV",
+      "kids": "Canais Infantis Grátis - Assistir Online | CartoTV",
+      "entertainment": "Canais de Entretenimento Grátis Online | CartoTV",
+      "music": "Canais de Música Grátis - Streaming ao Vivo | CartoTV",
+      "movies": "Canais de Filmes Grátis - Assistir ao Vivo | CartoTV"
+    },
+    "descriptions": {
+      "news": "Transmita canais de notícias ao vivo do mundo todo grátis. Sem cadastro.",
+      "sports": "Canais de esportes grátis — futebol, basquete, tênis e mais. Assista instantaneamente.",
+      "kids": "Canais infantis grátis — desenhos, anime e programas familiares ao vivo.",
+      "entertainment": "Entretenimento TV grátis — variedades, lifestyle, reality e talk shows ao vivo.",
+      "music": "Canais de música grátis — pop, rock, hip hop e hits globais ao vivo.",
+      "movies": "Canais de cinema grátis — clássicos, ação, drama, comédia, terror e cinema mundial."
+    }
   }
 }
