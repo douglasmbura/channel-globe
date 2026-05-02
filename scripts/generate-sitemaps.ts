@@ -130,10 +130,32 @@ export function generateSitemapIndex(): string {
     <lastmod>${TODAY}</lastmod>
   </sitemap>
   <sitemap>
+    <loc>${BASE_URL}/sitemap-genres.xml</loc>
+    <lastmod>${TODAY}</lastmod>
+  </sitemap>
+  <sitemap>
     <loc>${BASE_URL}/sitemap-blog.xml</loc>
     <lastmod>${TODAY}</lastmod>
   </sitemap>${channelEntries}
 </sitemapindex>`;
+}
+
+const GENRE_SLUGS = ['news', 'sports', 'kids', 'entertainment', 'music', 'movies'];
+
+export function generateGenresSitemap(): string {
+  const urls: string[] = [];
+  // Genre hub index
+  for (const lang of LANGUAGES) {
+    urls.push(urlEntry(lang, '/watch/genre', 'weekly', lang === 'en' ? '0.8' : '0.7'));
+  }
+  // Individual genres
+  for (const slug of GENRE_SLUGS) {
+    for (const lang of LANGUAGES) {
+      const priority = lang === 'en' ? '0.9' : '0.8';
+      urls.push(urlEntry(lang, `/watch/genre/${slug}`, 'daily', priority));
+    }
+  }
+  return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
 
 export function generatePagesSitemap(): string {
