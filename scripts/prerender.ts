@@ -9,6 +9,8 @@
 
 import fs from 'fs';
 import path from 'path';
+import { GENRES as GENRE_DATA } from '../src/data/genres';
+import { GENRE_SEO as GENRE_SEO_DATA } from '../src/data/seo/genres';
 
 // ── Language config ──────────────────────────────────────────────────────────
 const LANGUAGES = [
