@@ -134,9 +134,18 @@
       "collect": {
         "title": "1. Informationen, die wir sammeln",
         "intro": "Carto TV wurde mit Blick auf Datenschutz entwickelt. Wir sammeln minimale Informationen:",
-        "usage": { "label": "Nutzungsdaten", "text": "Anonyme Analysen darüber, wie unser Dienst genutzt wird" },
-        "localStorage": { "label": "Lokaler Speicher", "text": "Ihre Favoriten werden lokal in Ihrem Browser gespeichert" },
-        "technical": { "label": "Technische Daten", "text": "Standard-Serverprotokolle für Sicherheitszwecke" }
+        "usage": {
+          "label": "Nutzungsdaten",
+          "text": "Anonyme Analysen darüber, wie unser Dienst genutzt wird"
+        },
+        "localStorage": {
+          "label": "Lokaler Speicher",
+          "text": "Ihre Favoriten werden lokal in Ihrem Browser gespeichert"
+        },
+        "technical": {
+          "label": "Technische Daten",
+          "text": "Standard-Serverprotokolle für Sicherheitszwecke"
+        }
       },
       "noAccount": {
         "title": "2. Kein Konto erforderlich",
@@ -152,9 +161,18 @@
       "thirdParty": {
         "title": "4. Drittanbieter-Dienste",
         "intro": "Unser Dienst nutzt Drittanbieter-Dienste:",
-        "google": { "label": "Google Analytics", "text": "Für anonyme Nutzungsstatistiken" },
-        "coffee": { "label": "Buy Me a Coffee", "text": "Für freiwillige Spenden" },
-        "streams": { "label": "Stream-Anbieter", "text": "Externe TV-Streams können eigenes Tracking haben" }
+        "google": {
+          "label": "Google Analytics",
+          "text": "Für anonyme Nutzungsstatistiken"
+        },
+        "coffee": {
+          "label": "Buy Me a Coffee",
+          "text": "Für freiwillige Spenden"
+        },
+        "streams": {
+          "label": "Stream-Anbieter",
+          "text": "Externe TV-Streams können eigenes Tracking haben"
+        }
       },
       "security": {
         "title": "5. Datensicherheit",
@@ -222,5 +240,37 @@
     "watchDescription": "Streamen Sie Live-Fernsehen aus {{country}} kostenlos auf Carto TV. Durchsuchen Sie Nachrichten-, Sport-, Unterhaltungs- und weitere Sender — ohne Registrierung oder Abonnement. Wählen Sie einfach einen Sender und schauen Sie sofort los.",
     "howToWatch": "So schauen Sie {{country}} TV online",
     "howToWatchText": "Wählen Sie einen beliebigen Sender aus der Liste oben und klicken Sie auf Abspielen. Alle Streams sind kostenlos und weltweit zugänglich. Verwenden Sie die Suchleiste, um bestimmte Sender zu finden, oder filtern Sie nach Kategorie."
+  },
+  "genrePage": {
+    "breadcrumbWatch": "Ansehen",
+    "breadcrumbGenres": "Genres",
+    "channelCount": "{{count}} Sender",
+    "searchPlaceholder": "{{genre}}-Sender suchen...",
+    "browseAll": "Alle Genres durchsuchen",
+    "loading": "Lädt…",
+    "genres": {
+      "news": "Nachrichten",
+      "sports": "Sport",
+      "kids": "Kinder",
+      "entertainment": "Unterhaltung",
+      "music": "Musik",
+      "movies": "Filme"
+    },
+    "titles": {
+      "news": "Live-Nachrichten Kostenlos Online Schauen | CartoTV",
+      "sports": "Kostenlose Live-Sportsender Online Schauen | CartoTV",
+      "kids": "Kostenlose Kindersender - Online Schauen | CartoTV",
+      "entertainment": "Kostenlose Unterhaltungssender Online | CartoTV",
+      "music": "Kostenlose Musiksender - Live-Streaming | CartoTV",
+      "movies": "Kostenlose Filmsender - Filme Live Schauen | CartoTV"
+    },
+    "descriptions": {
+      "news": "Live-Nachrichtensender weltweit kostenlos streamen. Eilmeldungen und Politik — ohne Anmeldung.",
+      "sports": "Kostenlose Sportsender — Fußball, Basketball, Tennis und mehr. Sofort live ansehen.",
+      "kids": "Kostenlose Kindersender — Cartoons, Anime und Familienprogramme live.",
+      "entertainment": "Kostenlose Unterhaltung — Varieté, Lifestyle, Reality-TV und Talkshows live.",
+      "music": "Kostenlose Musiksender — Pop, Rock, Hip-Hop und globale Hits live.",
+      "movies": "Kostenlose Filmsender — Klassiker, Action, Drama, Komödie, Horror und Weltkino live."
+    }
   }
 }

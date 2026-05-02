@@ -9,6 +9,8 @@
 
 import fs from 'fs';
 import path from 'path';
+import { GENRES as GENRE_DATA } from '../src/data/genres';
+import { GENRE_SEO as GENRE_SEO_DATA } from '../src/data/seo/genres';
 
 // ── Language config ──────────────────────────────────────────────────────────
 const LANGUAGES = [
@@ -358,6 +360,60 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
           `<nav><a href="/${_lang}/watch/${slug}">← More ${escapeHtml(country)} channels</a></nav></article>`
       });
     }
+  }
+
+  // Genre hub index
+  routes.push({
+    pathWithoutLang: '/watch/genre',
+    getTitle: () => 'Browse Free TV Channels by Genre | CartoTV',
+    getDescription: () => 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly worldwide.',
+    getJsonLd: (lang, url) => [{
+      "@context": "https://schema.org", "@type": "CollectionPage",
+      "name": "TV Channels by Genre", "url": url,
+      "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": BASE_URL }
+    }],
+    getBodyContent: (_lang) => {
+      const items = GENRE_DATA.map(g =>
+        `    <li><a href="/${_lang}/watch/genre/${g.slug}">${g.name}</a></li>`
+      ).join('\n');
+      return `<nav aria-label="Genres"><h1>Browse TV Channels by Genre</h1>\n<ul>\n${items}\n</ul></nav>`;
+    }
+  });
+
+  // Individual genre landing pages
+  for (const g of GENRE_DATA) {
+    const seo = GENRE_SEO_DATA[g.slug];
+    if (!seo) continue;
+    routes.push({
+      pathWithoutLang: `/watch/genre/${g.slug}`,
+      getTitle: () => seo.title,
+      getDescription: () => seo.description.slice(0, 160),
+      getJsonLd: (lang, url) => [
+        {
+          "@context": "https://schema.org", "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/${lang}` },
+            { "@type": "ListItem", "position": 2, "name": "Watch", "item": `${BASE_URL}/${lang}/watch` },
+            { "@type": "ListItem", "position": 3, "name": "Genres", "item": `${BASE_URL}/${lang}/watch/genre` },
+            { "@type": "ListItem", "position": 4, "name": g.name, "item": url }
+          ]
+        },
+        {
+          "@context": "https://schema.org", "@type": "CollectionPage",
+          "name": seo.title,
+          "description": seo.description,
+          "url": url,
+          "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": BASE_URL },
+          "potentialAction": { "@type": "WatchAction", "target": url }
+        }
+      ],
+      getBodyContent: (_lang) => {
+        const countryLinks = countryNames.slice(0, 25).map(c =>
+          `<li><a href="/${_lang}/watch/${toSlug(c)}">${c}</a></li>`
+        ).join('');
+        return `<article>${seo.longContent}<nav aria-label="Top countries"><h2>Top Countries for ${g.name}</h2><ul>${countryLinks}</ul></nav></article>`;
+      }
+    });
   }
 
   // Blog index page

@@ -14,6 +14,7 @@ import WatchCountry from "./pages/WatchCountry";
 import WatchChannel from "./pages/WatchChannel";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import WatchGenre from "./pages/WatchGenre";
 
 const queryClient = new QueryClient();
 
@@ -54,6 +55,9 @@ const App = () => (
           <Route path="/:lang" element={<LanguageWrapper />}>
             <Route index element={<Index />} />
             <Route path="watch" element={<WatchCountry />} />
+            {/* Genre routes MUST come before /watch/:country/:channel to avoid slug collision */}
+            <Route path="watch/genre" element={<WatchGenre />} />
+            <Route path="watch/genre/:genre" element={<WatchGenre />} />
             <Route path="watch/:country" element={<WatchCountry />} />
             <Route path="watch/:country/:channel" element={<WatchChannel />} />
             <Route path="who-we-are" element={<WhoWeAre />} />

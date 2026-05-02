@@ -2,7 +2,6 @@
   "seo": {
     "title": "Carto TV - Watch Live TV | Streaming Global Channels Worldwide",
     "description": "Watch Thousands of free TV channels from all countries in the world. Discover on an interactive 3D satellite globe your favorite News, Movies, Sports, Kids Shows, Entertainment."
-
   },
   "common": {
     "backToGlobe": "Back to Globe",
@@ -56,7 +55,6 @@
     "mission": {
       "title": "Our Mission",
       "text": "Carto TV is dedicated to providing free access to live television channels from around the world. Our interactive 3D globe interface makes discovering international content an engaging and immersive experience. We believe that access to global media should be free and accessible to everyone."
-
     },
     "offer": {
       "title": "What We Offer",
@@ -136,9 +134,18 @@
       "collect": {
         "title": "1. Information We Collect",
         "intro": "Carto TV is designed with privacy in mind. We collect minimal information:",
-        "usage": { "label": "Usage Data", "text": "Anonymous analytics about how our Service is used" },
-        "localStorage": { "label": "Local Storage", "text": "Your favorites are stored locally in your browser" },
-        "technical": { "label": "Technical Data", "text": "Standard server logs for security purposes" }
+        "usage": {
+          "label": "Usage Data",
+          "text": "Anonymous analytics about how our Service is used"
+        },
+        "localStorage": {
+          "label": "Local Storage",
+          "text": "Your favorites are stored locally in your browser"
+        },
+        "technical": {
+          "label": "Technical Data",
+          "text": "Standard server logs for security purposes"
+        }
       },
       "noAccount": {
         "title": "2. No Account Required",
@@ -154,9 +161,18 @@
       "thirdParty": {
         "title": "4. Third-Party Services",
         "intro": "Our Service uses third-party services:",
-        "google": { "label": "Google Analytics", "text": "For anonymous usage statistics" },
-        "coffee": { "label": "Buy Me a Coffee", "text": "For voluntary donations" },
-        "streams": { "label": "Stream Providers", "text": "External TV streams may have their own tracking" }
+        "google": {
+          "label": "Google Analytics",
+          "text": "For anonymous usage statistics"
+        },
+        "coffee": {
+          "label": "Buy Me a Coffee",
+          "text": "For voluntary donations"
+        },
+        "streams": {
+          "label": "Stream Providers",
+          "text": "External TV streams may have their own tracking"
+        }
       },
       "security": {
         "title": "5. Data Security",
@@ -220,5 +236,37 @@
     "watchDescription": "Stream live television from {{country}} for free on Carto TV. Browse through news, sports, entertainment, and more channels — no registration or subscription required. Simply pick a channel and start watching instantly.",
     "howToWatch": "How to Watch {{country}} TV Online",
     "howToWatchText": "Select any channel from the list above and click play. All streams are free and accessible worldwide. Use the search bar to find specific channels or filter by category."
+  },
+  "genrePage": {
+    "breadcrumbWatch": "Watch",
+    "breadcrumbGenres": "Genres",
+    "channelCount": "{{count}} channels",
+    "searchPlaceholder": "Search {{genre}} channels...",
+    "browseAll": "Browse all genres",
+    "loading": "Loading…",
+    "genres": {
+      "news": "News",
+      "sports": "Sports",
+      "kids": "Kids",
+      "entertainment": "Entertainment",
+      "music": "Music",
+      "movies": "Movies"
+    },
+    "titles": {
+      "news": "Watch Live News Channels Free Online | CartoTV",
+      "sports": "Watch Free Live Sports Channels Online | CartoTV",
+      "kids": "Free Kids TV Channels - Watch Online | CartoTV",
+      "entertainment": "Free Entertainment TV Channels Online | CartoTV",
+      "music": "Free Music TV Channels - Live Streaming | CartoTV",
+      "movies": "Free Movie Channels - Watch Films Live | CartoTV"
+    },
+    "descriptions": {
+      "news": "Stream live news channels worldwide for free. Breaking news, world headlines, business and politics — no signup.",
+      "sports": "Free live sports channels — football, cricket, basketball, tennis, racing and more. Watch instantly.",
+      "kids": "Free kids TV channels online — cartoons, animation, family shows and educational programming streaming live.",
+      "entertainment": "Free entertainment TV — variety shows, lifestyle, reality TV, talk shows streaming live worldwide.",
+      "music": "Free music TV channels — pop, rock, hip hop, jazz, classical and global hits streaming live.",
+      "movies": "Free movie channels — classic films, action, drama, comedy, horror, sci-fi and world cinema live."
+    }
   }
 }

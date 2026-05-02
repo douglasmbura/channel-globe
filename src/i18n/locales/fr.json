@@ -134,9 +134,18 @@
       "collect": {
         "title": "1. Informations que Nous Collectons",
         "intro": "Carto TV est conçu avec la confidentialité à l'esprit. Nous collectons des informations minimales:",
-        "usage": { "label": "Données d'Utilisation", "text": "Analyses anonymes sur la façon dont notre Service est utilisé" },
-        "localStorage": { "label": "Stockage Local", "text": "Vos favoris sont stockés localement dans votre navigateur" },
-        "technical": { "label": "Données Techniques", "text": "Journaux serveur standard à des fins de sécurité" }
+        "usage": {
+          "label": "Données d'Utilisation",
+          "text": "Analyses anonymes sur la façon dont notre Service est utilisé"
+        },
+        "localStorage": {
+          "label": "Stockage Local",
+          "text": "Vos favoris sont stockés localement dans votre navigateur"
+        },
+        "technical": {
+          "label": "Données Techniques",
+          "text": "Journaux serveur standard à des fins de sécurité"
+        }
       },
       "noAccount": {
         "title": "2. Aucun Compte Requis",
@@ -152,9 +161,18 @@
       "thirdParty": {
         "title": "4. Services Tiers",
         "intro": "Notre Service utilise des services tiers:",
-        "google": { "label": "Google Analytics", "text": "Pour des statistiques d'utilisation anonymes" },
-        "coffee": { "label": "Buy Me a Coffee", "text": "Pour les dons volontaires" },
-        "streams": { "label": "Fournisseurs de Flux", "text": "Les flux externes peuvent avoir leur propre suivi" }
+        "google": {
+          "label": "Google Analytics",
+          "text": "Pour des statistiques d'utilisation anonymes"
+        },
+        "coffee": {
+          "label": "Buy Me a Coffee",
+          "text": "Pour les dons volontaires"
+        },
+        "streams": {
+          "label": "Fournisseurs de Flux",
+          "text": "Les flux externes peuvent avoir leur propre suivi"
+        }
       },
       "security": {
         "title": "5. Sécurité des Données",
@@ -218,5 +236,37 @@
     "watchDescription": "Regardez la télévision en direct de {{country}} gratuitement sur Carto TV. Parcourez les chaînes d'actualités, de sports, de divertissement et plus — sans inscription ni abonnement. Choisissez simplement une chaîne et commencez à regarder instantanément.",
     "howToWatch": "Comment Regarder la TV de {{country}} en Ligne",
     "howToWatchText": "Sélectionnez n'importe quelle chaîne dans la liste ci-dessus et cliquez sur lecture. Tous les flux sont gratuits et accessibles dans le monde entier. Utilisez la barre de recherche pour trouver des chaînes spécifiques ou filtrez par catégorie."
+  },
+  "genrePage": {
+    "breadcrumbWatch": "Regarder",
+    "breadcrumbGenres": "Genres",
+    "channelCount": "{{count}} chaînes",
+    "searchPlaceholder": "Rechercher des chaînes {{genre}}...",
+    "browseAll": "Voir tous les genres",
+    "loading": "Chargement…",
+    "genres": {
+      "news": "Actualités",
+      "sports": "Sports",
+      "kids": "Enfants",
+      "entertainment": "Divertissement",
+      "music": "Musique",
+      "movies": "Films"
+    },
+    "titles": {
+      "news": "Regarder les Chaînes d'Actualités en Direct Gratuit | CartoTV",
+      "sports": "Regarder les Chaînes Sportives en Direct Gratuit | CartoTV",
+      "kids": "Chaînes pour Enfants Gratuites - Regarder en Ligne | CartoTV",
+      "entertainment": "Chaînes de Divertissement Gratuites en Ligne | CartoTV",
+      "music": "Chaînes Musicales Gratuites - Streaming en Direct | CartoTV",
+      "movies": "Chaînes de Films Gratuites - Regarder en Direct | CartoTV"
+    },
+    "descriptions": {
+      "news": "Regardez gratuitement les chaînes d'actualités du monde entier en direct. Sans inscription.",
+      "sports": "Chaînes sportives gratuites — football, basket, tennis et plus. Regardez en direct instantanément.",
+      "kids": "Chaînes enfants gratuites — dessins animés, anime et programmes familiaux en direct.",
+      "entertainment": "TV divertissement gratuite — variétés, lifestyle, télé-réalité et talk-shows en direct.",
+      "music": "Chaînes musicales gratuites — pop, rock, hip hop et hits mondiaux en direct.",
+      "movies": "Chaînes de cinéma gratuites — classiques, action, drame, comédie, horreur et cinéma mondial."
+    }
   }
 }

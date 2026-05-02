@@ -134,9 +134,18 @@
       "collect": {
         "title": "1. Taarifa Tunazokusanya",
         "intro": "Carto TV imeundwa kwa kuzingatia faragha. Tunakusanya taarifa ndogo:",
-        "usage": { "label": "Data ya Matumizi", "text": "Uchanganuzi usio na utambulisho kuhusu jinsi Huduma yetu inavyotumika" },
-        "localStorage": { "label": "Hifadhi ya Ndani", "text": "Vipendwa vyako vinahifadhiwa ndani ya kivinjari chako" },
-        "technical": { "label": "Data ya Kiufundi", "text": "Kumbukumbu za kawaida za seva kwa madhumuni ya usalama" }
+        "usage": {
+          "label": "Data ya Matumizi",
+          "text": "Uchanganuzi usio na utambulisho kuhusu jinsi Huduma yetu inavyotumika"
+        },
+        "localStorage": {
+          "label": "Hifadhi ya Ndani",
+          "text": "Vipendwa vyako vinahifadhiwa ndani ya kivinjari chako"
+        },
+        "technical": {
+          "label": "Data ya Kiufundi",
+          "text": "Kumbukumbu za kawaida za seva kwa madhumuni ya usalama"
+        }
       },
       "noAccount": {
         "title": "2. Hakuna Akaunti Inayohitajika",
@@ -152,9 +161,18 @@
       "thirdParty": {
         "title": "4. Huduma za Wahusika Wengine",
         "intro": "Huduma yetu inatumia huduma za wahusika wengine:",
-        "google": { "label": "Google Analytics", "text": "Kwa takwimu za matumizi zisizo na utambulisho" },
-        "coffee": { "label": "Buy Me a Coffee", "text": "Kwa michango ya hiari" },
-        "streams": { "label": "Watoa Mikondo", "text": "Mikondo ya TV ya nje inaweza kuwa na ufuatiliaji wao wenyewe" }
+        "google": {
+          "label": "Google Analytics",
+          "text": "Kwa takwimu za matumizi zisizo na utambulisho"
+        },
+        "coffee": {
+          "label": "Buy Me a Coffee",
+          "text": "Kwa michango ya hiari"
+        },
+        "streams": {
+          "label": "Watoa Mikondo",
+          "text": "Mikondo ya TV ya nje inaweza kuwa na ufuatiliaji wao wenyewe"
+        }
       },
       "security": {
         "title": "5. Usalama wa Data",
@@ -222,5 +240,37 @@
     "watchDescription": "Tiririsha televisheni ya moja kwa moja kutoka {{country}} bure kwenye Carto TV. Vinjari chaneli za habari, michezo, burudani na zaidi — bila usajili au malipo. Chagua tu chaneli na uanze kutazama mara moja.",
     "howToWatch": "Jinsi ya Kutazama TV ya {{country}} Mtandaoni",
     "howToWatchText": "Chagua chaneli yoyote kutoka orodha hapo juu na ubofye kucheza. Mikondo yote ni bure na inapatikana duniani kote. Tumia upau wa utaftaji kupata chaneli maalum au chuja kwa kategoria."
+  },
+  "genrePage": {
+    "breadcrumbWatch": "Tazama",
+    "breadcrumbGenres": "Aina",
+    "channelCount": "Vituo {{count}}",
+    "searchPlaceholder": "Tafuta vituo vya {{genre}}...",
+    "browseAll": "Vinjari aina zote",
+    "loading": "Inapakia…",
+    "genres": {
+      "news": "Habari",
+      "sports": "Michezo",
+      "kids": "Watoto",
+      "entertainment": "Burudani",
+      "music": "Muziki",
+      "movies": "Filamu"
+    },
+    "titles": {
+      "news": "Tazama Vituo vya Habari Moja kwa Moja Bure | CartoTV",
+      "sports": "Tazama Vituo vya Michezo Moja kwa Moja Bure | CartoTV",
+      "kids": "Vituo vya TV vya Watoto Bure - Tazama Mtandaoni | CartoTV",
+      "entertainment": "Vituo vya Burudani Bure Mtandaoni | CartoTV",
+      "music": "Vituo vya Muziki Bure - Utiririshaji Moja kwa Moja | CartoTV",
+      "movies": "Vituo vya Filamu Bure - Tazama Filamu Moja kwa Moja | CartoTV"
+    },
+    "descriptions": {
+      "news": "Tiririsha vituo vya habari moja kwa moja kutoka duniani kote bure. Hakuna usajili.",
+      "sports": "Vituo vya michezo bure — soka, kriketi, tenisi na zaidi. Tazama moja kwa moja.",
+      "kids": "Vituo vya watoto bure — katuni, anime na vipindi vya familia.",
+      "entertainment": "Burudani ya TV bure — vipindi vya aina mbalimbali, mitindo na maongezi.",
+      "music": "Vituo vya muziki bure — pop, rock, hip hop na nyimbo maarufu duniani.",
+      "movies": "Vituo vya filamu bure — klasiki, vitendo, drama, vichekesho na sinema ya kimataifa."
+    }
   }
 }
