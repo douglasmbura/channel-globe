@@ -14,6 +14,7 @@ import { SEOHead } from '@/components/SEO/SEOHead';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getCountrySEO } from '@/data/seo';
+import { GENRES } from '@/data/genres';
 
 const WatchCountry = () => {
   const { lang, country: countrySlug } = useParams();
@@ -114,6 +115,22 @@ const WatchCountry = () => {
               <p className="text-sm text-muted-foreground">{t('countryPage.selectCountry')}</p>
             </div>
           </div>
+
+          {/* Genre hub */}
+          <section className="mb-8">
+            <h2 className="text-sm font-semibold text-muted-foreground mb-3">Browse by Genre</h2>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              {GENRES.map(g => (
+                <Link
+                  key={g.slug}
+                  to={`/${lang}/watch/genre/${g.slug}`}
+                  className="px-3 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-center text-sm font-medium transition-colors"
+                >
+                  {t(`genrePage.genres.${g.slug}`, { defaultValue: g.name })}
+                </Link>
+              ))}
+            </div>
+          </section>
 
           <div className="relative mb-6">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
