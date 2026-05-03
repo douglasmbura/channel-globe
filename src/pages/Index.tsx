@@ -7,7 +7,6 @@ import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { ZoomControls } from '@/components/UI/ZoomControls';
 import { Instructions } from '@/components/UI/Instructions';
 import { SideMenu } from '@/components/UI/SideMenu';
-import { BuyMeCoffeeButton } from '@/components/UI/BuyMeCoffeeButton';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { CrawlerContent } from '@/components/SEO/CrawlerContent';
@@ -77,7 +76,6 @@ const Index = () => {
       />
 
       <AffiliateButtons />
-      <BuyMeCoffeeButton />
 
       <ZoomControls
         onZoomIn={handleZoomIn}
