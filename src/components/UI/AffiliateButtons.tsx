@@ -7,7 +7,7 @@ export const AffiliateButtons = () => {
     <div className="fixed right-4 bottom-44 z-40 flex flex-col gap-3">
       {/* Amazon Prime Video - Balls Up */}
       <a
-        href="https://www.amazon.com/gp/video/detail/B0GRCL6LTP/ref=atv_dp_share_cu_r"
+        href="https://amzn.to/3RhX84I"
         target="_blank"
         rel="noopener noreferrer sponsored"
         className="flex items-center justify-center w-12 h-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background overflow-hidden"
@@ -22,7 +22,7 @@ export const AffiliateButtons = () => {
 
       {/* Amazon Prime Video - House of Spirits */}
       <a
-        href="https://www.amazon.com/gp/video/detail/B0GGVRT9J2/ref=atv_dp_share_cu_r"
+        href="https://amzn.to/4cOxHQV"
         target="_blank"
         rel="noopener noreferrer sponsored"
         className="flex items-center justify-center w-12 h-12 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background overflow-hidden"
