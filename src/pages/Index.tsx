@@ -76,7 +76,6 @@ const Index = () => {
       />
 
       <AffiliateButtons />
-      <BuyMeCoffeeButton />
 
       <ZoomControls
         onZoomIn={handleZoomIn}
