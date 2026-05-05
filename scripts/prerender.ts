@@ -284,7 +284,8 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
 
     routes.push({
       pathWithoutLang: `/watch/${slug}`,
-      // Each language version self-canonicalizes for independent indexing
+      // English content is shared across languages — canonicalize to /en/ to avoid duplicate-canonical issues in GSC
+      canonicalLang: 'en',
       getTitle: (_lang, tr) => getTranslation(tr, 'countryPage.watchTitle', `Watch ${country} TV Channels Free Online`, { country }) + ' | Carto TV',
       getDescription: (_lang, tr) => {
         const translated = getTranslation(tr, 'countryPage.watchDescription', '', { country });
