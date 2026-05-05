@@ -33,6 +33,15 @@ function sitemapPlugin(): Plugin {
       // Pre-render static HTML files with baked-in meta tags
       const prerenderCount = prerender(outDir);
       console.log(`✅ Pre-rendered ${prerenderCount} static HTML pages`);
+
+      // Verify canonical + hreflang on every prerendered page
+      const seo = runSeoCheck(outDir);
+      console.log(`🔎 SEO check: scanned ${seo.checked} pages, ${seo.errors.length} error(s), ${seo.warnings.length} warning(s)`);
+      for (const w of seo.warnings.slice(0, 20)) console.warn(`⚠️  ${w.file} — ${w.message}`);
+      for (const e of seo.errors.slice(0, 50)) console.error(`❌ ${e.file} — ${e.message}`);
+      if (seo.errors.length > 0) {
+        throw new Error(`SEO check failed with ${seo.errors.length} error(s) — see logs above.`);
+      }
     }
   };
 }
