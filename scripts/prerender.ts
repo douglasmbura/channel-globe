@@ -367,6 +367,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   // Genre hub index
   routes.push({
     pathWithoutLang: '/watch/genre',
+    canonicalLang: 'en',
     getTitle: () => 'Browse Free TV Channels by Genre | CartoTV',
     getDescription: () => 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly worldwide.',
     getJsonLd: (lang, url) => [{
