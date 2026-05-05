@@ -83,10 +83,10 @@ function loadChannelManifest(): ChannelManifest | null {
 export function getChannelSitemapCount(): number {
   const manifest = loadChannelManifest();
   if (!manifest) return 0;
-  
+
   let totalUrls = 0;
   for (const country of Object.keys(manifest.countries)) {
-    totalUrls += manifest.countries[country].length * LANGUAGES.length;
+    totalUrls += manifest.countries[country].length; // English-only canonicals
   }
   return Math.ceil(totalUrls / MAX_URLS_PER_SITEMAP);
 }
@@ -144,47 +144,41 @@ const GENRE_SLUGS = ['news', 'sports', 'kids', 'entertainment', 'music', 'movies
 
 export function generateGenresSitemap(): string {
   const urls: string[] = [];
-  // Genre hub index
-  for (const lang of LANGUAGES) {
-    urls.push(urlEntry(lang, '/watch/genre', 'weekly', lang === 'en' ? '0.8' : '0.7'));
-  }
-  // Individual genres
+  // Only emit English URLs — content is shared, en is canonical (alternates included via hreflang)
+  urls.push(urlEntry('en', '/watch/genre', 'weekly', '0.8'));
   for (const slug of GENRE_SLUGS) {
-    for (const lang of LANGUAGES) {
-      const priority = lang === 'en' ? '0.9' : '0.8';
-      urls.push(urlEntry(lang, `/watch/genre/${slug}`, 'daily', priority));
-    }
+    urls.push(urlEntry('en', `/watch/genre/${slug}`, 'daily', '0.9'));
   }
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
 
 export function generatePagesSitemap(): string {
-  const pages = [
+  // Static pages have full per-language translations — list every language
+  const multilingualPages = [
     { path: '', changefreq: 'daily', enPriority: '1.0', otherPriority: '0.9' },
     { path: '/who-we-are', changefreq: 'monthly', enPriority: '0.7', otherPriority: '0.6' },
     { path: '/terms', changefreq: 'yearly', enPriority: '0.5', otherPriority: '0.4' },
     { path: '/privacy', changefreq: 'yearly', enPriority: '0.5', otherPriority: '0.4' },
-    { path: '/blog', changefreq: 'weekly', enPriority: '0.8', otherPriority: '0.7' },
   ];
 
   const urls: string[] = [];
-  for (const page of pages) {
+  for (const page of multilingualPages) {
     for (const lang of LANGUAGES) {
       const priority = lang === 'en' ? page.enPriority : page.otherPriority;
       urls.push(urlEntry(lang, page.path, page.changefreq, priority));
     }
   }
+  // Blog index — English-only canonical
+  urls.push(urlEntry('en', '/blog', 'weekly', '0.8'));
 
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
 
 export function generateBlogSitemap(): string {
   const urls: string[] = [];
+  // Blog content is English — only emit /en/ canonical
   for (const slug of BLOG_SLUGS) {
-    for (const lang of LANGUAGES) {
-      const priority = lang === 'en' ? '0.7' : '0.6';
-      urls.push(urlEntry(lang, `/blog/${slug}`, 'monthly', priority));
-    }
+    urls.push(urlEntry('en', `/blog/${slug}`, 'monthly', '0.7'));
   }
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
@@ -192,19 +186,13 @@ export function generateBlogSitemap(): string {
 export function generateWatchSitemap(): string {
   const urls: string[] = [];
 
-  // Watch index page
-  for (const lang of LANGUAGES) {
-    const priority = lang === 'en' ? '0.8' : '0.7';
-    urls.push(urlEntry(lang, '/watch', 'daily', priority));
-  }
+  // Watch index page — English canonical only
+  urls.push(urlEntry('en', '/watch', 'daily', '0.8'));
 
-  // Country landing pages
+  // Country landing pages — English canonical only (content is English)
   const slugs = COUNTRY_NAMES.map(toSlug);
   for (const slug of slugs) {
-    for (const lang of LANGUAGES) {
-      const priority = lang === 'en' ? '0.7' : '0.6';
-      urls.push(urlEntry(lang, `/watch/${slug}`, 'weekly', priority));
-    }
+    urls.push(urlEntry('en', `/watch/${slug}`, 'weekly', '0.7'));
   }
 
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
@@ -214,17 +202,14 @@ export function generateChannelSitemaps(): { filename: string; content: string }
   const manifest = loadChannelManifest();
   if (!manifest) return [];
 
-  // Collect all channel URLs
+  // Channel pages are English-only — emit a single /en/ canonical per channel
   const allUrls: string[] = [];
-  
+
   for (const [countryName, channelNames] of Object.entries(manifest.countries)) {
     const countrySlug = toSlug(countryName);
     for (const channelName of channelNames) {
       const channelSlug = toSlug(channelName);
-      for (const lang of LANGUAGES) {
-        const priority = lang === 'en' ? '0.6' : '0.5';
-        allUrls.push(urlEntry(lang, `/watch/${countrySlug}/${channelSlug}`, 'weekly', priority));
-      }
+      allUrls.push(urlEntry('en', `/watch/${countrySlug}/${channelSlug}`, 'weekly', '0.6'));
     }
   }
 

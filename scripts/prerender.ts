@@ -284,7 +284,8 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
 
     routes.push({
       pathWithoutLang: `/watch/${slug}`,
-      // Each language version self-canonicalizes for independent indexing
+      // English content is shared across languages — canonicalize to /en/ to avoid duplicate-canonical issues in GSC
+      canonicalLang: 'en',
       getTitle: (_lang, tr) => getTranslation(tr, 'countryPage.watchTitle', `Watch ${country} TV Channels Free Online`, { country }) + ' | Carto TV',
       getDescription: (_lang, tr) => {
         const translated = getTranslation(tr, 'countryPage.watchDescription', '', { country });
@@ -323,6 +324,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
       routes.push({
         pathWithoutLang: `/watch/${slug}/${channelSlug}`,
         englishOnly: true, // Only prerender channel pages in English to keep file count manageable
+        canonicalLang: 'en',
         getTitle: (_lang, tr) => {
           const fallback = `Watch ${channelName} from ${country} - Free Live Stream | Carto TV`;
           return getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
@@ -365,6 +367,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   // Genre hub index
   routes.push({
     pathWithoutLang: '/watch/genre',
+    canonicalLang: 'en',
     getTitle: () => 'Browse Free TV Channels by Genre | CartoTV',
     getDescription: () => 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly worldwide.',
     getJsonLd: (lang, url) => [{
@@ -386,6 +389,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     if (!seo) continue;
     routes.push({
       pathWithoutLang: `/watch/genre/${g.slug}`,
+      canonicalLang: 'en',
       getTitle: () => seo.title,
       getDescription: () => seo.description.slice(0, 160),
       getJsonLd: (lang, url) => [
@@ -419,6 +423,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   // Blog index page
   routes.push({
     pathWithoutLang: '/blog',
+    canonicalLang: 'en',
     getTitle: () => 'Carto TV Blog - Free Live TV Streaming Tips & Guides',
     getDescription: () => 'Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews.',
     getJsonLd: (lang, url) => [{
@@ -438,6 +443,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   for (const post of blogPosts) {
     routes.push({
       pathWithoutLang: `/blog/${post.slug}`,
+      canonicalLang: 'en',
       getTitle: () => `${post.title} | Carto TV`,
       getDescription: () => post.description.slice(0, 160),
       getJsonLd: (lang, url) => [{

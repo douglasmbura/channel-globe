@@ -15,6 +15,7 @@ const Blog = () => {
       <SEOHead
         defaultTitle="Carto TV Blog - Free Live TV Streaming Tips & Guides"
         defaultDescription="Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews to help you find great free television online."
+        canonicalLang="en"
       />
       <SideMenu />
       
