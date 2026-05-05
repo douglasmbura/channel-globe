@@ -178,6 +178,7 @@ const WatchCountry = () => {
       <SEOHead
         defaultTitle={`Watch ${countryData.name} TV Channels - Free Live Stream | CartoTV`}
         defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports, entertainment and more from ${countryData.name}.`}
+        canonicalLang="en"
       />
       <ChannelCrawlerContent
         type="country"
