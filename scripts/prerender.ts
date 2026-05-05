@@ -389,6 +389,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     if (!seo) continue;
     routes.push({
       pathWithoutLang: `/watch/genre/${g.slug}`,
+      canonicalLang: 'en',
       getTitle: () => seo.title,
       getDescription: () => seo.description.slice(0, 160),
       getJsonLd: (lang, url) => [
