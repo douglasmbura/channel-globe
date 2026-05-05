@@ -83,10 +83,10 @@ function loadChannelManifest(): ChannelManifest | null {
 export function getChannelSitemapCount(): number {
   const manifest = loadChannelManifest();
   if (!manifest) return 0;
-  
+
   let totalUrls = 0;
   for (const country of Object.keys(manifest.countries)) {
-    totalUrls += manifest.countries[country].length * LANGUAGES.length;
+    totalUrls += manifest.countries[country].length; // English-only canonicals
   }
   return Math.ceil(totalUrls / MAX_URLS_PER_SITEMAP);
 }
