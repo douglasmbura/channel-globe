@@ -45,24 +45,24 @@ export const ChannelCrawlerContent = ({
   relatedChannels = [],
 }: ChannelCrawlerContentProps) => {
   return (
-    <div style={srOnlyStyle} aria-hidden="true" role="presentation">
+    <div style={srOnlyStyle}>
       {type === 'channel' && channelName && countryName && (
         <article>
-          <h1>Watch {channelName} Live - Free Stream from {countryName}</h1>
+          <h2>Watch {channelName} Live - Free Stream from {countryName}</h2>
           <p>
             Stream {channelName} live online for free on CartoTV. {channelName} is a
             {category ? ` ${category.toLowerCase()}` : ''} channel from {countryName}.
             No registration, no subscription, no downloads required.
           </p>
           <section>
-            <h2>About {channelName}</h2>
+            <h3>About {channelName}</h3>
             <p>
               {channelName} broadcasts from {countryName} and is available to watch free online.
               CartoTV provides instant access to live TV channels from {countryName} and 178 other countries.
             </p>
           </section>
           <section>
-            <h2>How to Watch {channelName}</h2>
+            <h3>How to Watch {channelName}</h3>
             <ol>
               <li>Click play to start streaming {channelName} instantly</li>
               <li>No account or payment required</li>
@@ -94,14 +94,14 @@ export const ChannelCrawlerContent = ({
 
       {type === 'country' && countryName && (
         <article>
-          <h1>Watch {countryName} TV Channels - Free Live Stream</h1>
+          <h2>Watch {countryName} TV Channels - Free Live Stream</h2>
           <p>
             Stream live TV channels from {countryName} for free on CartoTV.
             Watch news, sports, entertainment, and more from {countryName} online.
           </p>
           {channels.length > 0 && (
             <nav>
-              <h2>Available Channels from {countryName}</h2>
+              <h3>Available Channels from {countryName}</h3>
               <ul>
                 {channels.slice(0, 50).map((ch, i) => (
                   <li key={i}>

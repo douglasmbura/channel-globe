@@ -33,17 +33,17 @@ export const CrawlerContent = ({ pageType }: CrawlerContentProps) => {
   const { lang = 'en' } = useParams<{ lang: string }>();
 
   return (
-    <div style={srOnlyStyle} aria-hidden="true" role="presentation">
+    <div style={srOnlyStyle}>
       {pageType === 'home' && (
         <article>
-          <h1>{t('seo.title')}</h1>
+          <h2>{t('seo.title')}</h2>
           <p>{t('seo.description')}</p>
           <section>
-            <h2>{t('crawler.home.streamingTitle')}</h2>
+            <h3>{t('crawler.home.streamingTitle')}</h3>
             <p>{t('crawler.home.streamingText')}</p>
           </section>
           <section>
-            <h2>{t('crawler.home.categoriesTitle')}</h2>
+            <h3>{t('crawler.home.categoriesTitle')}</h3>
             <ul>
               <li>{t('crawler.home.news')}</li>
               <li>{t('crawler.home.sports')}</li>
@@ -63,10 +63,10 @@ export const CrawlerContent = ({ pageType }: CrawlerContentProps) => {
 
       {pageType === 'about' && (
         <article>
-          <h1>{t('about.seo.title')}</h1>
+          <h2>{t('about.seo.title')}</h2>
           <p>{t('about.seo.description')}</p>
           <section>
-            <h2>{t('about.mission.title')}</h2>
+            <h3>{t('about.mission.title')}</h3>
             <p>{t('crawler.about.missionText')}</p>
           </section>
           <nav>
@@ -79,10 +79,10 @@ export const CrawlerContent = ({ pageType }: CrawlerContentProps) => {
 
       {pageType === 'terms' && (
         <article>
-          <h1>{t('terms.seo.title')}</h1>
+          <h2>{t('terms.seo.title')}</h2>
           <p>{t('terms.seo.description')}</p>
           <section>
-            <h2>{t('terms.title')}</h2>
+            <h3>{t('terms.title')}</h3>
             <p>{t('crawler.terms.text')}</p>
           </section>
           <nav>
@@ -94,10 +94,10 @@ export const CrawlerContent = ({ pageType }: CrawlerContentProps) => {
 
       {pageType === 'privacy' && (
         <article>
-          <h1>{t('privacy.seo.title')}</h1>
+          <h2>{t('privacy.seo.title')}</h2>
           <p>{t('privacy.seo.description')}</p>
           <section>
-            <h2>{t('privacy.title')}</h2>
+            <h3>{t('privacy.title')}</h3>
             <p>{t('crawler.privacy.text')}</p>
           </section>
           <nav>
