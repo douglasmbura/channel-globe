@@ -87,7 +87,7 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
                             <p className="text-xs text-muted-foreground">{channel.countryName}</p>
                           </div>
                         </div>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 opacity-0 group-hover:opacity-100" onClick={() => removeFavorite(channel.url)}>
+                        <Button variant="ghost" size="icon" aria-label={`Remove ${channel.name} from favorites`} className="h-8 w-8 opacity-0 group-hover:opacity-100" onClick={() => removeFavorite(channel.url)}>
                           <Heart className="w-4 h-4 fill-red-500 text-red-500" />
                         </Button>
                       </div>

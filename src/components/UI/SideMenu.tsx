@@ -48,6 +48,7 @@ export const SideMenu = () => {
         <Button
           variant="outline"
           size="icon"
+          aria-label="Open menu"
           className="fixed top-4 left-4 z-50 glass-panel border-0 h-10 w-10"
         >
           <Menu className="w-5 h-5" />
