@@ -174,7 +174,7 @@ const WatchCountry = () => {
   }
 
   // Build CollectionPage / ItemList JSON-LD for this country
-  const collectionJsonLd = useMemo(() => ({
+  const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": `${countryData.name} TV Channels`,
@@ -191,7 +191,7 @@ const WatchCountry = () => {
         "name": ch.name,
       })),
     },
-  }), [countryData.name, countrySlug, channels]);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
