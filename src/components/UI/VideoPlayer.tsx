@@ -191,6 +191,7 @@ export const VideoPlayer = ({ channel, onClose }: VideoPlayerProps) => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label="Close player"
               className="text-white hover:bg-white/20"
               onClick={onClose}
             >
@@ -229,6 +230,7 @@ export const VideoPlayer = ({ channel, onClose }: VideoPlayerProps) => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={isPlaying ? 'Pause' : 'Play'}
               className="text-white hover:bg-white/20"
               onClick={togglePlay}
             >
@@ -239,6 +241,7 @@ export const VideoPlayer = ({ channel, onClose }: VideoPlayerProps) => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label="Skip back 10 seconds"
               className="text-white hover:bg-white/20"
               onClick={() => videoRef.current && (videoRef.current.currentTime -= 10)}
             >
@@ -247,6 +250,7 @@ export const VideoPlayer = ({ channel, onClose }: VideoPlayerProps) => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label="Skip forward 10 seconds"
               className="text-white hover:bg-white/20"
               onClick={() => videoRef.current && (videoRef.current.currentTime += 10)}
             >
@@ -258,6 +262,7 @@ export const VideoPlayer = ({ channel, onClose }: VideoPlayerProps) => {
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label={isMuted || volume === 0 ? 'Unmute' : 'Mute'}
                 className="text-white hover:bg-white/20"
                 onClick={toggleMute}
               >
@@ -280,6 +285,7 @@ export const VideoPlayer = ({ channel, onClose }: VideoPlayerProps) => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
               className="text-white hover:bg-white/20"
               onClick={toggleFullscreen}
             >

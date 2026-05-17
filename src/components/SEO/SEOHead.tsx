@@ -13,6 +13,8 @@ interface SEOHeadProps {
   pageType?: PageType;
   /** Force canonical URL to point to a specific language version (e.g. 'en' for English-only content) */
   canonicalLang?: string;
+  /** Open Graph type — defaults to 'website'. Use 'article' for blog posts. */
+  ogType?: string;
 }
 
 interface PageSEOConfig {
@@ -59,7 +61,8 @@ export const SEOHead = ({
   defaultTitle = 'Carto TV - Live TV Streaming Worldwide',
   defaultDescription = 'Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe.',
   pageType = 'home',
-  canonicalLang
+  canonicalLang,
+  ogType = 'website',
 }: SEOHeadProps) => {
   const { t, i18n } = useTranslation();
   const location = useLocation();
@@ -271,7 +274,7 @@ export const SEOHead = ({
     // Add FAQPage schema for about page
     const additionalSchemas: object[] = [];
     
-    if (pageType === 'about') {
+    if (pageType === 'home') {
       additionalSchemas.push({
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -332,6 +335,7 @@ export const SEOHead = ({
     updateMetaTag('meta[property="og:url"]', canonicalUrl);
     updateMetaTag('meta[property="og:image"]', ogImageUrl);
     updateMetaTag('meta[property="og:locale"]', currentLang);
+    updateMetaTag('meta[property="og:type"]', ogType);
 
     // Twitter Card tags
     updateMetaTag('meta[name="twitter:title"]', title);
@@ -385,7 +389,7 @@ export const SEOHead = ({
       document.querySelector('link[rel="canonical"]')?.remove();
       document.querySelectorAll('script[data-seo-jsonld]').forEach(el => el.remove());
     };
-  }, [currentLang, location.pathname, t, titleKey, descriptionKey, defaultTitle, defaultDescription, canonicalUrl, pathWithoutLang, generateJsonLd, pageType, ogImageUrl]);
+  }, [currentLang, location.pathname, t, titleKey, descriptionKey, defaultTitle, defaultDescription, canonicalUrl, pathWithoutLang, generateJsonLd, pageType, ogImageUrl, ogType]);
 
   return null;
 };

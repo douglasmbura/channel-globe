@@ -31,6 +31,7 @@ const BlogPost = () => {
         defaultTitle={`${post.title} | Carto TV`}
         defaultDescription={post.description}
         canonicalLang="en"
+        ogType="article"
       />
       <SideMenu />
 

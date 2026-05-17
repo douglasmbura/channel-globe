@@ -1,0 +1,26 @@
+# Carto TV
+
+> Free live TV streaming worldwide — 10,000+ channels from 179 countries on an interactive 3D globe. No registration required.
+
+Carto TV lets users discover and watch free live television channels from around the world. The interface centers on a 3D satellite globe where each country marker opens its available channels. Content includes news, sports, entertainment, kids, music, and documentary streams. The site is available in 11 languages.
+
+## Pages
+
+- [Home](/en): Interactive 3D globe to browse live TV by country.
+- [Watch by country](/en/watch): Index of 179 countries with available channels.
+- [Watch by genre](/en/watch/genre): Channels grouped by news, sports, kids, music, movies, entertainment.
+- [Blog](/en/blog): Guides, tips and country-by-country reviews for free live TV streaming.
+- [Who we are](/en/who-we-are): About Carto TV and the team.
+- [Terms of service](/en/terms): Legal terms for using Carto TV.
+- [Privacy policy](/en/privacy): How Carto TV handles user data.
+
+## Example country pages
+
+- [United States](/en/watch/united-states): Free US live TV channels.
+- [United Kingdom](/en/watch/united-kingdom): Free UK live TV channels.
+- [India](/en/watch/india): Free Indian live TV channels.
+
+## Optional
+
+- [Sitemap](/sitemap.xml): Full machine-readable index of public routes.
+- [Robots](/robots.txt): Crawler directives.

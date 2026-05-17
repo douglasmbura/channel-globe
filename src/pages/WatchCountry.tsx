@@ -107,7 +107,7 @@ const WatchCountry = () => {
         />
         <div className="max-w-4xl mx-auto px-4 py-8">
           <div className="flex items-center gap-3 mb-6">
-            <Button variant="ghost" size="icon" onClick={() => navigate(`/${lang}`)}>
+            <Button variant="ghost" size="icon" aria-label={t('common.back', { defaultValue: 'Back' })} onClick={() => navigate(`/${lang}`)}>
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
@@ -149,7 +149,7 @@ const WatchCountry = () => {
                 onClick={() => navigate(`/${lang}/watch/${toSlug(c.name)}`)}
                 className="flex items-center gap-2 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-left"
               >
-                <img src={c.flag} alt={c.name} className="w-8 h-6 object-cover rounded shadow-sm" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                <img src={c.flag} alt={`Flag of ${c.name}`} className="w-8 h-6 object-cover rounded shadow-sm" onError={e => { e.currentTarget.style.display = 'none'; }} />
                 <span className="text-sm font-medium truncate">{c.name}</span>
               </button>
             ))}
@@ -173,12 +173,36 @@ const WatchCountry = () => {
     );
   }
 
+  // Build CollectionPage / ItemList JSON-LD for this country
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": `${countryData.name} TV Channels`,
+    "description": `Free live TV channels available to watch from ${countryData.name} on Carto TV.`,
+    "url": `https://cartotv.com/en/watch/${countrySlug}`,
+    "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://cartotv.com" },
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": channels.length,
+      "itemListElement": channels.slice(0, 50).map((ch, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "url": `https://cartotv.com/en/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
+        "name": ch.name,
+      })),
+    },
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
         defaultTitle={`Watch ${countryData.name} TV Channels - Free Live Stream | CartoTV`}
         defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports, entertainment and more from ${countryData.name}.`}
         canonicalLang="en"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
       <ChannelCrawlerContent
         type="country"
@@ -191,10 +215,10 @@ const WatchCountry = () => {
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <Button variant="ghost" size="icon" onClick={() => navigate(`/${lang}/watch`)}>
+          <Button variant="ghost" size="icon" aria-label={t('common.back', { defaultValue: 'Back' })} onClick={() => navigate(`/${lang}/watch`)}>
             <ArrowLeft className="w-5 h-5" />
           </Button>
-          <img src={countryData.flag} alt={countryData.name} className="w-10 h-7 object-cover rounded shadow-md" />
+          <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-10 h-7 object-cover rounded shadow-md" />
           <div>
             <h1 className="text-2xl font-bold">Watch {countryData.name} TV Channels - Free Live Stream</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-1">
@@ -272,14 +296,14 @@ const WatchCountry = () => {
                 </div>
               </Link>
               <div className="flex items-center gap-0.5 flex-shrink-0">
-                <Button variant="ghost" size="icon" className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleFavorite(ch)}>
+                <Button variant="ghost" size="icon" aria-label={isFavorite(ch.url) ? `Remove ${ch.name} from favorites` : `Add ${ch.name} to favorites`} className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleFavorite(ch)}>
                   <Heart className={`w-4 h-4 ${isFavorite(ch.url) ? 'fill-red-500 text-red-500' : ''}`} />
                 </Button>
-                <Button variant="ghost" size="icon" className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleShare(ch)}>
+                <Button variant="ghost" size="icon" aria-label={`Share ${ch.name}`} className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleShare(ch)}>
                   <Share2 className="w-4 h-4" />
                 </Button>
-                <Link to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}>
-                  <Button variant="ghost" size="icon" className="h-8 w-8 text-primary">
+                <Link to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`} aria-label={`Watch ${ch.name}`}>
+                  <Button variant="ghost" size="icon" aria-label={`Watch ${ch.name}`} className="h-8 w-8 text-primary">
                     <Play className="w-4 h-4" />
                   </Button>
                 </Link>
