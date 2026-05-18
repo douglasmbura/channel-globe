@@ -265,6 +265,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   // Watch index
   routes.push({
     pathWithoutLang: '/watch',
+    canonicalLang: 'en',
     getTitle: (lang, tr) => getTranslation(tr, 'countryPage.watchLiveTV', 'Watch Live TV by Country') + ' | Carto TV',
     getDescription: (lang, tr) => getTranslation(tr, 'countryPage.selectCountry', 'Select a country to browse free live TV channels on Carto TV.'),
     getBodyContent: (_lang, _tr) => {
