@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { languages } from '@/i18n/config';
@@ -41,20 +42,6 @@ const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
   }
 };
 
-const LANGUAGE_NAMES: Record<string, string> = {
-  en: 'English',
-  es: 'Español',
-  fr: 'Français',
-  pt: 'Português',
-  ar: 'العربية',
-  de: 'Deutsch',
-  hi: 'हिन्दी',
-  zh: '中文',
-  sw: 'Kiswahili',
-  id: 'Bahasa Indonesia',
-  ru: 'Русский'
-};
-
 export const SEOHead = ({ 
   titleKey = 'seo.title',
   descriptionKey = 'seo.description',
@@ -68,7 +55,9 @@ export const SEOHead = ({
   const location = useLocation();
   
   const baseUrl = 'https://cartotv.com';
-  const currentLang = i18n.language;
+  const routeLang = location.pathname.split('/').filter(Boolean)[0];
+  const currentLang = languages.some(l => l.code === routeLang) ? routeLang : i18n.language;
+  const currentLangData = languages.find(l => l.code === currentLang);
   
   // Get the path without language prefix for building alternate URLs
   const pathWithoutLang = useMemo(() => {
@@ -85,8 +74,35 @@ export const SEOHead = ({
   const canonicalLangCode = canonicalLang || currentLang;
   const canonicalUrl = `${baseUrl}/${canonicalLangCode}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   const ogImageUrl = `${baseUrl}/og-image.png`;
+  const title = t(titleKey, { defaultValue: defaultTitle });
+  const description = t(descriptionKey, { defaultValue: defaultDescription });
+  const alternateLinks = languages.map((lang) => ({
+    rel: 'alternate',
+    hreflang: lang.code,
+    href: `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
+  }));
   
   const pageConfig = PAGE_CONFIG[pageType];
+
+  useEffect(() => {
+    document.querySelectorAll('link[rel="canonical"]:not([data-rh])').forEach(el => el.remove());
+    document.querySelectorAll('link[hreflang]:not([data-rh])').forEach(el => el.remove());
+    document.querySelectorAll('script[data-prerender]:not([data-rh]), script[data-seo-jsonld]:not([data-rh])').forEach(el => el.remove());
+    document.querySelectorAll([
+      'meta[name="description"]:not([data-rh])',
+      'meta[property="og:title"]:not([data-rh])',
+      'meta[property="og:description"]:not([data-rh])',
+      'meta[property="og:url"]:not([data-rh])',
+      'meta[property="og:image"]:not([data-rh])',
+      'meta[property="og:type"]:not([data-rh])',
+      'meta[property="og:site_name"]:not([data-rh])',
+      'meta[property="og:locale"]:not([data-rh])',
+      'meta[name="twitter:card"]:not([data-rh])',
+      'meta[name="twitter:title"]:not([data-rh])',
+      'meta[name="twitter:description"]:not([data-rh])',
+      'meta[name="twitter:image"]:not([data-rh])',
+    ].join(',')).forEach(el => el.remove());
+  }, [location.pathname]);
 
   // Generate JSON-LD structured data based on page type
   const generateJsonLd = useMemo(() => {
@@ -310,86 +326,31 @@ export const SEOHead = ({
     return [organizationSchema, breadcrumbSchema, pageSchema, ...additionalSchemas];
   }, [t, titleKey, descriptionKey, defaultTitle, defaultDescription, pageType, canonicalUrl, currentLang, pageConfig.breadcrumbName]);
 
-  useEffect(() => {
-    const title = t(titleKey, { defaultValue: defaultTitle });
-    const description = t(descriptionKey, { defaultValue: defaultDescription });
-
-    // Update document title
-    document.title = title;
-
-    // Update or create meta tags
-    const updateMetaTag = (selector: string, content: string, attr = 'content') => {
-      let tag = document.querySelector(selector);
-      if (tag) {
-        tag.setAttribute(attr, content);
-      }
-    };
-
-    // Standard meta tags
-    updateMetaTag('meta[name="description"]', description);
-    
-
-    // Open Graph tags
-    updateMetaTag('meta[property="og:title"]', title);
-    updateMetaTag('meta[property="og:description"]', description);
-    updateMetaTag('meta[property="og:url"]', canonicalUrl);
-    updateMetaTag('meta[property="og:image"]', ogImageUrl);
-    updateMetaTag('meta[property="og:locale"]', currentLang);
-    updateMetaTag('meta[property="og:type"]', ogType);
-
-    // Twitter Card tags
-    updateMetaTag('meta[name="twitter:title"]', title);
-    updateMetaTag('meta[name="twitter:description"]', description);
-    updateMetaTag('meta[name="twitter:image"]', ogImageUrl);
-
-    // Set document language and direction
-    const currentLangData = languages.find(l => l.code === currentLang);
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = currentLangData?.dir || 'ltr';
-
-    // Remove existing dynamic SEO elements
-    document.querySelectorAll('link[hreflang]').forEach(el => el.remove());
-    document.querySelector('link[rel="canonical"]')?.remove();
-    document.querySelectorAll('script[data-seo-jsonld]').forEach(el => el.remove());
-
-    // Add canonical link
-    const canonicalLink = document.createElement('link');
-    canonicalLink.rel = 'canonical';
-    canonicalLink.href = canonicalUrl;
-    document.head.appendChild(canonicalLink);
-
-    // Add hreflang tags for all languages
-    languages.forEach((lang) => {
-      const hreflangLink = document.createElement('link');
-      hreflangLink.rel = 'alternate';
-      hreflangLink.hreflang = lang.code;
-      hreflangLink.href = `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
-      document.head.appendChild(hreflangLink);
-    });
-
-    // Add x-default hreflang
-    const xDefaultLink = document.createElement('link');
-    xDefaultLink.rel = 'alternate';
-    xDefaultLink.hreflang = 'x-default';
-    xDefaultLink.href = `${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
-    document.head.appendChild(xDefaultLink);
-
-    // Add JSON-LD structured data
-    generateJsonLd.forEach((schema, index) => {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-seo-jsonld', `${pageType}-${index}`);
-      script.textContent = JSON.stringify(schema);
-      document.head.appendChild(script);
-    });
-
-    // Cleanup on unmount
-    return () => {
-      document.querySelectorAll('link[hreflang]').forEach(el => el.remove());
-      document.querySelector('link[rel="canonical"]')?.remove();
-      document.querySelectorAll('script[data-seo-jsonld]').forEach(el => el.remove());
-    };
-  }, [currentLang, location.pathname, t, titleKey, descriptionKey, defaultTitle, defaultDescription, canonicalUrl, pathWithoutLang, generateJsonLd, pageType, ogImageUrl, ogType]);
-
-  return null;
+  return (
+    <Helmet htmlAttributes={{ lang: currentLang, dir: currentLangData?.dir || 'ltr' }}>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={canonicalUrl} />
+      {alternateLinks.map((link) => (
+        <link key={link.hreflang} rel={link.rel} hrefLang={link.hreflang} href={link.href} />
+      ))}
+      <link rel="alternate" hrefLang="x-default" href={`${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:image" content={ogImageUrl} />
+      <meta property="og:type" content={ogType} />
+      <meta property="og:site_name" content="Carto TV" />
+      <meta property="og:locale" content={currentLang} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImageUrl} />
+      {generateJsonLd.map((schema, index) => (
+        <script key={`${pageType}-${index}`} type="application/ld+json">
+          {JSON.stringify(schema)}
+        </script>
+      ))}
+    </Helmet>
+  );
 };
