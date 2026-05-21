@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { languages } from '@/i18n/config';
@@ -41,20 +42,6 @@ const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
   }
 };
 
-const LANGUAGE_NAMES: Record<string, string> = {
-  en: 'English',
-  es: 'Español',
-  fr: 'Français',
-  pt: 'Português',
-  ar: 'العربية',
-  de: 'Deutsch',
-  hi: 'हिन्दी',
-  zh: '中文',
-  sw: 'Kiswahili',
-  id: 'Bahasa Indonesia',
-  ru: 'Русский'
-};
-
 export const SEOHead = ({ 
   titleKey = 'seo.title',
   descriptionKey = 'seo.description',
@@ -69,6 +56,7 @@ export const SEOHead = ({
   
   const baseUrl = 'https://cartotv.com';
   const currentLang = i18n.language;
+  const currentLangData = languages.find(l => l.code === currentLang);
   
   // Get the path without language prefix for building alternate URLs
   const pathWithoutLang = useMemo(() => {
@@ -85,6 +73,13 @@ export const SEOHead = ({
   const canonicalLangCode = canonicalLang || currentLang;
   const canonicalUrl = `${baseUrl}/${canonicalLangCode}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   const ogImageUrl = `${baseUrl}/og-image.png`;
+  const title = t(titleKey, { defaultValue: defaultTitle });
+  const description = t(descriptionKey, { defaultValue: defaultDescription });
+  const alternateLinks = languages.map((lang) => ({
+    rel: 'alternate',
+    hreflang: lang.code,
+    href: `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
+  }));
   
   const pageConfig = PAGE_CONFIG[pageType];
 
