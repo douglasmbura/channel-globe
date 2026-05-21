@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
@@ -55,7 +55,8 @@ export const SEOHead = ({
   const location = useLocation();
   
   const baseUrl = 'https://cartotv.com';
-  const currentLang = i18n.language;
+  const routeLang = location.pathname.split('/').filter(Boolean)[0];
+  const currentLang = languages.some(l => l.code === routeLang) ? routeLang : i18n.language;
   const currentLangData = languages.find(l => l.code === currentLang);
   
   // Get the path without language prefix for building alternate URLs
@@ -82,6 +83,26 @@ export const SEOHead = ({
   }));
   
   const pageConfig = PAGE_CONFIG[pageType];
+
+  useEffect(() => {
+    document.querySelectorAll('link[rel="canonical"]:not([data-rh])').forEach(el => el.remove());
+    document.querySelectorAll('link[hreflang]:not([data-rh])').forEach(el => el.remove());
+    document.querySelectorAll('script[data-prerender]:not([data-rh]), script[data-seo-jsonld]:not([data-rh])').forEach(el => el.remove());
+    document.querySelectorAll([
+      'meta[name="description"]:not([data-rh])',
+      'meta[property="og:title"]:not([data-rh])',
+      'meta[property="og:description"]:not([data-rh])',
+      'meta[property="og:url"]:not([data-rh])',
+      'meta[property="og:image"]:not([data-rh])',
+      'meta[property="og:type"]:not([data-rh])',
+      'meta[property="og:site_name"]:not([data-rh])',
+      'meta[property="og:locale"]:not([data-rh])',
+      'meta[name="twitter:card"]:not([data-rh])',
+      'meta[name="twitter:title"]:not([data-rh])',
+      'meta[name="twitter:description"]:not([data-rh])',
+      'meta[name="twitter:image"]:not([data-rh])',
+    ].join(',')).forEach(el => el.remove());
+  }, [location.pathname]);
 
   // Generate JSON-LD structured data based on page type
   const generateJsonLd = useMemo(() => {
