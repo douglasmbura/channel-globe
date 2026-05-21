@@ -305,86 +305,31 @@ export const SEOHead = ({
     return [organizationSchema, breadcrumbSchema, pageSchema, ...additionalSchemas];
   }, [t, titleKey, descriptionKey, defaultTitle, defaultDescription, pageType, canonicalUrl, currentLang, pageConfig.breadcrumbName]);
 
-  useEffect(() => {
-    const title = t(titleKey, { defaultValue: defaultTitle });
-    const description = t(descriptionKey, { defaultValue: defaultDescription });
-
-    // Update document title
-    document.title = title;
-
-    // Update or create meta tags
-    const updateMetaTag = (selector: string, content: string, attr = 'content') => {
-      let tag = document.querySelector(selector);
-      if (tag) {
-        tag.setAttribute(attr, content);
-      }
-    };
-
-    // Standard meta tags
-    updateMetaTag('meta[name="description"]', description);
-    
-
-    // Open Graph tags
-    updateMetaTag('meta[property="og:title"]', title);
-    updateMetaTag('meta[property="og:description"]', description);
-    updateMetaTag('meta[property="og:url"]', canonicalUrl);
-    updateMetaTag('meta[property="og:image"]', ogImageUrl);
-    updateMetaTag('meta[property="og:locale"]', currentLang);
-    updateMetaTag('meta[property="og:type"]', ogType);
-
-    // Twitter Card tags
-    updateMetaTag('meta[name="twitter:title"]', title);
-    updateMetaTag('meta[name="twitter:description"]', description);
-    updateMetaTag('meta[name="twitter:image"]', ogImageUrl);
-
-    // Set document language and direction
-    const currentLangData = languages.find(l => l.code === currentLang);
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = currentLangData?.dir || 'ltr';
-
-    // Remove existing dynamic SEO elements
-    document.querySelectorAll('link[hreflang]').forEach(el => el.remove());
-    document.querySelector('link[rel="canonical"]')?.remove();
-    document.querySelectorAll('script[data-seo-jsonld]').forEach(el => el.remove());
-
-    // Add canonical link
-    const canonicalLink = document.createElement('link');
-    canonicalLink.rel = 'canonical';
-    canonicalLink.href = canonicalUrl;
-    document.head.appendChild(canonicalLink);
-
-    // Add hreflang tags for all languages
-    languages.forEach((lang) => {
-      const hreflangLink = document.createElement('link');
-      hreflangLink.rel = 'alternate';
-      hreflangLink.hreflang = lang.code;
-      hreflangLink.href = `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
-      document.head.appendChild(hreflangLink);
-    });
-
-    // Add x-default hreflang
-    const xDefaultLink = document.createElement('link');
-    xDefaultLink.rel = 'alternate';
-    xDefaultLink.hreflang = 'x-default';
-    xDefaultLink.href = `${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
-    document.head.appendChild(xDefaultLink);
-
-    // Add JSON-LD structured data
-    generateJsonLd.forEach((schema, index) => {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-seo-jsonld', `${pageType}-${index}`);
-      script.textContent = JSON.stringify(schema);
-      document.head.appendChild(script);
-    });
-
-    // Cleanup on unmount
-    return () => {
-      document.querySelectorAll('link[hreflang]').forEach(el => el.remove());
-      document.querySelector('link[rel="canonical"]')?.remove();
-      document.querySelectorAll('script[data-seo-jsonld]').forEach(el => el.remove());
-    };
-  }, [currentLang, location.pathname, t, titleKey, descriptionKey, defaultTitle, defaultDescription, canonicalUrl, pathWithoutLang, generateJsonLd, pageType, ogImageUrl, ogType]);
-
-  return null;
+  return (
+    <Helmet htmlAttributes={{ lang: currentLang, dir: currentLangData?.dir || 'ltr' }}>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={canonicalUrl} />
+      {alternateLinks.map((link) => (
+        <link key={link.hreflang} rel={link.rel} hrefLang={link.hreflang} href={link.href} />
+      ))}
+      <link rel="alternate" hrefLang="x-default" href={`${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:image" content={ogImageUrl} />
+      <meta property="og:type" content={ogType} />
+      <meta property="og:site_name" content="Carto TV" />
+      <meta property="og:locale" content={currentLang} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImageUrl} />
+      {generateJsonLd.map((schema, index) => (
+        <script key={`${pageType}-${index}`} type="application/ld+json">
+          {JSON.stringify(schema)}
+        </script>
+      ))}
+    </Helmet>
+  );
 };
