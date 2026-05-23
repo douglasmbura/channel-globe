@@ -131,16 +131,22 @@ interface PageMeta {
   bodyContent?: string; // Semantic HTML for crawlers
 }
 
-function buildHreflangTags(pathWithoutLang: string): string {
+function buildHreflangTags(pathWithoutLang: string, canonicalLang?: string): string {
+  // When content is consolidated to a single canonical language (e.g. English-only
+  // shared content), every hreflang must point to that canonical URL — otherwise
+  // hreflang and canonical disagree and Google flags duplicate canonicals.
+  const isConsolidated = !!canonicalLang;
   const tags = LANGUAGES.map(l => {
-    const href = `${BASE_URL}/${l.code}${pathWithoutLang || ''}`;
+    const targetLang = isConsolidated ? canonicalLang! : l.code;
+    const href = `${BASE_URL}/${targetLang}${pathWithoutLang || ''}`;
     return `  <link rel="alternate" hreflang="${l.code}" href="${href}" />`;
   });
-  tags.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${pathWithoutLang || ''}" />`);
+  const xDefaultLang = isConsolidated ? canonicalLang! : 'en';
+  tags.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/${xDefaultLang}${pathWithoutLang || ''}" />`);
   return tags.join('\n');
 }
 
-function buildMetaBlock(meta: PageMeta): string {
+function buildMetaBlock(meta: PageMeta, canonicalLang?: string): string {
   const ogImage = `${BASE_URL}/og-image.png`;
   const jsonLdScripts = (meta.jsonLd || []).map(
     (schema, i) => `  <script type="application/ld+json" data-prerender="${i}">${JSON.stringify(schema)}</script>`
@@ -150,7 +156,7 @@ function buildMetaBlock(meta: PageMeta): string {
   <title>${escapeHtml(meta.title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}" />
   <link rel="canonical" href="${meta.canonicalUrl}" />
-${buildHreflangTags(meta.pathWithoutLang)}
+${buildHreflangTags(meta.pathWithoutLang, canonicalLang)}
   <meta property="og:title" content="${escapeHtml(meta.title)}" />
   <meta property="og:description" content="${escapeHtml(meta.description)}" />
   <meta property="og:url" content="${meta.canonicalUrl}" />
