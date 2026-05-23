@@ -156,9 +156,9 @@ const GENRE_SLUGS = ['news', 'sports', 'kids', 'entertainment', 'music', 'movies
 export function generateGenresSitemap(): string {
   const urls: string[] = [];
   // Only emit English URLs — content is shared, en is canonical (alternates included via hreflang)
-  urls.push(urlEntry('en', '/watch/genre', 'weekly', '0.8'));
+  urls.push(urlEntry('en', '/watch/genre', 'weekly', '0.8', 'en'));
   for (const slug of GENRE_SLUGS) {
-    urls.push(urlEntry('en', `/watch/genre/${slug}`, 'daily', '0.9'));
+    urls.push(urlEntry('en', `/watch/genre/${slug}`, 'daily', '0.9', 'en'));
   }
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
