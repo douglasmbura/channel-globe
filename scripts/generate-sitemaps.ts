@@ -198,12 +198,12 @@ export function generateWatchSitemap(): string {
   const urls: string[] = [];
 
   // Watch index page — English canonical only
-  urls.push(urlEntry('en', '/watch', 'daily', '0.8'));
+  urls.push(urlEntry('en', '/watch', 'daily', '0.8', 'en'));
 
   // Country landing pages — English canonical only (content is English)
   const slugs = COUNTRY_NAMES.map(toSlug);
   for (const slug of slugs) {
-    urls.push(urlEntry('en', `/watch/${slug}`, 'weekly', '0.7'));
+    urls.push(urlEntry('en', `/watch/${slug}`, 'weekly', '0.7', 'en'));
   }
 
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
