@@ -47,19 +47,30 @@ function toSlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
-function hreflangBlock(path: string): string {
-  return LANGUAGES.map(lang =>
-    `    <xhtml:link rel="alternate" hreflang="${lang}" href="${BASE_URL}/${lang}${path}" />`
-  ).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${path}" />`;
+/**
+ * Build hreflang alternates for a URL.
+ * @param path  Path without language prefix (e.g. "/watch/france")
+ * @param canonicalLang  If set, content is consolidated to this language —
+ *                       every hreflang points to /{canonicalLang}{path}, matching
+ *                       the canonical tag emitted by prerender/SEOHead.
+ */
+function hreflangBlock(path: string, canonicalLang?: string): string {
+  const links = LANGUAGES.map(lang => {
+    const target = canonicalLang || lang;
+    return `    <xhtml:link rel="alternate" hreflang="${lang}" href="${BASE_URL}/${target}${path}" />`;
+  });
+  const xDefault = canonicalLang || 'en';
+  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/${xDefault}${path}" />`);
+  return links.join('\n');
 }
 
-function urlEntry(lang: string, path: string, changefreq: string, priority: string): string {
+function urlEntry(lang: string, path: string, changefreq: string, priority: string, canonicalLang?: string): string {
   return `  <url>
     <loc>${BASE_URL}/${lang}${path}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
-${hreflangBlock(path)}
+${hreflangBlock(path, canonicalLang)}
   </url>`;
 }
 
