@@ -341,7 +341,7 @@ export const SEOHead = ({
       {alternateLinks.map((link) => (
         <link key={link.hreflang} rel={link.rel} hrefLang={link.hreflang} href={link.href} />
       ))}
-      <link rel="alternate" hrefLang="x-default" href={`${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`} />
+      <link rel="alternate" hrefLang="x-default" href={xDefaultHref} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />
