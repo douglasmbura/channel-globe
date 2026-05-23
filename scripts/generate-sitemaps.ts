@@ -180,7 +180,7 @@ export function generatePagesSitemap(): string {
     }
   }
   // Blog index — English-only canonical
-  urls.push(urlEntry('en', '/blog', 'weekly', '0.8'));
+  urls.push(urlEntry('en', '/blog', 'weekly', '0.8', 'en'));
 
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
