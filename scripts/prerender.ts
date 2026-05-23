@@ -131,16 +131,22 @@ interface PageMeta {
   bodyContent?: string; // Semantic HTML for crawlers
 }
 
-function buildHreflangTags(pathWithoutLang: string): string {
+function buildHreflangTags(pathWithoutLang: string, canonicalLang?: string): string {
+  // When content is consolidated to a single canonical language (e.g. English-only
+  // shared content), every hreflang must point to that canonical URL — otherwise
+  // hreflang and canonical disagree and Google flags duplicate canonicals.
+  const isConsolidated = !!canonicalLang;
   const tags = LANGUAGES.map(l => {
-    const href = `${BASE_URL}/${l.code}${pathWithoutLang || ''}`;
+    const targetLang = isConsolidated ? canonicalLang! : l.code;
+    const href = `${BASE_URL}/${targetLang}${pathWithoutLang || ''}`;
     return `  <link rel="alternate" hreflang="${l.code}" href="${href}" />`;
   });
-  tags.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${pathWithoutLang || ''}" />`);
+  const xDefaultLang = isConsolidated ? canonicalLang! : 'en';
+  tags.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/${xDefaultLang}${pathWithoutLang || ''}" />`);
   return tags.join('\n');
 }
 
-function buildMetaBlock(meta: PageMeta): string {
+function buildMetaBlock(meta: PageMeta, canonicalLang?: string): string {
   const ogImage = `${BASE_URL}/og-image.png`;
   const jsonLdScripts = (meta.jsonLd || []).map(
     (schema, i) => `  <script type="application/ld+json" data-prerender="${i}">${JSON.stringify(schema)}</script>`
@@ -150,7 +156,7 @@ function buildMetaBlock(meta: PageMeta): string {
   <title>${escapeHtml(meta.title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}" />
   <link rel="canonical" href="${meta.canonicalUrl}" />
-${buildHreflangTags(meta.pathWithoutLang)}
+${buildHreflangTags(meta.pathWithoutLang, canonicalLang)}
   <meta property="og:title" content="${escapeHtml(meta.title)}" />
   <meta property="og:description" content="${escapeHtml(meta.description)}" />
   <meta property="og:url" content="${meta.canonicalUrl}" />
@@ -166,7 +172,7 @@ ${buildHreflangTags(meta.pathWithoutLang)}
 ${jsonLdScripts}`;
 }
 
-function generatePageHtml(template: string, meta: PageMeta): string {
+function generatePageHtml(template: string, meta: PageMeta, canonicalLang?: string): string {
   // Remove existing dynamic meta from template (title, description, og, twitter, canonical, hreflang)
   let html = template;
 
@@ -185,11 +191,12 @@ function generatePageHtml(template: string, meta: PageMeta): string {
   // Remove existing twitter tags
   html = html.replace(/<meta\s+name="twitter:(title|description)"\s+content="[^"]*"\s*\/?>\s*/g, '');
 
-  // Remove existing canonical
+  // Remove existing canonical and hreflang alternates from template
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/g, '');
+  html = html.replace(/<link\s+rel="alternate"[^>]*hreflang="[^"]*"[^>]*\/?>\s*/g, '');
 
   // Inject our meta block right after <head> + charset + viewport
-  const metaBlock = buildMetaBlock(meta);
+  const metaBlock = buildMetaBlock(meta, canonicalLang);
   html = html.replace(
     /(<meta\s+name="viewport"[^>]*\/>)/,
     `$1\n${metaBlock}`
@@ -503,7 +510,7 @@ export function prerender(outDir: string) {
         bodyContent: route.getBodyContent?.(lang.code, tr),
       };
 
-      const html = generatePageHtml(template, meta);
+      const html = generatePageHtml(template, meta, route.canonicalLang);
 
       // Write to dist/{lang}{path}/index.html
       const dirPath = path.join(outDir, lang.code, pathWithoutLang.replace(/^\//, ''));
