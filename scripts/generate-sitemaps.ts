@@ -220,7 +220,7 @@ export function generateChannelSitemaps(): { filename: string; content: string }
     const countrySlug = toSlug(countryName);
     for (const channelName of channelNames) {
       const channelSlug = toSlug(channelName);
-      allUrls.push(urlEntry('en', `/watch/${countrySlug}/${channelSlug}`, 'weekly', '0.6'));
+      allUrls.push(urlEntry('en', `/watch/${countrySlug}/${channelSlug}`, 'weekly', '0.6', 'en'));
     }
   }
 
