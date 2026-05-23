@@ -189,7 +189,7 @@ export function generateBlogSitemap(): string {
   const urls: string[] = [];
   // Blog content is English — only emit /en/ canonical
   for (const slug of BLOG_SLUGS) {
-    urls.push(urlEntry('en', `/blog/${slug}`, 'monthly', '0.7'));
+    urls.push(urlEntry('en', `/blog/${slug}`, 'monthly', '0.7', 'en'));
   }
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
