@@ -47,19 +47,30 @@ function toSlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
-function hreflangBlock(path: string): string {
-  return LANGUAGES.map(lang =>
-    `    <xhtml:link rel="alternate" hreflang="${lang}" href="${BASE_URL}/${lang}${path}" />`
-  ).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${path}" />`;
+/**
+ * Build hreflang alternates for a URL.
+ * @param path  Path without language prefix (e.g. "/watch/france")
+ * @param canonicalLang  If set, content is consolidated to this language —
+ *                       every hreflang points to /{canonicalLang}{path}, matching
+ *                       the canonical tag emitted by prerender/SEOHead.
+ */
+function hreflangBlock(path: string, canonicalLang?: string): string {
+  const links = LANGUAGES.map(lang => {
+    const target = canonicalLang || lang;
+    return `    <xhtml:link rel="alternate" hreflang="${lang}" href="${BASE_URL}/${target}${path}" />`;
+  });
+  const xDefault = canonicalLang || 'en';
+  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/${xDefault}${path}" />`);
+  return links.join('\n');
 }
 
-function urlEntry(lang: string, path: string, changefreq: string, priority: string): string {
+function urlEntry(lang: string, path: string, changefreq: string, priority: string, canonicalLang?: string): string {
   return `  <url>
     <loc>${BASE_URL}/${lang}${path}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
-${hreflangBlock(path)}
+${hreflangBlock(path, canonicalLang)}
   </url>`;
 }
 
@@ -145,9 +156,9 @@ const GENRE_SLUGS = ['news', 'sports', 'kids', 'entertainment', 'music', 'movies
 export function generateGenresSitemap(): string {
   const urls: string[] = [];
   // Only emit English URLs — content is shared, en is canonical (alternates included via hreflang)
-  urls.push(urlEntry('en', '/watch/genre', 'weekly', '0.8'));
+  urls.push(urlEntry('en', '/watch/genre', 'weekly', '0.8', 'en'));
   for (const slug of GENRE_SLUGS) {
-    urls.push(urlEntry('en', `/watch/genre/${slug}`, 'daily', '0.9'));
+    urls.push(urlEntry('en', `/watch/genre/${slug}`, 'daily', '0.9', 'en'));
   }
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
@@ -169,7 +180,7 @@ export function generatePagesSitemap(): string {
     }
   }
   // Blog index — English-only canonical
-  urls.push(urlEntry('en', '/blog', 'weekly', '0.8'));
+  urls.push(urlEntry('en', '/blog', 'weekly', '0.8', 'en'));
 
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
@@ -178,7 +189,7 @@ export function generateBlogSitemap(): string {
   const urls: string[] = [];
   // Blog content is English — only emit /en/ canonical
   for (const slug of BLOG_SLUGS) {
-    urls.push(urlEntry('en', `/blog/${slug}`, 'monthly', '0.7'));
+    urls.push(urlEntry('en', `/blog/${slug}`, 'monthly', '0.7', 'en'));
   }
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
@@ -187,12 +198,12 @@ export function generateWatchSitemap(): string {
   const urls: string[] = [];
 
   // Watch index page — English canonical only
-  urls.push(urlEntry('en', '/watch', 'daily', '0.8'));
+  urls.push(urlEntry('en', '/watch', 'daily', '0.8', 'en'));
 
   // Country landing pages — English canonical only (content is English)
   const slugs = COUNTRY_NAMES.map(toSlug);
   for (const slug of slugs) {
-    urls.push(urlEntry('en', `/watch/${slug}`, 'weekly', '0.7'));
+    urls.push(urlEntry('en', `/watch/${slug}`, 'weekly', '0.7', 'en'));
   }
 
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
@@ -209,7 +220,7 @@ export function generateChannelSitemaps(): { filename: string; content: string }
     const countrySlug = toSlug(countryName);
     for (const channelName of channelNames) {
       const channelSlug = toSlug(channelName);
-      allUrls.push(urlEntry('en', `/watch/${countrySlug}/${channelSlug}`, 'weekly', '0.6'));
+      allUrls.push(urlEntry('en', `/watch/${countrySlug}/${channelSlug}`, 'weekly', '0.6', 'en'));
     }
   }
 
