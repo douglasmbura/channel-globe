@@ -76,11 +76,18 @@ export const SEOHead = ({
   const ogImageUrl = `${baseUrl}/og-image.png`;
   const title = t(titleKey, { defaultValue: defaultTitle });
   const description = t(descriptionKey, { defaultValue: defaultDescription });
-  const alternateLinks = languages.map((lang) => ({
-    rel: 'alternate',
-    hreflang: lang.code,
-    href: `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
-  }));
+  // When canonicalLang is set, content is consolidated — every hreflang must point
+  // to the canonical language URL so hreflang and canonical agree.
+  const alternateLinks = languages.map((lang) => {
+    const targetLang = canonicalLang || lang.code;
+    return {
+      rel: 'alternate',
+      hreflang: lang.code,
+      href: `${baseUrl}/${targetLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
+    };
+  });
+  const xDefaultLang = canonicalLang || 'en';
+  const xDefaultHref = `${baseUrl}/${xDefaultLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   
   const pageConfig = PAGE_CONFIG[pageType];
 
