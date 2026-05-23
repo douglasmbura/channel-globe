@@ -172,7 +172,7 @@ ${buildHreflangTags(meta.pathWithoutLang, canonicalLang)}
 ${jsonLdScripts}`;
 }
 
-function generatePageHtml(template: string, meta: PageMeta): string {
+function generatePageHtml(template: string, meta: PageMeta, canonicalLang?: string): string {
   // Remove existing dynamic meta from template (title, description, og, twitter, canonical, hreflang)
   let html = template;
 
@@ -191,11 +191,12 @@ function generatePageHtml(template: string, meta: PageMeta): string {
   // Remove existing twitter tags
   html = html.replace(/<meta\s+name="twitter:(title|description)"\s+content="[^"]*"\s*\/?>\s*/g, '');
 
-  // Remove existing canonical
+  // Remove existing canonical and hreflang alternates from template
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/g, '');
+  html = html.replace(/<link\s+rel="alternate"[^>]*hreflang="[^"]*"[^>]*\/?>\s*/g, '');
 
   // Inject our meta block right after <head> + charset + viewport
-  const metaBlock = buildMetaBlock(meta);
+  const metaBlock = buildMetaBlock(meta, canonicalLang);
   html = html.replace(
     /(<meta\s+name="viewport"[^>]*\/>)/,
     `$1\n${metaBlock}`
