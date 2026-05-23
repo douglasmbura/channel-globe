@@ -119,15 +119,28 @@ export function runSeoCheck(distDir: string): { checked: number; errors: Issue[]
     }
     if (!codes.has('x-default')) {
       errors.push({ file: rel, message: 'Missing hreflang="x-default"' });
-    } else {
-      const xDefault = hreflangs.find(h => h.hreflang === 'x-default')!.href;
-      if (!xDefault.startsWith(`${BASE_URL}/en`)) {
-        errors.push({ file: rel, message: `x-default must point to /en/, got "${xDefault}"` });
-      }
     }
 
-    // 3. Canonical must appear in hreflang set
+    // 3. Hreflang set must match canonical policy
     if (canonicals.length === 1) {
+      const expected = expectedCanonical(info.lang, info.pathWithoutLang);
+      const isEnCanonical = expected.startsWith(`${BASE_URL}/en`) &&
+        !SELF_CANONICAL_PATHS.has(info.pathWithoutLang) &&
+        EN_CANONICAL_PREFIXES.some(p => info.pathWithoutLang === p || info.pathWithoutLang.startsWith(p + '/'));
+
+      for (const { hreflang, href } of hreflangs) {
+        const expectedHref = isEnCanonical
+          ? expected // all hreflangs point to /en canonical
+          : `${BASE_URL}/${hreflang === 'x-default' ? 'en' : hreflang}${info.pathWithoutLang}`;
+        if (href !== expectedHref) {
+          errors.push({
+            file: rel,
+            message: `hreflang="${hreflang}" mismatch — expected "${expectedHref}", got "${href}"`,
+          });
+        }
+      }
+
+      // 4. Canonical must appear in hreflang set
       const hrefs = new Set(hreflangs.map(h => h.href));
       if (!hrefs.has(canonicals[0])) {
         warnings.push({
