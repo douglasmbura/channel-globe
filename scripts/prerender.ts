@@ -510,7 +510,7 @@ export function prerender(outDir: string) {
         bodyContent: route.getBodyContent?.(lang.code, tr),
       };
 
-      const html = generatePageHtml(template, meta);
+      const html = generatePageHtml(template, meta, route.canonicalLang);
 
       // Write to dist/{lang}{path}/index.html
       const dirPath = path.join(outDir, lang.code, pathWithoutLang.replace(/^\//, ''));
