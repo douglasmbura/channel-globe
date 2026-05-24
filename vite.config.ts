@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
-import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemap, generateChannelSitemaps, generateBlogSitemap, generateGenresSitemap } from "./scripts/generate-sitemaps";
+import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemaps, generateChannelsSitemaps, generateBlogSitemaps, generateGenresSitemaps } from "./scripts/generate-sitemaps";
 import { prerender } from "./scripts/prerender";
 import { runSeoCheck } from "./scripts/seo-check";
 
@@ -13,22 +13,41 @@ function sitemapPlugin(): Plugin {
     closeBundle() {
       const outDir = path.resolve(__dirname, 'dist');
       if (!fs.existsSync(outDir)) return;
-      fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), generateSitemapIndex());
-      fs.writeFileSync(path.join(outDir, 'sitemap-pages.xml'), generatePagesSitemap());
-      fs.writeFileSync(path.join(outDir, 'sitemap-watch.xml'), generateWatchSitemap());
-      fs.writeFileSync(path.join(outDir, 'sitemap-blog.xml'), generateBlogSitemap());
-      fs.writeFileSync(path.join(outDir, 'sitemap-genres.xml'), generateGenresSitemap());
-      
-      // Generate channel sitemaps from manifest (if available)
-      const channelSitemaps = generateChannelSitemaps();
-      for (const sm of channelSitemaps) {
-        fs.writeFileSync(path.join(outDir, sm.filename), sm.content);
+
+      const children: string[] = [];
+      const write = (filename: string, content: string) => {
+        fs.writeFileSync(path.join(outDir, filename), content);
+        children.push(filename);
+      };
+
+      // Pages stays a single per-language sitemap
+      write('sitemap-pages.xml', generatePagesSitemap());
+
+      // Each content type emits canonical (/en) + per-language alternate sitemaps
+      for (const sm of [
+        ...generateWatchSitemaps(),
+        ...generateGenresSitemaps(),
+        ...generateBlogSitemaps(),
+        ...generateChannelsSitemaps(),
+      ]) {
+        write(sm.filename, sm.content);
       }
-      
-      // Remove old monolithic sitemap
-      const oldSitemap = path.join(outDir, 'sitemap.xml');
-      if (fs.existsSync(oldSitemap)) fs.unlinkSync(oldSitemap);
-      console.log(`✅ Sitemaps generated: sitemap-index.xml, sitemap-pages.xml, sitemap-watch.xml, ${channelSitemaps.length} channel sitemaps`);
+
+      // Sitemap index references every child file actually written
+      fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), generateSitemapIndex(children));
+
+      // Clean up stale monolithic and pre-split files from earlier builds
+      for (const stale of ['sitemap.xml', 'sitemap-watch.xml', 'sitemap-blog.xml', 'sitemap-genres.xml']) {
+        const p = path.join(outDir, stale);
+        if (fs.existsSync(p)) fs.unlinkSync(p);
+      }
+      // Remove old sitemap-channels-N.xml files (replaced by sitemap-channels-en[-N].xml etc.)
+      for (const f of fs.readdirSync(outDir)) {
+        if (/^sitemap-channels-\d+\.xml$/.test(f)) fs.unlinkSync(path.join(outDir, f));
+      }
+
+      console.log(`✅ Sitemaps generated: ${children.length} child files + sitemap-index.xml`);
+
 
       // Pre-render static HTML files with baked-in meta tags
       const prerenderCount = prerender(outDir);
