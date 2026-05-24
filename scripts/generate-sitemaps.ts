@@ -118,60 +118,97 @@ const BLOG_SLUGS = [
   "best-free-tv-channels-from-pakistan", "best-free-tv-channels-from-argentina",
 ];
 
-export function generateSitemapIndex(): string {
-  const channelCount = getChannelSitemapCount();
-  
-  let channelEntries = '';
-  for (let i = 1; i <= channelCount; i++) {
-    channelEntries += `
-  <sitemap>
-    <loc>${BASE_URL}/sitemap-channels-${i}.xml</loc>
-    <lastmod>${TODAY}</lastmod>
-  </sitemap>`;
-  }
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>${BASE_URL}/sitemap-pages.xml</loc>
-    <lastmod>${TODAY}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${BASE_URL}/sitemap-watch.xml</loc>
-    <lastmod>${TODAY}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${BASE_URL}/sitemap-genres.xml</loc>
-    <lastmod>${TODAY}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${BASE_URL}/sitemap-blog.xml</loc>
-    <lastmod>${TODAY}</lastmod>
-  </sitemap>${channelEntries}
-</sitemapindex>`;
-}
-
 const GENRE_SLUGS = ['news', 'sports', 'kids', 'entertainment', 'music', 'movies'];
+const ALT_LANGUAGES = LANGUAGES.filter(l => l !== 'en');
 
-export function generateGenresSitemap(): string {
-  const urls: string[] = [];
-  // Only emit English URLs — content is shared, en is canonical (alternates included via hreflang)
-  urls.push(urlEntry('en', '/watch/genre', 'weekly', '0.8', 'en'));
-  for (const slug of GENRE_SLUGS) {
-    urls.push(urlEntry('en', `/watch/genre/${slug}`, 'daily', '0.9', 'en'));
+/** Collects all (changefreq, priority, path) tuples for a content type. */
+interface PathSpec { path: string; changefreq: string; priority: string }
+
+function watchPaths(): PathSpec[] {
+  const out: PathSpec[] = [{ path: '/watch', changefreq: 'daily', priority: '0.8' }];
+  for (const slug of COUNTRY_NAMES.map(toSlug)) {
+    out.push({ path: `/watch/${slug}`, changefreq: 'weekly', priority: '0.7' });
   }
-  return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
+  return out;
 }
 
+function genrePaths(): PathSpec[] {
+  const out: PathSpec[] = [{ path: '/watch/genre', changefreq: 'weekly', priority: '0.8' }];
+  for (const slug of GENRE_SLUGS) {
+    out.push({ path: `/watch/genre/${slug}`, changefreq: 'daily', priority: '0.9' });
+  }
+  return out;
+}
+
+function blogPaths(): PathSpec[] {
+  return BLOG_SLUGS.map(slug => ({
+    path: `/blog/${slug}`, changefreq: 'monthly', priority: '0.7',
+  }));
+}
+
+function channelPaths(): PathSpec[] {
+  const manifest = loadChannelManifest();
+  if (!manifest) return [];
+  const out: PathSpec[] = [];
+  for (const [country, channels] of Object.entries(manifest.countries)) {
+    const cs = toSlug(country);
+    for (const ch of channels) {
+      out.push({ path: `/watch/${cs}/${toSlug(ch)}`, changefreq: 'weekly', priority: '0.6' });
+    }
+  }
+  return out;
+}
+
+/** Render N URLs into one or more chunked sitemap files. */
+function chunked(filenamePrefix: string, urls: string[]): { filename: string; content: string }[] {
+  if (urls.length === 0) return [];
+  if (urls.length <= MAX_URLS_PER_SITEMAP) {
+    return [{ filename: `${filenamePrefix}.xml`, content: `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>` }];
+  }
+  const out: { filename: string; content: string }[] = [];
+  for (let i = 0; i < urls.length; i += MAX_URLS_PER_SITEMAP) {
+    const chunk = urls.slice(i, i + MAX_URLS_PER_SITEMAP);
+    const idx = Math.floor(i / MAX_URLS_PER_SITEMAP) + 1;
+    out.push({ filename: `${filenamePrefix}-${idx}.xml`, content: `${xmlHeader()}\n\n${chunk.join('\n\n')}\n\n</urlset>` });
+  }
+  return out;
+}
+
+/**
+ * Build a canonical (/en) sitemap and per-language alternate sitemaps for a content type.
+ * Alternates carry hreflang consolidated to /en (matches canonical policy).
+ */
+function buildContentTypeSitemaps(type: string, paths: PathSpec[]): { filename: string; content: string }[] {
+  if (paths.length === 0) return [];
+  const out: { filename: string; content: string }[] = [];
+
+  // Canonical /en sitemap
+  const enUrls = paths.map(p => urlEntry('en', p.path, p.changefreq, p.priority, 'en'));
+  out.push(...chunked(`sitemap-${type}-en`, enUrls));
+
+  // Per-language alternate sitemap (one file per non-en language)
+  for (const lang of ALT_LANGUAGES) {
+    const urls = paths.map(p => urlEntry(lang, p.path, p.changefreq, p.priority, 'en'));
+    out.push(...chunked(`sitemap-${type}-${lang}`, urls));
+  }
+
+  return out;
+}
+
+// Public generators — return all files (canonical + alternates) for each content type
+export function generateWatchSitemaps()    { return buildContentTypeSitemaps('watch',    watchPaths()); }
+export function generateGenresSitemaps()   { return buildContentTypeSitemaps('genres',   genrePaths()); }
+export function generateBlogSitemaps()     { return buildContentTypeSitemaps('blog',     blogPaths()); }
+export function generateChannelsSitemaps() { return buildContentTypeSitemaps('channels', channelPaths()); }
+
+// Pages sitemap stays per-language (each page has unique localized content)
 export function generatePagesSitemap(): string {
-  // Static pages have full per-language translations — list every language
   const multilingualPages = [
     { path: '', changefreq: 'daily', enPriority: '1.0', otherPriority: '0.9' },
     { path: '/who-we-are', changefreq: 'monthly', enPriority: '0.7', otherPriority: '0.6' },
     { path: '/terms', changefreq: 'yearly', enPriority: '0.5', otherPriority: '0.4' },
     { path: '/privacy', changefreq: 'yearly', enPriority: '0.5', otherPriority: '0.4' },
   ];
-
   const urls: string[] = [];
   for (const page of multilingualPages) {
     for (const lang of LANGUAGES) {
@@ -179,61 +216,18 @@ export function generatePagesSitemap(): string {
       urls.push(urlEntry(lang, page.path, page.changefreq, priority));
     }
   }
-  // Blog index — English-only canonical
   urls.push(urlEntry('en', '/blog', 'weekly', '0.8', 'en'));
-
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
 
-export function generateBlogSitemap(): string {
-  const urls: string[] = [];
-  // Blog content is English — only emit /en/ canonical
-  for (const slug of BLOG_SLUGS) {
-    urls.push(urlEntry('en', `/blog/${slug}`, 'monthly', '0.7', 'en'));
-  }
-  return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
+/** Build the sitemap index referencing every generated child sitemap. */
+export function generateSitemapIndex(childFilenames: string[]): string {
+  const entries = childFilenames.map(f =>
+    `  <sitemap>\n    <loc>${BASE_URL}/${f}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </sitemap>`
+  ).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</sitemapindex>`;
 }
 
-export function generateWatchSitemap(): string {
-  const urls: string[] = [];
-
-  // Watch index page — English canonical only
-  urls.push(urlEntry('en', '/watch', 'daily', '0.8', 'en'));
-
-  // Country landing pages — English canonical only (content is English)
-  const slugs = COUNTRY_NAMES.map(toSlug);
-  for (const slug of slugs) {
-    urls.push(urlEntry('en', `/watch/${slug}`, 'weekly', '0.7', 'en'));
-  }
-
-  return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
-}
-
-export function generateChannelSitemaps(): { filename: string; content: string }[] {
-  const manifest = loadChannelManifest();
-  if (!manifest) return [];
-
-  // Channel pages are English-only — emit a single /en/ canonical per channel
-  const allUrls: string[] = [];
-
-  for (const [countryName, channelNames] of Object.entries(manifest.countries)) {
-    const countrySlug = toSlug(countryName);
-    for (const channelName of channelNames) {
-      const channelSlug = toSlug(channelName);
-      allUrls.push(urlEntry('en', `/watch/${countrySlug}/${channelSlug}`, 'weekly', '0.6', 'en'));
-    }
-  }
-
-  // Split into multiple sitemaps if needed
-  const sitemaps: { filename: string; content: string }[] = [];
-  for (let i = 0; i < allUrls.length; i += MAX_URLS_PER_SITEMAP) {
-    const chunk = allUrls.slice(i, i + MAX_URLS_PER_SITEMAP);
-    const index = Math.floor(i / MAX_URLS_PER_SITEMAP) + 1;
-    sitemaps.push({
-      filename: `sitemap-channels-${index}.xml`,
-      content: `${xmlHeader()}\n\n${chunk.join('\n\n')}\n\n</urlset>`,
-    });
-  }
-
-  return sitemaps;
-}
