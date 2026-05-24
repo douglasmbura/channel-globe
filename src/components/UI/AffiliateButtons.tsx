@@ -1,6 +1,4 @@
 import vidiqLogo from '@/assets/vidiq.png';
-import ballsUpPoster from '@/assets/amazon-prime.jpg';
-import houseOfSpiritsPoster from '@/assets/house-of-spirits.jpg';
 import {
   Tooltip,
   TooltipContent,
@@ -17,20 +15,6 @@ type AffiliateLink = {
 };
 
 const links: AffiliateLink[] = [
-  {
-    href: 'https://amzn.to/3RhX84I',
-    label: 'Watch Balls Up on Amazon Prime Video',
-    tooltip: 'Balls Up — Amazon Prime Video',
-    img: ballsUpPoster,
-    alt: 'Balls Up on Amazon Prime Video',
-  },
-  {
-    href: 'https://amzn.to/4cOxHQV',
-    label: 'Watch House of Spirits on Amazon Prime Video',
-    tooltip: 'House of Spirits — Amazon Prime Video',
-    img: houseOfSpiritsPoster,
-    alt: 'House of Spirits on Amazon Prime Video',
-  },
   {
     href: 'https://vidiq.com/goviral',
     label: 'VidIQ - YouTube Growth Tool',
