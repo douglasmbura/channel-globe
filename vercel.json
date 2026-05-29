@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:lang(es|fr|de|pt|ar|zh|hi|sw|id|ru)/watch",
+      "destination": "/en/watch",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de|pt|ar|zh|hi|sw|id|ru)/watch/:path*",
+      "destination": "/en/watch/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de|pt|ar|zh|hi|sw|id|ru)/blog",
+      "destination": "/en/blog",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(es|fr|de|pt|ar|zh|hi|sw|id|ru)/blog/:path*",
+      "destination": "/en/blog/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
