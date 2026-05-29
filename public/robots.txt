@@ -1,44 +1,16 @@
 # Robots.txt for CartoTV - Global Live TV Streaming
 # https://cartotv.com
 
-# Allow all major search engines
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-Crawl-delay: 1
-
-User-agent: DuckDuckBot
-Allow: /
-Crawl-delay: 1
-
-# Default rule for all other bots
+# Allow all crawlers full access. No Crawl-delay so search engines can
+# crawl the catalog at full speed (Googlebot ignores Crawl-delay anyway,
+# and throttling Bing only slows indexing of a large site).
 User-agent: *
 Allow: /
-Crawl-delay: 2
 
 # Disallow non-public paths
 Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
 
-# Sitemap location
+# Sitemap index (lists every child sitemap)
 Sitemap: https://cartotv.com/sitemap-index.xml
-
-# Host directive (for Yandex and some other crawlers)
-Host: https://cartotv.com

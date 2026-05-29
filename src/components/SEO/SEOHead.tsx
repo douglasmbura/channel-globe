@@ -76,18 +76,18 @@ export const SEOHead = ({
   const ogImageUrl = `${baseUrl}/og-image.png`;
   const title = t(titleKey, { defaultValue: defaultTitle });
   const description = t(descriptionKey, { defaultValue: defaultDescription });
-  // When canonicalLang is set, content is consolidated — every hreflang must point
-  // to the canonical language URL so hreflang and canonical agree.
-  const alternateLinks = languages.map((lang) => {
-    const targetLang = canonicalLang || lang.code;
-    return {
-      rel: 'alternate',
-      hreflang: lang.code,
-      href: `${baseUrl}/${targetLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
-    };
-  });
-  const xDefaultLang = canonicalLang || 'en';
-  const xDefaultHref = `${baseUrl}/${xDefaultLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  // English-only content (canonicalLang set) is a single-language page that
+  // self-canonicalizes to /en and emits NO hreflang. Only fully translated pages
+  // (no canonicalLang) get self-referential hreflang alternates for each language.
+  const isConsolidated = !!canonicalLang;
+  const alternateLinks = isConsolidated
+    ? []
+    : languages.map((lang) => ({
+        rel: 'alternate',
+        hreflang: lang.code,
+        href: `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
+      }));
+  const xDefaultHref = `${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   
   const pageConfig = PAGE_CONFIG[pageType];
 
@@ -341,7 +341,7 @@ export const SEOHead = ({
       {alternateLinks.map((link) => (
         <link key={link.hreflang} rel={link.rel} hrefLang={link.hreflang} href={link.href} />
       ))}
-      <link rel="alternate" hrefLang="x-default" href={xDefaultHref} />
+      {!isConsolidated && <link rel="alternate" hrefLang="x-default" href={xDefaultHref} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />

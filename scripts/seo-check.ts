@@ -3,13 +3,11 @@
  *
  * Scans every prerendered HTML file under dist/ and validates:
  *   1. A single <link rel="canonical"> exists.
- *   2. For routes whose content is shared across languages
- *      (country / channel / genre / blog), the canonical points to /en/.
- *      For fully translated routes (home, who-we-are, terms, privacy)
- *      the canonical self-references the page's own language.
- *   3. hreflang tags exist for all 11 languages + x-default.
- *   4. The x-default hreflang points to the /en/ version.
- *   5. The canonical URL appears in the hreflang set.
+ *   2. English-only routes (country / channel / genre / blog) are generated for
+ *      English only, self-canonical to /en/, and carry NO hreflang (single-language).
+ *   3. Fully translated routes (home, who-we-are, terms, privacy) self-canonicalize
+ *      per language and carry self-referential hreflang for all 11 languages +
+ *      x-default (pointing to /en/), including their own canonical URL.
  *
  * Exits with code 1 if any errors are found so build pipelines can fail loud.
  */
@@ -109,29 +107,38 @@ export function runSeoCheck(distDir: string): { checked: number; errors: Issue[]
       }
     }
 
-    // 2. Hreflang
+    // 2. Hreflang — policy depends on whether the route is English-only or translated.
     const hreflangs = extractHreflangs(html);
-    const codes = new Set(hreflangs.map(h => h.hreflang));
-    for (const lang of LANGUAGES) {
-      if (!codes.has(lang)) {
-        errors.push({ file: rel, message: `Missing hreflang for "${lang}"` });
-      }
-    }
-    if (!codes.has('x-default')) {
-      errors.push({ file: rel, message: 'Missing hreflang="x-default"' });
-    }
+    const isEnCanonical =
+      !SELF_CANONICAL_PATHS.has(info.pathWithoutLang) &&
+      EN_CANONICAL_PREFIXES.some(p => info.pathWithoutLang === p || info.pathWithoutLang.startsWith(p + '/'));
 
-    // 3. Hreflang set must match canonical policy
-    if (canonicals.length === 1) {
-      const expected = expectedCanonical(info.lang, info.pathWithoutLang);
-      const isEnCanonical = expected.startsWith(`${BASE_URL}/en`) &&
-        !SELF_CANONICAL_PATHS.has(info.pathWithoutLang) &&
-        EN_CANONICAL_PREFIXES.some(p => info.pathWithoutLang === p || info.pathWithoutLang.startsWith(p + '/'));
+    if (isEnCanonical) {
+      // English-only content: single-language /en page, must NOT carry hreflang.
+      if (info.lang !== 'en') {
+        errors.push({ file: rel, message: `English-only route should not be prerendered for "${info.lang}"` });
+      }
+      if (hreflangs.length > 0) {
+        errors.push({
+          file: rel,
+          message: `English-only route must not declare hreflang (found ${hreflangs.length})`,
+        });
+      }
+    } else {
+      // Fully translated route: require self-referential hreflang for all langs + x-default.
+      const codes = new Set(hreflangs.map(h => h.hreflang));
+      for (const lang of LANGUAGES) {
+        if (!codes.has(lang)) {
+          errors.push({ file: rel, message: `Missing hreflang for "${lang}"` });
+        }
+      }
+      if (!codes.has('x-default')) {
+        errors.push({ file: rel, message: 'Missing hreflang="x-default"' });
+      }
 
       for (const { hreflang, href } of hreflangs) {
-        const expectedHref = isEnCanonical
-          ? expected // all hreflangs point to /en canonical
-          : `${BASE_URL}/${hreflang === 'x-default' ? 'en' : hreflang}${info.pathWithoutLang}`;
+        const targetLang = hreflang === 'x-default' ? 'en' : hreflang;
+        const expectedHref = `${BASE_URL}/${targetLang}${info.pathWithoutLang}`;
         if (href !== expectedHref) {
           errors.push({
             file: rel,
@@ -140,13 +147,15 @@ export function runSeoCheck(distDir: string): { checked: number; errors: Issue[]
         }
       }
 
-      // 4. Canonical must appear in hreflang set
-      const hrefs = new Set(hreflangs.map(h => h.href));
-      if (!hrefs.has(canonicals[0])) {
-        warnings.push({
-          file: rel,
-          message: `Canonical "${canonicals[0]}" not present in hreflang alternates`,
-        });
+      // Canonical must appear in the hreflang set.
+      if (canonicals.length === 1) {
+        const hrefs = new Set(hreflangs.map(h => h.href));
+        if (!hrefs.has(canonicals[0])) {
+          warnings.push({
+            file: rel,
+            message: `Canonical "${canonicals[0]}" not present in hreflang alternates`,
+          });
+        }
       }
     }
   }

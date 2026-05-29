@@ -48,29 +48,32 @@ function toSlug(name: string): string {
 }
 
 /**
- * Build hreflang alternates for a URL.
- * @param path  Path without language prefix (e.g. "/watch/france")
- * @param canonicalLang  If set, content is consolidated to this language —
- *                       every hreflang points to /{canonicalLang}{path}, matching
- *                       the canonical tag emitted by prerender/SEOHead.
+ * Build self-referential hreflang alternates for a genuinely multilingual URL.
+ * Each language points to its own localized URL; x-default points to /en.
+ * Only used for fully translated pages (home, who-we-are, terms, privacy).
+ * @param path  Path without language prefix (e.g. "/who-we-are")
  */
-function hreflangBlock(path: string, canonicalLang?: string): string {
-  const links = LANGUAGES.map(lang => {
-    const target = canonicalLang || lang;
-    return `    <xhtml:link rel="alternate" hreflang="${lang}" href="${BASE_URL}/${target}${path}" />`;
-  });
-  const xDefault = canonicalLang || 'en';
-  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/${xDefault}${path}" />`);
+function hreflangBlock(path: string): string {
+  const links = LANGUAGES.map(lang =>
+    `    <xhtml:link rel="alternate" hreflang="${lang}" href="${BASE_URL}/${lang}${path}" />`
+  );
+  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${path}" />`);
   return links.join('\n');
 }
 
-function urlEntry(lang: string, path: string, changefreq: string, priority: string, canonicalLang?: string): string {
+/**
+ * Build a single <url> entry.
+ * @param withHreflang  When true (translated pages) emit self-referential hreflang
+ *                      alternates. When false (English-only consolidated content)
+ *                      emit no hreflang — the page is a single-language /en URL.
+ */
+function urlEntry(lang: string, path: string, changefreq: string, priority: string, withHreflang = false): string {
+  const hreflang = withHreflang ? `\n${hreflangBlock(path)}` : '';
   return `  <url>
     <loc>${BASE_URL}/${lang}${path}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-${hreflangBlock(path, canonicalLang)}
+    <priority>${priority}</priority>${hreflang}
   </url>`;
 }
 
@@ -119,7 +122,6 @@ const BLOG_SLUGS = [
 ];
 
 const GENRE_SLUGS = ['news', 'sports', 'kids', 'entertainment', 'music', 'movies'];
-const ALT_LANGUAGES = LANGUAGES.filter(l => l !== 'en');
 
 /** Collects all (changefreq, priority, path) tuples for a content type. */
 interface PathSpec { path: string; changefreq: string; priority: string }
@@ -175,24 +177,18 @@ function chunked(filenamePrefix: string, urls: string[]): { filename: string; co
 }
 
 /**
- * Build a canonical (/en) sitemap and per-language alternate sitemaps for a content type.
- * Alternates carry hreflang consolidated to /en (matches canonical policy).
+ * Build the sitemap(s) for an English-only content type.
+ *
+ * This content (country pages, channels, genres, blog) is the same English text
+ * regardless of URL language prefix, so only the canonical /en URL is submitted.
+ * No localized URLs and no hreflang are emitted — submitting /es, /fr, … variants
+ * of identical English content is exactly what caused Google's "Duplicate, Google
+ * chose different canonical" and "Alternate page with proper canonical" reports.
  */
 function buildContentTypeSitemaps(type: string, paths: PathSpec[]): { filename: string; content: string }[] {
   if (paths.length === 0) return [];
-  const out: { filename: string; content: string }[] = [];
-
-  // Canonical /en sitemap
-  const enUrls = paths.map(p => urlEntry('en', p.path, p.changefreq, p.priority, 'en'));
-  out.push(...chunked(`sitemap-${type}-en`, enUrls));
-
-  // Per-language alternate sitemap (one file per non-en language)
-  for (const lang of ALT_LANGUAGES) {
-    const urls = paths.map(p => urlEntry(lang, p.path, p.changefreq, p.priority, 'en'));
-    out.push(...chunked(`sitemap-${type}-${lang}`, urls));
-  }
-
-  return out;
+  const enUrls = paths.map(p => urlEntry('en', p.path, p.changefreq, p.priority));
+  return chunked(`sitemap-${type}-en`, enUrls);
 }
 
 // Public generators — return all files (canonical + alternates) for each content type
@@ -213,10 +209,12 @@ export function generatePagesSitemap(): string {
   for (const page of multilingualPages) {
     for (const lang of LANGUAGES) {
       const priority = lang === 'en' ? page.enPriority : page.otherPriority;
-      urls.push(urlEntry(lang, page.path, page.changefreq, priority));
+      // Translated pages: self-referential per-language URLs with hreflang.
+      urls.push(urlEntry(lang, page.path, page.changefreq, priority, true));
     }
   }
-  urls.push(urlEntry('en', '/blog', 'weekly', '0.8', 'en'));
+  // Blog index is English-only content — single canonical /en URL, no hreflang.
+  urls.push(urlEntry('en', '/blog', 'weekly', '0.8'));
   return `${xmlHeader()}\n\n${urls.join('\n\n')}\n\n</urlset>`;
 }
 

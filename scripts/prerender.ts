@@ -1,10 +1,13 @@
 /**
  * Build-time SSG prerender script.
  * Generates static HTML files with baked-in meta tags for:
- *   - Static pages (home, who-we-are, terms, privacy) × 11 languages
- *   - Watch index × 11 languages
- *   - Country pages (179 countries) × 11 languages
- * Total: ~2,035 HTML files
+ *   - Fully translated pages (home, who-we-are, terms, privacy) × 11 languages,
+ *     each self-canonical with self-referential hreflang.
+ *   - English-only content (watch index, country pages, genre pages, channel pages,
+ *     blog) in English only — a single /en canonical per URL, no hreflang.
+ *
+ * English content is identical regardless of URL language prefix, so generating
+ * /es, /fr, … variants only created duplicate URLs. Those are no longer emitted.
  */
 
 import fs from 'fs';
@@ -132,17 +135,16 @@ interface PageMeta {
 }
 
 function buildHreflangTags(pathWithoutLang: string, canonicalLang?: string): string {
-  // When content is consolidated to a single canonical language (e.g. English-only
-  // shared content), every hreflang must point to that canonical URL — otherwise
-  // hreflang and canonical disagree and Google flags duplicate canonicals.
-  const isConsolidated = !!canonicalLang;
-  const tags = LANGUAGES.map(l => {
-    const targetLang = isConsolidated ? canonicalLang! : l.code;
-    const href = `${BASE_URL}/${targetLang}${pathWithoutLang || ''}`;
-    return `  <link rel="alternate" hreflang="${l.code}" href="${href}" />`;
-  });
-  const xDefaultLang = isConsolidated ? canonicalLang! : 'en';
-  tags.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/${xDefaultLang}${pathWithoutLang || ''}" />`);
+  // English-only consolidated content (canonicalLang set) is a single-language page:
+  // emit NO hreflang. Emitting 11 hreflang tags that all point to the same /en URL is
+  // an invalid configuration that Google reads as duplicate content.
+  if (canonicalLang) return '';
+
+  // Fully translated page — emit self-referential hreflang for every language.
+  const tags = LANGUAGES.map(l =>
+    `  <link rel="alternate" hreflang="${l.code}" href="${BASE_URL}/${l.code}${pathWithoutLang || ''}" />`
+  );
+  tags.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${pathWithoutLang || ''}" />`);
   return tags.join('\n');
 }
 
@@ -492,8 +494,11 @@ export function prerender(outDir: string) {
     const tr = translations[lang.code] || translations['en'] || {};
 
     for (const route of routes) {
-      // Skip non-English languages for English-only routes (e.g., channel pages)
-      if (route.englishOnly && lang.code !== 'en') continue;
+      // English-only content (channel/country/genre/blog pages all canonicalize to
+      // /en) is generated for English only. Producing /es, /fr, … static variants of
+      // identical English content created the duplicate URLs Google complained about.
+      const isEnglishOnly = route.englishOnly || route.canonicalLang === 'en';
+      if (isEnglishOnly && lang.code !== 'en') continue;
 
       const pathWithoutLang = route.pathWithoutLang;
       const canonicalLangCode = route.canonicalLang || lang.code;
