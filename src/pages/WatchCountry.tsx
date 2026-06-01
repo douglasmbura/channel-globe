@@ -104,7 +104,6 @@ const WatchCountry = () => {
         <SEOHead
           defaultTitle="Watch Live TV Free Online - All Countries | Carto TV"
           defaultDescription="Browse 179 countries and watch free live TV channels online. Select a country to start streaming."
-          canonicalLang="en"
         />
         <div className="max-w-4xl mx-auto px-4 py-8">
           <div className="flex items-center gap-3 mb-6">
@@ -199,7 +198,6 @@ const WatchCountry = () => {
       <SEOHead
         defaultTitle={`Watch ${countryData.name} TV Channels - Free Live Stream | CartoTV`}
         defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports, entertainment and more from ${countryData.name}.`}
-        canonicalLang="en"
       />
       <script
         type="application/ld+json"

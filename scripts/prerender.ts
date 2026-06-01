@@ -146,11 +146,23 @@ function buildHreflangTags(pathWithoutLang: string, canonicalLang?: string): str
   return tags.join('\n');
 }
 
+// Map our short language codes to BCP-47-ish locale codes used by Open Graph.
+const OG_LOCALE: Record<string, string> = {
+  en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ar: 'ar_AR',
+  de: 'de_DE', hi: 'hi_IN', zh: 'zh_CN', sw: 'sw_KE', id: 'id_ID', ru: 'ru_RU',
+};
+
 function buildMetaBlock(meta: PageMeta, canonicalLang?: string): string {
   const ogImage = `${BASE_URL}/og-image.png`;
   const jsonLdScripts = (meta.jsonLd || []).map(
     (schema, i) => `  <script type="application/ld+json" data-prerender="${i}">${JSON.stringify(schema)}</script>`
   ).join('\n');
+
+  const ogLocale = OG_LOCALE[meta.lang] || 'en_US';
+  const ogLocaleAlternates = LANGUAGES
+    .filter(l => l.code !== meta.lang)
+    .map(l => `  <meta property="og:locale:alternate" content="${OG_LOCALE[l.code] || l.code}" />`)
+    .join('\n');
 
   return `
   <title>${escapeHtml(meta.title)}</title>
@@ -163,7 +175,8 @@ ${buildHreflangTags(meta.pathWithoutLang, canonicalLang)}
   <meta property="og:image" content="${ogImage}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Carto TV" />
-  <meta property="og:locale" content="${meta.lang}" />
+  <meta property="og:locale" content="${ogLocale}" />
+${ogLocaleAlternates}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(meta.title)}" />
   <meta name="twitter:description" content="${escapeHtml(meta.description)}" />
@@ -186,7 +199,7 @@ function generatePageHtml(template: string, meta: PageMeta, canonicalLang?: stri
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>\s*/g, '');
 
   // Remove existing OG tags (property="og:*")
-  html = html.replace(/<meta\s+property="og:(title|description|url|locale)"\s+content="[^"]*"\s*\/?>\s*/g, '');
+  html = html.replace(/<meta\s+property="og:(title|description|url|locale|locale:alternate)"\s+content="[^"]*"\s*\/?>\s*/g, '');
 
   // Remove existing twitter tags
   html = html.replace(/<meta\s+name="twitter:(title|description)"\s+content="[^"]*"\s*\/?>\s*/g, '');
@@ -269,22 +282,21 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     getDescription: (lang, tr) => getTranslation(tr, 'privacyPage.seoDescription', 'Read how Carto TV protects your privacy.'),
   });
 
-  // Watch index
+  // Watch index — localized title/desc per language, self-referential canonical
   routes.push({
     pathWithoutLang: '/watch',
-    canonicalLang: 'en',
     getTitle: (lang, tr) => getTranslation(tr, 'countryPage.watchLiveTV', 'Watch Live TV by Country') + ' | Carto TV',
     getDescription: (lang, tr) => getTranslation(tr, 'countryPage.selectCountry', 'Select a country to browse free live TV channels on Carto TV.'),
     getBodyContent: (_lang, _tr) => {
-      // Internal links to all country pages
-      const links = countryNames.map(c => 
+      const links = countryNames.map(c =>
         `    <li><a href="/${_lang}/watch/${toSlug(c)}">${c}</a></li>`
       ).join('\n');
       return `  <nav aria-label="Countries"><h2>Browse TV Channels by Country</h2>\n  <ul>\n${links}\n  </ul></nav>`;
     }
   });
 
-  // Country pages
+  // Country pages — localized title/desc per language, self-referential canonical.
+  // Each language version is genuinely unique (translated meta), so no duplicate-canonical risk.
   for (const country of countryNames) {
     const slug = toSlug(country);
     const seoHtml = countrySEO[country] || '';
@@ -292,8 +304,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
 
     routes.push({
       pathWithoutLang: `/watch/${slug}`,
-      // English content is shared across languages — canonicalize to /en/ to avoid duplicate-canonical issues in GSC
-      canonicalLang: 'en',
+      // Localized title/description per language → self-referential canonical (no consolidation).
       getTitle: (_lang, tr) => getTranslation(tr, 'countryPage.watchTitle', `Watch ${country} TV Channels Free Online`, { country }) + ' | Carto TV',
       getDescription: (_lang, tr) => {
         const translated = getTranslation(tr, 'countryPage.watchDescription', '', { country });
@@ -372,12 +383,11 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     }
   }
 
-  // Genre hub index
+  // Genre hub index — localized per language
   routes.push({
     pathWithoutLang: '/watch/genre',
-    canonicalLang: 'en',
-    getTitle: () => 'Browse Free TV Channels by Genre | CartoTV',
-    getDescription: () => 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly worldwide.',
+    getTitle: (_lang, tr) => getTranslation(tr, 'genrePage.breadcrumbGenres', 'Browse Free TV Channels by Genre') + ' | CartoTV',
+    getDescription: (_lang, tr) => getTranslation(tr, 'genrePage.browseAll', 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies.'),
     getJsonLd: (lang, url) => [{
       "@context": "https://schema.org", "@type": "CollectionPage",
       "name": "TV Channels by Genre", "url": url,
@@ -391,15 +401,14 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     }
   });
 
-  // Individual genre landing pages
+  // Individual genre landing pages — localized title/desc per language
   for (const g of GENRE_DATA) {
     const seo = GENRE_SEO_DATA[g.slug];
     if (!seo) continue;
     routes.push({
       pathWithoutLang: `/watch/genre/${g.slug}`,
-      canonicalLang: 'en',
-      getTitle: () => seo.title,
-      getDescription: () => seo.description.slice(0, 160),
+      getTitle: (_lang, tr) => getTranslation(tr, `genrePage.titles.${g.slug}`, seo.title),
+      getDescription: (_lang, tr) => getTranslation(tr, `genrePage.descriptions.${g.slug}`, seo.description).slice(0, 160),
       getJsonLd: (lang, url) => [
         {
           "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -428,9 +437,10 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     });
   }
 
-  // Blog index page
+  // Blog index page — English-only content; only an /en page is generated.
   routes.push({
     pathWithoutLang: '/blog',
+    englishOnly: true,
     canonicalLang: 'en',
     getTitle: () => 'Carto TV Blog - Free Live TV Streaming Tips & Guides',
     getDescription: () => 'Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews.',
@@ -451,6 +461,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   for (const post of blogPosts) {
     routes.push({
       pathWithoutLang: `/blog/${post.slug}`,
+      englishOnly: true,
       canonicalLang: 'en',
       getTitle: () => `${post.title} | Carto TV`,
       getDescription: () => post.description.slice(0, 160),

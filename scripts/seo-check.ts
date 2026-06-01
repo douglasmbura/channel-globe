@@ -20,13 +20,23 @@ import path from 'path';
 const BASE_URL = 'https://cartotv.com';
 const LANGUAGES = ['en', 'es', 'fr', 'pt', 'ar', 'de', 'hi', 'zh', 'sw', 'id', 'ru'];
 
-// Routes (path-without-lang prefix) whose content is English-only and must
-// canonicalize to /en/. Anything matching one of these prefixes (after the
-// /:lang segment) is treated as an English-canonical route.
-const EN_CANONICAL_PREFIXES = ['/watch', '/blog'];
-
-// Fully translated routes that self-canonicalize per language.
-const SELF_CANONICAL_PATHS = new Set(['', '/who-we-are', '/terms', '/privacy']);
+// Returns true when a route's content is English-only and must canonicalize to /en.
+// - /blog and /blog/<post>: blog posts are English-only
+// - /watch/<country>/<channel>: channel pages are English-only (englishOnly: true in prerender)
+//
+// Everything else under /watch (the watch index, country pages, genre hub, genre pages)
+// AND the fully translated static pages (home, who-we-are, terms, privacy)
+// self-canonicalize per language because they have localized titles/descriptions.
+function isEnCanonicalRoute(pathWithoutLang: string): boolean {
+  if (pathWithoutLang === '/blog' || pathWithoutLang.startsWith('/blog/')) return true;
+  // /watch/<country>/<channel> → 4 parts when split on '/'
+  if (pathWithoutLang.startsWith('/watch/')) {
+    const parts = pathWithoutLang.split('/').filter(Boolean);
+    // ['watch', country, channel] → 3 parts, but exclude /watch/genre/<slug>
+    if (parts.length === 3 && parts[1] !== 'genre') return true;
+  }
+  return false;
+}
 
 interface Issue {
   file: string;
@@ -53,10 +63,7 @@ function relUrl(file: string, distDir: string): { lang: string; pathWithoutLang:
 }
 
 function expectedCanonical(lang: string, pathWithoutLang: string): string {
-  const isEnCanonical =
-    !SELF_CANONICAL_PATHS.has(pathWithoutLang) &&
-    EN_CANONICAL_PREFIXES.some(p => pathWithoutLang === p || pathWithoutLang.startsWith(p + '/'));
-  const canonicalLang = isEnCanonical ? 'en' : lang;
+  const canonicalLang = isEnCanonicalRoute(pathWithoutLang) ? 'en' : lang;
   return `${BASE_URL}/${canonicalLang}${pathWithoutLang}`;
 }
 
@@ -124,9 +131,8 @@ export function runSeoCheck(distDir: string): { checked: number; errors: Issue[]
     // 3. Hreflang set must match canonical policy
     if (canonicals.length === 1) {
       const expected = expectedCanonical(info.lang, info.pathWithoutLang);
-      const isEnCanonical = expected.startsWith(`${BASE_URL}/en`) &&
-        !SELF_CANONICAL_PATHS.has(info.pathWithoutLang) &&
-        EN_CANONICAL_PREFIXES.some(p => info.pathWithoutLang === p || info.pathWithoutLang.startsWith(p + '/'));
+      const isEnCanonical = isEnCanonicalRoute(info.pathWithoutLang);
+
 
       for (const { hreflang, href } of hreflangs) {
         const expectedHref = isEnCanonical
