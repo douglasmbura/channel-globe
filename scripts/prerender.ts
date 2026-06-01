@@ -437,9 +437,10 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     });
   }
 
-  // Blog index page
+  // Blog index page — English-only content; only an /en page is generated.
   routes.push({
     pathWithoutLang: '/blog',
+    englishOnly: true,
     canonicalLang: 'en',
     getTitle: () => 'Carto TV Blog - Free Live TV Streaming Tips & Guides',
     getDescription: () => 'Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews.',
