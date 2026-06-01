@@ -349,7 +349,12 @@ export const SEOHead = ({
       <meta property="og:image" content={ogImageUrl} />
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content="Carto TV" />
-      <meta property="og:locale" content={currentLang} />
+      <meta property="og:locale" content={OG_LOCALE[currentLang] || 'en_US'} />
+      {languages
+        .filter(l => l.code !== currentLang)
+        .map(l => (
+          <meta key={`og-alt-${l.code}`} property="og:locale:alternate" content={OG_LOCALE[l.code] || l.code} />
+        ))}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
