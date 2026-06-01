@@ -23,6 +23,12 @@ interface PageSEOConfig {
   breadcrumbName: string;
 }
 
+// Map our short language codes to BCP-47-ish locales used by Open Graph.
+const OG_LOCALE: Record<string, string> = {
+  en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ar: 'ar_AR',
+  de: 'de_DE', hi: 'hi_IN', zh: 'zh_CN', sw: 'sw_KE', id: 'id_ID', ru: 'ru_RU',
+};
+
 const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
   home: {
     jsonLdType: 'WebApplication',
