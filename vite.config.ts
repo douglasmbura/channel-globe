@@ -48,6 +48,18 @@ function sitemapPlugin(): Plugin {
 
       console.log(`✅ Sitemaps generated: ${children.length} child files + sitemap-index.xml`);
 
+      // Verify robots.txt is present in build output and references sitemap-index.xml
+      const robotsPath = path.join(outDir, 'robots.txt');
+      if (!fs.existsSync(robotsPath)) {
+        throw new Error('robots.txt missing from build output (expected public/robots.txt → dist/robots.txt).');
+      }
+      const robotsContent = fs.readFileSync(robotsPath, 'utf-8');
+      if (!/^\s*Sitemap:\s*https?:\/\/\S+\/sitemap-index\.xml\s*$/mi.test(robotsContent)) {
+        throw new Error('robots.txt is missing a `Sitemap: <url>/sitemap-index.xml` directive.');
+      }
+      console.log('✅ robots.txt present and references sitemap-index.xml');
+
+
 
       // Pre-render static HTML files with baked-in meta tags
       const prerenderCount = prerender(outDir);
