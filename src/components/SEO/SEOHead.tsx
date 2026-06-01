@@ -104,6 +104,7 @@ export const SEOHead = ({
       'meta[property="og:type"]:not([data-rh])',
       'meta[property="og:site_name"]:not([data-rh])',
       'meta[property="og:locale"]:not([data-rh])',
+      'meta[property="og:locale:alternate"]:not([data-rh])',
       'meta[name="twitter:card"]:not([data-rh])',
       'meta[name="twitter:title"]:not([data-rh])',
       'meta[name="twitter:description"]:not([data-rh])',
