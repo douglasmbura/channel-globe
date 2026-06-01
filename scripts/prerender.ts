@@ -383,12 +383,11 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     }
   }
 
-  // Genre hub index
+  // Genre hub index — localized per language
   routes.push({
     pathWithoutLang: '/watch/genre',
-    canonicalLang: 'en',
-    getTitle: () => 'Browse Free TV Channels by Genre | CartoTV',
-    getDescription: () => 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly worldwide.',
+    getTitle: (_lang, tr) => getTranslation(tr, 'genrePage.breadcrumbGenres', 'Browse Free TV Channels by Genre') + ' | CartoTV',
+    getDescription: (_lang, tr) => getTranslation(tr, 'genrePage.browseAll', 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies.'),
     getJsonLd: (lang, url) => [{
       "@context": "https://schema.org", "@type": "CollectionPage",
       "name": "TV Channels by Genre", "url": url,
@@ -402,15 +401,14 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     }
   });
 
-  // Individual genre landing pages
+  // Individual genre landing pages — localized title/desc per language
   for (const g of GENRE_DATA) {
     const seo = GENRE_SEO_DATA[g.slug];
     if (!seo) continue;
     routes.push({
       pathWithoutLang: `/watch/genre/${g.slug}`,
-      canonicalLang: 'en',
-      getTitle: () => seo.title,
-      getDescription: () => seo.description.slice(0, 160),
+      getTitle: (_lang, tr) => getTranslation(tr, `genrePage.titles.${g.slug}`, seo.title),
+      getDescription: (_lang, tr) => getTranslation(tr, `genrePage.descriptions.${g.slug}`, seo.description).slice(0, 160),
       getJsonLd: (lang, url) => [
         {
           "@context": "https://schema.org", "@type": "BreadcrumbList",
