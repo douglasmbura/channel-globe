@@ -199,7 +199,7 @@ function generatePageHtml(template: string, meta: PageMeta, canonicalLang?: stri
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>\s*/g, '');
 
   // Remove existing OG tags (property="og:*")
-  html = html.replace(/<meta\s+property="og:(title|description|url|locale)"\s+content="[^"]*"\s*\/?>\s*/g, '');
+  html = html.replace(/<meta\s+property="og:(title|description|url|locale|locale:alternate)"\s+content="[^"]*"\s*\/?>\s*/g, '');
 
   // Remove existing twitter tags
   html = html.replace(/<meta\s+name="twitter:(title|description)"\s+content="[^"]*"\s*\/?>\s*/g, '');
