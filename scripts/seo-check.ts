@@ -131,13 +131,8 @@ export function runSeoCheck(distDir: string): { checked: number; errors: Issue[]
     // 3. Hreflang set must match canonical policy
     if (canonicals.length === 1) {
       const expected = expectedCanonical(info.lang, info.pathWithoutLang);
-      const isEnCanonical = expected.startsWith(`${BASE_URL}/en`) &&
-        !SELF_CANONICAL_PATHS.has(info.pathWithoutLang) &&
-        EN_CANONICAL_PREFIXES.some(p => info.pathWithoutLang === p || info.pathWithoutLang.startsWith(p + '/'));
-
-    if (canonicals.length === 1) {
-      const expected = expectedCanonical(info.lang, info.pathWithoutLang);
       const isEnCanonical = isEnCanonicalRoute(info.pathWithoutLang);
+
 
       for (const { hreflang, href } of hreflangs) {
         const expectedHref = isEnCanonical
