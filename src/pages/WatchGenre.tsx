@@ -116,7 +116,6 @@ const WatchGenre = () => {
         <SEOHead
           defaultTitle="Browse Free TV Channels by Genre | CartoTV"
           defaultDescription="Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly, no signup required."
-          canonicalLang="en"
         />
         <div className="max-w-4xl mx-auto px-4 py-8">
           <div className="flex items-center gap-3 mb-6">
