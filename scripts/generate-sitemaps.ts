@@ -175,31 +175,49 @@ function chunked(filenamePrefix: string, urls: string[]): { filename: string; co
 }
 
 /**
- * Build a canonical (/en) sitemap and per-language alternate sitemaps for a content type.
- * Alternates carry hreflang consolidated to /en (matches canonical policy).
+ * Build sitemaps for a content type.
+ *
+ * - selfCanonical=true: each language gets its own canonical URL with hreflang
+ *   pointing to every language version individually (true multi-language content
+ *   with localized titles/descriptions per page).
+ * - selfCanonical=false: a single /en canonical with all hreflangs pointing to
+ *   /en (shared English-only content consolidated to a single canonical).
  */
-function buildContentTypeSitemaps(type: string, paths: PathSpec[]): { filename: string; content: string }[] {
+function buildContentTypeSitemaps(
+  type: string,
+  paths: PathSpec[],
+  selfCanonical: boolean,
+): { filename: string; content: string }[] {
   if (paths.length === 0) return [];
   const out: { filename: string; content: string }[] = [];
 
-  // Canonical /en sitemap
-  const enUrls = paths.map(p => urlEntry('en', p.path, p.changefreq, p.priority, 'en'));
-  out.push(...chunked(`sitemap-${type}-en`, enUrls));
-
-  // Per-language alternate sitemap (one file per non-en language)
-  for (const lang of ALT_LANGUAGES) {
-    const urls = paths.map(p => urlEntry(lang, p.path, p.changefreq, p.priority, 'en'));
-    out.push(...chunked(`sitemap-${type}-${lang}`, urls));
+  if (selfCanonical) {
+    // One sitemap per language; each URL is its own canonical with full hreflang set.
+    for (const lang of LANGUAGES) {
+      const urls = paths.map(p => urlEntry(lang, p.path, p.changefreq, p.priority));
+      out.push(...chunked(`sitemap-${type}-${lang}`, urls));
+    }
+  } else {
+    // Canonical /en sitemap (all hreflangs consolidated to /en).
+    const enUrls = paths.map(p => urlEntry('en', p.path, p.changefreq, p.priority, 'en'));
+    out.push(...chunked(`sitemap-${type}-en`, enUrls));
+    // Per-language alternate sitemaps for the non-English URLs that exist in the SPA;
+    // their hreflang and canonical agree by pointing every alternate to /en.
+    for (const lang of ALT_LANGUAGES) {
+      const urls = paths.map(p => urlEntry(lang, p.path, p.changefreq, p.priority, 'en'));
+      out.push(...chunked(`sitemap-${type}-${lang}`, urls));
+    }
   }
 
   return out;
 }
 
-// Public generators — return all files (canonical + alternates) for each content type
-export function generateWatchSitemaps()    { return buildContentTypeSitemaps('watch',    watchPaths()); }
-export function generateGenresSitemaps()   { return buildContentTypeSitemaps('genres',   genrePaths()); }
-export function generateBlogSitemaps()     { return buildContentTypeSitemaps('blog',     blogPaths()); }
-export function generateChannelsSitemaps() { return buildContentTypeSitemaps('channels', channelPaths()); }
+// Public generators — watch & genres have localized meta per language (self-canonical),
+// channels & blog have shared English content (consolidated to /en).
+export function generateWatchSitemaps()    { return buildContentTypeSitemaps('watch',    watchPaths(),   true); }
+export function generateGenresSitemaps()   { return buildContentTypeSitemaps('genres',   genrePaths(),   true); }
+export function generateBlogSitemaps()     { return buildContentTypeSitemaps('blog',     blogPaths(),    false); }
+export function generateChannelsSitemaps() { return buildContentTypeSitemaps('channels', channelPaths(), false); }
 
 // Pages sitemap stays per-language (each page has unique localized content)
 export function generatePagesSitemap(): string {
