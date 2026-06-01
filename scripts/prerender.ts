@@ -146,11 +146,23 @@ function buildHreflangTags(pathWithoutLang: string, canonicalLang?: string): str
   return tags.join('\n');
 }
 
+// Map our short language codes to BCP-47-ish locale codes used by Open Graph.
+const OG_LOCALE: Record<string, string> = {
+  en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ar: 'ar_AR',
+  de: 'de_DE', hi: 'hi_IN', zh: 'zh_CN', sw: 'sw_KE', id: 'id_ID', ru: 'ru_RU',
+};
+
 function buildMetaBlock(meta: PageMeta, canonicalLang?: string): string {
   const ogImage = `${BASE_URL}/og-image.png`;
   const jsonLdScripts = (meta.jsonLd || []).map(
     (schema, i) => `  <script type="application/ld+json" data-prerender="${i}">${JSON.stringify(schema)}</script>`
   ).join('\n');
+
+  const ogLocale = OG_LOCALE[meta.lang] || 'en_US';
+  const ogLocaleAlternates = LANGUAGES
+    .filter(l => l.code !== meta.lang)
+    .map(l => `  <meta property="og:locale:alternate" content="${OG_LOCALE[l.code] || l.code}" />`)
+    .join('\n');
 
   return `
   <title>${escapeHtml(meta.title)}</title>
@@ -163,7 +175,8 @@ ${buildHreflangTags(meta.pathWithoutLang, canonicalLang)}
   <meta property="og:image" content="${ogImage}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Carto TV" />
-  <meta property="og:locale" content="${meta.lang}" />
+  <meta property="og:locale" content="${ogLocale}" />
+${ogLocaleAlternates}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(meta.title)}" />
   <meta name="twitter:description" content="${escapeHtml(meta.description)}" />
