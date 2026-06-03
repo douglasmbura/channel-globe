@@ -196,8 +196,8 @@ const WatchCountry = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        defaultTitle={`Watch ${countryData.name} TV Channels - Free Live Stream | CartoTV`}
-        defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports, entertainment and more from ${countryData.name}.`}
+        defaultTitle={`${countryData.name} Live TV – Free Channels | CartoTV`}
+        defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports and entertainment from ${countryData.name}.`}
       />
       <script
         type="application/ld+json"

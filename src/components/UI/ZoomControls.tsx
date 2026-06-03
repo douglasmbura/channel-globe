@@ -16,6 +16,7 @@ export const ZoomControls = ({ onZoomIn, onZoomOut, onReset }: ZoomControlsProps
         className="h-10 w-10 glass-panel border-border/50 hover:bg-secondary"
         onClick={onZoomIn}
         title="Zoom In"
+        aria-label="Zoom in on globe"
       >
         <ZoomIn className="w-5 h-5" />
       </Button>
@@ -25,6 +26,7 @@ export const ZoomControls = ({ onZoomIn, onZoomOut, onReset }: ZoomControlsProps
         className="h-10 w-10 glass-panel border-border/50 hover:bg-secondary"
         onClick={onZoomOut}
         title="Zoom Out"
+        aria-label="Zoom out on globe"
       >
         <ZoomOut className="w-5 h-5" />
       </Button>
@@ -34,6 +36,7 @@ export const ZoomControls = ({ onZoomIn, onZoomOut, onReset }: ZoomControlsProps
         className="h-10 w-10 glass-panel border-border/50 hover:bg-secondary"
         onClick={onReset}
         title="Reset View"
+        aria-label="Reset globe view"
       >
         <RotateCcw className="w-5 h-5" />
       </Button>
