@@ -121,8 +121,8 @@ const WatchChannel = () => {
 
   if (!currentChannel) return null;
 
-  const channelTitle = `Watch ${currentChannel.name} Live - Free Stream from ${countryData.name} | CartoTV`;
-  const channelDescription = `Watch ${currentChannel.name} live for free from ${countryData.name}. Stream ${currentChannel.category || 'TV'} content online with no registration required on CartoTV.`;
+  const channelTitle = `${currentChannel.name} Live – ${countryData.name} | CartoTV`;
+  const channelDescription = `Watch ${currentChannel.name} live from ${countryData.name} free on CartoTV. Stream ${currentChannel.category || 'TV'} online — no sign-up.`;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
