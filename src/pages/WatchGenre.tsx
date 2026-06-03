@@ -154,9 +154,33 @@ const WatchGenre = () => {
   const seoTitle = t(`genrePage.titles.${genre.slug}`, { defaultValue: seo.title });
   const seoDescription = t(`genrePage.descriptions.${genre.slug}`, { defaultValue: seo.description });
 
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": `${genre.name} TV Channels`,
+    "description": seoDescription,
+    "url": `https://cartotv.com/${lang || 'en'}/watch/genre/${genre.slug}`,
+    "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://cartotv.com" },
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": channels.length,
+      "itemListElement": channels.slice(0, 50).map((ch, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "url": `https://cartotv.com/${lang || 'en'}/watch/${ch.countrySlug}/${toChannelSlug(ch.name)}`,
+        "name": ch.name,
+      })),
+    },
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead defaultTitle={seoTitle} defaultDescription={seoDescription} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
+
 
       {/* Crawler-only semantic content */}
       <div style={{ position: 'absolute', left: '-9999px', overflow: 'hidden', width: 1, height: 1 }} aria-hidden="true">
