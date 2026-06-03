@@ -349,11 +349,12 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
         englishOnly: true, // Only prerender channel pages in English to keep file count manageable
         canonicalLang: 'en',
         getTitle: (_lang, tr) => {
-          const fallback = `Watch ${channelName} from ${country} - Free Live Stream | Carto TV`;
-          return getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
+          const fallback = `${channelName} Live – ${country} | CartoTV`;
+          const t = getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
+          return t.length > 60 ? `${channelName} – ${country} | CartoTV`.slice(0, 60) : t;
         },
         getDescription: (_lang, tr) => {
-          const fallback = `Stream ${channelName} from ${country} live and free on Carto TV. No registration required — watch news, sports, entertainment instantly.`;
+          const fallback = `Watch ${channelName} live from ${country} free on CartoTV. No sign-up — stream news, sports, entertainment instantly.`;
           return getTranslation(tr, 'channelPage.seoDescription', fallback, { channel: channelName, country }).slice(0, 160);
         },
         getJsonLd: (lang, url) => [
