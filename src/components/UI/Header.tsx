@@ -30,7 +30,7 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
           <img src={cartoTvLogo} alt="Carto TV" className="w-10 h-10 object-contain" />
           <div>
             <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Carto TV
+              Carto TV — Explore world TV
             </h1>
             <p className="text-xs text-muted-foreground">{t('header.tagline')}</p>
           </div>
