@@ -34,10 +34,13 @@ function sitemapPlugin(): Plugin {
       }
 
       // Sitemap index references every child file actually written
-      fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), generateSitemapIndex(children));
+      const indexXml = generateSitemapIndex(children);
+      fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), indexXml);
+      // Also expose at /sitemap.xml — crawlers (and our own robots.txt) look there first.
+      fs.writeFileSync(path.join(outDir, 'sitemap.xml'), indexXml);
 
-      // Clean up stale monolithic and pre-split files from earlier builds
-      for (const stale of ['sitemap.xml', 'sitemap-watch.xml', 'sitemap-blog.xml', 'sitemap-genres.xml']) {
+      // Clean up stale per-type monolithic files from earlier builds (keep sitemap.xml alias above).
+      for (const stale of ['sitemap-watch.xml', 'sitemap-blog.xml', 'sitemap-genres.xml']) {
         const p = path.join(outDir, stale);
         if (fs.existsSync(p)) fs.unlinkSync(p);
       }
