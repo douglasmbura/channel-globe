@@ -305,7 +305,11 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     routes.push({
       pathWithoutLang: `/watch/${slug}`,
       // Localized title/description per language → self-referential canonical (no consolidation).
-      getTitle: (_lang, tr) => getTranslation(tr, 'countryPage.watchTitle', `Watch ${country} TV Channels Free Online`, { country }) + ' | Carto TV',
+      getTitle: (_lang, tr) => {
+        const translated = getTranslation(tr, 'countryPage.watchTitle', '', { country });
+        const base = translated || `${country} Live TV – Free Channels`;
+        return `${base} | CartoTV`.slice(0, 60);
+      },
       getDescription: (_lang, tr) => {
         const translated = getTranslation(tr, 'countryPage.watchDescription', '', { country });
         if (translated) return translated.slice(0, 160);
