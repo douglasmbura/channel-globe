@@ -21,8 +21,8 @@ const BlogPost = () => {
     "description": post.description,
     "datePublished": post.date,
     "author": { "@type": "Organization", "name": post.author },
-    "publisher": { "@type": "Organization", "name": "Carto TV", "url": "https://globe-channels-bloom.lovable.app" },
-    "mainEntityOfPage": `https://globe-channels-bloom.lovable.app/${lang}/blog/${post.slug}`,
+    "publisher": { "@type": "Organization", "name": "Carto TV", "url": "https://cartotv.com" },
+    "mainEntityOfPage": `https://cartotv.com/${lang}/blog/${post.slug}`,
   };
 
   return (
