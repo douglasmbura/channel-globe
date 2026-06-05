@@ -17,7 +17,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const BASE_URL = 'https://globe-channels-bloom.lovable.app';
+const BASE_URL = 'https://cartotv.com';
 const LANGUAGES = ['en', 'es', 'fr', 'pt', 'ar', 'de', 'hi', 'zh', 'sw', 'id', 'ru'];
 
 // Returns true when a route's content is English-only and must canonicalize to /en.
