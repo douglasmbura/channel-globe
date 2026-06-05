@@ -174,7 +174,7 @@ const WatchChannel = () => {
         <div className="flex items-start gap-4 mb-8">
           <div className="w-16 h-16 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
             {currentChannel.logo ? (
-              <img src={currentChannel.logo} alt={currentChannel.name} className="w-full h-full object-cover"
+              <img src={currentChannel.logo} alt={`${currentChannel.name} logo`} className="w-full h-full object-cover"
                 onError={e => { e.currentTarget.style.display = 'none'; }} />
             ) : (
               <Tv className="w-8 h-8 text-primary" />
