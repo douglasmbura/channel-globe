@@ -38,7 +38,7 @@ Disallow: /admin/
 Disallow: /private/
 
 # Sitemap location
-Sitemap: https://cartotv.com/sitemap-index.xml
+Sitemap: https://globe-channels-bloom.lovable.app/sitemap.xml
 
 # Host directive (for Yandex and some other crawlers)
-Host: https://cartotv.com
+Host: https://globe-channels-bloom.lovable.app
