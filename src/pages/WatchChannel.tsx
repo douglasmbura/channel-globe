@@ -259,7 +259,7 @@ const WatchChannel = () => {
                 >
                   <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
                     {ch.logo ? (
-                      <img src={ch.logo} alt={ch.name} className="w-full h-full object-cover" loading="lazy" />
+                      <img src={ch.logo} alt={`${ch.name} logo`} className="w-full h-full object-cover" loading="lazy" />
                     ) : (
                       <Tv className="w-5 h-5 text-primary" />
                     )}
