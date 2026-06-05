@@ -193,7 +193,7 @@ const WatchChannel = () => {
                 </span>
               )}
               <span className="flex items-center gap-1">
-                <img src={countryData.flag} alt={countryData.name} className="w-4 h-3 object-cover rounded" />
+                <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-4 h-3 object-cover rounded" />
                 {countryData.name}
               </span>
             </div>
