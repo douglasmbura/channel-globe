@@ -179,15 +179,15 @@ const WatchCountry = () => {
     "@type": "CollectionPage",
     "name": `${countryData.name} TV Channels`,
     "description": `Free live TV channels available to watch from ${countryData.name} on Carto TV.`,
-    "url": `https://cartotv.com/en/watch/${countrySlug}`,
-    "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://cartotv.com" },
+    "url": `https://globe-channels-bloom.lovable.app/en/watch/${countrySlug}`,
+    "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://globe-channels-bloom.lovable.app" },
     "mainEntity": {
       "@type": "ItemList",
       "numberOfItems": channels.length,
       "itemListElement": channels.slice(0, 50).map((ch, i) => ({
         "@type": "ListItem",
         "position": i + 1,
-        "url": `https://cartotv.com/en/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
+        "url": `https://globe-channels-bloom.lovable.app/en/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
         "name": ch.name,
       })),
     },
@@ -272,7 +272,7 @@ const WatchCountry = () => {
               <Link to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`} className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
                   {ch.logo ? (
-                    <img src={ch.logo} alt={ch.name} className="w-full h-full object-cover" loading="lazy"
+                    <img src={ch.logo} alt={`${ch.name} logo`} className="w-full h-full object-cover" loading="lazy"
                       onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement!.innerHTML = '<svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>'; }}
                     />
                   ) : (

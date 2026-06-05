@@ -159,15 +159,15 @@ const WatchGenre = () => {
     "@type": "CollectionPage",
     "name": `${genre.name} TV Channels`,
     "description": seoDescription,
-    "url": `https://cartotv.com/${lang || 'en'}/watch/genre/${genre.slug}`,
-    "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://cartotv.com" },
+    "url": `https://globe-channels-bloom.lovable.app/${lang || 'en'}/watch/genre/${genre.slug}`,
+    "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://globe-channels-bloom.lovable.app" },
     "mainEntity": {
       "@type": "ItemList",
       "numberOfItems": channels.length,
       "itemListElement": channels.slice(0, 50).map((ch, i) => ({
         "@type": "ListItem",
         "position": i + 1,
-        "url": `https://cartotv.com/${lang || 'en'}/watch/${ch.countrySlug}/${toChannelSlug(ch.name)}`,
+        "url": `https://globe-channels-bloom.lovable.app/${lang || 'en'}/watch/${ch.countrySlug}/${toChannelSlug(ch.name)}`,
         "name": ch.name,
       })),
     },
