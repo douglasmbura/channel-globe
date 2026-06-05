@@ -55,7 +55,7 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="outline" className="glass-panel border-0 gap-2">
+              <Button variant="outline" aria-label="Favorites" className="glass-panel border-0 gap-2">
                 <Heart className={`w-4 h-4 ${favorites.length > 0 ? 'fill-red-500 text-red-500' : ''}`} />
                 <span className="hidden sm:inline">{t('header.favorites')}</span>
                 {favorites.length > 0 && (
