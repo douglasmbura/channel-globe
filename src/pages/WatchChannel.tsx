@@ -158,7 +158,7 @@ const WatchChannel = () => {
           <Link to={`/${lang}/watch`} className="hover:text-foreground transition-colors">Watch</Link>
           <ChevronRight className="w-3 h-3" />
           <Link to={`/${lang}/watch/${countrySlug}`} className="hover:text-foreground transition-colors flex items-center gap-1">
-            <img src={countryData.flag} alt={countryData.name} className="w-5 h-3.5 object-cover rounded" />
+            <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-5 h-3.5 object-cover rounded" />
             {countryData.name}
           </Link>
           <ChevronRight className="w-3 h-3" />
