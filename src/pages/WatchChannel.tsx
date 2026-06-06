@@ -13,6 +13,8 @@ import { SEOHead } from '@/components/SEO/SEOHead';
 import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
+import { getChannelEnrichment } from '@/data/channelEnrichment';
+import { GENRES, matchesGenre } from '@/data/genres';
 
 const WatchChannel = () => {
   const { lang, country: countrySlug, channel: channelSlug } = useParams();
@@ -214,6 +216,48 @@ const WatchChannel = () => {
           </div>
         </div>
 
+        {/* About — Wikidata enrichment when available */}
+        {(() => {
+          const enrichment = channelSlug ? getChannelEnrichment(channelSlug) : undefined;
+          if (!enrichment) return null;
+          return (
+            <section className="mb-6 p-4 rounded-lg bg-secondary/30 border border-border/50">
+              <h2 className="text-base font-semibold mb-2">About {currentChannel.name}</h2>
+              {enrichment.description && (
+                <p className="text-sm text-muted-foreground mb-3">{enrichment.description}.</p>
+              )}
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                {enrichment.founded && (
+                  <div><dt className="text-muted-foreground">Founded</dt><dd className="font-medium">{enrichment.founded}</dd></div>
+                )}
+                {enrichment.owner && (
+                  <div><dt className="text-muted-foreground">Owner</dt><dd className="font-medium">{enrichment.owner}</dd></div>
+                )}
+                {enrichment.country && (
+                  <div><dt className="text-muted-foreground">Country</dt><dd className="font-medium">{enrichment.country}</dd></div>
+                )}
+                {enrichment.language && (
+                  <div><dt className="text-muted-foreground">Language</dt><dd className="font-medium">{enrichment.language}</dd></div>
+                )}
+              </dl>
+              {(enrichment.website || enrichment.wikipedia) && (
+                <div className="flex gap-3 mt-3 text-xs">
+                  {enrichment.website && (
+                    <a href={enrichment.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                      Official site →
+                    </a>
+                  )}
+                  {enrichment.wikipedia && (
+                    <a href={enrichment.wikipedia} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                      Wikipedia →
+                    </a>
+                  )}
+                </div>
+              )}
+            </section>
+          );
+        })()}
+
         {/* SEO Content - Unique per channel */}
         <section className="prose prose-sm prose-invert max-w-none mb-8">
           <h2>About {currentChannel.name}</h2>
@@ -234,6 +278,19 @@ const WatchChannel = () => {
             <li>Works on desktop, tablet, and mobile browsers</li>
             <li>Save this channel to your favorites for quick access later</li>
           </ol>
+          {/* Genre matrix link for internal linking */}
+          {(() => {
+            const matchedGenre = GENRES.find(g => matchesGenre(currentChannel.category, g));
+            if (!matchedGenre) return null;
+            return (
+              <p>
+                Looking for more {matchedGenre.name.toLowerCase()} channels?{' '}
+                <Link to={`/${lang}/watch/${countrySlug}/genre/${matchedGenre.slug}`} className="text-primary hover:underline">
+                  Browse all free {matchedGenre.name.toLowerCase()} TV channels from {countryData.name}
+                </Link>.
+              </p>
+            );
+          })()}
           <h3>Why Watch {currentChannel.name} on CartoTV?</h3>
           <p>
             CartoTV aggregates free-to-air live TV streams from around the globe into one easy-to-use platform. 
