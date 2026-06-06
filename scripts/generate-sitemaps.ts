@@ -140,6 +140,18 @@ function genrePaths(): PathSpec[] {
   return out;
 }
 
+/** Country × Genre matrix: 180 countries × 6 genres = 1,080 high-intent landing pages. */
+function countryGenrePaths(): PathSpec[] {
+  const out: PathSpec[] = [];
+  for (const country of COUNTRY_NAMES) {
+    const cs = toSlug(country);
+    for (const slug of GENRE_SLUGS) {
+      out.push({ path: `/watch/${cs}/genre/${slug}`, changefreq: 'weekly', priority: '0.7' });
+    }
+  }
+  return out;
+}
+
 function blogPaths(): PathSpec[] {
   return BLOG_SLUGS.map(slug => ({
     path: `/blog/${slug}`, changefreq: 'monthly', priority: '0.7',
@@ -214,10 +226,11 @@ function buildContentTypeSitemaps(
 
 // Public generators — watch & genres have localized meta per language (self-canonical),
 // channels & blog have shared English content (consolidated to /en).
-export function generateWatchSitemaps()    { return buildContentTypeSitemaps('watch',    watchPaths(),   true); }
-export function generateGenresSitemaps()   { return buildContentTypeSitemaps('genres',   genrePaths(),   true); }
-export function generateBlogSitemaps()     { return buildContentTypeSitemaps('blog',     blogPaths(),    false); }
-export function generateChannelsSitemaps() { return buildContentTypeSitemaps('channels', channelPaths(), false); }
+export function generateWatchSitemaps()         { return buildContentTypeSitemaps('watch',          watchPaths(),         true); }
+export function generateGenresSitemaps()        { return buildContentTypeSitemaps('genres',         genrePaths(),         true); }
+export function generateCountryGenresSitemaps() { return buildContentTypeSitemaps('country-genres', countryGenrePaths(),  false); }
+export function generateBlogSitemaps()          { return buildContentTypeSitemaps('blog',           blogPaths(),          false); }
+export function generateChannelsSitemaps()      { return buildContentTypeSitemaps('channels',       channelPaths(),       false); }
 
 // Pages sitemap stays per-language (each page has unique localized content)
 export function generatePagesSitemap(): string {
