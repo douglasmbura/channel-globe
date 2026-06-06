@@ -442,6 +442,54 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     });
   }
 
+  // Country × Genre matrix pages — 180 × 6 = 1,080 high-intent EN landing pages.
+  // English-only to match existing channel-page SSG convention.
+  for (const country of countryNames) {
+    const slug = toSlug(country);
+    for (const g of GENRE_DATA) {
+      routes.push({
+        pathWithoutLang: `/watch/${slug}/genre/${g.slug}`,
+        englishOnly: true,
+        canonicalLang: 'en',
+        getTitle: () => `Watch Free ${g.name} TV from ${country} | CartoTV`.slice(0, 60),
+        getDescription: () => `Stream free live ${g.name.toLowerCase()} TV channels from ${country}. Watch instantly, no signup — every ${g.name.toLowerCase()} broadcaster in ${country} on CartoTV.`.slice(0, 160),
+        getJsonLd: (lang, url) => [
+          {
+            "@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/${lang}` },
+              { "@type": "ListItem", "position": 2, "name": "Watch", "item": `${BASE_URL}/${lang}/watch` },
+              { "@type": "ListItem", "position": 3, "name": country, "item": `${BASE_URL}/${lang}/watch/${slug}` },
+              { "@type": "ListItem", "position": 4, "name": g.name, "item": url },
+            ],
+          },
+          {
+            "@context": "https://schema.org", "@type": "CollectionPage",
+            "name": `${g.name} TV Channels from ${country}`,
+            "description": `Free live ${g.name.toLowerCase()} TV channels from ${country}`,
+            "url": url,
+            "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": BASE_URL },
+            "potentialAction": { "@type": "WatchAction", "target": url },
+          },
+        ],
+        getBodyContent: (_lang) => {
+          const siblings = GENRE_DATA.filter(other => other.slug !== g.slug)
+            .map(other => `<li><a href="/${_lang}/watch/${slug}/genre/${other.slug}">${other.name} channels from ${escapeHtml(country)}</a></li>`)
+            .join('');
+          return `<article>` +
+            `<h1>Watch Free ${g.name} TV Channels from ${escapeHtml(country)} Online</h1>` +
+            `<p>CartoTV streams every free-to-air ${g.name.toLowerCase()} television channel available from ${escapeHtml(country)} in one place — no subscription, no signup, just click and watch. Every stream plays instantly in your browser on desktop, mobile and smart TVs.</p>` +
+            `<h2>About ${g.name} TV in ${escapeHtml(country)}</h2>` +
+            `<p>The ${g.name.toLowerCase()} broadcasting landscape in ${escapeHtml(country)} reflects the country's culture, language and viewing habits. Tune in live to follow ${g.name.toLowerCase()} programming exactly as locals see it, with no regional blackouts and no paywall.</p>` +
+            `<nav><h2>Browse Other Genres in ${escapeHtml(country)}</h2><ul>${siblings}</ul></nav>` +
+            `<nav><a href="/${_lang}/watch/${slug}">← All ${escapeHtml(country)} channels</a></nav>` +
+            `</article>`;
+        },
+      });
+    }
+  }
+
+
   // Blog index page — English-only content; only an /en page is generated.
   routes.push({
     pathWithoutLang: '/blog',
