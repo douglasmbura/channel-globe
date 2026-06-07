@@ -322,6 +322,92 @@ const WatchChannel = () => {
           </p>
         </section>
 
+        {/* Internal-link block — boosts crawl depth on long-tail */}
+        <nav
+          aria-label="Related pages"
+          className="mb-8 p-4 rounded-lg bg-secondary/30 border border-border/50"
+        >
+          <h2 className="text-base font-semibold mb-3">Explore more on CartoTV</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {/* Parent country + genre */}
+            <div>
+              <h3 className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+                Browse hubs
+              </h3>
+              <ul className="space-y-1.5 text-sm">
+                <li>
+                  <Link to={`/${lang}/watch/${countrySlug}`} className="text-primary hover:underline">
+                    All {countryData.name} TV channels
+                  </Link>
+                </li>
+                {matchedGenre && (
+                  <li>
+                    <Link
+                      to={`/${lang}/watch/${countrySlug}/genre/${matchedGenre.slug}`}
+                      className="text-primary hover:underline"
+                    >
+                      {countryData.name} {matchedGenre.name.toLowerCase()} channels
+                    </Link>
+                  </li>
+                )}
+                {matchedGenre && (
+                  <li>
+                    <Link
+                      to={`/${lang}/watch/genre/${matchedGenre.slug}`}
+                      className="text-primary hover:underline"
+                    >
+                      Free {matchedGenre.name.toLowerCase()} TV worldwide
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {/* Cross-country same-genre */}
+            {crossCountryGenre.length > 0 && (
+              <div>
+                <h3 className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+                  {matchedGenre?.name} channels worldwide
+                </h3>
+                <ul className="space-y-1.5 text-sm">
+                  {crossCountryGenre.map(s => (
+                    <li key={`${s.countrySlug}-${s.channelSlug}`}>
+                      <Link
+                        to={`/${lang}/watch/${s.countrySlug}/${s.channelSlug}`}
+                        className="text-primary hover:underline"
+                      >
+                        {s.channelName}
+                      </Link>
+                      <span className="text-muted-foreground"> — {s.countryName}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* 5 sibling channels (same country, any genre) */}
+            {siblingChannels.length > 0 && (
+              <div className="sm:col-span-2">
+                <h3 className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+                  More channels from {countryData.name}
+                </h3>
+                <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-sm">
+                  {siblingChannels.map(ch => (
+                    <li key={ch.name}>
+                      <Link
+                        to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}
+                        className="text-primary hover:underline"
+                      >
+                        {ch.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </nav>
+
         {/* Related Channels */}
         {relatedChannels.length > 0 && (
           <section className="mb-8">
