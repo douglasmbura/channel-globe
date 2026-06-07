@@ -15,6 +15,7 @@ import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getChannelEnrichment } from '@/data/channelEnrichment';
 import { GENRES, matchesGenre } from '@/data/genres';
+import { getCrossCountrySameGenre } from '@/data/crossCountryGenre';
 
 const WatchChannel = () => {
   const { lang, country: countrySlug, channel: channelSlug } = useParams();
@@ -62,6 +63,26 @@ const WatchChannel = () => {
       .filter(ch => ch.category === currentChannel.category)
       .slice(0, 12);
   }, [channels, currentChannel]);
+
+  // 5 sibling channels from the same country (any genre) for the
+  // internal-link block — separate from the category-filtered relatedChannels.
+  const siblingChannels = useMemo(() => {
+    if (!currentChannel) return [];
+    return channels
+      .filter(ch => ch.name !== currentChannel.name)
+      .slice(0, 5);
+  }, [channels, currentChannel]);
+
+  const matchedGenre = useMemo(
+    () => (currentChannel ? GENRES.find(g => matchesGenre(currentChannel.category, g)) : undefined),
+    [currentChannel],
+  );
+
+  // 3 same-genre channels from OTHER countries (cross-country crawl boost).
+  const crossCountryGenre = useMemo(() => {
+    if (!matchedGenre || !countryData) return [];
+    return getCrossCountrySameGenre(matchedGenre, countryData.name, 3);
+  }, [matchedGenre, countryData]);
 
   const handleFavorite = (channel: Channel) => {
     if (!countryData) return;
