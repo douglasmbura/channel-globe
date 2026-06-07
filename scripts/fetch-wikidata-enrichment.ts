@@ -163,18 +163,13 @@ async function runQuery(query: string): Promise<Enrichment | null> {
 }
 
 async function queryWikidata(name: string): Promise<Enrichment | null> {
+  // EntitySearch covers exact labels AND fuzzy matches — single round trip
+  // per candidate is far faster than the exact-label path that almost never hits.
   const candidates = candidateNames(name);
-  // 1. Exact English label
   for (const c of candidates) {
-    const r = await runQuery(buildExactQuery(c, false));
+    const r = await runQuery(buildSearchQuery(c));
     if (r) return r;
-    await sleep(400);
-  }
-  // 2. EntitySearch fallback (uses Wikidata's own fuzzy search)
-  const first = candidates[0];
-  if (first) {
-    const r = await runQuery(buildSearchQuery(first));
-    if (r) return r;
+    await sleep(250);
   }
   return null;
 }
