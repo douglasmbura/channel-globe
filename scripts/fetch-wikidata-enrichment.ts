@@ -213,7 +213,7 @@ async function main() {
       fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2));
       console.log(`[${processed}/${allNames.size}] hits: ${hits}, queries this run: ${newQueries}`);
     }
-    await sleep(1100); // Polite rate-limit
+    await sleep(350); // Polite rate-limit (~3 req/s, well under WDQS 5/s soft cap)
   }
 
   fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2));
