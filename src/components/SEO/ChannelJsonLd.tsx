@@ -44,22 +44,29 @@ export const ChannelJsonLd = ({
     if (enrichment?.wikipedia) sameAs.push(enrichment.wikipedia);
     if (enrichment?.website) sameAs.push(enrichment.website);
 
+    // Live broadcast windows: started at midnight UTC today, ends 24h later.
+    // Google requires startDate in the past or near-future and endDate in the
+    // future for an item to be eligible for the Live badge.
+    const now = new Date();
+    const startDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString();
+    const endDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString();
+
     const schemas: object[] = [
-      // VideoObject with BroadcastEvent for live badge
+      // VideoObject with BroadcastEvent for Live badge eligibility
       {
         "@context": "https://schema.org",
         "@type": "VideoObject",
         "name": `${channelName} - Live Stream`,
         "description": description,
         "thumbnailUrl": logo || `${baseUrl}/og-image.png`,
-        "uploadDate": "2024-01-01",
+        "uploadDate": startDate,
         "contentUrl": pageUrl,
         "embedUrl": pageUrl,
-        "duration": "P0D",
         "publication": {
           "@type": "BroadcastEvent",
           "isLiveBroadcast": true,
-          "startDate": "2024-01-01",
+          "startDate": startDate,
+          "endDate": endDate,
           "name": `${channelName} Live`,
         },
         "potentialAction": { "@type": "WatchAction", "target": pageUrl },

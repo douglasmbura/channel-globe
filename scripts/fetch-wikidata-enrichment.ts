@@ -41,12 +41,47 @@ const toChannelSlug = (name: string): string =>
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
-/** SPARQL query: match a TV channel (or subclass) by exact label, English preferred. */
-function buildQuery(name: string): string {
-  const escaped = name.replace(/["\\]/g, ' ').trim();
+/**
+ * Normalize an M3U channel name into 1-3 candidate Wikidata labels.
+ * Strips quality suffixes (HD/FHD/4K/SD), geo qualifiers, encoding tags,
+ * trailing channel-number prefixes, and bracketed parenthetical content.
+ */
+function candidateNames(raw: string): string[] {
+  const cleaners: ((s: string) => string)[] = [
+    s => s.replace(/\s*\[[^\]]*\]\s*/g, ' '),     // [Geo-blocked], [Backup]
+    s => s.replace(/\s*\([^)]*\)\s*/g, ' '),       // (US), (Backup)
+    s => s.replace(/\b(FHD|UHD|HD|SD|4K|8K|HEVC|H265|H264|1080p|720p|480p)\b/gi, ' '),
+    s => s.replace(/\b(Live|Stream|Online|Free|Official)\b/gi, ' '),
+    s => s.replace(/^\s*\d+[.:)\-]\s*/, ''),       // "01. CNN" → "CNN"
+    s => s.replace(/\s{2,}/g, ' ').trim(),
+  ];
+  let cleaned = raw;
+  for (const c of cleaners) cleaned = c(cleaned);
+
+  const out = new Set<string>();
+  if (raw.trim()) out.add(raw.trim());
+  if (cleaned) out.add(cleaned);
+  // Also try dropping a trailing single-word qualifier ("CNN International" → "CNN")
+  const noTail = cleaned.replace(/\s+\S+$/, '').trim();
+  if (noTail && noTail.length >= 3) out.add(noTail);
+  return Array.from(out);
+}
+
+/**
+ * Query Wikidata for a TV-channel match. Tries each candidate label in turn:
+ *   1. Exact English label, restricted to television channels (Q1616075).
+ *   2. Same with any-language label.
+ *   3. mwapi free-text search on Wikidata labels, restricted to TV channels.
+ * Returns the first hit.
+ */
+function buildExactQuery(label: string, anyLang = false): string {
+  const escaped = label.replace(/["\\]/g, ' ').trim();
+  const labelClause = anyLang
+    ? `?item rdfs:label "${escaped}"@en, "${escaped}"@es, "${escaped}"@fr, "${escaped}"@de, "${escaped}"@pt, "${escaped}"@ar, "${escaped}"@ru . ?item rdfs:label ?lbl . FILTER(STR(?lbl) = "${escaped}")`
+    : `?item rdfs:label "${escaped}"@en .`;
   return `
-SELECT ?item ?itemLabel ?desc ?inception ?ownerLabel ?countryLabel ?website ?article ?languageLabel WHERE {
-  ?item rdfs:label "${escaped}"@en .
+SELECT ?item ?desc ?inception ?ownerLabel ?countryLabel ?website ?article ?languageLabel WHERE {
+  ${labelClause}
   ?item wdt:P31/wdt:P279* wd:Q1616075 .
   OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc) = "en") }
   OPTIONAL { ?item wdt:P571 ?inception }
@@ -63,12 +98,41 @@ SELECT ?item ?itemLabel ?desc ?inception ?ownerLabel ?countryLabel ?website ?art
 LIMIT 1`;
 }
 
-async function queryWikidata(name: string): Promise<Enrichment | null> {
-  const url = `${SPARQL_ENDPOINT}?query=${encodeURIComponent(buildQuery(name))}&format=json`;
+function buildSearchQuery(label: string): string {
+  const escaped = label.replace(/["\\]/g, ' ').trim();
+  return `
+SELECT ?item ?desc ?inception ?ownerLabel ?countryLabel ?website ?article ?languageLabel WHERE {
+  SERVICE wikibase:mwapi {
+    bd:serviceParam wikibase:api "EntitySearch" ;
+                    wikibase:endpoint "www.wikidata.org" ;
+                    mwapi:search "${escaped}" ;
+                    mwapi:language "en" .
+    ?item wikibase:apiOutputItem mwapi:item .
+  }
+  ?item wdt:P31/wdt:P279* wd:Q1616075 .
+  OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc) = "en") }
+  OPTIONAL { ?item wdt:P571 ?inception }
+  OPTIONAL { ?item wdt:P127 ?owner }
+  OPTIONAL { ?item wdt:P495 ?country }
+  OPTIONAL { ?item wdt:P856 ?website }
+  OPTIONAL { ?item wdt:P364 ?language }
+  OPTIONAL {
+    ?article schema:about ?item ;
+             schema:isPartOf <https://en.wikipedia.org/> .
+  }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 1`;
+}
+
+async function runQuery(query: string): Promise<Enrichment | null> {
+  const url = `${SPARQL_ENDPOINT}?query=${encodeURIComponent(query)}&format=json`;
   let attempt = 0;
   while (attempt < 3) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/sparql-results+json' } });
+      const res = await fetch(url, {
+        headers: { 'User-Agent': USER_AGENT, Accept: 'application/sparql-results+json' },
+      });
       if (res.status === 429) {
         const wait = Number(res.headers.get('retry-after') || 5) * 1000;
         await sleep(wait);
@@ -94,6 +158,18 @@ async function queryWikidata(name: string): Promise<Enrichment | null> {
       attempt++;
       await sleep(2000);
     }
+  }
+  return null;
+}
+
+async function queryWikidata(name: string): Promise<Enrichment | null> {
+  // EntitySearch covers exact labels AND fuzzy matches — single round trip
+  // per candidate is far faster than the exact-label path that almost never hits.
+  const candidates = candidateNames(name);
+  for (const c of candidates) {
+    const r = await runQuery(buildSearchQuery(c));
+    if (r) return r;
+    await sleep(250);
   }
   return null;
 }
@@ -137,7 +213,7 @@ async function main() {
       fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2));
       console.log(`[${processed}/${allNames.size}] hits: ${hits}, queries this run: ${newQueries}`);
     }
-    await sleep(1100); // Polite rate-limit
+    await sleep(350); // Polite rate-limit (~3 req/s, well under WDQS 5/s soft cap)
   }
 
   fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2));
