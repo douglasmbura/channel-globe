@@ -29,11 +29,12 @@ const LANGUAGES = ['en', 'es', 'fr', 'pt', 'ar', 'de', 'hi', 'zh', 'sw', 'id', '
 // self-canonicalize per language because they have localized titles/descriptions.
 function isEnCanonicalRoute(pathWithoutLang: string): boolean {
   if (pathWithoutLang === '/blog' || pathWithoutLang.startsWith('/blog/')) return true;
-  // /watch/<country>/<channel> → 4 parts when split on '/'
   if (pathWithoutLang.startsWith('/watch/')) {
     const parts = pathWithoutLang.split('/').filter(Boolean);
-    // ['watch', country, channel] → 3 parts, but exclude /watch/genre/<slug>
+    // /watch/<country>/<channel> — English-only prerender
     if (parts.length === 3 && parts[1] !== 'genre') return true;
+    // /watch/<country>/genre/<slug> — English-only matrix prerender
+    if (parts.length === 4 && parts[2] === 'genre') return true;
   }
   return false;
 }
