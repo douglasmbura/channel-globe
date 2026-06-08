@@ -193,17 +193,28 @@ function toSlug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
+// Some upstream M3Us contain newlines inside EXTINF attribute values (e.g. long
+// http-user-agent strings), which causes the tail of those lines to look like a
+// channel name. Filter out anything that contains M3U attribute syntax or
+// recognizable User-Agent fragments.
+const JUNK_NAME_RE = /group-title=|tvg-|http-user-agent|http-referrer|Mozilla\/|Safari\/|Chrome\/|like Gecko|CrKey\//i;
+
 function parseM3UChannelNames(content: string): string[] {
-  const lines = content.split('\n');
+  // Normalize CRLF and join EXTINF lines that were wrapped across newlines so
+  // the channel name (everything after the final comma on the logical line)
+  // parses correctly.
+  const normalized = content.replace(/\r\n?/g, '\n').replace(/\n(?!#|https?:|rtmp:|rtsp:|udp:)/g, ' ');
+  const lines = normalized.split('\n');
   const names: string[] = [];
   const seen = new Set<string>();
 
   for (const line of lines) {
     const trimmed = line.trim();
     if (trimmed.startsWith('#EXTINF:')) {
-      const nameMatch = trimmed.match(/,(.+)$/);
+      const nameMatch = trimmed.match(/,([^,]+)$/);
       if (nameMatch) {
         const name = nameMatch[1].trim();
+        if (!name || JUNK_NAME_RE.test(name)) continue;
         const slug = toSlug(name);
         if (slug && !seen.has(slug)) {
           seen.add(slug);
