@@ -1,1 +1,1016 @@
-{}
+{
+  "abn-afghanistan-540p": {
+    "qid": "Q843362",
+    "description": "Japanese television station",
+    "founded": 1991,
+    "website": "https://www.abn-tv.co.jp/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Asahi_Broadcasting_Nagano"
+  },
+  "amc-1080p": {
+    "qid": "Q294660",
+    "description": "American TV channel",
+    "founded": 1984,
+    "owner": "AMC Global Media",
+    "website": "https://amc.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/AMC_(TV_channel)"
+  },
+  "eslah-tv-720p": {
+    "qid": "Q17057749",
+    "description": "local television station, Afghanistan.",
+    "founded": 2013,
+    "website": "http://www.eslah.tv/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Eslah_TV"
+  },
+  "tamadon-tv-720p": {
+    "qid": "Q5939754",
+    "description": "Television network in Kabul, Afghanistan",
+    "wikipedia": "https://en.wikipedia.org/wiki/Tamadon_TV"
+  },
+  "tolo-news-720p": {
+    "qid": "Q7670977",
+    "description": "Afghan TV news channel",
+    "founded": 2010,
+    "owner": "MOBY Group",
+    "website": "https://tolonews.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/TOLOnews"
+  },
+  "cna-1080p": {
+    "qid": "Q40238",
+    "description": "English language Asia-Pacific news channel based in Singapore",
+    "founded": 1999,
+    "owner": "Mediacorp",
+    "website": "https://www.channelnewsasia.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/CNA_(TV_network)"
+  },
+  "cufo": {
+    "qid": "Q13048234",
+    "description": "Albanian children's television channel",
+    "owner": "DigitAlb",
+    "wikipedia": "https://en.wikipedia.org/wiki/%C3%87ufo"
+  },
+  "euronews-albania-720p": {
+    "qid": "Q8216973",
+    "founded": 2010,
+    "owner": "Q2720711",
+    "website": "https://per.euronews.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Euronews_Persian_Service"
+  },
+  "news-24-albania-392p": {
+    "qid": "Q7019320",
+    "description": "Albanian TV channel",
+    "website": "https://www.news24.al/",
+    "wikipedia": "https://en.wikipedia.org/wiki/News_24_(Albanian_TV_channel)"
+  },
+  "rtsh-1-1080p": {
+    "qid": "Q79798295",
+    "description": "Albanian TV channel",
+    "founded": 1960,
+    "owner": "Albanian Radio Television",
+    "website": "https://tv.rtsh.al/kanalet/rtsh-1",
+    "wikipedia": "https://en.wikipedia.org/wiki/RTSH_1"
+  },
+  "rtsh-2-1080p": {
+    "qid": "Q79798295",
+    "description": "Albanian TV channel",
+    "founded": 1960,
+    "owner": "Albanian Radio Television",
+    "website": "https://tv.rtsh.al/kanalet/rtsh-1",
+    "wikipedia": "https://en.wikipedia.org/wiki/RTSH_1"
+  },
+  "rtsh-24-1080p": {
+    "qid": "Q79798295",
+    "description": "Albanian TV channel",
+    "founded": 1960,
+    "owner": "Albanian Radio Television",
+    "website": "https://tv.rtsh.al/kanalet/rtsh-1",
+    "wikipedia": "https://en.wikipedia.org/wiki/RTSH_1"
+  },
+  "rtsh-shqip-1080p": {
+    "qid": "Q79798295",
+    "description": "Albanian TV channel",
+    "founded": 1960,
+    "owner": "Albanian Radio Television",
+    "website": "https://tv.rtsh.al/kanalet/rtsh-1",
+    "wikipedia": "https://en.wikipedia.org/wiki/RTSH_1"
+  },
+  "rtsh-sport-1080p": {
+    "qid": "Q79798295",
+    "description": "Albanian TV channel",
+    "founded": 1960,
+    "owner": "Albanian Radio Television",
+    "website": "https://tv.rtsh.al/kanalet/rtsh-1",
+    "wikipedia": "https://en.wikipedia.org/wiki/RTSH_1"
+  },
+  "vizion-plus-1080p": {
+    "qid": "Q1321764",
+    "description": "television station",
+    "founded": 1999,
+    "website": "http://www.vizionplus.tv/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Vizion_Plus"
+  },
+  "cna-cha-ne-nord-africaine-360p-not-24-7": {
+    "qid": "Q40238",
+    "description": "English language Asia-Pacific news channel based in Singapore",
+    "founded": 1999,
+    "owner": "Mediacorp",
+    "website": "https://www.channelnewsasia.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/CNA_(TV_network)"
+  },
+  "tv2-576p-geo-blocked": {
+    "qid": "Q288634",
+    "description": "Hungarian TV channel",
+    "founded": 1971,
+    "owner": "Magyar Televízió",
+    "website": "http://www.mediaklikk.hu/m2/",
+    "wikipedia": "https://en.wikipedia.org/wiki/M2_(TV_channel)"
+  },
+  "3catinfo-1080p": {
+    "qid": "Q2816022",
+    "description": "Catalan television channel",
+    "founded": 2003,
+    "owner": "Corporació Catalana de Mitjans Audiovisuals",
+    "website": "http://3catinfo.cat",
+    "wikipedia": "https://en.wikipedia.org/wiki/3CatInfo_(TV_channel)"
+  },
+  "andorra-tv-1080p": {
+    "qid": "Q913772",
+    "description": "Andorran public TV channel",
+    "founded": 1995,
+    "owner": "Ràdio i Televisió d'Andorra",
+    "website": "https://www.andorradifusio.ad/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Andorra_Televisi%C3%B3"
+  },
+  "el-33-1080p-geo-blocked": {
+    "qid": "Q3320899",
+    "description": "Spanish regional television channel, the second channel operated by Televisió de Catalunya, part of the Corporació Catalana de Mitjans Audiovisuals",
+    "founded": 1989,
+    "owner": "Corporació Catalana de Mitjans Audiovisuals",
+    "website": "https://www.ccma.cat/cultura/",
+    "wikipedia": "https://en.wikipedia.org/wiki/El_33"
+  },
+  "esport3-1080p-geo-blocked": {
+    "qid": "Q3321696",
+    "description": "Spanish TV channel dedicated to sports programming",
+    "founded": 2011,
+    "owner": "Corporació Catalana de Mitjans Audiovisuals",
+    "website": "https://www.ccma.cat/esport3/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Esport3"
+  },
+  "la-2-1080p": {
+    "qid": "Q510452",
+    "description": "Public Spanish cultural television network",
+    "founded": 1966,
+    "owner": "RTVE",
+    "website": "https://www.rtve.es/television/la-2/",
+    "wikipedia": "https://en.wikipedia.org/wiki/La_2_(Spanish_TV_channel)"
+  },
+  "tv-zimbo-1080p": {
+    "qid": "Q743226",
+    "description": "television station",
+    "founded": 2008,
+    "website": "https://www.tvzimbo.ao",
+    "wikipedia": "https://en.wikipedia.org/wiki/TV_Zimbo"
+  },
+  "atv-argentina": {
+    "qid": "Q300064",
+    "description": "Austrian television station",
+    "founded": 1997,
+    "website": "http://www.atv.at/",
+    "wikipedia": "https://en.wikipedia.org/wiki/ATV_(Austria)"
+  },
+  "bravo-tv": {
+    "qid": "Q512381",
+    "description": "Canadian television channel",
+    "founded": 1997,
+    "owner": "Rogers Sports & Media",
+    "website": "https://www.citytv.com/bravo/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Bravo_(Canadian_TV_channel)"
+  },
+  "cadena-103-720p-not-24-7": {
+    "qid": "Q1035332",
+    "description": "Colombian television network",
+    "founded": 1969,
+    "owner": "Valorem",
+    "website": "http://www.caracoltv.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Caracol_Televisi%C3%B3n"
+  },
+  "canal-2-de-ushuaia-1080p": {
+    "qid": "Q482247",
+    "description": "Argentine open television channel",
+    "founded": 1966,
+    "owner": "Grupo América",
+    "website": "http://www.americatv.com.ar/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Am%C3%A9rica_TV"
+  },
+  "canal-2-misiones-1080p": {
+    "qid": "Q389108",
+    "description": "Argentine news television channel",
+    "founded": 1996,
+    "owner": "Telecentro",
+    "website": "https://www.canal26.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Canal_26_(Argentina)"
+  },
+  "canal-4-jujuy": {
+    "qid": "Q501070",
+    "description": "British public-service television broadcaster; TV channel",
+    "founded": 1982,
+    "owner": "Channel Four Television Corporation",
+    "website": "http://www.channel4.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_4"
+  },
+  "canal-4-posadas-576p": {
+    "qid": "Q8261480",
+    "description": "https://www.canalcuatroposadas.org/"
+  },
+  "canal-4-san-juan-576p": {
+    "qid": "Q5746431",
+    "website": "http://canal4teleaire.com.ar"
+  },
+  "canal-6-posadas-1080p": {
+    "qid": "Q3427317",
+    "description": "television station in Costa Rica",
+    "founded": 1965,
+    "website": "http://www.repretel.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Repretel_6"
+  },
+  "canal-7-jujuy": {
+    "qid": "Q795641",
+    "description": "Thai television network",
+    "founded": 1967,
+    "website": "http://www.ch7.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_7HD_(Thailand)"
+  },
+  "canal-7-neuqu-n-1080p": {
+    "qid": "Q795641",
+    "description": "Thai television network",
+    "founded": 1967,
+    "website": "http://www.ch7.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_7HD_(Thailand)"
+  },
+  "canal-7-salta-1080p": {
+    "qid": "Q795641",
+    "description": "Thai television network",
+    "founded": 1967,
+    "website": "http://www.ch7.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_7HD_(Thailand)"
+  },
+  "canal-9-litoral-720p": {
+    "qid": "Q5746497",
+    "description": "Argentine free-to-air television network",
+    "website": "http://www.canal9litoral.tv",
+    "wikipedia": "https://en.wikipedia.org/wiki/Canal_9_Litoral"
+  },
+  "canal-9-resistencia-720p": {
+    "qid": "Q5746511",
+    "description": "television channel from Resistencia, province of Chaco, Argentina",
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_9_(Resistencia,_Argentina)"
+  },
+  "canal-9-televida": {
+    "qid": "Q597946",
+    "description": "Chilean private television network",
+    "founded": 1990,
+    "owner": "Mega Media",
+    "website": "http://www.mega.cl",
+    "wikipedia": "https://en.wikipedia.org/wiki/Mega_(Chilean_TV_network)"
+  },
+  "canal-10-cordoba": {
+    "qid": "Q1151568",
+    "description": "former Israeli television channel",
+    "founded": 2002,
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_10_(Israel)"
+  },
+  "canal-21-tv-1080p": {
+    "qid": "Q893064",
+    "description": "television station",
+    "founded": 2012,
+    "website": "http://nexpanama.com//",
+    "wikipedia": "https://en.wikipedia.org/wiki/NEXtv"
+  },
+  "canal-22-720p": {
+    "qid": "Q5738262",
+    "description": "Peruvian pay-TV sports channel owned by Telefónica",
+    "founded": 1996,
+    "website": "https://movistardeportes.pe/"
+  },
+  "canal-26-1080p": {
+    "qid": "Q389108",
+    "description": "Argentine news television channel",
+    "founded": 1996,
+    "owner": "Telecentro",
+    "website": "https://www.canal26.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Canal_26_(Argentina)"
+  },
+  "canal-e-720p": {
+    "qid": "Q5746593",
+    "description": "Cuban television channel",
+    "founded": 2002,
+    "website": "http://www.tvcubana.icrt.cu/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Canal_Educativo"
+  },
+  "canal-orbe-21": {
+    "qid": "Q8261451",
+    "description": "catholic TV station in Buenos Aires, Argentina",
+    "founded": 2006,
+    "owner": "Roman Catholic Archdiocese of Buenos Aires",
+    "website": "https://www.canalorbe21.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Canal_Orbe_21"
+  },
+  "canal-provincial-360p": {
+    "qid": "Q5746712",
+    "description": "Television Channel of the City of San Miguel",
+    "website": "http://www.canalprovincial.com.ar"
+  },
+  "el-trece-1080p": {
+    "qid": "Q1032473",
+    "description": "Argentine free-to-air television network",
+    "founded": 1960,
+    "owner": "Clarín Group",
+    "website": "http://www.eltrecetv.com.ar",
+    "wikipedia": "https://en.wikipedia.org/wiki/El_Trece"
+  },
+  "fox-sports-1080p": {
+    "qid": "Q519612",
+    "description": "American pay television network in Spanish",
+    "founded": 1993,
+    "owner": "Fox Entertainment Group",
+    "website": "http://www.foxdeportes.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Fox_Deportes"
+  },
+  "litus-tv-720p": {
+    "qid": "Q136526271",
+    "website": "http://www.litustv.com.ar/"
+  },
+  "magic-kids-486p": {
+    "qid": "Q1138691",
+    "description": "cable television",
+    "founded": 1995,
+    "owner": "Liberty Media",
+    "country": "Argentina",
+    "wikipedia": "https://en.wikipedia.org/wiki/Magic_Kids_(TV_channel)"
+  },
+  "metro-tv-720p": {
+    "qid": "Q4920542",
+    "description": "Indonesian television station",
+    "founded": 2000,
+    "owner": "Media Group",
+    "website": "https://www.metrotvnews.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Metro_TV_(Indonesian_TV_network)"
+  },
+  "net-tv-720p": {
+    "qid": "Q908436",
+    "description": "Japanese television network",
+    "founded": 1957,
+    "owner": "Asahi Shimbun",
+    "website": "https://www.tv-asahi.co.jp/",
+    "wikipedia": "https://en.wikipedia.org/wiki/TV_Asahi"
+  },
+  "radio-tv-neuqu-n-720p-not-24-7": {
+    "qid": "Q6156032",
+    "owner": "University for the Arts, Sciences, and Communication",
+    "website": "http://uniacc.cl/radio-uniacc"
+  },
+  "rtn-neuqu-n-720p-not-24-7": {
+    "qid": "Q3077724",
+    "description": "American broadcast television network",
+    "founded": 2005,
+    "owner": "Get After It Media",
+    "website": "https://www.getafteritmedia.com/retrotv",
+    "wikipedia": "https://en.wikipedia.org/wiki/Retro_TV"
+  },
+  "telecinco-trelew-240p": {
+    "qid": "Q126555",
+    "description": "Spanish television channel",
+    "founded": 2008,
+    "owner": "MFE - MediaForEurope",
+    "website": "https://www.factoriadeficcion.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Factor%C3%ADa_de_Ficci%C3%B3n"
+  },
+  "telefe-rosario-geo-blocked": {
+    "qid": "Q581867",
+    "description": "television channel from Rosario, province of Santa Fe, Argentina",
+    "founded": 1964,
+    "owner": "Werthein Group",
+    "website": "https://rosario.mitelefe.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Telefe_Rosario"
+  },
+  "telemax": {
+    "qid": "Q6140547",
+    "description": "Argentine TV channel",
+    "owner": "Telecentro"
+  },
+  "telemundo-internacional-480p": {
+    "qid": "Q3564712",
+    "description": "Puerto Rican free-to-air television station, owned by Telemundo",
+    "founded": 1954,
+    "owner": "Telemundo Station Group",
+    "website": "https://www.telemundopr.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/WKAQ-TV"
+  },
+  "telenord-corrientes-1080p-not-24-7": {
+    "qid": "Q3982744",
+    "website": "http://www.telenordest.it"
+  },
+  "tv-man-argentina-576p-not-24-7": {
+    "qid": "Q120086719",
+    "description": "television station in Amazonas, Brazil",
+    "founded": 1981,
+    "website": "https://redeglobo.globo.com/redeamazonica",
+    "wikipedia": "https://en.wikipedia.org/wiki/Rede_Amaz%C3%B4nica_Manacapuru"
+  },
+  "tv-publica-576p": {
+    "qid": "Q1032483",
+    "description": "Argentine public television channel",
+    "founded": 1951,
+    "owner": "Government of Argentina",
+    "website": "https://tvpublica.com.ar/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Televisi%C3%B3n_P%C3%BAblica"
+  },
+  "tyc-sports-1080p-geo-blocked": {
+    "qid": "Q5637730",
+    "description": "Argentine sports TV network",
+    "website": "https://www.tycsports.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/TyC_Sports"
+  },
+  "unife-tv": {
+    "qid": "Q100277937",
+    "description": "general television channel",
+    "owner": "Universal Church of the Kingdom of God",
+    "website": "http://unifetv.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Unife_(TV_channel)"
+  },
+  "armenia-2-1080p": {
+    "qid": "Q702966",
+    "description": "television channel",
+    "founded": 1999,
+    "website": "https://tv.am",
+    "wikipedia": "https://en.wikipedia.org/wiki/Armenia_2"
+  },
+  "first-channel-news-1080p": {
+    "qid": "Q330067",
+    "description": "Russian TV channel",
+    "founded": 1995,
+    "owner": "Roman Abramovich",
+    "country": "Russia",
+    "website": "https://www.1tv.ru",
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_One_(Russia)"
+  },
+  "9life-720p-geo-blocked": {
+    "qid": "Q22079623",
+    "description": "Australian digital multichannel",
+    "founded": 2015,
+    "owner": "Nine Entertainment Co.",
+    "website": "http://www.9jumpin.com.au/",
+    "wikipedia": "https://en.wikipedia.org/wiki/9Life"
+  },
+  "abc-entertains-720p": {
+    "qid": "Q169889",
+    "description": "American broadcast television network owned by The Walt Disney Company",
+    "founded": 1943,
+    "owner": "The Walt Disney Company",
+    "website": "https://abc.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/American_Broadcasting_Company"
+  },
+  "abc-kids": {
+    "qid": "Q169889",
+    "description": "American broadcast television network owned by The Walt Disney Company",
+    "founded": 1943,
+    "owner": "The Walt Disney Company",
+    "website": "https://abc.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/American_Broadcasting_Company"
+  },
+  "abc-news-720p": {
+    "qid": "Q169889",
+    "description": "American broadcast television network owned by The Walt Disney Company",
+    "founded": 1943,
+    "owner": "The Walt Disney Company",
+    "website": "https://abc.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/American_Broadcasting_Company"
+  },
+  "abc-tv-act-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "abc-tv-nsw-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "abc-tv-nt-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "abc-tv-plus-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "abc-tv-qld-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "abc-tv-sa-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "abc-tv-tas-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "abc-tv-vic-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "abc-tv-wa-720p": {
+    "qid": "Q3600480",
+    "description": "first Australian public television channel",
+    "founded": 1956,
+    "owner": "Australian Broadcasting Corporation",
+    "website": "https://www.abc.net.au/tv/epg/#/channel/ABC",
+    "wikipedia": "https://en.wikipedia.org/wiki/ABC_TV_(Australian_TV_channel)"
+  },
+  "angel-tv-australia-720p": {
+    "qid": "Q16245722",
+    "description": "Indian religious television channel",
+    "website": "https://www.Angeltv.orh"
+  },
+  "bloomberg-tv-australia-270p": {
+    "qid": "Q978214",
+    "founded": 2008,
+    "owner": "UTV Global Broadcasting",
+    "website": "http://www.btvin.com/"
+  },
+  "c31-melbourne-240p": {
+    "qid": "Q5008130",
+    "description": "community television channel in Melbourne",
+    "founded": 1994,
+    "website": "http://www.c31.org.au/",
+    "wikipedia": "https://en.wikipedia.org/wiki/C31_Melbourne"
+  },
+  "channel-7-720p-geo-blocked": {
+    "qid": "Q795641",
+    "description": "Thai television network",
+    "founded": 1967,
+    "website": "http://www.ch7.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_7HD_(Thailand)"
+  },
+  "channel-9-adelaide-720p-geo-blocked": {
+    "qid": "Q1032491",
+    "description": "Argentinian television station",
+    "founded": 1960,
+    "owner": "Grupo Octubre",
+    "website": "https://www.elnueve.com.ar/",
+    "wikipedia": "https://en.wikipedia.org/wiki/El_Nueve"
+  },
+  "channel-9-brisbane-720p-geo-blocked": {
+    "qid": "Q1032491",
+    "description": "Argentinian television station",
+    "founded": 1960,
+    "owner": "Grupo Octubre",
+    "website": "https://www.elnueve.com.ar/",
+    "wikipedia": "https://en.wikipedia.org/wiki/El_Nueve"
+  },
+  "channel-9-perth-720p-geo-blocked": {
+    "qid": "Q1032491",
+    "description": "Argentinian television station",
+    "founded": 1960,
+    "owner": "Grupo Octubre",
+    "website": "https://www.elnueve.com.ar/",
+    "wikipedia": "https://en.wikipedia.org/wiki/El_Nueve"
+  },
+  "channel-9-sydney-720p-geo-blocked": {
+    "qid": "Q1032491",
+    "description": "Argentinian television station",
+    "founded": 1960,
+    "owner": "Grupo Octubre",
+    "website": "https://www.elnueve.com.ar/",
+    "wikipedia": "https://en.wikipedia.org/wiki/El_Nueve"
+  },
+  "channel-44-480p": {
+    "qid": "Q306585",
+    "description": "music channel",
+    "founded": 1994,
+    "owner": "Disney Networks Group Asia Pacific",
+    "website": "http://www.channelv.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Channel_V"
+  },
+  "duna-world-576p": {
+    "qid": "Q20438997",
+    "description": "Hungarian television channel, main national channel since 2015",
+    "founded": 1992,
+    "owner": "Duna Média",
+    "website": "https://www.mediaklikk.hu/duna/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Duna_(TV_channel)"
+  },
+  "ert-world-720p": {
+    "qid": "Q2052941",
+    "description": "internationally broadcast Greek-language channel",
+    "founded": 1996,
+    "owner": "Hellenic Broadcasting Corporation",
+    "website": "https://www.ert.gr/tv/program/ert-cosmos/",
+    "wikipedia": "https://en.wikipedia.org/wiki/ERT_Cosmos"
+  },
+  "euronews-french-720p": {
+    "qid": "Q8216973",
+    "founded": 2010,
+    "owner": "Q2720711",
+    "website": "https://per.euronews.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Euronews_Persian_Service"
+  },
+  "euronews-french-hd-720p-geo-blocked": {
+    "qid": "Q8216973",
+    "founded": 2010,
+    "owner": "Q2720711",
+    "website": "https://per.euronews.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Euronews_Persian_Service"
+  },
+  "hope-channel-australia-1080p": {
+    "qid": "Q1627537",
+    "description": "Christian lifestyle television channel",
+    "founded": 2003,
+    "owner": "Hope Media Europe",
+    "website": "http://www.hopetv.org/"
+  },
+  "horse-country-tv-1080p": {
+    "qid": "Q5905358",
+    "description": "equestrian sports streaming service and TV channel",
+    "website": "http://www.horseandcountry.tv/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Horse_%26_Country_TV"
+  },
+  "intv-australia-720p": {
+    "qid": "Q1671629",
+    "founded": 2012,
+    "website": "https://www.intv.de/"
+  },
+  "juice-tv-1080p-not-24-7": {
+    "qid": "Q6305182",
+    "description": "television channel",
+    "website": "http://www.juicetv.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Juice_TV_(New_Zealand)"
+  },
+  "racing-com-720p": {
+    "qid": "Q22079629",
+    "description": "Australian television channel",
+    "founded": 2015,
+    "owner": "Seven West Media",
+    "website": "http://www.racing.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Racing.com"
+  },
+  "star-international-720p": {
+    "qid": "Q2067812",
+    "description": "Turkey-based cable television channel",
+    "founded": 1990,
+    "owner": "Cem Uzan",
+    "website": "http://www.startv.com.tr/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Star_TV_(Turkey)"
+  },
+  "tbn-inspire-1080p": {
+    "qid": "Q67864169",
+    "website": "http://www.tbnrussia.org/"
+  },
+  "3sat-720p-geo-blocked": {
+    "qid": "Q229805",
+    "description": "non-commercial, German public-law television",
+    "founded": 1984,
+    "website": "https://www.3sat.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/3sat"
+  },
+  "3sat-hd-1080p-geo-blocked": {
+    "qid": "Q229805",
+    "description": "non-commercial, German public-law television",
+    "founded": 1984,
+    "website": "https://www.3sat.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/3sat"
+  },
+  "antenne-kaernten-720p": {
+    "qid": "Q2852682",
+    "description": "French television channel",
+    "founded": 1975,
+    "owner": "France"
+  },
+  "antenne-steiermark-720p": {
+    "qid": "Q2852682",
+    "description": "French television channel",
+    "founded": 1975,
+    "owner": "France"
+  },
+  "antenne-vorarlberg-720p-not-24-7": {
+    "qid": "Q2852682",
+    "description": "French television channel",
+    "founded": 1975,
+    "owner": "France"
+  },
+  "arte-1080p": {
+    "qid": "Q2864832",
+    "description": "French television network",
+    "founded": 1986,
+    "owner": "France Télévisions",
+    "country": "France",
+    "website": "https://www.arte.tv/sites/corporate/en/the-french-member-arte-france/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Arte_France"
+  },
+  "arte-hd": {
+    "qid": "Q5706621",
+    "website": "http://www.arte.tv/"
+  },
+  "atv2-hd-1080p-geo-blocked": {
+    "qid": "Q300062",
+    "description": "television station",
+    "website": "http://www.atv2.at/"
+  },
+  "atv-hd-1080p": {
+    "qid": "Q300064",
+    "description": "Austrian television station",
+    "founded": 1997,
+    "website": "http://www.atv.at/",
+    "wikipedia": "https://en.wikipedia.org/wiki/ATV_(Austria)"
+  },
+  "comedy-central-hd-1080p-geo-blocked": {
+    "qid": "Q131439",
+    "description": "American cable and satellite television channel",
+    "founded": 1991,
+    "owner": "WarnerMedia",
+    "website": "http://www.comedycentral.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Comedy_Central"
+  },
+  "disney-channel-576p-geo-blocked": {
+    "qid": "Q170149",
+    "description": "International group of television channels but without Americas for preschool aged children",
+    "founded": 1997,
+    "owner": "Disney Branded Television",
+    "website": "http://disney.go.com/park/bases/playhousebase/today/flash/index.html",
+    "wikipedia": "https://en.wikipedia.org/wiki/Playhouse_Disney"
+  },
+  "fs1-salzburg-720p-not-24-7": {
+    "qid": "Q701811",
+    "description": "Austrian TV station",
+    "founded": 1955,
+    "owner": "Österreichischer Rundfunk",
+    "website": "http://tv.orf.at/program/orf1",
+    "wikipedia": "https://en.wikipedia.org/wiki/ORF_1"
+  },
+  "k19": {
+    "qid": "Q6335336",
+    "description": "Television station in Portland, Oregon",
+    "founded": 1991,
+    "owner": "Innovate Corp.",
+    "wikipedia": "https://en.wikipedia.org/wiki/KOXI-CD"
+  },
+  "k-tv-720p": {
+    "qid": "Q1718071",
+    "website": "http://www.k-tv.org/"
+  },
+  "l-ndle-tv-1080p-not-24-7": {
+    "qid": "Q106690187",
+    "website": "https://www.laendletv.com/"
+  },
+  "n-tv-1080p-geo-blocked": {
+    "qid": "Q265027",
+    "description": "German television news channel",
+    "founded": 1992,
+    "owner": "RTL Deutschland",
+    "website": "https://www.n-tv.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/N-tv"
+  },
+  "ndr-fernsehen-international-720p": {
+    "qid": "Q879451",
+    "description": "regional television program of Norddeutscher Rundfunk, which is produced jointly with Radio Bremen for the states of Hamburg, Mecklenburg-Western Pomerania, Lower Saxony and Schleswig-Holstein",
+    "founded": 1965,
+    "website": "http://www.ndrfernsehen.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/NDR_Fernsehen"
+  },
+  "nick-germany-1080p-geo-blocked": {
+    "qid": "Q154958",
+    "description": "American pay television channel",
+    "founded": 1979,
+    "owner": "Paramount Media Networks",
+    "website": "https://www.nick.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/Nickelodeon"
+  },
+  "nitro-hd-1080p-geo-blocked": {
+    "qid": "Q443667",
+    "description": "television station",
+    "founded": 2012,
+    "owner": "RTL Deutschland",
+    "website": "http://www.nitro-tv.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Nitro_(German_TV_channel)"
+  },
+  "okto-tv-1080p": {
+    "qid": "Q2017652",
+    "description": "television station in Austria",
+    "founded": 2005,
+    "website": "https://www.okto.tv/"
+  },
+  "orf-1": {
+    "qid": "Q701811",
+    "description": "Austrian TV station",
+    "founded": 1955,
+    "owner": "Österreichischer Rundfunk",
+    "website": "http://tv.orf.at/program/orf1",
+    "wikipedia": "https://en.wikipedia.org/wiki/ORF_1"
+  },
+  "orf-1-hd-720p-geo-blocked": {
+    "qid": "Q701811",
+    "description": "Austrian TV station",
+    "founded": 1955,
+    "owner": "Österreichischer Rundfunk",
+    "website": "http://tv.orf.at/program/orf1",
+    "wikipedia": "https://en.wikipedia.org/wiki/ORF_1"
+  },
+  "orf-2": {
+    "qid": "Q688550",
+    "description": "television station",
+    "founded": 2004,
+    "owner": "Österreichischer Rundfunk",
+    "website": "http://tv.orf.at/program/orf2",
+    "wikipedia": "https://en.wikipedia.org/wiki/ORF_2_Europe"
+  },
+  "orf-2-tirol-hd-720p-geo-blocked": {
+    "qid": "Q688550",
+    "description": "television station",
+    "founded": 2004,
+    "owner": "Österreichischer Rundfunk",
+    "website": "http://tv.orf.at/program/orf2",
+    "wikipedia": "https://en.wikipedia.org/wiki/ORF_2_Europe"
+  },
+  "orf-2-wien-1080p": {
+    "qid": "Q688550",
+    "description": "television station",
+    "founded": 2004,
+    "owner": "Österreichischer Rundfunk",
+    "website": "http://tv.orf.at/program/orf2",
+    "wikipedia": "https://en.wikipedia.org/wiki/ORF_2_Europe"
+  },
+  "orf-iii-hd-720p": {
+    "qid": "Q665033",
+    "description": "Austrian TV channel",
+    "founded": 2011,
+    "owner": "Österreichischer Rundfunk",
+    "website": "https://tv.orf.at/orf3",
+    "wikipedia": "https://en.wikipedia.org/wiki/ORF_III"
+  },
+  "orf-kids-720p": {
+    "qid": "Q688550",
+    "description": "television station",
+    "founded": 2004,
+    "owner": "Österreichischer Rundfunk",
+    "website": "http://tv.orf.at/program/orf2",
+    "wikipedia": "https://en.wikipedia.org/wiki/ORF_2_Europe"
+  },
+  "p3tv-720p-not-24-7": {
+    "qid": "Q1627709",
+    "description": "television station",
+    "website": "http://www.p3tv.at/"
+  },
+  "r9-720p-not-24-7": {
+    "qid": "Q17048547",
+    "founded": 2013,
+    "website": "http://www.r-9.at/"
+  },
+  "rtl-crime-hd-1080p": {
+    "qid": "Q320187",
+    "description": "German television station",
+    "founded": 2006,
+    "owner": "RTL Group",
+    "website": "http://rtl-crime.rtl.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/RTL_Crime_(German_TV_channel)"
+  },
+  "rtl-super-720p-geo-blocked": {
+    "qid": "Q684994",
+    "description": "television station",
+    "founded": 1995,
+    "owner": "The Walt Disney Company",
+    "website": "https://www.rtl-super.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Super_RTL"
+  },
+  "rtv-1080p-not-24-7": {
+    "qid": "Q366550",
+    "description": "television broadcaster in Belgrade, Serbia",
+    "founded": 1970,
+    "website": "https://studiob.rs/",
+    "wikipedia": "https://en.wikipedia.org/wiki/RTV_Studio_B"
+  },
+  "servustv-1080p-geo-blocked": {
+    "qid": "Q511397",
+    "description": "Austrian TV station",
+    "founded": 1995,
+    "owner": "Red Bull Media House",
+    "website": "http://www.servustv.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/ServusTV"
+  },
+  "servustv-hd-1080p-geo-blocked": {
+    "qid": "Q511397",
+    "description": "Austrian TV station",
+    "founded": 1995,
+    "owner": "Red Bull Media House",
+    "website": "http://www.servustv.com/",
+    "wikipedia": "https://en.wikipedia.org/wiki/ServusTV"
+  },
+  "sportdigital-fussball-hd-1080p": {
+    "qid": "Q830575",
+    "description": "television station",
+    "founded": 2008,
+    "website": "https://sportdigital.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Sportdigital"
+  },
+  "steiermark-tv-1080p": {
+    "qid": "Q123369975",
+    "website": "https://steiermark.tv/"
+  },
+  "stimmungsgarten-tv": {
+    "qid": "Q112973352",
+    "website": "https://www.stimmungsgarten.tv/"
+  },
+  "super-rtl-hd-720p": {
+    "qid": "Q684994",
+    "description": "television station",
+    "founded": 1995,
+    "owner": "The Walt Disney Company",
+    "website": "https://www.rtl-super.de/",
+    "wikipedia": "https://en.wikipedia.org/wiki/Super_RTL"
+  },
+  "tirol-tv-720p-not-24-7": {
+    "qid": "Q1370343",
+    "description": "local cable and satellite channel in Tyrol, Austria",
+    "website": "http://www.tiroltv.at/"
+  },
+  "tv-1-ober-sterreich-1080p": {
+    "qid": "Q292940",
+    "description": "Belgian Dutch-language TV channel",
+    "founded": 1953,
+    "owner": "Flemish Radio and Television Broadcasting Organization",
+    "wikipedia": "https://en.wikipedia.org/wiki/VRT_1"
+  },
+  "w24-720p-not-24-7": {
+    "qid": "Q2536786",
+    "description": "Vienna 24-hour news channel",
+    "website": "http://www.w24.at/"
+  },
+  "arb-24": {
+    "qid": "Q12846789",
+    "description": "television channel",
+    "wikipedia": "https://en.wikipedia.org/wiki/ARB_24"
+  },
+  "arb-gunes": {
+    "qid": "Q25539631",
+    "description": "Television Channel",
+    "founded": 2015,
+    "website": "http://gunesh.arbtv.az",
+    "wikipedia": "https://en.wikipedia.org/wiki/ARB_G%C3%BCn%C9%99%C5%9F"
+  },
+  "cbc-sport-geo-blocked": {
+    "qid": "Q21014835",
+    "description": "Azeri television channel",
+    "founded": 2015,
+    "owner": "State Oil Company of Azerbaijan Republic",
+    "website": "http://www.cbcsport.az/",
+    "wikipedia": "https://en.wikipedia.org/wiki/CBC_Sport"
+  },
+  "dunya-tv": {
+    "qid": "Q6766835",
+    "website": "http://www.dunyatv.com.tr"
+  },
+  "el-tv-260p-not-24-7": {
+    "qid": "Q16416031",
+    "description": "television channel",
+    "founded": 2009,
+    "website": "http://www.arbtv.az/",
+    "wikipedia": "https://en.wikipedia.org/wiki/EL_TV"
+  },
+  "ictimai-tv": {
+    "qid": "Q343446",
+    "description": "Azerbaijani public television station",
+    "founded": 2005,
+    "website": "https://itv.az/",
+    "wikipedia": "https://en.wikipedia.org/wiki/%C4%B0ctimai_Television"
+  }
+}
