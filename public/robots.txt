@@ -1,9 +1,9 @@
 # Robots.txt for CartoTV - Global Live TV Streaming
 # https://cartotv.com
+# Full multilingual site with 35,000+ prerendered pages in 11 languages
 
-# Allow all crawlers full access. No Crawl-delay so search engines can
-# crawl the catalog at full speed (Googlebot ignores Crawl-delay anyway,
-# and throttling Bing only slows indexing of a large site).
+# Allow all crawlers full access. No crawl-delay — we welcome frequent indexing
+# to ensure all language variants are discovered and indexed properly.
 User-agent: *
 Allow: /
 
@@ -12,5 +12,6 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
 
-# Sitemap index (lists every child sitemap)
+# Sitemap index containing 44+ sitemaps (5 content types × 11 languages)
+# Each URL includes self-referential hreflang for all 11 language variants
 Sitemap: https://cartotv.com/sitemap-index.xml

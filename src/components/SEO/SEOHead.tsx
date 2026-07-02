@@ -12,8 +12,6 @@ interface SEOHeadProps {
   defaultTitle?: string;
   defaultDescription?: string;
   pageType?: PageType;
-  /** Force canonical URL to point to a specific language version (e.g. 'en' for English-only content) */
-  canonicalLang?: string;
   /** Open Graph type — defaults to 'website'. Use 'article' for blog posts. */
   ogType?: string;
 }
@@ -48,7 +46,6 @@ export const SEOHead = ({
   defaultTitle = 'Carto TV - Live TV Streaming Worldwide',
   defaultDescription = 'Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe.',
   pageType = 'home',
-  canonicalLang,
   ogType = 'website',
 }: SEOHeadProps) => {
   const { t, i18n } = useTranslation();
@@ -71,22 +68,16 @@ export const SEOHead = ({
     return location.pathname;
   }, [location.pathname]);
 
-  const canonicalLangCode = canonicalLang || currentLang;
-  const canonicalUrl = `${baseUrl}/${canonicalLangCode}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  const canonicalUrl = `${baseUrl}/${currentLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   const ogImageUrl = `${baseUrl}/og-image.png`;
   const title = t(titleKey, { defaultValue: defaultTitle });
   const description = t(descriptionKey, { defaultValue: defaultDescription });
-  // English-only content (canonicalLang set) is a single-language page that
-  // self-canonicalizes to /en and emits NO hreflang. Only fully translated pages
-  // (no canonicalLang) get self-referential hreflang alternates for each language.
-  const isConsolidated = !!canonicalLang;
-  const alternateLinks = isConsolidated
-    ? []
-    : languages.map((lang) => ({
-        rel: 'alternate',
-        hreflang: lang.code,
-        href: `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
-      }));
+  // ALL pages are fully multilingual with self-referential hreflang for every language
+  const alternateLinks = languages.map((lang) => ({
+    rel: 'alternate',
+    hreflang: lang.code,
+    href: `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
+  }));
   const xDefaultHref = `${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   
   const pageConfig = PAGE_CONFIG[pageType];
@@ -341,7 +332,7 @@ export const SEOHead = ({
       {alternateLinks.map((link) => (
         <link key={link.hreflang} rel={link.rel} hrefLang={link.hreflang} href={link.href} />
       ))}
-      {!isConsolidated && <link rel="alternate" hrefLang="x-default" href={xDefaultHref} />}
+      <link rel="alternate" hrefLang="x-default" href={xDefaultHref} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />

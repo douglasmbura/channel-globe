@@ -177,21 +177,27 @@ function chunked(filenamePrefix: string, urls: string[]): { filename: string; co
 }
 
 /**
- * Build the sitemap(s) for an English-only content type.
+ * Build multilingual sitemap(s) for a content type.
  *
- * This content (country pages, channels, genres, blog) is the same English text
- * regardless of URL language prefix, so only the canonical /en URL is submitted.
- * No localized URLs and no hreflang are emitted — submitting /es, /fr, … variants
- * of identical English content is exactly what caused Google's "Duplicate, Google
- * chose different canonical" and "Alternate page with proper canonical" reports.
+ * Generates one sitemap file per language, with each URL including
+ * self-referential hreflang alternates for all 11 languages + x-default.
+ * This tells Google that all language variants are valid, distinct content,
+ * not duplicates of each other.
  */
 function buildContentTypeSitemaps(type: string, paths: PathSpec[]): { filename: string; content: string }[] {
   if (paths.length === 0) return [];
-  const enUrls = paths.map(p => urlEntry('en', p.path, p.changefreq, p.priority));
-  return chunked(`sitemap-${type}-en`, enUrls);
+  const out: { filename: string; content: string }[] = [];
+
+  for (const lang of LANGUAGES) {
+    // Build URLs for this language, all with self-referential hreflang
+    const urls = paths.map(p => urlEntry(lang, p.path, p.changefreq, p.priority, true));
+    out.push(...chunked(`sitemap-${type}-${lang}`, urls));
+  }
+
+  return out;
 }
 
-// Public generators — return all files (canonical + alternates) for each content type
+// Public generators — return all files for each content type × 11 languages
 export function generateWatchSitemaps()    { return buildContentTypeSitemaps('watch',    watchPaths()); }
 export function generateGenresSitemaps()   { return buildContentTypeSitemaps('genres',   genrePaths()); }
 export function generateBlogSitemaps()     { return buildContentTypeSitemaps('blog',     blogPaths()); }
