@@ -355,6 +355,18 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     for (const channelName of channels) {
       const channelSlug = toChannelSlug(channelName);
       if (!channelSlug) continue;
+      const enr = ENRICHMENT[channelSlug];
+
+      // Unique meta description per channel. When Wikidata enrichment is present, weave
+      // owner/founding year/native language into a factual sentence — no two channels
+      // produce the same string. Otherwise fall back to the templated line.
+      const enrichedFacts: string[] = [];
+      if (enr?.owner) enrichedFacts.push(`operated by ${enr.owner}`);
+      if (enr?.founded) enrichedFacts.push(`on air since ${enr.founded}`);
+      if (enr?.language) enrichedFacts.push(`broadcasting in ${enr.language}`);
+      const enrichedDesc = enrichedFacts.length
+        ? `Watch ${channelName} live from ${country}${enr?.description ? ` — ${enr.description}` : ''}, ${enrichedFacts.join(', ')}. Free stream, no sign-up on CartoTV.`
+        : '';
 
       routes.push({
         pathWithoutLang: `/watch/${slug}/${channelSlug}`,
@@ -366,36 +378,54 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
           return t.length > 60 ? `${channelName} – ${country} | CartoTV`.slice(0, 60) : t;
         },
         getDescription: (_lang, tr) => {
+          if (enrichedDesc) return enrichedDesc.slice(0, 160);
           const fallback = `Watch ${channelName} live from ${country} free on CartoTV. No sign-up — stream news, sports, entertainment instantly.`;
           return getTranslation(tr, 'channelPage.seoDescription', fallback, { channel: channelName, country }).slice(0, 160);
         },
-        getJsonLd: (lang, url) => [
-          {
-            "@context": "https://schema.org", "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/${lang}` },
-              { "@type": "ListItem", "position": 2, "name": "Watch", "item": `${BASE_URL}/${lang}/watch` },
-              { "@type": "ListItem", "position": 3, "name": country, "item": `${BASE_URL}/${lang}/watch/${slug}` },
-              { "@type": "ListItem", "position": 4, "name": channelName, "item": url }
-            ]
-          },
-          {
-            "@context": "https://schema.org", "@type": "VideoObject",
-            "name": channelName,
-            "description": `Live stream of ${channelName} from ${country}`,
-            "thumbnailUrl": `${BASE_URL}/og-image.png`,
-            "uploadDate": "2024-01-01",
-            "publication": {
-              "@type": "BroadcastEvent", "isLiveBroadcast": true,
-              "startDate": "2024-01-01"
+        getJsonLd: (lang, url) => {
+          const sameAs = [enr?.wikipedia, enr?.website].filter(Boolean) as string[];
+          return [
+            {
+              "@context": "https://schema.org", "@type": "BreadcrumbList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/${lang}` },
+                { "@type": "ListItem", "position": 2, "name": "Watch", "item": `${BASE_URL}/${lang}/watch` },
+                { "@type": "ListItem", "position": 3, "name": country, "item": `${BASE_URL}/${lang}/watch/${slug}` },
+                { "@type": "ListItem", "position": 4, "name": channelName, "item": url }
+              ]
             },
-            "potentialAction": { "@type": "WatchAction", "target": url }
-          }
-        ],
-        getBodyContent: (_lang) =>
-          `<article><h1>Watch ${escapeHtml(channelName)} from ${escapeHtml(country)} - Free Live Stream</h1>` +
-          `<p>Stream ${escapeHtml(channelName)} live from ${escapeHtml(country)} on Carto TV. Completely free, no sign-up required.</p>` +
-          `<nav><a href="/${_lang}/watch/${slug}">← More ${escapeHtml(country)} channels</a></nav></article>`
+            {
+              "@context": "https://schema.org",
+              "@type": "TelevisionChannel",
+              "name": channelName,
+              "description": enr?.description || `Live stream of ${channelName} from ${country}`,
+              "url": url,
+              ...(sameAs.length ? { sameAs } : {}),
+              ...(enr?.founded ? { foundingDate: String(enr.founded) } : {}),
+              ...(enr?.owner ? { provider: { "@type": "Organization", name: enr.owner } } : {}),
+              "broadcastServiceTier": "Free",
+              "inLanguage": enr?.language || undefined,
+              "potentialAction": { "@type": "WatchAction", "target": url }
+            }
+          ];
+        },
+        getBodyContent: (_lang) => {
+          const factLines: string[] = [];
+          if (enr?.owner) factLines.push(`<li><strong>Owner:</strong> ${escapeHtml(enr.owner)}</li>`);
+          if (enr?.founded) factLines.push(`<li><strong>Founded:</strong> ${enr.founded}</li>`);
+          if (enr?.language) factLines.push(`<li><strong>Language:</strong> ${escapeHtml(enr.language)}</li>`);
+          if (enr?.country) factLines.push(`<li><strong>Country:</strong> ${escapeHtml(enr.country)}</li>`);
+          const links: string[] = [];
+          if (enr?.website) links.push(`<a href="${escapeHtml(enr.website)}" rel="nofollow noopener">Official website</a>`);
+          if (enr?.wikipedia) links.push(`<a href="${escapeHtml(enr.wikipedia)}" rel="nofollow noopener">Wikipedia</a>`);
+          const factsBlock = factLines.length
+            ? `<aside><h2>About ${escapeHtml(channelName)}</h2>${enr?.description ? `<p>${escapeHtml(enr.description)}.</p>` : ''}<ul>${factLines.join('')}</ul>${links.length ? `<p>${links.join(' · ')}</p>` : ''}</aside>`
+            : '';
+          return `<article><h1>Watch ${escapeHtml(channelName)} from ${escapeHtml(country)} - Free Live Stream</h1>` +
+            `<p>Stream ${escapeHtml(channelName)} live from ${escapeHtml(country)} on Carto TV. Completely free, no sign-up required.</p>` +
+            factsBlock +
+            `<nav><a href="/${_lang}/watch/${slug}">← More ${escapeHtml(country)} channels</a></nav></article>`;
+        }
       });
     }
   }
