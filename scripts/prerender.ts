@@ -11,6 +11,13 @@ import fs from 'fs';
 import path from 'path';
 import { GENRES as GENRE_DATA } from '../src/data/genres';
 import { GENRE_SEO as GENRE_SEO_DATA } from '../src/data/seo/genres';
+import enrichmentData from '../src/data/channel-enrichment.json';
+
+interface Enrichment {
+  description?: string; founded?: number; owner?: string;
+  country?: string; website?: string; wikipedia?: string; language?: string;
+}
+const ENRICHMENT = enrichmentData as Record<string, Enrichment>;
 
 // ── Language config ──────────────────────────────────────────────────────────
 const LANGUAGES = [
