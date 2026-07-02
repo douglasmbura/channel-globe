@@ -318,9 +318,14 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
         return `${base} | CartoTV`.slice(0, 60);
       },
       getDescription: (_lang, tr) => {
+        // Prefer unique per-country long-form copy (from src/data/seo/*) so each country
+        // page ships a genuinely different meta description. Fall back to the translated
+        // template only when no bespoke SEO copy exists for that country.
+        if (seoPlain) return seoPlain.slice(0, 160);
         const translated = getTranslation(tr, 'countryPage.watchDescription', '', { country });
-        if (translated) return translated.slice(0, 160);
-        return seoPlain ? seoPlain.slice(0, 160) : `Watch free live TV channels from ${country}. Stream news, sports, entertainment on Carto TV.`;
+        return translated
+          ? translated.slice(0, 160)
+          : `Watch free live TV channels from ${country}. Stream news, sports, entertainment on Carto TV.`;
       },
       getJsonLd: (lang, url) => [
         {
