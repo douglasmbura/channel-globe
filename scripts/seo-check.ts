@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /**
  * Post-build SEO verifier.
  *
@@ -173,3 +174,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   console.log(`✅ SEO check passed (${warnings.length} warning(s)).`);
 }
+=======
+>>>>>>> 82966d6037eae42148cada8c22da5bd3adf947e6
