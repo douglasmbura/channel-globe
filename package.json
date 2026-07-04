@@ -8,7 +8,8 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "enrich:wikidata": "bun run scripts/fetch-wikidata-enrichment.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.6",

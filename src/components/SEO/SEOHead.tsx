@@ -21,6 +21,12 @@ interface PageSEOConfig {
   breadcrumbName: string;
 }
 
+// Map our short language codes to BCP-47-ish locales used by Open Graph.
+const OG_LOCALE: Record<string, string> = {
+  en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ar: 'ar_AR',
+  de: 'de_DE', hi: 'hi_IN', zh: 'zh_CN', sw: 'sw_KE', id: 'id_ID', ru: 'ru_RU',
+};
+
 const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
   home: {
     jsonLdType: 'WebApplication',
@@ -95,6 +101,7 @@ export const SEOHead = ({
       'meta[property="og:type"]:not([data-rh])',
       'meta[property="og:site_name"]:not([data-rh])',
       'meta[property="og:locale"]:not([data-rh])',
+      'meta[property="og:locale:alternate"]:not([data-rh])',
       'meta[name="twitter:card"]:not([data-rh])',
       'meta[name="twitter:title"]:not([data-rh])',
       'meta[name="twitter:description"]:not([data-rh])',
@@ -339,7 +346,12 @@ export const SEOHead = ({
       <meta property="og:image" content={ogImageUrl} />
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content="Carto TV" />
-      <meta property="og:locale" content={currentLang} />
+      <meta property="og:locale" content={OG_LOCALE[currentLang] || 'en_US'} />
+      {languages
+        .filter(l => l.code !== currentLang)
+        .map(l => (
+          <meta key={`og-alt-${l.code}`} property="og:locale:alternate" content={OG_LOCALE[l.code] || l.code} />
+        ))}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />

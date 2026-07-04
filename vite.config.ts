@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
-import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemaps, generateChannelsSitemaps, generateBlogSitemaps, generateGenresSitemaps } from "./scripts/generate-sitemaps";
+import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemaps, generateChannelsSitemaps, generateBlogSitemaps, generateGenresSitemaps, generateCountryGenresSitemaps } from "./scripts/generate-sitemaps";
 import { prerender } from "./scripts/prerender";
 import { runSeoCheck } from "./scripts/seo-check";
 
@@ -27,6 +27,7 @@ function sitemapPlugin(): Plugin {
       for (const sm of [
         ...generateWatchSitemaps(),
         ...generateGenresSitemaps(),
+        ...generateCountryGenresSitemaps(),
         ...generateBlogSitemaps(),
         ...generateChannelsSitemaps(),
       ]) {
@@ -34,10 +35,13 @@ function sitemapPlugin(): Plugin {
       }
 
       // Sitemap index references every child file actually written
-      fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), generateSitemapIndex(children));
+      const indexXml = generateSitemapIndex(children);
+      fs.writeFileSync(path.join(outDir, 'sitemap-index.xml'), indexXml);
+      // Also expose at /sitemap.xml — crawlers (and our own robots.txt) look there first.
+      fs.writeFileSync(path.join(outDir, 'sitemap.xml'), indexXml);
 
-      // Clean up stale monolithic and pre-split files from earlier builds
-      for (const stale of ['sitemap.xml', 'sitemap-watch.xml', 'sitemap-blog.xml', 'sitemap-genres.xml']) {
+      // Clean up stale per-type monolithic files from earlier builds (keep sitemap.xml alias above).
+      for (const stale of ['sitemap-watch.xml', 'sitemap-blog.xml', 'sitemap-genres.xml']) {
         const p = path.join(outDir, stale);
         if (fs.existsSync(p)) fs.unlinkSync(p);
       }
@@ -47,6 +51,18 @@ function sitemapPlugin(): Plugin {
       }
 
       console.log(`✅ Sitemaps generated: ${children.length} child files + sitemap-index.xml`);
+
+      // Verify robots.txt is present in build output and references sitemap-index.xml
+      const robotsPath = path.join(outDir, 'robots.txt');
+      if (!fs.existsSync(robotsPath)) {
+        throw new Error('robots.txt missing from build output (expected public/robots.txt → dist/robots.txt).');
+      }
+      const robotsContent = fs.readFileSync(robotsPath, 'utf-8');
+      if (!/^\s*Sitemap:\s*https?:\/\/\S+\/sitemap-index\.xml\s*$/mi.test(robotsContent)) {
+        throw new Error('robots.txt is missing a `Sitemap: <url>/sitemap-index.xml` directive.');
+      }
+      console.log('✅ robots.txt present and references sitemap-index.xml');
+
 
 
       // Pre-render static HTML files with baked-in meta tags
