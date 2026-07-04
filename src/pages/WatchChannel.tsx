@@ -13,6 +13,9 @@ import { SEOHead } from '@/components/SEO/SEOHead';
 import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
+import { getChannelEnrichment } from '@/data/channelEnrichment';
+import { GENRES, matchesGenre } from '@/data/genres';
+import { getCrossCountrySameGenre } from '@/data/crossCountryGenre';
 
 const WatchChannel = () => {
   const { lang, country: countrySlug, channel: channelSlug } = useParams();
@@ -60,6 +63,26 @@ const WatchChannel = () => {
       .filter(ch => ch.category === currentChannel.category)
       .slice(0, 12);
   }, [channels, currentChannel]);
+
+  // 5 sibling channels from the same country (any genre) for the
+  // internal-link block — separate from the category-filtered relatedChannels.
+  const siblingChannels = useMemo(() => {
+    if (!currentChannel) return [];
+    return channels
+      .filter(ch => ch.name !== currentChannel.name)
+      .slice(0, 5);
+  }, [channels, currentChannel]);
+
+  const matchedGenre = useMemo(
+    () => (currentChannel ? GENRES.find(g => matchesGenre(currentChannel.category, g)) : undefined),
+    [currentChannel],
+  );
+
+  // 3 same-genre channels from OTHER countries (cross-country crawl boost).
+  const crossCountryGenre = useMemo(() => {
+    if (!matchedGenre || !countryData) return [];
+    return getCrossCountrySameGenre(matchedGenre, countryData.name, 3);
+  }, [matchedGenre, countryData]);
 
   const handleFavorite = (channel: Channel) => {
     if (!countryData) return;
@@ -121,8 +144,8 @@ const WatchChannel = () => {
 
   if (!currentChannel) return null;
 
-  const channelTitle = `Watch ${currentChannel.name} Live - Free Stream from ${countryData.name} | CartoTV`;
-  const channelDescription = `Watch ${currentChannel.name} live for free from ${countryData.name}. Stream ${currentChannel.category || 'TV'} content online with no registration required on CartoTV.`;
+  const channelTitle = `${currentChannel.name} Live – ${countryData.name} | CartoTV`;
+  const channelDescription = `Watch ${currentChannel.name} live from ${countryData.name} free on CartoTV. Stream ${currentChannel.category || 'TV'} online — no sign-up.`;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -158,7 +181,7 @@ const WatchChannel = () => {
           <Link to={`/${lang}/watch`} className="hover:text-foreground transition-colors">Watch</Link>
           <ChevronRight className="w-3 h-3" />
           <Link to={`/${lang}/watch/${countrySlug}`} className="hover:text-foreground transition-colors flex items-center gap-1">
-            <img src={countryData.flag} alt={countryData.name} className="w-5 h-3.5 object-cover rounded" />
+            <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-5 h-3.5 object-cover rounded" />
             {countryData.name}
           </Link>
           <ChevronRight className="w-3 h-3" />
@@ -174,7 +197,7 @@ const WatchChannel = () => {
         <div className="flex items-start gap-4 mb-8">
           <div className="w-16 h-16 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
             {currentChannel.logo ? (
-              <img src={currentChannel.logo} alt={currentChannel.name} className="w-full h-full object-cover"
+              <img src={currentChannel.logo} alt={`${currentChannel.name} logo`} className="w-full h-full object-cover"
                 onError={e => { e.currentTarget.style.display = 'none'; }} />
             ) : (
               <Tv className="w-8 h-8 text-primary" />
@@ -193,7 +216,7 @@ const WatchChannel = () => {
                 </span>
               )}
               <span className="flex items-center gap-1">
-                <img src={countryData.flag} alt={countryData.name} className="w-4 h-3 object-cover rounded" />
+                <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-4 h-3 object-cover rounded" />
                 {countryData.name}
               </span>
             </div>
@@ -213,6 +236,48 @@ const WatchChannel = () => {
             </div>
           </div>
         </div>
+
+        {/* About — Wikidata enrichment when available */}
+        {(() => {
+          const enrichment = channelSlug ? getChannelEnrichment(channelSlug) : undefined;
+          if (!enrichment) return null;
+          return (
+            <section className="mb-6 p-4 rounded-lg bg-secondary/30 border border-border/50">
+              <h2 className="text-base font-semibold mb-2">About {currentChannel.name}</h2>
+              {enrichment.description && (
+                <p className="text-sm text-muted-foreground mb-3">{enrichment.description}.</p>
+              )}
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                {enrichment.founded && (
+                  <div><dt className="text-muted-foreground">Founded</dt><dd className="font-medium">{enrichment.founded}</dd></div>
+                )}
+                {enrichment.owner && (
+                  <div><dt className="text-muted-foreground">Owner</dt><dd className="font-medium">{enrichment.owner}</dd></div>
+                )}
+                {enrichment.country && (
+                  <div><dt className="text-muted-foreground">Country</dt><dd className="font-medium">{enrichment.country}</dd></div>
+                )}
+                {enrichment.language && (
+                  <div><dt className="text-muted-foreground">Language</dt><dd className="font-medium">{enrichment.language}</dd></div>
+                )}
+              </dl>
+              {(enrichment.website || enrichment.wikipedia) && (
+                <div className="flex gap-3 mt-3 text-xs">
+                  {enrichment.website && (
+                    <a href={enrichment.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                      Official site →
+                    </a>
+                  )}
+                  {enrichment.wikipedia && (
+                    <a href={enrichment.wikipedia} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                      Wikipedia →
+                    </a>
+                  )}
+                </div>
+              )}
+            </section>
+          );
+        })()}
 
         {/* SEO Content - Unique per channel */}
         <section className="prose prose-sm prose-invert max-w-none mb-8">
@@ -234,6 +299,19 @@ const WatchChannel = () => {
             <li>Works on desktop, tablet, and mobile browsers</li>
             <li>Save this channel to your favorites for quick access later</li>
           </ol>
+          {/* Genre matrix link for internal linking */}
+          {(() => {
+            const matchedGenre = GENRES.find(g => matchesGenre(currentChannel.category, g));
+            if (!matchedGenre) return null;
+            return (
+              <p>
+                Looking for more {matchedGenre.name.toLowerCase()} channels?{' '}
+                <Link to={`/${lang}/watch/${countrySlug}/genre/${matchedGenre.slug}`} className="text-primary hover:underline">
+                  Browse all free {matchedGenre.name.toLowerCase()} TV channels from {countryData.name}
+                </Link>.
+              </p>
+            );
+          })()}
           <h3>Why Watch {currentChannel.name} on CartoTV?</h3>
           <p>
             CartoTV aggregates free-to-air live TV streams from around the globe into one easy-to-use platform. 
@@ -243,6 +321,92 @@ const WatchChannel = () => {
             CartoTV makes it easy to explore television from every corner of the world.
           </p>
         </section>
+
+        {/* Internal-link block — boosts crawl depth on long-tail */}
+        <nav
+          aria-label="Related pages"
+          className="mb-8 p-4 rounded-lg bg-secondary/30 border border-border/50"
+        >
+          <h2 className="text-base font-semibold mb-3">Explore more on CartoTV</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {/* Parent country + genre */}
+            <div>
+              <h3 className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+                Browse hubs
+              </h3>
+              <ul className="space-y-1.5 text-sm">
+                <li>
+                  <Link to={`/${lang}/watch/${countrySlug}`} className="text-primary hover:underline">
+                    All {countryData.name} TV channels
+                  </Link>
+                </li>
+                {matchedGenre && (
+                  <li>
+                    <Link
+                      to={`/${lang}/watch/${countrySlug}/genre/${matchedGenre.slug}`}
+                      className="text-primary hover:underline"
+                    >
+                      {countryData.name} {matchedGenre.name.toLowerCase()} channels
+                    </Link>
+                  </li>
+                )}
+                {matchedGenre && (
+                  <li>
+                    <Link
+                      to={`/${lang}/watch/genre/${matchedGenre.slug}`}
+                      className="text-primary hover:underline"
+                    >
+                      Free {matchedGenre.name.toLowerCase()} TV worldwide
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            {/* Cross-country same-genre */}
+            {crossCountryGenre.length > 0 && (
+              <div>
+                <h3 className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+                  {matchedGenre?.name} channels worldwide
+                </h3>
+                <ul className="space-y-1.5 text-sm">
+                  {crossCountryGenre.map(s => (
+                    <li key={`${s.countrySlug}-${s.channelSlug}`}>
+                      <Link
+                        to={`/${lang}/watch/${s.countrySlug}/${s.channelSlug}`}
+                        className="text-primary hover:underline"
+                      >
+                        {s.channelName}
+                      </Link>
+                      <span className="text-muted-foreground"> — {s.countryName}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* 5 sibling channels (same country, any genre) */}
+            {siblingChannels.length > 0 && (
+              <div className="sm:col-span-2">
+                <h3 className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+                  More channels from {countryData.name}
+                </h3>
+                <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-sm">
+                  {siblingChannels.map(ch => (
+                    <li key={ch.name}>
+                      <Link
+                        to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}
+                        className="text-primary hover:underline"
+                      >
+                        {ch.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </nav>
 
         {/* Related Channels */}
         {relatedChannels.length > 0 && (
@@ -259,7 +423,7 @@ const WatchChannel = () => {
                 >
                   <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
                     {ch.logo ? (
-                      <img src={ch.logo} alt={ch.name} className="w-full h-full object-cover" loading="lazy" />
+                      <img src={ch.logo} alt={`${ch.name} logo`} className="w-full h-full object-cover" loading="lazy" />
                     ) : (
                       <Tv className="w-5 h-5 text-primary" />
                     )}

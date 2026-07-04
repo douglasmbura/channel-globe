@@ -142,6 +142,18 @@ function genrePaths(): PathSpec[] {
   return out;
 }
 
+/** Country × Genre matrix: 180 countries × 6 genres = 1,080 high-intent landing pages. */
+function countryGenrePaths(): PathSpec[] {
+  const out: PathSpec[] = [];
+  for (const country of COUNTRY_NAMES) {
+    const cs = toSlug(country);
+    for (const slug of GENRE_SLUGS) {
+      out.push({ path: `/watch/${cs}/genre/${slug}`, changefreq: 'weekly', priority: '0.7' });
+    }
+  }
+  return out;
+}
+
 function blogPaths(): PathSpec[] {
   return BLOG_SLUGS.map(slug => ({
     path: `/blog/${slug}`, changefreq: 'monthly', priority: '0.7',
@@ -184,7 +196,11 @@ function chunked(filenamePrefix: string, urls: string[]): { filename: string; co
  * This tells Google that all language variants are valid, distinct content,
  * not duplicates of each other.
  */
-function buildContentTypeSitemaps(type: string, paths: PathSpec[]): { filename: string; content: string }[] {
+function buildContentTypeSitemaps(
+  type: string,
+  paths: PathSpec[],
+  selfCanonical: boolean,
+): { filename: string; content: string }[] {
   if (paths.length === 0) return [];
   const out: { filename: string; content: string }[] = [];
 

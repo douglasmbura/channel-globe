@@ -1,140 +1,144 @@
-
 ## Goal
 
-Create genre/category landing pages — **News, Sports, Kids, Entertainment, Music, Movies** — at `/:lang/watch/genre/:genre`, fully optimized across all 11 languages to capture high-volume search traffic (e.g. "watch live news online", "free sports streaming").
+Ship two high-ROI SEO expansions:
 
-This adds **66 new indexable URLs** (6 genres × 11 languages), each with unique metadata, breadcrumbs, JSON-LD, internal links, and prerendered HTML.
+- **(A) Genre × Country matrix pages** — `/:lang/watch/:country/genre/:genre` — 180 countries × 6 genres = **1,080 new high-intent URLs** targeting "watch [genre] tv [country] online" (e.g. "watch sports tv brazil online", "noticias en vivo méxico").
+- **(B) Richer channel pages** — augment existing `/:lang/watch/:country/:channel` pages with Wikidata-sourced descriptions (founded year, owner, headquarters, official site, Wikipedia link) and add `BroadcastService` JSON-LD alongside the existing `VideoObject`/`TVSeries` schemas for stronger entity grounding.
 
-## What gets built
+Together this adds ~1,080 net-new indexable URLs and meaningfully upgrades the ~8,400 existing channel pages — the biggest structural and per-page-quality lift available without a full multilingual prerender expansion.
 
-### 1. New route + page
+---
 
-- **Route:** `/:lang/watch/genre/:genre` added to `src/App.tsx`
-- **Page:** new `src/pages/WatchGenre.tsx` that:
-  - Validates `:genre` against the 6 supported slugs (404-style fallback to `/:lang/watch` otherwise)
-  - Aggregates channels from all 179 countries (uses existing `countries` data + `parseM3U`) and filters by genre keyword match against `category`
-  - Streams in batches with a loading state; caps display at ~500 channels for performance
-  - Lists each matching channel as a `Link` to its existing `/:lang/watch/:country/:channel` landing page (preserves crawl equity to channel pages)
-  - Includes search box, breadcrumb (Home › Watch › Genre), and country-grouped sections for internal linking
-  - Renders `<SEOHead>` with genre-specific title/description
-  - Renders semantic `<article>` SEO content (300-500 words) per genre
+## (A) Genre × Country matrix pages
 
-### 2. Genre data module
+### Route & page
 
-New `src/data/genres.ts` exports:
+- Route: `/:lang/watch/:country/genre/:genre` added to `src/App.tsx` (must be ordered **before** `/:lang/watch/:country/:channel` so the literal `genre` segment wins).
+- New page `src/pages/WatchCountryGenre.tsx`:
+  - Validates `:country` (via `getCountryBySlug`) and `:genre` (via `getGenreBySlug`); invalid → redirect to `/:lang/watch/:country` or `/:lang/watch`.
+  - Loads M3U for **just that one country** (no 179-country fan-out → fast, single fetch with `sessionStorage` cache reusing the existing key scheme).
+  - Filters with `matchesGenre()` from `src/data/genres.ts`.
+  - Renders breadcrumb (Home › Watch › Country › Genres › Genre), search box, channel list linking each item to its existing `/:lang/watch/:country/:channel` page (preserves crawl equity), and a "Browse other genres in {country}" footer linking the 5 sibling matrix pages.
+  - `<SEOHead>` with title `"Watch Free {Genre} TV Channels from {Country} Online | CartoTV"` and a unique 150-char meta description.
+  - Injects `CollectionPage` + `BreadcrumbList` JSON-LD inline (same pattern as `WatchGenre.tsx`).
+  - Hidden semantic crawler block with 200-300 words of country+genre-specific copy (template-generated from country + genre data).
 
-```ts
-export interface Genre {
-  slug: string;          // 'news' | 'sports' | 'kids' | 'entertainment' | 'music' | 'movies'
-  name: string;          // English display name
-  keywords: string[];    // M3U category keywords to match (e.g. news → ['news', 'noticias', 'info'])
-  icon: string;          // lucide icon name
-}
-export const GENRES: Genre[] = [...6 entries...];
-export const getGenreBySlug = (slug: string) => GENRES.find(g => g.slug === slug);
-```
+### Internal link wiring
 
-Per-genre keyword arrays are deliberately broad to maximize matches across multilingual M3U metadata.
+- On `WatchCountry.tsx`: add a "Browse by genre" chip row above the channel list (6 chips → matrix pages).
+- On `WatchGenre.tsx` (global genre page): add a "Top countries for {genre}" section linking the top 20 country matrix pages, replacing the current generic 30-country list.
+- On channel page (`WatchChannel.tsx`): add "More {genre} channels from {country}" link near the related-channels section.
 
-### 3. SEO content per genre
+### Sitemap & prerender
 
-New `src/data/seo/genres.ts` exports a `Record<genreSlug, { title, description, longContent }>` with unique 300-500 word English copy per genre covering: what the genre offers on CartoTV, top countries to watch from, viewing tips, and a closing CTA. (Long-form content stays in English following existing country-page convention; UI strings localized via i18n.)
+- `scripts/generate-sitemaps.ts`: add `generateCountryGenresSitemap()` producing 1,080 × 11 lang hreflang entries; register `sitemap-country-genres.xml` in the sitemap index.
+- `scripts/prerender.ts`: prerender all 1,080 matrix pages **in English only** (matches the existing English-only channel-page SSG convention to stay within the platform's page-output budget). Other languages get the routed React shell + dynamic `<SEOHead>` (already what country/channel pages do for non-English).
 
-### 4. i18n strings
+### i18n
 
-Add a `genrePage` namespace to all 11 locale files (`en.json` first, then mirrored to es/fr/de/pt/ar/zh/hi/sw/id/ru):
+Add a `countryGenrePage` namespace to all 11 locale files: breadcrumb labels, chip labels, search placeholder, "browse other genres" heading, "more channels" CTA. Long-form copy stays English (matches existing country-page convention).
+
+---
+
+## (B) Wikidata enrichment + BroadcastService JSON-LD
+
+### Build-time channel manifest
+
+Extend the existing `scripts/fetch-channel-manifest.ts`:
+
+- For each unique channel name across all country M3Us, query **Wikidata SPARQL** (`https://query.wikidata.org/sparql`) batched 50 names per request via `wdt:P31/wdt:P279* wd:Q1616075` (television channel) filter, returning:
+  - Wikidata QID
+  - Official short description
+  - Inception year (`wdt:P571`)
+  - Owner/operator label (`wdt:P127` / `wdt:P137`)
+  - Country of origin (`wdt:P495`) — used to validate match
+  - Official website (`wdt:P856`)
+  - English Wikipedia article URL (sitelink)
+  - Native language (`wdt:P364`)
+- Write merged output to `src/data/channel-enrichment.json` (gitignored produced artifact, but committed initially so prerender has data). Schema:
 
 ```json
-"genrePage": {
-  "breadcrumbWatch": "Watch",
-  "breadcrumbGenres": "Genres",
-  "channelCount": "{{count}} channels",
-  "searchPlaceholder": "Search {{genre}} channels...",
-  "browseAll": "Browse all genres",
-  "loading": "Loading channels...",
-  "genres": {
-    "news": "News",
-    "sports": "Sports",
-    "kids": "Kids",
-    "entertainment": "Entertainment",
-    "music": "Music",
-    "movies": "Movies"
-  },
-  "titles": {
-    "news": "Watch Live News Channels Free Online | CartoTV",
-    "sports": "Watch Free Live Sports Channels Online | CartoTV",
-    "kids": "Free Kids TV Channels - Watch Online | CartoTV",
-    "entertainment": "Free Entertainment TV Channels Online | CartoTV",
-    "music": "Free Music TV Channels - Live Streaming | CartoTV",
-    "movies": "Free Movie Channels - Watch Films Live | CartoTV"
-  },
-  "descriptions": { ...one per genre, < 160 chars... }
+{
+  "bbc-news": {
+    "qid": "Q9531",
+    "description": "British free-to-air news channel",
+    "founded": 1997,
+    "owner": "BBC",
+    "country": "United Kingdom",
+    "website": "https://www.bbc.co.uk/news",
+    "wikipedia": "https://en.wikipedia.org/wiki/BBC_News_(TV_channel)",
+    "language": "English"
+  }
 }
 ```
 
-### 5. Genre index hub
+Key = `toChannelSlug(name)`. Lookups O(1).
 
-Add a small genre-grid section to the existing watch index (`/:lang/watch`) so users (and crawlers) discover genre pages. 6 cards linking to `/:lang/watch/genre/<slug>`.
+Caching: script writes a `.cache/wikidata.json` so reruns only query new channels. SPARQL is rate-limited politely (1 req/sec, retry on 429).
 
-### 6. Sitemap
+### Per-channel page upgrades
 
-Update `scripts/generate-sitemaps.ts`:
+In `src/pages/WatchChannel.tsx`:
 
-- Add new `generateGenresSitemap()` returning all 6 × 11 = 66 URLs with hreflang
-- Register `sitemap-genres.xml` in `generateSitemapIndex()`
-- Wire it into the Vite build plugin alongside existing sitemaps
+- Look up enrichment by channel slug at render time (sync JSON import).
+- When present, render a new "About {channel}" section above the player with: description, founded year, owner, "Visit official site" + "Read on Wikipedia" outbound links (`rel="noopener"`). When absent, page falls back to existing copy unchanged.
+- Pass enrichment into `ChannelJsonLd` so:
+  - `VideoObject.description` uses the real Wikidata description when available.
+  - A new **`BroadcastService`** schema is emitted (in addition to existing `VideoObject` + `TVSeries` + `BreadcrumbList`):
 
-### 7. Prerender (SSG)
-
-Update `scripts/prerender.ts`:
-
-- Add a "genre index" route per language linking to all 6 genres
-- Add a route per genre × language with:
-  - Self-canonical URL + full hreflang block
-  - Title/description from `seo/genres.ts`
-  - JSON-LD: `BreadcrumbList` + `CollectionPage` with `WatchAction`
-  - Body content: `<article>` with the long-form SEO copy + internal links to top 20 country pages relevant to that genre
-
-This produces ~66 prerendered HTML files (well within deployment budget).
-
-## Technical details
-
-**Genre matching:** The M3U `group-title` field carries category. We match case-insensitively against keyword arrays. Example mapping:
-
-```
-news        → news, noticias, nachrichten, info, actualités, информация
-sports      → sport, sports, deportes, foot, futebol
-kids        → kids, children, niños, enfants, cartoon, anime
-entertainment → entertainment, general, variety, lifestyle
-music       → music, musica, música, musique, hits, mtv
-movies      → movies, films, cinema, película, peliculas
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BroadcastService",
+  "name": "BBC News",
+  "broadcastDisplayName": "BBC News",
+  "broadcastTimezone": "Europe/London",
+  "inLanguage": "English",
+  "areaServed": { "@type": "Country", "name": "United Kingdom" },
+  "broadcaster": { "@type": "Organization", "name": "BBC", "url": "https://bbc.co.uk" },
+  "parentService": { "@type": "BroadcastService", "name": "BBC" },
+  "sameAs": ["https://www.wikidata.org/wiki/Q9531", "https://en.wikipedia.org/wiki/BBC_News_(TV_channel)"]
+}
 ```
 
-**Performance:** Loading 179 M3U files client-side would be too slow. Strategy:
-- Use a **2-tier fetch**: kick off all 179 fetches in parallel via `Promise.allSettled`, render results progressively as they resolve, cap rendered list at 500 channels
-- Show skeleton + count while loading
-- Cache parsed results in `sessionStorage` keyed by country URL for repeat visits
+`sameAs` with Wikidata + Wikipedia URLs is the single highest-value signal for entity matching in Google's Knowledge Graph.
 
-**Routing safety:** `/:lang/watch/genre/:genre` must come **before** `/:lang/watch/:country/:channel` in the route table — otherwise React Router would treat `genre` as a country slug. Ordering will be explicit in `App.tsx`.
+### Prerender pickup
 
-**Channel-link preservation:** Each channel card links to `/:lang/watch/:country/:channel` (existing channel landing page), reinforcing internal link graph for channel pages already in the sitemap.
+`scripts/prerender.ts` already renders channel pages — no structural change; the script will naturally include the new About section and JSON-LD because they come from React render output.
+
+---
 
 ## Files touched
 
 **Created**
-- `src/pages/WatchGenre.tsx`
-- `src/data/genres.ts`
-- `src/data/seo/genres.ts`
+- `src/pages/WatchCountryGenre.tsx`
+- `src/data/channel-enrichment.json` (build artifact; starts as `{}`, populated by script)
+- `src/data/channelEnrichment.ts` (typed loader + lookup helper)
+- `scripts/fetch-wikidata-enrichment.ts` (new SPARQL fetcher)
 
 **Modified**
-- `src/App.tsx` (add route)
-- `src/pages/WatchCountry.tsx` (add genre-grid hub on `/watch` index)
-- `src/i18n/locales/{en,es,fr,de,pt,ar,zh,hi,sw,id,ru}.json` (add `genrePage` namespace)
-- `scripts/generate-sitemaps.ts` (add `generateGenresSitemap` + register in index)
-- `scripts/prerender.ts` (add genre routes for SSG)
-- `vite.config.ts` (if needed, to emit `sitemap-genres.xml`)
+- `src/App.tsx` — add matrix route before channel route
+- `src/pages/WatchCountry.tsx` — add genre chip row
+- `src/pages/WatchGenre.tsx` — swap generic country list for genre-relevant top 20
+- `src/pages/WatchChannel.tsx` — render About section, pass enrichment to JSON-LD
+- `src/components/SEO/ChannelJsonLd.tsx` — accept enrichment, emit `BroadcastService` schema, enrich `VideoObject.description`
+- `src/i18n/locales/{en,es,fr,de,pt,ar,zh,hi,sw,id,ru}.json` — add `countryGenrePage` namespace
+- `scripts/generate-sitemaps.ts` — add `generateCountryGenresSitemap()`, register in index
+- `scripts/prerender.ts` — add 1,080 EN matrix routes, ensure enrichment JSON is imported at SSG time
+- `package.json` — npm script `enrich:wikidata` to run the fetcher
 
-## Out of scope (can follow up)
+---
 
-- Country × Genre combo pages (e.g. `/watch/genre/news/usa`) — would add ~1,200 URLs; worth a separate iteration if these prove to rank
-- Full translation of long-form genre copy beyond English (matches current country-page convention)
+## Risk & mitigation
+
+- **Wikidata coverage gap:** Many regional channels won't have Wikidata entries. Pages must degrade gracefully — enrichment is purely additive. We expect ~30-40% match rate, weighted toward the high-traffic channels users actually search for.
+- **SPARQL rate limits:** Polite 1 req/sec + on-disk cache means a full enrichment pass takes ~10-15 min one-time, then incremental.
+- **Route ordering bug:** Matrix route must come before `/:lang/watch/:country/:channel`. Will add a test-style comment + manual verification.
+- **Sitemap growth:** Adding 1,080 URLs is well within the 15k/file limit already in place.
+
+## Out of scope (next iterations)
+
+- Prerendering matrix pages in all 11 languages (currently English-only to match existing convention)
+- Channel logo upgrades from Wikidata `P154`
+- "Currently airing" schedule data (would need EPG feed; separate project)

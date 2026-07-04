@@ -30,7 +30,7 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
           <img src={cartoTvLogo} alt="Carto TV" className="w-10 h-10 object-contain" />
           <div>
             <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Carto TV
+              Carto TV — Explore world TV
             </h1>
             <p className="text-xs text-muted-foreground">{t('header.tagline')}</p>
           </div>
@@ -55,7 +55,7 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="outline" className="glass-panel border-0 gap-2">
+              <Button variant="outline" aria-label="Favorites" className="glass-panel border-0 gap-2">
                 <Heart className={`w-4 h-4 ${favorites.length > 0 ? 'fill-red-500 text-red-500' : ''}`} />
                 <span className="hidden sm:inline">{t('header.favorites')}</span>
                 {favorites.length > 0 && (

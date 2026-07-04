@@ -18,6 +18,13 @@ import fs from 'fs';
 import path from 'path';
 import { GENRES as GENRE_DATA } from '../src/data/genres';
 import { GENRE_SEO as GENRE_SEO_DATA } from '../src/data/seo/genres';
+import enrichmentData from '../src/data/channel-enrichment.json';
+
+interface Enrichment {
+  description?: string; founded?: number; owner?: string;
+  country?: string; website?: string; wikipedia?: string; language?: string;
+}
+const ENRICHMENT = enrichmentData as Record<string, Enrichment>;
 
 // ── Language config ──────────────────────────────────────────────────────────
 const LANGUAGES = [
@@ -164,6 +171,12 @@ function buildMetaBlock(meta: PageMeta): string {
     (schema, i) => `  <script type="application/ld+json" data-prerender="${i}">${JSON.stringify(schema)}</script>`
   ).join('\n');
 
+  const ogLocale = OG_LOCALE[meta.lang] || 'en_US';
+  const ogLocaleAlternates = LANGUAGES
+    .filter(l => l.code !== meta.lang)
+    .map(l => `  <meta property="og:locale:alternate" content="${OG_LOCALE[l.code] || l.code}" />`)
+    .join('\n');
+
   return `
   <title>${escapeHtml(meta.title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}" />
@@ -175,7 +188,8 @@ ${buildHreflangTags(meta.pathWithoutLang)}
   <meta property="og:image" content="${ogImage}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Carto TV" />
-  <meta property="og:locale" content="${meta.lang}" />
+  <meta property="og:locale" content="${ogLocale}" />
+${ogLocaleAlternates}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(meta.title)}" />
   <meta name="twitter:description" content="${escapeHtml(meta.description)}" />
@@ -198,7 +212,7 @@ function generatePageHtml(template: string, meta: PageMeta): string {
   html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>\s*/g, '');
 
   // Remove existing OG tags (property="og:*")
-  html = html.replace(/<meta\s+property="og:(title|description|url|locale)"\s+content="[^"]*"\s*\/?>\s*/g, '');
+  html = html.replace(/<meta\s+property="og:(title|description|url|locale|locale:alternate)"\s+content="[^"]*"\s*\/?>\s*/g, '');
 
   // Remove existing twitter tags
   html = html.replace(/<meta\s+name="twitter:(title|description)"\s+content="[^"]*"\s*\/?>\s*/g, '');
@@ -279,21 +293,21 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     getDescription: (lang, tr) => getTranslation(tr, 'privacyPage.seoDescription', 'Read how Carto TV protects your privacy.'),
   });
 
-  // Watch index
+  // Watch index — localized title/desc per language, self-referential canonical
   routes.push({
     pathWithoutLang: '/watch',
     getTitle: (lang, tr) => getTranslation(tr, 'countryPage.watchLiveTV', 'Watch Live TV by Country') + ' | Carto TV',
     getDescription: (lang, tr) => getTranslation(tr, 'countryPage.selectCountry', 'Select a country to browse free live TV channels on Carto TV.'),
     getBodyContent: (_lang, _tr) => {
-      // Internal links to all country pages
-      const links = countryNames.map(c => 
+      const links = countryNames.map(c =>
         `    <li><a href="/${_lang}/watch/${toSlug(c)}">${c}</a></li>`
       ).join('\n');
       return `  <nav aria-label="Countries"><h2>Browse TV Channels by Country</h2>\n  <ul>\n${links}\n  </ul></nav>`;
     }
   });
 
-  // Country pages
+  // Country pages — localized title/desc per language, self-referential canonical.
+  // Each language version is genuinely unique (translated meta), so no duplicate-canonical risk.
   for (const country of countryNames) {
     const slug = toSlug(country);
     const seoHtml = countrySEO[country] || '';
@@ -303,9 +317,14 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
       pathWithoutLang: `/watch/${slug}`,
       getTitle: (_lang, tr) => getTranslation(tr, 'countryPage.watchTitle', `Watch ${country} TV Channels Free Online`, { country }) + ' | Carto TV',
       getDescription: (_lang, tr) => {
+        // Prefer unique per-country long-form copy (from src/data/seo/*) so each country
+        // page ships a genuinely different meta description. Fall back to the translated
+        // template only when no bespoke SEO copy exists for that country.
+        if (seoPlain) return seoPlain.slice(0, 160);
         const translated = getTranslation(tr, 'countryPage.watchDescription', '', { country });
-        if (translated) return translated.slice(0, 160);
-        return seoPlain ? seoPlain.slice(0, 160) : `Watch free live TV channels from ${country}. Stream news, sports, entertainment on Carto TV.`;
+        return translated
+          ? translated.slice(0, 160)
+          : `Watch free live TV channels from ${country}. Stream news, sports, entertainment on Carto TV.`;
       },
       getJsonLd: (lang, url) => [
         {
@@ -335,49 +354,80 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     for (const channelName of channels) {
       const channelSlug = toChannelSlug(channelName);
       if (!channelSlug) continue;
+      const enr = ENRICHMENT[channelSlug];
+
+      // Unique meta description per channel. When Wikidata enrichment is present, weave
+      // owner/founding year/native language into a factual sentence — no two channels
+      // produce the same string. Otherwise fall back to the templated line.
+      const enrichedFacts: string[] = [];
+      if (enr?.owner) enrichedFacts.push(`operated by ${enr.owner}`);
+      if (enr?.founded) enrichedFacts.push(`on air since ${enr.founded}`);
+      if (enr?.language) enrichedFacts.push(`broadcasting in ${enr.language}`);
+      const enrichedDesc = enrichedFacts.length
+        ? `Watch ${channelName} live from ${country}${enr?.description ? ` — ${enr.description}` : ''}, ${enrichedFacts.join(', ')}. Free stream, no sign-up on CartoTV.`
+        : '';
 
       routes.push({
         pathWithoutLang: `/watch/${slug}/${channelSlug}`,
         getTitle: (_lang, tr) => {
-          const fallback = `Watch ${channelName} from ${country} - Free Live Stream | Carto TV`;
-          return getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
+          const fallback = `${channelName} Live – ${country} | CartoTV`;
+          const t = getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
+          return t.length > 60 ? `${channelName} – ${country} | CartoTV`.slice(0, 60) : t;
         },
         getDescription: (_lang, tr) => {
-          const fallback = `Stream ${channelName} from ${country} live and free on Carto TV. No registration required — watch news, sports, entertainment instantly.`;
+          if (enrichedDesc) return enrichedDesc.slice(0, 160);
+          const fallback = `Watch ${channelName} live from ${country} free on CartoTV. No sign-up — stream news, sports, entertainment instantly.`;
           return getTranslation(tr, 'channelPage.seoDescription', fallback, { channel: channelName, country }).slice(0, 160);
         },
-        getJsonLd: (lang, url) => [
-          {
-            "@context": "https://schema.org", "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/${lang}` },
-              { "@type": "ListItem", "position": 2, "name": "Watch", "item": `${BASE_URL}/${lang}/watch` },
-              { "@type": "ListItem", "position": 3, "name": country, "item": `${BASE_URL}/${lang}/watch/${slug}` },
-              { "@type": "ListItem", "position": 4, "name": channelName, "item": url }
-            ]
-          },
-          {
-            "@context": "https://schema.org", "@type": "VideoObject",
-            "name": channelName,
-            "description": `Live stream of ${channelName} from ${country}`,
-            "thumbnailUrl": `${BASE_URL}/og-image.png`,
-            "uploadDate": "2024-01-01",
-            "publication": {
-              "@type": "BroadcastEvent", "isLiveBroadcast": true,
-              "startDate": "2024-01-01"
+        getJsonLd: (lang, url) => {
+          const sameAs = [enr?.wikipedia, enr?.website].filter(Boolean) as string[];
+          return [
+            {
+              "@context": "https://schema.org", "@type": "BreadcrumbList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/${lang}` },
+                { "@type": "ListItem", "position": 2, "name": "Watch", "item": `${BASE_URL}/${lang}/watch` },
+                { "@type": "ListItem", "position": 3, "name": country, "item": `${BASE_URL}/${lang}/watch/${slug}` },
+                { "@type": "ListItem", "position": 4, "name": channelName, "item": url }
+              ]
             },
-            "potentialAction": { "@type": "WatchAction", "target": url }
-          }
-        ],
-        getBodyContent: (_lang) =>
-          `<article><h1>Watch ${escapeHtml(channelName)} from ${escapeHtml(country)} - Free Live Stream</h1>` +
-          `<p>Stream ${escapeHtml(channelName)} live from ${escapeHtml(country)} on Carto TV. Completely free, no sign-up required.</p>` +
-          `<nav><a href="/${_lang}/watch/${slug}">← More ${escapeHtml(country)} channels</a></nav></article>`
+            {
+              "@context": "https://schema.org",
+              "@type": "TelevisionChannel",
+              "name": channelName,
+              "description": enr?.description || `Live stream of ${channelName} from ${country}`,
+              "url": url,
+              ...(sameAs.length ? { sameAs } : {}),
+              ...(enr?.founded ? { foundingDate: String(enr.founded) } : {}),
+              ...(enr?.owner ? { provider: { "@type": "Organization", name: enr.owner } } : {}),
+              "broadcastServiceTier": "Free",
+              "inLanguage": enr?.language || undefined,
+              "potentialAction": { "@type": "WatchAction", "target": url }
+            }
+          ];
+        },
+        getBodyContent: (_lang) => {
+          const factLines: string[] = [];
+          if (enr?.owner) factLines.push(`<li><strong>Owner:</strong> ${escapeHtml(enr.owner)}</li>`);
+          if (enr?.founded) factLines.push(`<li><strong>Founded:</strong> ${enr.founded}</li>`);
+          if (enr?.language) factLines.push(`<li><strong>Language:</strong> ${escapeHtml(enr.language)}</li>`);
+          if (enr?.country) factLines.push(`<li><strong>Country:</strong> ${escapeHtml(enr.country)}</li>`);
+          const links: string[] = [];
+          if (enr?.website) links.push(`<a href="${escapeHtml(enr.website)}" rel="nofollow noopener">Official website</a>`);
+          if (enr?.wikipedia) links.push(`<a href="${escapeHtml(enr.wikipedia)}" rel="nofollow noopener">Wikipedia</a>`);
+          const factsBlock = factLines.length
+            ? `<aside><h2>About ${escapeHtml(channelName)}</h2>${enr?.description ? `<p>${escapeHtml(enr.description)}.</p>` : ''}<ul>${factLines.join('')}</ul>${links.length ? `<p>${links.join(' · ')}</p>` : ''}</aside>`
+            : '';
+          return `<article><h1>Watch ${escapeHtml(channelName)} from ${escapeHtml(country)} - Free Live Stream</h1>` +
+            `<p>Stream ${escapeHtml(channelName)} live from ${escapeHtml(country)} on Carto TV. Completely free, no sign-up required.</p>` +
+            factsBlock +
+            `<nav><a href="/${_lang}/watch/${slug}">← More ${escapeHtml(country)} channels</a></nav></article>`;
+        }
       });
     }
   }
 
-  // Genre hub index
+  // Genre hub index — localized per language
   routes.push({
     pathWithoutLang: '/watch/genre',
     getTitle: () => 'Browse Free TV Channels by Genre | CartoTV',
@@ -395,7 +445,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     }
   });
 
-  // Individual genre landing pages
+  // Individual genre landing pages — localized title/desc per language
   for (const g of GENRE_DATA) {
     const seo = GENRE_SEO_DATA[g.slug];
     if (!seo) continue;
@@ -431,9 +481,58 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     });
   }
 
-  // Blog index page
+  // Country × Genre matrix pages — 180 × 6 = 1,080 high-intent EN landing pages.
+  // English-only to match existing channel-page SSG convention.
+  for (const country of countryNames) {
+    const slug = toSlug(country);
+    for (const g of GENRE_DATA) {
+      routes.push({
+        pathWithoutLang: `/watch/${slug}/genre/${g.slug}`,
+        englishOnly: true,
+        canonicalLang: 'en',
+        getTitle: () => `Watch Free ${g.name} TV from ${country} | CartoTV`.slice(0, 60),
+        getDescription: () => `Stream free live ${g.name.toLowerCase()} TV channels from ${country}. Watch instantly, no signup — every ${g.name.toLowerCase()} broadcaster in ${country} on CartoTV.`.slice(0, 160),
+        getJsonLd: (lang, url) => [
+          {
+            "@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": `${BASE_URL}/${lang}` },
+              { "@type": "ListItem", "position": 2, "name": "Watch", "item": `${BASE_URL}/${lang}/watch` },
+              { "@type": "ListItem", "position": 3, "name": country, "item": `${BASE_URL}/${lang}/watch/${slug}` },
+              { "@type": "ListItem", "position": 4, "name": g.name, "item": url },
+            ],
+          },
+          {
+            "@context": "https://schema.org", "@type": "CollectionPage",
+            "name": `${g.name} TV Channels from ${country}`,
+            "description": `Free live ${g.name.toLowerCase()} TV channels from ${country}`,
+            "url": url,
+            "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": BASE_URL },
+            "potentialAction": { "@type": "WatchAction", "target": url },
+          },
+        ],
+        getBodyContent: (_lang) => {
+          const siblings = GENRE_DATA.filter(other => other.slug !== g.slug)
+            .map(other => `<li><a href="/${_lang}/watch/${slug}/genre/${other.slug}">${other.name} channels from ${escapeHtml(country)}</a></li>`)
+            .join('');
+          return `<article>` +
+            `<h1>Watch Free ${g.name} TV Channels from ${escapeHtml(country)} Online</h1>` +
+            `<p>CartoTV streams every free-to-air ${g.name.toLowerCase()} television channel available from ${escapeHtml(country)} in one place — no subscription, no signup, just click and watch. Every stream plays instantly in your browser on desktop, mobile and smart TVs.</p>` +
+            `<h2>About ${g.name} TV in ${escapeHtml(country)}</h2>` +
+            `<p>The ${g.name.toLowerCase()} broadcasting landscape in ${escapeHtml(country)} reflects the country's culture, language and viewing habits. Tune in live to follow ${g.name.toLowerCase()} programming exactly as locals see it, with no regional blackouts and no paywall.</p>` +
+            `<nav><h2>Browse Other Genres in ${escapeHtml(country)}</h2><ul>${siblings}</ul></nav>` +
+            `<nav><a href="/${_lang}/watch/${slug}">← All ${escapeHtml(country)} channels</a></nav>` +
+            `</article>`;
+        },
+      });
+    }
+  }
+
+
+  // Blog index page — English-only content; only an /en page is generated.
   routes.push({
     pathWithoutLang: '/blog',
+    englishOnly: true,
     canonicalLang: 'en',
     getTitle: () => 'Carto TV Blog - Free Live TV Streaming Tips & Guides',
     getDescription: () => 'Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews.',
