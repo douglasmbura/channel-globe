@@ -67,8 +67,12 @@ function extractOgUrl(html: string): string | undefined {
     ?? extractOne(html, /<meta[^>]+content=["']([^"']+)["'][^>]*property=["']og:url["']/i);
 }
 
+function stripComments(html: string): string {
+  return html.replace(/<!--[\s\S]*?-->/g, '');
+}
+
 function countCanonicals(html: string): number {
-  return (html.match(/<link[^>]+rel=["']canonical["']/gi) || []).length;
+  return (stripComments(html).match(/<link[^>]+rel=["']canonical["'][^>]*href=|<link[^>]+href=[^>]*rel=["']canonical["']/gi) || []).length;
 }
 
 export function verifyKeyRoutes(distDir: string): { results: RouteResult[]; hasFailure: boolean } {
