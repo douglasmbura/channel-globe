@@ -78,6 +78,20 @@ function sitemapPlugin(): Plugin {
       if (seo.errors.length > 0) {
         throw new Error(`SEO check failed with ${seo.errors.length} error(s) — see logs above.`);
       }
+
+      // Key-route assertion: canonical + og:url on representative routes
+      const keyRoutes = verifyKeyRoutes(outDir);
+      const passed = keyRoutes.results.filter(r => r.ok).length;
+      console.log(`🔎 Key-route check: ${passed}/${keyRoutes.results.length} routes OK`);
+      for (const r of keyRoutes.results) {
+        if (!r.ok) {
+          console.error(`❌ /${r.route} — ${r.description}`);
+          for (const e of r.errors) console.error(`     • ${e}`);
+        }
+      }
+      if (keyRoutes.hasFailure) {
+        throw new Error('Key-route SEO verification failed — canonical/og:url mismatch on one or more critical routes.');
+      }
     }
   };
 }
