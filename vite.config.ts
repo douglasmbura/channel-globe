@@ -6,6 +6,7 @@ import { componentTagger } from "lovable-tagger";
 import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemaps, generateChannelsSitemaps, generateBlogSitemaps, generateGenresSitemaps, generateCountryGenresSitemaps } from "./scripts/generate-sitemaps";
 import { prerender } from "./scripts/prerender";
 import { runSeoCheck } from "./scripts/seo-check";
+import { verifyKeyRoutes } from "./scripts/verify-key-routes";
 
 function sitemapPlugin(): Plugin {
   return {
