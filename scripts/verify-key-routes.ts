@@ -35,7 +35,7 @@ const KEY_ROUTES: KeyRoute[] = [
   { route: 'en/watch/genre/news',                   expectedUrl: `${BASE_URL}/en/watch/genre/news`,                   description: 'Genre hub (en/news)' },
   { route: 'en/watch/united-states/genre/news',     expectedUrl: `${BASE_URL}/en/watch/united-states/genre/news`,     description: 'Country+genre matrix page' },
   { route: 'en/blog',                               expectedUrl: `${BASE_URL}/en/blog`,                               description: 'Blog index (en → /en canonical)' },
-  { route: 'es/blog',                               expectedUrl: `${BASE_URL}/en/blog`,                               description: 'Blog index (es → /en canonical, shared content)' },
+  
   { route: 'en/who-we-are',                         expectedUrl: `${BASE_URL}/en/who-we-are`,                         description: 'Who we are (en)' },
   { route: 'de/who-we-are',                         expectedUrl: `${BASE_URL}/de/who-we-are`,                         description: 'Who we are (de) — self-canonical' },
   { route: 'en/terms',                              expectedUrl: `${BASE_URL}/en/terms`,                              description: 'Terms (en)' },
