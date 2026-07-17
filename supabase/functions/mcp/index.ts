@@ -193,10 +193,9 @@ var countries = [
 ];
 
 // src/utils/countrySlug.ts
-import { countries as countries2 } from "npm:@/data/countries";
 var toSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 var slugMap = /* @__PURE__ */ new Map();
-countries2.forEach((c) => slugMap.set(toSlug(c.name), c));
+countries.forEach((c) => slugMap.set(toSlug(c.name), c));
 
 // src/lib/mcp/tools/list-countries.ts
 var list_countries_default = defineTool({
