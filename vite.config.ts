@@ -7,6 +7,7 @@ import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemaps, gene
 import { prerender } from "./scripts/prerender";
 import { runSeoCheck } from "./scripts/seo-check";
 import { verifyKeyRoutes } from "./scripts/verify-key-routes";
+import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 
 function sitemapPlugin(): Plugin {
   return {
@@ -102,7 +103,7 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
-  plugins: [react(), mode === "development" && componentTagger(), sitemapPlugin()].filter(Boolean),
+  plugins: [react(), mode === "development" && componentTagger(), mcpPlugin(), sitemapPlugin()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
