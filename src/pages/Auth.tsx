@@ -56,9 +56,8 @@ export default function Auth() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <SEOHead
-        title="Sign in — Carto TV"
-        description="Sign in to Carto TV to save favourites, sync across devices, and access member features."
-        canonicalPath={`/${lang}/auth`}
+        defaultTitle="Sign in — Carto TV"
+        defaultDescription="Sign in to Carto TV to save favourites, sync across devices, and access member features."
       />
       <Card className="w-full max-w-md">
         <CardHeader>

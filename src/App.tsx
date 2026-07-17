@@ -16,6 +16,9 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import WatchGenre from "./pages/WatchGenre";
 import WatchCountryGenre from "./pages/WatchCountryGenre";
+import Auth from "./pages/Auth";
+import { AuthProvider } from "./hooks/useAuth";
+import { HelmetProvider } from "react-helmet-async";
 
 const queryClient = new QueryClient();
 
