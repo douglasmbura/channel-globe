@@ -7,6 +7,7 @@ import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemaps, gene
 import { prerender } from "./scripts/prerender";
 import { runSeoCheck } from "./scripts/seo-check";
 import { verifyKeyRoutes } from "./scripts/verify-key-routes";
+import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 
 function sitemapPlugin(): Plugin {
   return {
