@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Menu, X, Users, FileText, Shield, Twitter, Facebook, Youtube, Globe, BookOpen } from 'lucide-react';
+import { Menu, X, Users, FileText, Shield, Twitter, Facebook, Youtube, Globe, BookOpen, LogIn, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/hooks/useAuth';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 import {
   Sheet,
@@ -15,6 +16,7 @@ export const SideMenu = () => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
   const navigate = useLocalizedNavigate();
+  const { user, signOut } = useAuth();
 
   const handleNavigate = (path: string) => {
     setOpen(false);
@@ -75,6 +77,34 @@ export const SideMenu = () => {
           </nav>
 
           {/* Divider */}
+          <div className="border-t border-border/50" />
+
+          {/* Account */}
+          <div className="px-4 space-y-2">
+            {user ? (
+              <>
+                <p className="text-sm text-muted-foreground truncate">{user.email}</p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full"
+                  onClick={async () => { await signOut(); setOpen(false); }}
+                >
+                  <LogOut className="w-4 h-4 mr-2" /> Sign out
+                </Button>
+              </>
+            ) : (
+              <Button
+                variant="default"
+                size="sm"
+                className="w-full"
+                onClick={() => handleNavigate('/auth')}
+              >
+                <LogIn className="w-4 h-4 mr-2" /> Sign in
+              </Button>
+            )}
+          </div>
+
           <div className="border-t border-border/50" />
 
           {/* Social Links */}

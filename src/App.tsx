@@ -16,6 +16,9 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import WatchGenre from "./pages/WatchGenre";
 import WatchCountryGenre from "./pages/WatchCountryGenre";
+import Auth from "./pages/Auth";
+import { AuthProvider } from "./hooks/useAuth";
+
 
 const queryClient = new QueryClient();
 
@@ -39,42 +42,45 @@ const LegacyRedirect = ({ to }: { to: string }) => {
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          {/* Root redirect to detected language */}
-          <Route path="/" element={<RootRedirect />} />
-          
-          {/* Legacy URLs redirect to localized versions */}
-          <Route path="/who-we-are" element={<LegacyRedirect to="/who-we-are" />} />
-          <Route path="/terms" element={<LegacyRedirect to="/terms" />} />
-          <Route path="/privacy" element={<LegacyRedirect to="/privacy" />} />
-          
-          {/* Language-prefixed routes */}
-          <Route path="/:lang" element={<LanguageWrapper />}>
-            <Route index element={<Index />} />
-            <Route path="watch" element={<WatchCountry />} />
-            {/* Genre routes MUST come before /watch/:country/:channel to avoid slug collision */}
-            <Route path="watch/genre" element={<WatchGenre />} />
-            <Route path="watch/genre/:genre" element={<WatchGenre />} />
-            <Route path="watch/:country" element={<WatchCountry />} />
-            {/* Country-genre matrix MUST come before /watch/:country/:channel */}
-            <Route path="watch/:country/genre/:genre" element={<WatchCountryGenre />} />
-            <Route path="watch/:country/:channel" element={<WatchChannel />} />
-            <Route path="who-we-are" element={<WhoWeAre />} />
-            <Route path="terms" element={<TermsOfService />} />
-            <Route path="privacy" element={<PrivacyPolicy />} />
-            <Route path="blog" element={<Blog />} />
-            <Route path="blog/:slug" element={<BlogPost />} />
-          </Route>
-          
-          {/* Catch-all redirect to homepage */}
-          <Route path="*" element={<RootRedirect />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            {/* Root redirect to detected language */}
+            <Route path="/" element={<RootRedirect />} />
+
+            {/* Legacy URLs redirect to localized versions */}
+            <Route path="/who-we-are" element={<LegacyRedirect to="/who-we-are" />} />
+            <Route path="/terms" element={<LegacyRedirect to="/terms" />} />
+            <Route path="/privacy" element={<LegacyRedirect to="/privacy" />} />
+
+            {/* Language-prefixed routes */}
+            <Route path="/:lang" element={<LanguageWrapper />}>
+              <Route index element={<Index />} />
+              <Route path="auth" element={<Auth />} />
+              <Route path="watch" element={<WatchCountry />} />
+              {/* Genre routes MUST come before /watch/:country/:channel to avoid slug collision */}
+              <Route path="watch/genre" element={<WatchGenre />} />
+              <Route path="watch/genre/:genre" element={<WatchGenre />} />
+              <Route path="watch/:country" element={<WatchCountry />} />
+              {/* Country-genre matrix MUST come before /watch/:country/:channel */}
+              <Route path="watch/:country/genre/:genre" element={<WatchCountryGenre />} />
+              <Route path="watch/:country/:channel" element={<WatchChannel />} />
+              <Route path="who-we-are" element={<WhoWeAre />} />
+              <Route path="terms" element={<TermsOfService />} />
+              <Route path="privacy" element={<PrivacyPolicy />} />
+              <Route path="blog" element={<Blog />} />
+              <Route path="blog/:slug" element={<BlogPost />} />
+            </Route>
+
+            {/* Catch-all redirect to homepage */}
+            <Route path="*" element={<RootRedirect />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 
