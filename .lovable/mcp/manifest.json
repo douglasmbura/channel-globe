@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "sdk_version": "0.23.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "cartotv-mcp",
+      "version": "0.1.0",
+      "title": "CartoTV"
+    },
+    "tools": [
+      {
+        "name": "list_countries",
+        "title": "List countries",
+        "description": "List all countries available on CartoTV with their URL slug, flag image, and geographic coordinates. Use the returned `slug` with `list_channels` or `get_channel` to look up channels.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "search": {
+              "description": "Optional case-insensitive substring filter on country name.",
+              "type": "string"
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_genres",
+        "title": "List genres",
+        "description": "List the channel genres CartoTV supports (news, sports, kids, entertainment, music, movies). Use a returned `slug` with `list_channels` to filter.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_channels",
+        "title": "List channels for a country",
+        "description": "Fetch the live IPTV channel list for a country from CartoTV's upstream (iptv-org). Returns each channel's name, slug, stream URL, logo, and category. Optional `genre` filter (news, sports, kids, entertainment, music, movies).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "country_slug": {
+              "type": "string",
+              "description": "Country slug from `list_countries` (e.g. \"united-states\", \"japan\")."
+            },
+            "genre": {
+              "description": "Optional genre filter.",
+              "type": "string",
+              "enum": [
+                "news",
+                "sports",
+                "kids",
+                "entertainment",
+                "music",
+                "movies"
+              ]
+            },
+            "limit": {
+              "default": 100,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          },
+          "required": [
+            "country_slug"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "search_channels",
+        "title": "Search channels by name",
+        "description": "Search CartoTV's cached channel manifest across all countries by channel-name substring. Returns matches with the country, channel name, and canonical watch URL on cartotv.com.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 2,
+              "description": "Substring to match against channel names (min 2 chars)."
+            },
+            "limit": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
