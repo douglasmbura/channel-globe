@@ -14,13 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      rate_limits: {
+        Row: {
+          blocked_until: string | null
+          count: number
+          endpoint: string
+          id: string
+          ip: string
+          updated_at: string
+          window_start: string
+        }
+        Insert: {
+          blocked_until?: string | null
+          count?: number
+          endpoint: string
+          id?: string
+          ip: string
+          updated_at?: string
+          window_start?: string
+        }
+        Update: {
+          blocked_until?: string | null
+          count?: number
+          endpoint?: string
+          id?: string
+          ip?: string
+          updated_at?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      check_rate_limit: {
+        Args: {
+          _block_secs: number
+          _endpoint: string
+          _ip: string
+          _max_hits: number
+          _window_secs: number
+        }
+        Returns: {
+          allowed: boolean
+          retry_after: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
