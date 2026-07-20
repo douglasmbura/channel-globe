@@ -1,1 +1,4 @@
 project_id = "ofscfvxxnnyvfcpnuyvs"
+
+[functions.auth-signin]
+verify_jwt = false
