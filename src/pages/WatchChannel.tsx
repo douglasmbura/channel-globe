@@ -14,6 +14,7 @@ import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getChannelEnrichment } from '@/data/channelEnrichment';
+import { buildChannelCopy, buildChannelMetaDescription } from '@/utils/channelCopy';
 import { GENRES, matchesGenre } from '@/data/genres';
 import { getCrossCountrySameGenre } from '@/data/crossCountryGenre';
 
@@ -144,8 +145,21 @@ const WatchChannel = () => {
 
   if (!currentChannel) return null;
 
+  const enrichment = channelSlug ? getChannelEnrichment(channelSlug) : undefined;
   const channelTitle = `${currentChannel.name} Live – ${countryData.name} | CartoTV`;
-  const channelDescription = `Watch ${currentChannel.name} live from ${countryData.name} free on CartoTV. Stream ${currentChannel.category || 'TV'} online — no sign-up.`;
+  const channelDescription = buildChannelMetaDescription({
+    channelName: currentChannel.name,
+    countryName: countryData.name,
+    category: currentChannel.category,
+    enrichment,
+  });
+  const longCopy = buildChannelCopy({
+    channelName: currentChannel.name,
+    channelSlug: channelSlug || '',
+    countryName: countryData.name,
+    category: currentChannel.category,
+    enrichment,
+  });
 
   return (
     <div className="min-h-screen bg-background text-foreground">
