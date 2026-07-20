@@ -87,9 +87,9 @@ const applyVars = (
   vars: { name: string; country: string; catLower: string },
 ): string =>
   tpl
-    .replaceAll('{name}', vars.name)
-    .replaceAll('{country}', vars.country)
-    .replaceAll('{catLower}', vars.catLower);
+    .replace(/\{name\}/g, vars.name)
+    .replace(/\{country\}/g, vars.country)
+    .replace(/\{catLower\}/g, vars.catLower);
 
 export interface ChannelCopyParagraph {
   heading?: string;
