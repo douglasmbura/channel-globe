@@ -14,6 +14,7 @@ import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getChannelEnrichment } from '@/data/channelEnrichment';
+import { buildChannelCopy, buildChannelMetaDescription } from '@/utils/channelCopy';
 import { GENRES, matchesGenre } from '@/data/genres';
 import { getCrossCountrySameGenre } from '@/data/crossCountryGenre';
 
@@ -144,8 +145,21 @@ const WatchChannel = () => {
 
   if (!currentChannel) return null;
 
+  const enrichment = channelSlug ? getChannelEnrichment(channelSlug) : undefined;
   const channelTitle = `${currentChannel.name} Live – ${countryData.name} | CartoTV`;
-  const channelDescription = `Watch ${currentChannel.name} live from ${countryData.name} free on CartoTV. Stream ${currentChannel.category || 'TV'} online — no sign-up.`;
+  const channelDescription = buildChannelMetaDescription({
+    channelName: currentChannel.name,
+    countryName: countryData.name,
+    category: currentChannel.category,
+    enrichment,
+  });
+  const longCopy = buildChannelCopy({
+    channelName: currentChannel.name,
+    channelSlug: channelSlug || '',
+    countryName: countryData.name,
+    category: currentChannel.category,
+    enrichment,
+  });
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -238,89 +252,69 @@ const WatchChannel = () => {
         </div>
 
         {/* About — Wikidata enrichment when available */}
-        {(() => {
-          const enrichment = channelSlug ? getChannelEnrichment(channelSlug) : undefined;
-          if (!enrichment) return null;
-          return (
-            <section className="mb-6 p-4 rounded-lg bg-secondary/30 border border-border/50">
-              <h2 className="text-base font-semibold mb-2">About {currentChannel.name}</h2>
-              {enrichment.description && (
-                <p className="text-sm text-muted-foreground mb-3">{enrichment.description}.</p>
+        {enrichment && (
+          <section className="mb-6 p-4 rounded-lg bg-secondary/30 border border-border/50">
+            <h2 className="text-base font-semibold mb-2">About {currentChannel.name}</h2>
+            {enrichment.description && (
+              <p className="text-sm text-muted-foreground mb-3">{enrichment.description}.</p>
+            )}
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              {enrichment.founded && (
+                <div><dt className="text-muted-foreground">Founded</dt><dd className="font-medium">{enrichment.founded}</dd></div>
               )}
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                {enrichment.founded && (
-                  <div><dt className="text-muted-foreground">Founded</dt><dd className="font-medium">{enrichment.founded}</dd></div>
-                )}
-                {enrichment.owner && (
-                  <div><dt className="text-muted-foreground">Owner</dt><dd className="font-medium">{enrichment.owner}</dd></div>
-                )}
-                {enrichment.country && (
-                  <div><dt className="text-muted-foreground">Country</dt><dd className="font-medium">{enrichment.country}</dd></div>
-                )}
-                {enrichment.language && (
-                  <div><dt className="text-muted-foreground">Language</dt><dd className="font-medium">{enrichment.language}</dd></div>
-                )}
-              </dl>
-              {(enrichment.website || enrichment.wikipedia) && (
-                <div className="flex gap-3 mt-3 text-xs">
-                  {enrichment.website && (
-                    <a href={enrichment.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                      Official site →
-                    </a>
-                  )}
-                  {enrichment.wikipedia && (
-                    <a href={enrichment.wikipedia} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                      Wikipedia →
-                    </a>
-                  )}
-                </div>
+              {enrichment.owner && (
+                <div><dt className="text-muted-foreground">Owner</dt><dd className="font-medium">{enrichment.owner}</dd></div>
               )}
-            </section>
-          );
-        })()}
+              {enrichment.country && (
+                <div><dt className="text-muted-foreground">Country</dt><dd className="font-medium">{enrichment.country}</dd></div>
+              )}
+              {enrichment.language && (
+                <div><dt className="text-muted-foreground">Language</dt><dd className="font-medium">{enrichment.language}</dd></div>
+              )}
+            </dl>
+            {(enrichment.website || enrichment.wikipedia) && (
+              <div className="flex gap-3 mt-3 text-xs">
+                {enrichment.website && (
+                  <a href={enrichment.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    Official site →
+                  </a>
+                )}
+                {enrichment.wikipedia && (
+                  <a href={enrichment.wikipedia} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    Wikipedia →
+                  </a>
+                )}
+              </div>
+            )}
+          </section>
+        )}
 
-        {/* SEO Content - Unique per channel */}
+        {/* SEO Content — deterministic unique per-channel copy (≥150 words)
+            to eliminate thin-content duplicates across the ~8k channel pages. */}
         <section className="prose prose-sm prose-invert max-w-none mb-8">
-          <h2>About {currentChannel.name}</h2>
-          <p>
-            {currentChannel.name} is a {currentChannel.category?.toLowerCase() || 'television'} channel broadcasting from {countryData.name}. 
-            Watch {currentChannel.name} live online for free on CartoTV — no registration, no subscription, no downloads required.
-            {currentChannel.category && ` As a ${currentChannel.category.toLowerCase()} channel, ${currentChannel.name} delivers quality ${currentChannel.category.toLowerCase()} programming to viewers worldwide.`}
-          </p>
-          <p>
-            CartoTV provides free access to thousands of live TV channels from {countryData.name} and 178 other countries worldwide. 
-            Whether you're looking for news, sports, entertainment, or cultural programming from {countryData.name}, 
-            CartoTV has you covered with reliable, high-quality streams available 24/7.
-          </p>
-          <h3>How to Watch {currentChannel.name}</h3>
+          {longCopy.paragraphs.map((p, i) => (
+            <div key={i}>
+              {p.heading && <h2>{p.heading}</h2>}
+              <p>{p.body}</p>
+            </div>
+          ))}
+          <h3>How to watch {currentChannel.name}</h3>
           <ol>
-            <li>Click the play button above to start streaming {currentChannel.name} instantly</li>
-            <li>No account creation or payment required — completely free</li>
-            <li>Works on desktop, tablet, and mobile browsers</li>
-            <li>Save this channel to your favorites for quick access later</li>
+            <li>Press play on the stream embedded above — it starts instantly.</li>
+            <li>No account, payment, or download is ever required.</li>
+            <li>Works on desktop, tablet and mobile browsers.</li>
+            <li>Tap the heart to save {currentChannel.name} to your favorites for one-click access next visit.</li>
           </ol>
-          {/* Genre matrix link for internal linking */}
-          {(() => {
-            const matchedGenre = GENRES.find(g => matchesGenre(currentChannel.category, g));
-            if (!matchedGenre) return null;
-            return (
-              <p>
-                Looking for more {matchedGenre.name.toLowerCase()} channels?{' '}
-                <Link to={`/${lang}/watch/${countrySlug}/genre/${matchedGenre.slug}`} className="text-primary hover:underline">
-                  Browse all free {matchedGenre.name.toLowerCase()} TV channels from {countryData.name}
-                </Link>.
-              </p>
-            );
-          })()}
-          <h3>Why Watch {currentChannel.name} on CartoTV?</h3>
-          <p>
-            CartoTV aggregates free-to-air live TV streams from around the globe into one easy-to-use platform. 
-            {currentChannel.name} from {countryData.name} is just one of over 10,000 channels available. 
-            Our platform requires no sign-up, no credit card, and works on any modern browser. 
-            Whether you're an expat missing home TV, a language learner, or simply curious about international media, 
-            CartoTV makes it easy to explore television from every corner of the world.
-          </p>
+          {matchedGenre && (
+            <p>
+              Looking for more {matchedGenre.name.toLowerCase()} channels?{' '}
+              <Link to={`/${lang}/watch/${countrySlug}/genre/${matchedGenre.slug}`} className="text-primary hover:underline">
+                Browse every free {matchedGenre.name.toLowerCase()} TV channel from {countryData.name}
+              </Link>.
+            </p>
+          )}
         </section>
+
 
         {/* Internal-link block — boosts crawl depth on long-tail */}
         <nav
