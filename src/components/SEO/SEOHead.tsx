@@ -12,8 +12,6 @@ interface SEOHeadProps {
   defaultTitle?: string;
   defaultDescription?: string;
   pageType?: PageType;
-  /** Force canonical URL to point to a specific language version (e.g. 'en' for English-only content) */
-  canonicalLang?: string;
   /** Open Graph type — defaults to 'website'. Use 'article' for blog posts. */
   ogType?: string;
 }
@@ -54,7 +52,6 @@ export const SEOHead = ({
   defaultTitle = 'Carto TV - Live TV Streaming Worldwide',
   defaultDescription = 'Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe.',
   pageType = 'home',
-  canonicalLang,
   ogType = 'website',
 }: SEOHeadProps) => {
   const { t, i18n } = useTranslation();
@@ -77,23 +74,17 @@ export const SEOHead = ({
     return location.pathname;
   }, [location.pathname]);
 
-  const canonicalLangCode = canonicalLang || currentLang;
-  const canonicalUrl = `${baseUrl}/${canonicalLangCode}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  const canonicalUrl = `${baseUrl}/${currentLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   const ogImageUrl = `${baseUrl}/og-image.png`;
   const title = t(titleKey, { defaultValue: defaultTitle });
   const description = t(descriptionKey, { defaultValue: defaultDescription });
-  // When canonicalLang is set, content is consolidated — every hreflang must point
-  // to the canonical language URL so hreflang and canonical agree.
-  const alternateLinks = languages.map((lang) => {
-    const targetLang = canonicalLang || lang.code;
-    return {
-      rel: 'alternate',
-      hreflang: lang.code,
-      href: `${baseUrl}/${targetLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
-    };
-  });
-  const xDefaultLang = canonicalLang || 'en';
-  const xDefaultHref = `${baseUrl}/${xDefaultLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  // ALL pages are fully multilingual with self-referential hreflang for every language
+  const alternateLinks = languages.map((lang) => ({
+    rel: 'alternate',
+    hreflang: lang.code,
+    href: `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
+  }));
+  const xDefaultHref = `${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   
   const pageConfig = PAGE_CONFIG[pageType];
 

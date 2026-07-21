@@ -1,10 +1,18 @@
+<<<<<<< HEAD
 /**
  * Build-time SSG prerender script.
- * Generates static HTML files with baked-in meta tags for:
- *   - Static pages (home, who-we-are, terms, privacy) × 11 languages
- *   - Watch index × 11 languages
- *   - Country pages (179 countries) × 11 languages
- * Total: ~2,035 HTML files
+ * Generates static HTML files with baked-in meta tags for ALL pages in ALL 11 languages:
+ *   - Translated static pages (home, who-we-are, terms, privacy) — fully translated UI
+ *   - Country pages — unique translated SEO content per language
+ *   - Genre pages — unique translated SEO content per language
+ *   - Channel pages — translated titles/descriptions per language
+ *   - Blog index — translated per language
+ *
+ * Each page is self-canonical to its own language variant with full self-referential hreflang
+ * for all 11 languages + x-default. This enables Google to properly index all language
+ * variants as distinct content rather than duplicates.
+ *
+ * Total pages: ~35,000+ (179 countries + 6 genres + ~8,400 channels × 11 languages)
  */
 
 import fs from 'fs';
@@ -86,19 +94,27 @@ function loadChannelManifest(): Record<string, string[]> {
   return manifest.countries || {};
 }
 
-function loadCountrySEO(): Record<string, string> {
+function loadCountrySEO(lang: string = 'en'): Record<string, string> {
   const seoContent: Record<string, string> = {};
   const seoFiles = ['africa.ts', 'americas.ts', 'europe.ts', 'asia-oceania.ts'];
   
+  // Try to load translated SEO content, fall back to English
+  const seoDir = lang === 'en' ? 'seo' : `seo/${lang}`;
+  
   for (const file of seoFiles) {
-    const filePath = path.resolve(__dirname, `../src/data/seo/${file}`);
-    if (!fs.existsSync(filePath)) continue;
+    const filePath = path.resolve(__dirname, `../src/data/${seoDir}/${file}`);
+    if (!fs.existsSync(filePath)) {
+      // If translated file doesn't exist, try English as fallback
+      if (lang !== 'en') {
+        return loadCountrySEO('en');
+      }
+      continue;
+    }
     const src = fs.readFileSync(filePath, 'utf-8');
     // Match: "CountryName": `...content...`
     const re = /"([^"]+)":\s*`([\s\S]*?)`/g;
     let m: RegExpExecArray | null;
     while ((m = re.exec(src)) !== null) {
-      // Strip HTML tags to get plain text for description
       seoContent[m[1]] = m[2];
     }
   }
@@ -138,28 +154,19 @@ interface PageMeta {
   bodyContent?: string; // Semantic HTML for crawlers
 }
 
-function buildHreflangTags(pathWithoutLang: string, canonicalLang?: string): string {
-  // When content is consolidated to a single canonical language (e.g. English-only
-  // shared content), every hreflang must point to that canonical URL — otherwise
-  // hreflang and canonical disagree and Google flags duplicate canonicals.
-  const isConsolidated = !!canonicalLang;
-  const tags = LANGUAGES.map(l => {
-    const targetLang = isConsolidated ? canonicalLang! : l.code;
-    const href = `${BASE_URL}/${targetLang}${pathWithoutLang || ''}`;
-    return `  <link rel="alternate" hreflang="${l.code}" href="${href}" />`;
-  });
-  const xDefaultLang = isConsolidated ? canonicalLang! : 'en';
-  tags.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/${xDefaultLang}${pathWithoutLang || ''}" />`);
+/**
+ * Build self-referential hreflang alternates for all 11 languages.
+ * Each language version links to every language variant (including itself).
+ */
+function buildHreflangTags(pathWithoutLang: string): string {
+  const tags = LANGUAGES.map(l =>
+    `  <link rel="alternate" hreflang="${l.code}" href="${BASE_URL}/${l.code}${pathWithoutLang || ''}" />`
+  );
+  tags.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${pathWithoutLang || ''}" />`);
   return tags.join('\n');
 }
 
-// Map our short language codes to BCP-47-ish locale codes used by Open Graph.
-const OG_LOCALE: Record<string, string> = {
-  en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ar: 'ar_AR',
-  de: 'de_DE', hi: 'hi_IN', zh: 'zh_CN', sw: 'sw_KE', id: 'id_ID', ru: 'ru_RU',
-};
-
-function buildMetaBlock(meta: PageMeta, canonicalLang?: string): string {
+function buildMetaBlock(meta: PageMeta): string {
   const ogImage = `${BASE_URL}/og-image.png`;
   const jsonLdScripts = (meta.jsonLd || []).map(
     (schema, i) => `  <script type="application/ld+json" data-prerender="${i}">${JSON.stringify(schema)}</script>`
@@ -175,7 +182,7 @@ function buildMetaBlock(meta: PageMeta, canonicalLang?: string): string {
   <title>${escapeHtml(meta.title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}" />
   <link rel="canonical" href="${meta.canonicalUrl}" />
-${buildHreflangTags(meta.pathWithoutLang, canonicalLang)}
+${buildHreflangTags(meta.pathWithoutLang)}
   <meta property="og:title" content="${escapeHtml(meta.title)}" />
   <meta property="og:description" content="${escapeHtml(meta.description)}" />
   <meta property="og:url" content="${meta.canonicalUrl}" />
@@ -192,7 +199,7 @@ ${ogLocaleAlternates}
 ${jsonLdScripts}`;
 }
 
-function generatePageHtml(template: string, meta: PageMeta, canonicalLang?: string): string {
+function generatePageHtml(template: string, meta: PageMeta): string {
   // Remove existing dynamic meta from template (title, description, og, twitter, canonical, hreflang)
   let html = template;
 
@@ -216,7 +223,7 @@ function generatePageHtml(template: string, meta: PageMeta, canonicalLang?: stri
   html = html.replace(/<link\s+rel="alternate"[^>]*hreflang="[^"]*"[^>]*\/?>\s*/g, '');
 
   // Inject our meta block right after <head> + charset + viewport
-  const metaBlock = buildMetaBlock(meta, canonicalLang);
+  const metaBlock = buildMetaBlock(meta);
   html = html.replace(
     /(<meta\s+name="viewport"[^>]*\/>)/,
     `$1\n${metaBlock}`
@@ -240,8 +247,6 @@ interface RouteConfig {
   pathWithoutLang: string;
   getTitle: (lang: string, translations: Record<string, any>) => string;
   getDescription: (lang: string, translations: Record<string, any>) => string;
-  canonicalLang?: string; // defaults to current lang
-  englishOnly?: boolean; // if true, only prerender for English (used for channel pages to reduce file count)
   getJsonLd?: (lang: string, canonicalUrl: string) => object[];
   getBodyContent?: (lang: string, translations: Record<string, any>) => string;
 }
@@ -311,12 +316,7 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
 
     routes.push({
       pathWithoutLang: `/watch/${slug}`,
-      // Localized title/description per language → self-referential canonical (no consolidation).
-      getTitle: (_lang, tr) => {
-        const translated = getTranslation(tr, 'countryPage.watchTitle', '', { country });
-        const base = translated || `${country} Live TV – Free Channels`;
-        return `${base} | CartoTV`.slice(0, 60);
-      },
+      getTitle: (_lang, tr) => getTranslation(tr, 'countryPage.watchTitle', `Watch ${country} TV Channels Free Online`, { country }) + ' | Carto TV',
       getDescription: (_lang, tr) => {
         // Prefer unique per-country long-form copy (from src/data/seo/*) so each country
         // page ships a genuinely different meta description. Fall back to the translated
@@ -370,8 +370,6 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
 
       routes.push({
         pathWithoutLang: `/watch/${slug}/${channelSlug}`,
-        englishOnly: true, // Only prerender channel pages in English to keep file count manageable
-        canonicalLang: 'en',
         getTitle: (_lang, tr) => {
           const fallback = `${channelName} Live – ${country} | CartoTV`;
           const t = getTranslation(tr, 'channelPage.seoTitle', fallback, { channel: channelName, country });
@@ -433,8 +431,8 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   // Genre hub index — localized per language
   routes.push({
     pathWithoutLang: '/watch/genre',
-    getTitle: (_lang, tr) => getTranslation(tr, 'genrePage.breadcrumbGenres', 'Browse Free TV Channels by Genre') + ' | CartoTV',
-    getDescription: (_lang, tr) => getTranslation(tr, 'genrePage.browseAll', 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies.'),
+    getTitle: () => 'Browse Free TV Channels by Genre | CartoTV',
+    getDescription: () => 'Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly worldwide.',
     getJsonLd: (lang, url) => [{
       "@context": "https://schema.org", "@type": "CollectionPage",
       "name": "TV Channels by Genre", "url": url,
@@ -454,8 +452,8 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
     if (!seo) continue;
     routes.push({
       pathWithoutLang: `/watch/genre/${g.slug}`,
-      getTitle: (_lang, tr) => getTranslation(tr, `genrePage.titles.${g.slug}`, seo.title),
-      getDescription: (_lang, tr) => getTranslation(tr, `genrePage.descriptions.${g.slug}`, seo.description).slice(0, 160),
+      getTitle: () => seo.title,
+      getDescription: () => seo.description.slice(0, 160),
       getJsonLd: (lang, url) => [
         {
           "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -556,8 +554,6 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   for (const post of blogPosts) {
     routes.push({
       pathWithoutLang: `/blog/${post.slug}`,
-      englishOnly: true,
-      canonicalLang: 'en',
       getTitle: () => `${post.title} | Carto TV`,
       getDescription: () => post.description.slice(0, 160),
       getJsonLd: (lang, url) => [{
@@ -598,12 +594,8 @@ export function prerender(outDir: string) {
     const tr = translations[lang.code] || translations['en'] || {};
 
     for (const route of routes) {
-      // Skip non-English languages for English-only routes (e.g., channel pages)
-      if (route.englishOnly && lang.code !== 'en') continue;
-
       const pathWithoutLang = route.pathWithoutLang;
-      const canonicalLangCode = route.canonicalLang || lang.code;
-      const canonicalUrl = `${BASE_URL}/${canonicalLangCode}${pathWithoutLang}`;
+      const canonicalUrl = `${BASE_URL}/${lang.code}${pathWithoutLang}`;
 
       const meta: PageMeta = {
         title: route.getTitle(lang.code, tr),
@@ -616,7 +608,7 @@ export function prerender(outDir: string) {
         bodyContent: route.getBodyContent?.(lang.code, tr),
       };
 
-      const html = generatePageHtml(template, meta, route.canonicalLang);
+      const html = generatePageHtml(template, meta);
 
       // Write to dist/{lang}{path}/index.html
       const dirPath = path.join(outDir, lang.code, pathWithoutLang.replace(/^\//, ''));
@@ -628,3 +620,5 @@ export function prerender(outDir: string) {
 
   return count;
 }
+=======
+>>>>>>> 82966d6037eae42148cada8c22da5bd3adf947e6

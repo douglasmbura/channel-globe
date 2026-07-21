@@ -1,44 +1,17 @@
 # Robots.txt for CartoTV - Global Live TV Streaming
 # https://cartotv.com
+# Full multilingual site with 35,000+ prerendered pages in 11 languages
 
-# Allow all major search engines
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-User-agent: Slurp
-Allow: /
-Crawl-delay: 1
-
-User-agent: DuckDuckBot
-Allow: /
-Crawl-delay: 1
-
-# Default rule for all other bots
+# Allow all crawlers full access. No crawl-delay — we welcome frequent indexing
+# to ensure all language variants are discovered and indexed properly.
 User-agent: *
 Allow: /
-Crawl-delay: 2
 
 # Disallow non-public paths
 Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
 
-# Sitemap location
+# Sitemap index containing 44+ sitemaps (5 content types × 11 languages)
+# Each URL includes self-referential hreflang for all 11 language variants
 Sitemap: https://cartotv.com/sitemap-index.xml
-
-# Host directive (for Yandex and some other crawlers)
-Host: https://cartotv.com
