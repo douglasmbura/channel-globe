@@ -19,6 +19,7 @@ import WatchCountryGenre from "./pages/WatchCountryGenre";
 import Auth from "./pages/Auth";
 import OAuthConsent from "./pages/OAuthConsent";
 import { AuthProvider } from "./hooks/useAuth";
+import { CookieConsent } from "./components/CookieConsent";
 
 
 const queryClient = new QueryClient();
@@ -47,6 +48,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <CookieConsent />
         <BrowserRouter>
           <Routes>
             {/* Root redirect to detected language */}
