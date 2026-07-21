@@ -4,6 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="msvalidate.01" content="54877744799106B3304BF9074BD01A16" />
+
+    <!--
+      Content Security Policy — tightened to reduce risk from third-party scripts and
+      inline injection. Notes:
+        - 'unsafe-inline' remains for script-src because GA/OneSignal bootstraps and
+          prerendered JSON-LD live inline. Removing it requires nonces + SSR wiring.
+        - img-src / media-src allow https+http because IPTV streams and channel logos
+          come from arbitrary hosts (iptv-org). Locking these would break playback.
+        - connect-src allows https/wss for Supabase, HLS manifests, and analytics beacons.
+        - frame-ancestors 'self' blocks clickjacking; object-src 'none' blocks plugin abuse.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://cdn.onesignal.com https://*.onesignal.com https://onesignal.com https://challenges.cloudflare.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' data: https://fonts.gstatic.com;
+      img-src 'self' data: blob: https: http:;
+      media-src 'self' blob: https: http:;
+      connect-src 'self' https: wss: http:;
+      frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.onesignal.com https://challenges.cloudflare.com;
+      worker-src 'self' blob:;
+      manifest-src 'self';
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+      frame-ancestors 'self';
+    " />
     
     <!--
       Primary <title>, <meta name="description">, <link rel="canonical">,
