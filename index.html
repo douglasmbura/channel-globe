@@ -80,32 +80,40 @@
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
     <link rel="dns-prefetch" href="https://cdn.onesignal.com" />
 
-    <!-- OneSignal -->
-   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "4c598172-f798-4bd2-9483-90e2aefaf259",
-    });
-  });
-</script>
-
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361" crossorigin="anonymous"></script>
-
-    <!-- Google Analytics — bot-filtered.
-         Short, sub-second bursts (often datacenter bots from SG/US clouds) inflate bounce
-         rate and hurt SEO signals. We only load GA once we're confident the visitor is a
-         real, engaged human: not a headless/webdriver client, not a prerender/prefetch,
-         page actually visible, and still on the page after 3.5s. Known crawlers are also
-         skipped — Google measures crawl separately in Search Console. -->
+    <!-- OneSignal, Google AdSense, and Google Analytics are gated on cookie consent.
+         Scripts are loaded only after the user accepts via the CookieConsent banner
+         (React component), which sets localStorage `cartotv_consent = 'accepted'` and
+         dispatches the `cartotv:consent-accepted` event. -->
     <script>
       (function () {
         var GA_ID = 'G-LVEWCM7QE2';
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
 
+        function loadOneSignal() {
+          if (window.__cartotv_onesignal_loaded) return;
+          window.__cartotv_onesignal_loaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+          s.defer = true;
+          document.head.appendChild(s);
+          window.OneSignalDeferred = window.OneSignalDeferred || [];
+          window.OneSignalDeferred.push(async function (OneSignal) {
+            await OneSignal.init({ appId: '4c598172-f798-4bd2-9483-90e2aefaf259' });
+          });
+        }
+
+        function loadAdSense() {
+          if (window.__cartotv_adsense_loaded) return;
+          window.__cartotv_adsense_loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361';
+          document.head.appendChild(s);
+        }
+
+        // Bot filter — real, engaged humans only.
         var ua = (navigator.userAgent || '').toLowerCase();
         var BOT_RE = /bot|crawl|spider|slurp|bingpreview|headless|phantom|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|ahrefs|semrush|mj12|dotbot|petal|yandex|baidu|sogou|duckduck|facebookexternalhit|whatsapp|telegrambot|discordbot|linkedinbot|twitterbot|applebot|amazonbot|bytespider|censys|zoominfo|http-client|okhttp|python-requests|curl|wget|go-http|java\//i;
         var isBot =
@@ -113,36 +121,54 @@
           BOT_RE.test(ua) ||
           (navigator.plugins && navigator.plugins.length === 0 && !/mobile|android|iphone|ipad/i.test(ua)) ||
           document.visibilityState === 'prerender';
-        if (isBot) return;
 
-        var fired = false;
+        var gaFired = false;
         function loadGA() {
-          if (fired || document.visibilityState !== 'visible') return;
-          fired = true;
+          if (gaFired || document.visibilityState !== 'visible') return;
+          gaFired = true;
           var s = document.createElement('script');
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
           document.head.appendChild(s);
           gtag('js', new Date());
-          // Disable auto page_view; send one manually only after engagement threshold.
           gtag('config', GA_ID, { send_page_view: false });
           gtag('event', 'page_view', { engagement_time_msec: 3500 });
         }
 
-        var t = null;
-        function arm()    { if (document.visibilityState === 'visible') t = setTimeout(loadGA, 3500); }
-        function disarm() { if (t) { clearTimeout(t); t = null; } }
-        document.addEventListener('visibilitychange', function () {
-          disarm();
-          if (document.visibilityState === 'visible') arm();
-        });
-        // Any real interaction is a strong human signal — fire immediately.
-        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
-          window.addEventListener(ev, loadGA, { once: true, passive: true, capture: true });
-        });
-        arm();
+        function armGA() {
+          if (isBot) return;
+          var t = null;
+          function arm()    { if (document.visibilityState === 'visible') t = setTimeout(loadGA, 3500); }
+          function disarm() { if (t) { clearTimeout(t); t = null; } }
+          document.addEventListener('visibilitychange', function () {
+            disarm();
+            if (document.visibilityState === 'visible') arm();
+          });
+          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+            window.addEventListener(ev, loadGA, { once: true, passive: true, capture: true });
+          });
+          arm();
+        }
+
+        function activateTrackers() {
+          loadOneSignal();
+          loadAdSense();
+          armGA();
+        }
+
+        // Expose so React consent banner can trigger activation.
+        window.__cartotvActivateTrackers = activateTrackers;
+
+        try {
+          if (localStorage.getItem('cartotv_consent') === 'accepted') {
+            activateTrackers();
+          }
+        } catch (e) { /* localStorage unavailable */ }
+
+        window.addEventListener('cartotv:consent-accepted', activateTrackers);
       })();
     </script>
+
 </head>
 
   <body>
