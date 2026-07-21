@@ -1,5 +1,26 @@
 import { useState, useEffect, useMemo } from 'react';
 import { X, Tv, Eye, Play, Loader2, Heart, Share2, Search, Filter } from 'lucide-react';
+
+interface ChannelLogoProps {
+  logo?: string;
+  name: string;
+}
+
+const ChannelLogo = ({ logo, name }: ChannelLogoProps) => {
+  const [errored, setErrored] = useState(false);
+  if (logo && !errored) {
+    return (
+      <img
+        src={logo}
+        alt={name}
+        className="w-full h-full object-cover"
+        loading="lazy"
+        onError={() => setErrored(true)}
+      />
+    );
+  }
+  return <Tv className="w-4 h-4 md:w-5 md:h-5 text-primary" />;
+};
 import { useTranslation } from 'react-i18next';
 import { Country, Channel, parseM3U } from '@/data/countries';
 import { Button } from '@/components/ui/button';
@@ -200,20 +221,7 @@ export const ChannelsPanel = ({ country, onClose, onPlayChannel }: ChannelsPanel
               onClick={() => onPlayChannel(channel)}
             >
               <div className="w-9 h-9 md:w-10 md:h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                {channel.logo ? (
-                  <img 
-                    src={channel.logo} 
-                    alt={channel.name}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                      e.currentTarget.parentElement!.innerHTML = '<svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>';
-                    }}
-                  />
-                ) : (
-                  <Tv className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                )}
+                <ChannelLogo logo={channel.logo} name={channel.name} />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs md:text-sm font-medium text-foreground truncate">
