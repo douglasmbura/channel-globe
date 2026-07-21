@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
 import { componentTagger } from "lovable-tagger";
-import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemaps, generateChannelsSitemaps, generateBlogSitemaps, generateGenresSitemaps, generateCountryGenresSitemaps } from "./scripts/generate-sitemaps";
+import { generateSitemapIndex, generatePagesSitemap, generateWatchSitemaps, generateChannelsSitemaps, generateBlogSitemaps, generateGenresSitemaps } from "./scripts/generate-sitemaps";
 import { prerender } from "./scripts/prerender";
 import { runSeoCheck } from "./scripts/seo-check";
 import { verifyKeyRoutes } from "./scripts/verify-key-routes";
@@ -29,7 +29,6 @@ function sitemapPlugin(): Plugin {
       for (const sm of [
         ...generateWatchSitemaps(),
         ...generateGenresSitemaps(),
-        ...generateCountryGenresSitemaps(),
         ...generateBlogSitemaps(),
         ...generateChannelsSitemaps(),
       ]) {

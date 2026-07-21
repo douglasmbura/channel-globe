@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * Build-time SSG prerender script.
  * Generates static HTML files with baked-in meta tags for ALL pages in ALL 11 languages:
@@ -35,6 +34,21 @@ const LANGUAGES = [
   { code: 'id', dir: 'ltr' }, { code: 'ru', dir: 'ltr' },
 ];
 const BASE_URL = 'https://cartotv.com';
+
+// OpenGraph locale codes for each language
+const OG_LOCALE: Record<string, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  pt: 'pt_BR',
+  ar: 'ar_AR',
+  de: 'de_DE',
+  hi: 'hi_IN',
+  zh: 'zh_CN',
+  sw: 'sw_KE',
+  id: 'id_ID',
+  ru: 'ru_RU',
+};
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const toSlug = (name: string): string =>
@@ -620,5 +634,3 @@ export function prerender(outDir: string) {
 
   return count;
 }
-=======
->>>>>>> 82966d6037eae42148cada8c22da5bd3adf947e6
