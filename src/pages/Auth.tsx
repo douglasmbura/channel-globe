@@ -11,6 +11,13 @@ import { toast } from "sonner";
 import { SEOHead } from "@/components/SEO/SEOHead";
 import { useAuth } from "@/hooks/useAuth";
 
+// Only allow same-origin relative paths as post-auth redirect targets.
+function safeNext(raw: string | null): string | null {
+  if (!raw) return null;
+  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
+  return raw;
+}
+
 export default function Auth() {
   const navigate = useNavigate();
   const { lang = "en" } = useParams();
@@ -19,9 +26,15 @@ export default function Auth() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const nextPath = safeNext(new URLSearchParams(window.location.search).get("next"));
+  const postAuthTarget = nextPath ?? `/${lang}`;
+
   useEffect(() => {
-    if (session) navigate(`/${lang}`, { replace: true });
-  }, [session, lang, navigate]);
+    if (session) {
+      if (nextPath) window.location.href = nextPath;
+      else navigate(`/${lang}`, { replace: true });
+    }
+  }, [session, lang, navigate, nextPath]);
 
   const callGate = async (action: "signin" | "signup") => {
     const { data, error } = await supabase.functions.invoke("auth-signin", {
@@ -61,7 +74,8 @@ export default function Auth() {
     try {
       await callGate("signin");
       toast.success("Welcome back!");
-      navigate(`/${lang}`, { replace: true });
+      if (nextPath) window.location.href = nextPath;
+      else navigate(`/${lang}`, { replace: true });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign-in failed");
     } finally {
@@ -75,6 +89,7 @@ export default function Auth() {
     try {
       const data = await callGate("signup");
       toast.success(data?.session ? "Account created — you're signed in." : "Check your email to confirm your account.");
+      if (data?.session && nextPath) window.location.href = nextPath;
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign-up failed");
     } finally {
@@ -83,9 +98,11 @@ export default function Auth() {
   };
 
   const handleGoogle = async () => {
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
-    });
+    // Preserve the post-auth redirect target across the OAuth round-trip.
+    const redirect_uri = nextPath
+      ? `${window.location.origin}/en/auth?next=${encodeURIComponent(nextPath)}`
+      : window.location.origin;
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri });
     if (result.error) toast.error("Google sign-in failed");
   };
 

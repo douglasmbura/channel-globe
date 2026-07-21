@@ -17,6 +17,7 @@ import BlogPost from "./pages/BlogPost";
 import WatchGenre from "./pages/WatchGenre";
 import WatchCountryGenre from "./pages/WatchCountryGenre";
 import Auth from "./pages/Auth";
+import OAuthConsent from "./pages/OAuthConsent";
 import { AuthProvider } from "./hooks/useAuth";
 
 
@@ -50,6 +51,9 @@ const App = () => (
           <Routes>
             {/* Root redirect to detected language */}
             <Route path="/" element={<RootRedirect />} />
+
+            {/* OAuth 2.1 consent page for MCP clients */}
+            <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 
             {/* Legacy URLs redirect to localized versions */}
             <Route path="/who-we-are" element={<LegacyRedirect to="/who-we-are" />} />
