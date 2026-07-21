@@ -27,7 +27,6 @@ export default function Auth() {
   const [loading, setLoading] = useState(false);
 
   const nextPath = safeNext(new URLSearchParams(window.location.search).get("next"));
-  const postAuthTarget = nextPath ?? `/${lang}`;
 
   useEffect(() => {
     if (session) {
