@@ -78,95 +78,33 @@
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
     <link rel="dns-prefetch" href="https://cdn.onesignal.com" />
 
-    <!-- OneSignal, Google AdSense, and Google Analytics are gated on cookie consent.
-         Scripts are loaded only after the user accepts via the CookieConsent banner
-         (React component), which sets localStorage `cartotv_consent = 'accepted'` and
-         dispatches the `cartotv:consent-accepted` event. -->
-    <script>
-      (function () {
-        var GA_ID = 'G-LVEWCM7QE2';
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
+    <!-- Adsense Code -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361"
+     crossorigin="anonymous"></script>
 
-        function loadOneSignal() {
-          if (window.__cartotv_onesignal_loaded) return;
-          window.__cartotv_onesignal_loaded = true;
-          var s = document.createElement('script');
-          s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-          s.defer = true;
-          document.head.appendChild(s);
-          window.OneSignalDeferred = window.OneSignalDeferred || [];
-          window.OneSignalDeferred.push(async function (OneSignal) {
-            await OneSignal.init({ appId: '4c598172-f798-4bd2-9483-90e2aefaf259' });
-          });
-        }
+        <!-- Google Analytics-->
+<!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 
-        function loadAdSense() {
-          if (window.__cartotv_adsense_loaded) return;
-          window.__cartotv_adsense_loaded = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.crossOrigin = 'anonymous';
-          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361';
-          document.head.appendChild(s);
-        }
+  gtag('config', 'G-LVEWCM7QE2');
+</script>
 
-        // Bot filter — real, engaged humans only.
-        var ua = (navigator.userAgent || '').toLowerCase();
-        var BOT_RE = /bot|crawl|spider|slurp|bingpreview|headless|phantom|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|ahrefs|semrush|mj12|dotbot|petal|yandex|baidu|sogou|duckduck|facebookexternalhit|whatsapp|telegrambot|discordbot|linkedinbot|twitterbot|applebot|amazonbot|bytespider|censys|zoominfo|http-client|okhttp|python-requests|curl|wget|go-http|java\//i;
-        var isBot =
-          navigator.webdriver === true ||
-          BOT_RE.test(ua) ||
-          (navigator.plugins && navigator.plugins.length === 0 && !/mobile|android|iphone|ipad/i.test(ua)) ||
-          document.visibilityState === 'prerender';
 
-        var gaFired = false;
-        function loadGA() {
-          if (gaFired || document.visibilityState !== 'visible') return;
-          gaFired = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-          document.head.appendChild(s);
-          gtag('js', new Date());
-          gtag('config', GA_ID, { send_page_view: false });
-          gtag('event', 'page_view', { engagement_time_msec: 3500 });
-        }
-
-        function armGA() {
-          if (isBot) return;
-          var t = null;
-          function arm()    { if (document.visibilityState === 'visible') t = setTimeout(loadGA, 3500); }
-          function disarm() { if (t) { clearTimeout(t); t = null; } }
-          document.addEventListener('visibilitychange', function () {
-            disarm();
-            if (document.visibilityState === 'visible') arm();
-          });
-          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
-            window.addEventListener(ev, loadGA, { once: true, passive: true, capture: true });
-          });
-          arm();
-        }
-
-        function activateTrackers() {
-          loadOneSignal();
-          loadAdSense();
-          armGA();
-        }
-
-        // Expose so React consent banner can trigger activation.
-        window.__cartotvActivateTrackers = activateTrackers;
-
-        try {
-          if (localStorage.getItem('cartotv_consent') === 'accepted') {
-            activateTrackers();
-          }
-        } catch (e) { /* localStorage unavailable */ }
-
-        window.addEventListener('cartotv:consent-accepted', activateTrackers);
-      })();
-    </script>
-
+    <!-- OneSignal Code -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "4c598172-f798-4bd2-9483-90e2aefaf259",
+    });
+  });
+</script>
+    
 </head>
 
   <body>
