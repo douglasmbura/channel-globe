@@ -642,5 +642,9 @@ export function prerender(outDir: string) {
     }
   }
 
+  if (capped) {
+    console.warn(`⚠️  Prerender capped at ${MAX_PRERENDER_PAGES} pages — remaining routes are served dynamically.`);
+  }
+
   return count;
 }
