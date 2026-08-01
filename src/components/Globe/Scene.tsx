@@ -1,4 +1,4 @@
-import { Suspense, useRef, useImperativeHandle, forwardRef, useState } from 'react';
+import { Suspense, useRef, useImperativeHandle, forwardRef, useState, Component, type ReactNode } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Preload } from '@react-three/drei';
 import * as THREE from 'three';
@@ -45,18 +45,31 @@ const LoadingFallback = () => (
 
 // Some environments (sandboxed previews, GPU-blocked browsers) cannot create a
 // WebGL context. Detect that up-front so the Canvas never throws and blanks the app.
+// We try several context types / attribute combos so low-end devices, older
+// browsers and software renderers still get the globe.
 const detectWebGL = (): boolean => {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   try {
     const canvas = document.createElement('canvas');
-    return Boolean(
-      (window as unknown as { WebGLRenderingContext?: unknown }).WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl'))
-    );
+    const attempts: Array<[string, WebGLContextAttributes]> = [
+      ['webgl2', { failIfMajorPerformanceCaveat: false }],
+      ['webgl', { failIfMajorPerformanceCaveat: false }],
+      ['experimental-webgl', { failIfMajorPerformanceCaveat: false }],
+      ['webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power' }],
+    ];
+    for (const [type, attrs] of attempts) {
+      try {
+        if (canvas.getContext(type as 'webgl', attrs)) return true;
+      } catch {
+        /* try next */
+      }
+    }
+    return false;
   } catch {
     return false;
   }
 };
+
 
 const GlobeUnavailable = () => (
   <div className="w-full h-full flex items-center justify-center p-8 text-center">
@@ -71,6 +84,23 @@ const GlobeUnavailable = () => (
     </div>
   </div>
 );
+
+// Catches any WebGL/three error thrown while mounting the Canvas so the whole
+// app never blanks out — we show the graceful fallback instead.
+class GlobeErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    /* swallow: fallback UI is enough */
+  }
+  render() {
+    if (this.state.failed) return <GlobeUnavailable />;
+    return this.props.children;
+  }
+}
+
 
 export interface SceneHandle {
   zoomIn: () => void;
@@ -163,15 +193,26 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
     }
 
     return (
+      <GlobeErrorBoundary>
       <Canvas
         camera={{ position: [0, 0, 2.5], fov: 45 }}
-        gl={{ antialias: true, alpha: true, failIfMajorPerformanceCaveat: false }}
+        dpr={[1, 2]}
+        frameloop="always"
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: 'default',
+          failIfMajorPerformanceCaveat: false,
+          preserveDrawingBuffer: false,
+        }}
+        fallback={<GlobeUnavailable />}
         style={{ background: 'transparent' }}
         onPointerDown={pauseRotation}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener('webglcontextlost', (e) => e.preventDefault());
         }}
       >
+
 
         <Suspense fallback={<LoadingFallback />}>
           {/* Lighting */}
@@ -203,6 +244,8 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
           <Preload all />
         </Suspense>
       </Canvas>
+      </GlobeErrorBoundary>
+
     );
   }
 );

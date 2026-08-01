@@ -5,7 +5,7 @@ import { Header } from '@/components/UI/Header';
 import { ChannelsPanel } from '@/components/UI/ChannelsPanel';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { ZoomControls } from '@/components/UI/ZoomControls';
-import { Instructions } from '@/components/UI/Instructions';
+
 import { SideMenu } from '@/components/UI/SideMenu';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
 import { SEOHead } from '@/components/SEO/SEOHead';
@@ -83,7 +83,7 @@ const Index = () => {
         onReset={handleReset}
       />
 
-      {!selectedCountry && <Instructions />}
+      
 
       {/* Video Player Modal */}
       <VideoPlayer
