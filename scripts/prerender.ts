@@ -599,10 +599,25 @@ export function prerender(outDir: string) {
 
   let count = 0;
 
-  for (const lang of LANGUAGES) {
+  // Hard cap: publishing rejects builds above 50,000 files. Keep well below it.
+  const MAX_PRERENDER_PAGES = Number(process.env.MAX_PRERENDER_PAGES || 45000);
+  let capped = false;
+
+  outer: for (const lang of LANGUAGES) {
     const tr = translations[lang.code] || translations['en'] || {};
 
     for (const route of routes) {
+      // English-only content (channel pages, matrix pages, blog) is emitted once
+      // under /en — localized copies would be byte-identical duplicates that
+      // canonicalize back to /en anyway, and they blow past the file-count limit.
+      const forcedLang = route.canonicalLang || (route.englishOnly ? 'en' : undefined);
+      if (forcedLang && lang.code !== forcedLang) continue;
+
+      if (count >= MAX_PRERENDER_PAGES) {
+        capped = true;
+        break outer;
+      }
+
       const pathWithoutLang = route.pathWithoutLang;
       const canonicalUrl = `${BASE_URL}/${lang.code}${pathWithoutLang}`;
 
