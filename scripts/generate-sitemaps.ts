@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * Sitemap generator for CartoTV
  * Used by the Vite plugin to generate sitemap-index.xml, sitemap-pages.xml, sitemap-watch.xml,
@@ -252,5 +251,3 @@ ${entries}
 </sitemapindex>`;
 }
 
-=======
->>>>>>> 82966d6037eae42148cada8c22da5bd3adf947e6

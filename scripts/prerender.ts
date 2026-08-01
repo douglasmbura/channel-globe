@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * Build-time SSG prerender script.
  * Generates static HTML files with baked-in meta tags for ALL pages in ALL 11 languages:
@@ -620,5 +619,3 @@ export function prerender(outDir: string) {
 
   return count;
 }
-=======
->>>>>>> 82966d6037eae42148cada8c22da5bd3adf947e6
