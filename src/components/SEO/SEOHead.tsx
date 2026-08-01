@@ -14,6 +14,12 @@ interface SEOHeadProps {
   pageType?: PageType;
   /** Open Graph type — defaults to 'website'. Use 'article' for blog posts. */
   ogType?: string;
+  /**
+   * Force canonical + hreflang alternates to a single language version.
+   * Used by English-only content (blog posts, channel pages) so localized
+   * routes consolidate to the English URL instead of self-canonicalizing.
+   */
+  canonicalLang?: string;
 }
 
 interface PageSEOConfig {
