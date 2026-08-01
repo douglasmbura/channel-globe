@@ -43,6 +43,35 @@ const LoadingFallback = () => (
   </mesh>
 );
 
+// Some environments (sandboxed previews, GPU-blocked browsers) cannot create a
+// WebGL context. Detect that up-front so the Canvas never throws and blanks the app.
+const detectWebGL = (): boolean => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  try {
+    const canvas = document.createElement('canvas');
+    return Boolean(
+      (window as unknown as { WebGLRenderingContext?: unknown }).WebGLRenderingContext &&
+        (canvas.getContext('webgl2') || canvas.getContext('webgl'))
+    );
+  } catch {
+    return false;
+  }
+};
+
+const GlobeUnavailable = () => (
+  <div className="w-full h-full flex items-center justify-center p-8 text-center">
+    <div className="glass-panel px-6 py-5 max-w-sm">
+      <p className="text-sm font-medium text-foreground">
+        3D globe unavailable
+      </p>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Your browser or device can&apos;t create a WebGL context. You can still browse and
+        watch channels by country using the menu and search.
+      </p>
+    </div>
+  </div>
+);
+
 export interface SceneHandle {
   zoomIn: () => void;
   zoomOut: () => void;
