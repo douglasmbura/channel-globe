@@ -153,6 +153,12 @@ interface PageMeta {
   bodyContent?: string; // Semantic HTML for crawlers
 }
 
+// Map our short language codes to BCP-47-ish locales used by Open Graph.
+const OG_LOCALE: Record<string, string> = {
+  en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', ar: 'ar_AR',
+  de: 'de_DE', hi: 'hi_IN', zh: 'zh_CN', sw: 'sw_KE', id: 'id_ID', ru: 'ru_RU',
+};
+
 /**
  * Build self-referential hreflang alternates for all 11 languages.
  * Each language version links to every language variant (including itself).
@@ -248,6 +254,8 @@ interface RouteConfig {
   getDescription: (lang: string, translations: Record<string, any>) => string;
   getJsonLd?: (lang: string, canonicalUrl: string) => object[];
   getBodyContent?: (lang: string, translations: Record<string, any>) => string;
+  /** English-only content (blog posts, channel pages) consolidated to the /en URL. */
+  englishOnly?: boolean;
 }
 
 const toChannelSlug = (name: string): string =>
