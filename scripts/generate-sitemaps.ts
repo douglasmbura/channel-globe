@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * Sitemap generator for CartoTV
  * Used by the Vite plugin to generate sitemap-index.xml, sitemap-pages.xml, sitemap-watch.xml,
@@ -200,14 +199,14 @@ function chunked(filenamePrefix: string, urls: string[]): { filename: string; co
 function buildContentTypeSitemaps(
   type: string,
   paths: PathSpec[],
-  selfCanonical: boolean,
+  selfCanonical = true,
 ): { filename: string; content: string }[] {
   if (paths.length === 0) return [];
   const out: { filename: string; content: string }[] = [];
 
   for (const lang of LANGUAGES) {
     // Build URLs for this language, all with self-referential hreflang
-    const urls = paths.map(p => urlEntry(lang, p.path, p.changefreq, p.priority, true));
+    const urls = paths.map(p => urlEntry(lang, p.path, p.changefreq, p.priority, selfCanonical));
     out.push(...chunked(`sitemap-${type}-${lang}`, urls));
   }
 
@@ -217,6 +216,7 @@ function buildContentTypeSitemaps(
 // Public generators — return all files for each content type × 11 languages
 export function generateWatchSitemaps()    { return buildContentTypeSitemaps('watch',    watchPaths()); }
 export function generateGenresSitemaps()   { return buildContentTypeSitemaps('genres',   genrePaths()); }
+export function generateCountryGenresSitemaps() { return buildContentTypeSitemaps('country-genres', countryGenrePaths()); }
 export function generateBlogSitemaps()     { return buildContentTypeSitemaps('blog',     blogPaths()); }
 export function generateChannelsSitemaps() { return buildContentTypeSitemaps('channels', channelPaths()); }
 
@@ -252,5 +252,3 @@ ${entries}
 </sitemapindex>`;
 }
 
-=======
->>>>>>> 82966d6037eae42148cada8c22da5bd3adf947e6
