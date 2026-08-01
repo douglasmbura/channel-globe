@@ -136,6 +136,7 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
   ({ selectedCountry, onSelectCountry }, ref) => {
     const controlsRef = useRef<any>(null);
     const [isPaused, setIsPaused] = useState(false);
+    const [webglSupported] = useState(detectWebGL);
     const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const pauseRotation = () => {
