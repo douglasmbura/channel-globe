@@ -1,4 +1,4 @@
-import { Suspense, useRef, useImperativeHandle, forwardRef, useState } from 'react';
+import { Suspense, useRef, useImperativeHandle, forwardRef, useState, Component, type ReactNode } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Preload } from '@react-three/drei';
 import * as THREE from 'three';
@@ -84,6 +84,23 @@ const GlobeUnavailable = () => (
     </div>
   </div>
 );
+
+// Catches any WebGL/three error thrown while mounting the Canvas so the whole
+// app never blanks out — we show the graceful fallback instead.
+class GlobeErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    /* swallow: fallback UI is enough */
+  }
+  render() {
+    if (this.state.failed) return <GlobeUnavailable />;
+    return this.props.children;
+  }
+}
+
 
 export interface SceneHandle {
   zoomIn: () => void;
