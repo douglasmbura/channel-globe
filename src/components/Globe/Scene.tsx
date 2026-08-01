@@ -193,15 +193,26 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
     }
 
     return (
+      <GlobeErrorBoundary>
       <Canvas
         camera={{ position: [0, 0, 2.5], fov: 45 }}
-        gl={{ antialias: true, alpha: true, failIfMajorPerformanceCaveat: false }}
+        dpr={[1, 2]}
+        frameloop="always"
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: 'default',
+          failIfMajorPerformanceCaveat: false,
+          preserveDrawingBuffer: false,
+        }}
+        fallback={<GlobeUnavailable />}
         style={{ background: 'transparent' }}
         onPointerDown={pauseRotation}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener('webglcontextlost', (e) => e.preventDefault());
         }}
       >
+
 
         <Suspense fallback={<LoadingFallback />}>
           {/* Lighting */}
