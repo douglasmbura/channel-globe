@@ -565,6 +565,8 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   for (const post of blogPosts) {
     routes.push({
       pathWithoutLang: `/blog/${post.slug}`,
+      englishOnly: true,
+      canonicalLang: 'en',
       getTitle: () => `${post.title} | Carto TV`,
       getDescription: () => post.description.slice(0, 160),
       getJsonLd: (lang, url) => [{
