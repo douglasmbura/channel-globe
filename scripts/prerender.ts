@@ -256,6 +256,8 @@ interface RouteConfig {
   getBodyContent?: (lang: string, translations: Record<string, any>) => string;
   /** English-only content (blog posts, channel pages) consolidated to the /en URL. */
   englishOnly?: boolean;
+  /** Force canonical + hreflang to this language version. */
+  canonicalLang?: string;
 }
 
 const toChannelSlug = (name: string): string =>
