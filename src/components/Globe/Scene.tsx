@@ -157,13 +157,21 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
       pauseRotation,
     }));
 
+    if (!webglSupported) {
+      return <GlobeUnavailable />;
+    }
+
     return (
       <Canvas
         camera={{ position: [0, 0, 2.5], fov: 45 }}
-        gl={{ antialias: true, alpha: true }}
+        gl={{ antialias: true, alpha: true, failIfMajorPerformanceCaveat: false }}
         style={{ background: 'transparent' }}
         onPointerDown={pauseRotation}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener('webglcontextlost', (e) => e.preventDefault());
+        }}
       >
+
         <Suspense fallback={<LoadingFallback />}>
           {/* Lighting */}
           <ambientLight intensity={0.3} />
