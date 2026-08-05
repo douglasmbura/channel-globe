@@ -80,9 +80,9 @@ export const SideMenu = () => {
           <div className="border-t border-border/50" />
 
           {/* Account */}
-          <div className="px-4 space-y-2">
-            {user ? (
-              <>
+          {user && (
+            <>
+              <div className="px-4 space-y-2">
                 <p className="text-sm text-muted-foreground truncate">{user.email}</p>
                 <Button
                   variant="outline"
@@ -92,20 +92,11 @@ export const SideMenu = () => {
                 >
                   <LogOut className="w-4 h-4 mr-2" /> Sign out
                 </Button>
-              </>
-            ) : (
-              <Button
-                variant="default"
-                size="sm"
-                className="w-full"
-                onClick={() => handleNavigate('/auth')}
-              >
-                <LogIn className="w-4 h-4 mr-2" /> Sign in
-              </Button>
-            )}
-          </div>
+              </div>
+              <div className="border-t border-border/50" />
+            </>
+          )}
 
-          <div className="border-t border-border/50" />
 
           {/* Social Links */}
           <div className="space-y-3">
