@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useParams, useNavigate, useLocation, Outlet } from 'react-router-dom';
+import { useParams, useNavigate, useLocation, Outlet } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { languages, LanguageCode, defaultLanguage } from '@/i18n/config';
 

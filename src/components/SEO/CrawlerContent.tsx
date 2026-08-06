@@ -8,7 +8,7 @@
  */
 
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams } from '@/lib/router-compat';
 
 type PageType = 'home' | 'about' | 'terms' | 'privacy';
 

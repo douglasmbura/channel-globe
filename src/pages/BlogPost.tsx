@@ -1,4 +1,4 @@
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link, Navigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { getPostBySlug } from '@/data/blog/posts';
 import { SEOHead } from '@/components/SEO/SEOHead';
