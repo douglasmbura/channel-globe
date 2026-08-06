@@ -1,7 +1,11 @@
 // Serves /sitemap.xml — same sitemap index as /sitemap-index.xml.
-import { createServerFileRoute } from "@tanstack/react-start/server";
+import { createFileRoute } from "@tanstack/react-router";
 import { generateSitemapIndex, xmlResponse } from "@/lib/sitemaps";
 
-export const ServerRoute = createServerFileRoute("/sitemap.xml").methods((api) => ({
-  GET: api.handler(async () => xmlResponse(generateSitemapIndex())),
-}));
+export const Route = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: async () => xmlResponse(generateSitemapIndex()),
+    },
+  },
+});

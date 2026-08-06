@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangRouteImport } from './routes/$lang'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapNameDotxmlRouteImport } from './routes/sitemap-$name[.]xml'
+import { Route as SitemapIndexDotxmlRouteImport } from './routes/sitemap-index[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WhoWeAreRouteImport } from './routes/who-we-are'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
@@ -42,6 +45,21 @@ const LangRoute = LangRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapNameDotxmlRoute = SitemapNameDotxmlRouteImport.update({
+  id: '/sitemap-$name.xml',
+  path: '/sitemap-$name.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapIndexDotxmlRoute = SitemapIndexDotxmlRouteImport.update({
+  id: '/sitemap-index.xml',
+  path: '/sitemap-index.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -130,6 +148,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/privacy': typeof PrivacyRoute
+  '/sitemap-$name.xml': typeof SitemapNameDotxmlRoute
+  '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/who-we-are': typeof WhoWeAreRoute
   '/$lang/auth': typeof LangAuthRoute
@@ -150,6 +171,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap-$name.xml': typeof SitemapNameDotxmlRoute
+  '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/who-we-are': typeof WhoWeAreRoute
   '/$lang/auth': typeof LangAuthRoute
@@ -172,6 +196,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/privacy': typeof PrivacyRoute
+  '/sitemap-$name.xml': typeof SitemapNameDotxmlRoute
+  '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/who-we-are': typeof WhoWeAreRoute
   '/$lang/auth': typeof LangAuthRoute
@@ -195,6 +222,9 @@ export interface FileRouteTypes {
     | '/'
     | '/$lang'
     | '/privacy'
+    | '/sitemap-$name.xml'
+    | '/sitemap-index.xml'
+    | '/sitemap.xml'
     | '/terms'
     | '/who-we-are'
     | '/$lang/auth'
@@ -215,6 +245,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/privacy'
+    | '/sitemap-$name.xml'
+    | '/sitemap-index.xml'
+    | '/sitemap.xml'
     | '/terms'
     | '/who-we-are'
     | '/$lang/auth'
@@ -236,6 +269,9 @@ export interface FileRouteTypes {
     | '/'
     | '/$lang'
     | '/privacy'
+    | '/sitemap-$name.xml'
+    | '/sitemap-index.xml'
+    | '/sitemap.xml'
     | '/terms'
     | '/who-we-are'
     | '/$lang/auth'
@@ -258,6 +294,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LangRoute: typeof LangRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
+  SitemapNameDotxmlRoute: typeof SitemapNameDotxmlRoute
+  SitemapIndexDotxmlRoute: typeof SitemapIndexDotxmlRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   WhoWeAreRoute: typeof WhoWeAreRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -284,6 +323,27 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-$name.xml': {
+      id: '/sitemap-$name.xml'
+      path: '/sitemap-$name.xml'
+      fullPath: '/sitemap-$name.xml'
+      preLoaderRoute: typeof SitemapNameDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-index.xml': {
+      id: '/sitemap-index.xml'
+      path: '/sitemap-index.xml'
+      fullPath: '/sitemap-index.xml'
+      preLoaderRoute: typeof SitemapIndexDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -439,6 +499,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LangRoute: LangRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
+  SitemapNameDotxmlRoute: SitemapNameDotxmlRoute,
+  SitemapIndexDotxmlRoute: SitemapIndexDotxmlRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   WhoWeAreRoute: WhoWeAreRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
