@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Search, Tv, Play, Eye, Loader2, Heart, Share2, Filter, ArrowLeft, Globe } from 'lucide-react';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';

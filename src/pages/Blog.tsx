@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from '@/lib/router-compat';
 import { getAllPosts } from '@/data/blog/posts';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Calendar, Clock, ArrowLeft, Tag } from 'lucide-react';

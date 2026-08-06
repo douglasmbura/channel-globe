@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { useParams, useNavigate, Link, Navigate } from 'react-router-dom';
+import { useParams, useNavigate, Link, Navigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Search, Tv, Play, Eye, Loader2, ArrowLeft, Newspaper, Trophy, Baby, Sparkles, Music, Film } from 'lucide-react';
 import { countries, parseM3U, Channel } from '@/data/countries';

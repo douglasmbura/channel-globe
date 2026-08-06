@@ -1,0 +1,17 @@
+// Serves every child sitemap on demand, e.g. /sitemap-pages.xml,
+// /sitemap-watch-en.xml, /sitemap-channels-fr.xml. Generated in memory —
+// nothing is written to disk (the channel sitemaps alone are ~12 MB each).
+import { createFileRoute } from "@tanstack/react-router";
+import { generateSitemapByName, xmlResponse } from "@/lib/sitemaps";
+
+export const Route = createFileRoute("/sitemap-$name.xml")({
+  server: {
+    handlers: {
+      GET: async ({ params }: { params: { name: string } }) => {
+        const xml = generateSitemapByName(params.name);
+        if (!xml) return new Response("Not found", { status: 404 });
+        return xmlResponse(xml);
+      },
+    },
+  },
+});
