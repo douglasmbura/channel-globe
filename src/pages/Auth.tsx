@@ -27,8 +27,12 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const authGateFn = useServerFn(authGate);
 
-  const nextPath = safeNext(new URLSearchParams(window.location.search).get("next"));
+  const nextPath =
+    typeof window === "undefined"
+      ? null
+      : safeNext(new URLSearchParams(window.location.search).get("next"));
 
   useEffect(() => {
     if (session) {
