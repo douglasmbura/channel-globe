@@ -36,29 +36,15 @@ export default function Auth() {
   }, [session, lang, navigate, nextPath]);
 
   const callGate = async (action: "signin" | "signup") => {
-    const { data, error } = await supabase.functions.invoke("auth-signin", {
-      body: { action, email, password },
-    });
-    if (error) {
-      // Try to extract structured error from the edge response.
-      const ctx = (error as { context?: Response }).context;
-      if (ctx) {
-        try {
-          const payload = await ctx.json();
-          if (ctx.status === 429) {
-            const mins = Math.ceil((payload?.retry_after ?? 600) / 60);
-            throw new Error(`Too many attempts. Try again in ~${mins} min.`);
-          }
-          throw new Error(
-            typeof payload?.error === "string" ? payload.error : "Sign-in failed",
-          );
-        } catch (parseErr) {
-          if (parseErr instanceof Error && parseErr.message !== "Sign-in failed") throw parseErr;
-        }
+    const data = await authGateFn({ data: { action, email, password } });
+    if (!data.ok) {
+      if (typeof data.retry_after === "number") {
+        const mins = Math.ceil(data.retry_after / 60);
+        throw new Error(`Too many attempts. Try again in ~${mins} min.`);
       }
-      throw new Error(error.message);
+      throw new Error(data.error || "Sign-in failed");
     }
-    if (data?.session) {
+    if (data.session) {
       await supabase.auth.setSession({
         access_token: data.session.access_token,
         refresh_token: data.session.refresh_token,
