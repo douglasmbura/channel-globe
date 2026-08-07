@@ -9,8 +9,12 @@
 // now served dynamically by server routes (src/routes/sitemap*.xml.ts) and SSR
 // serves real HTML per route.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+// MCP: the agent-integration endpoint is served by the app itself (TanStack server
+// routes emitted from src/lib/mcp/index.ts), not by a Supabase edge function.
+import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
 export default defineConfig({
+  plugins: [mcpPlugin()],
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     server: { entry: "server" },
