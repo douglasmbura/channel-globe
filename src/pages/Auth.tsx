@@ -10,6 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { SEOHead } from "@/components/SEO/SEOHead";
 import { useAuth } from "@/hooks/useAuth";
+import { useServerFn } from "@tanstack/react-start";
+import { authGate } from "@/lib/auth.functions";
 
 // Only allow same-origin relative paths as post-auth redirect targets.
 function safeNext(raw: string | null): string | null {
