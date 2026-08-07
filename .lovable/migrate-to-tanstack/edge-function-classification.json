@@ -1,4 +1,4 @@
 {"functions": [
   {"name": "auth-signin", "classification": "internal-only", "signal": "invoked from src/pages/Auth.tsx only; uses service-role RPC check_rate_limit", "outcome": "migrated", "target": "src/lib/auth.functions.ts (authGate serverFn) + src/lib/auth.server.ts; deployed function left live for rollback until published"},
-  {"name": "mcp", "classification": "MCP server", "signal": "JSON-RPC MCP endpoint using @lovable.dev/mcp-js with external OAuth 2.1 clients; fixed public URL", "outcome": "left"}
+  {"name": "mcp", "classification": "MCP server", "signal": "JSON-RPC MCP endpoint using @lovable.dev/mcp-js with external OAuth 2.1 clients", "outcome": "migrated", "target": "mcpPlugin() in vite.config.ts emits src/routes/mcp.ts, /.well-known/oauth-protected-resource and /.mcp/* from src/lib/mcp/index.ts; deployed function left live for rollback until published"}
 ]}
