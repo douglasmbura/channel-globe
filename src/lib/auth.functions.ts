@@ -22,7 +22,7 @@ export const authGate = createServerFn({ method: "POST" })
       performAuth,
     } = await import("./auth.server");
 
-    const headers = new Headers(getRequestHeaders() as Record<string, string>);
+    const headers = new Headers(getRequestHeaders() as unknown as Record<string, string>);
     const ip = clientIpFromHeaders(headers);
 
     const { allowed, retryAfter } = await checkRateLimit(ip, data.action);
