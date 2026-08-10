@@ -71,8 +71,25 @@ const WatchCountryGenre = () => {
   if (!genre) return <Navigate to={`/${lang}/watch/${countrySlug}`} replace />;
 
   const localizedGenreName = t(`genrePage.genres.${genre.slug}`, { defaultValue: genre.name });
-  const title = `Watch Free ${genre.name} TV Channels from ${countryData.name} Online | CartoTV`;
-  const description = `Stream free live ${genre.name.toLowerCase()} TV channels from ${countryData.name}. Watch instantly, no signup — every ${genre.name.toLowerCase()} broadcaster in ${countryData.name} in one place on CartoTV.`;
+  const copyLang = resolveCopyLang(lang);
+  const matrixCopy = buildLocalizedCopy({
+    lang: copyLang,
+    pageType: 'countryGenre',
+    seedKey: `watch/${countrySlug}/genre/${genre.slug}`,
+    vars: {
+      s: localizedGenreName,
+      c: countryData.name,
+      t: localizedGenreName.toLowerCase(),
+      n: genreChannels.length,
+    },
+  });
+  const matrixH1 = buildLocalizedHeading({
+    lang: copyLang,
+    pageType: 'countryGenre',
+    vars: { s: localizedGenreName, c: countryData.name, t: localizedGenreName.toLowerCase() },
+  });
+  const title = matrixCopy.title;
+  const description = matrixCopy.description;
   const canonicalUrl = `https://cartotv.com/${lang || 'en'}/watch/${countrySlug}/genre/${genre.slug}`;
   const Icon = GENRE_ICONS[genre.slug] || Tv;
 
