@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Toaster } from '@/components/ui/toaster';
+import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, worldTerm } from '@/utils/localizedCopy';
 
 interface GenreChannel extends Channel {
   countryName: string;
@@ -151,8 +152,24 @@ const WatchGenre = () => {
   const seo = getGenreSEO(genre.slug)!;
   const Icon = GENRE_ICONS[genre.slug] || Tv;
   const localizedGenreName = t(`genrePage.genres.${genre.slug}`, { defaultValue: genre.name });
-  const seoTitle = t(`genrePage.titles.${genre.slug}`, { defaultValue: seo.title });
-  const seoDescription = t(`genrePage.descriptions.${genre.slug}`, { defaultValue: seo.description });
+  const copyLang = resolveCopyLang(lang);
+  const genreCopy = buildLocalizedCopy({
+    lang: copyLang,
+    pageType: 'genre',
+    seedKey: `watch/genre/${genre.slug}`,
+    vars: { s: localizedGenreName, c: worldTerm(copyLang), t: localizedGenreName.toLowerCase(), n: channels.length },
+  });
+  const genreH1 = buildLocalizedHeading({
+    lang: copyLang,
+    pageType: 'genre',
+    vars: { s: localizedGenreName, c: worldTerm(copyLang), t: localizedGenreName.toLowerCase() },
+  });
+  const seoTitle = copyLang === 'en'
+    ? t(`genrePage.titles.${genre.slug}`, { defaultValue: seo.title })
+    : genreCopy.title;
+  const seoDescription = copyLang === 'en'
+    ? t(`genrePage.descriptions.${genre.slug}`, { defaultValue: seo.description })
+    : genreCopy.description;
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
@@ -182,11 +199,10 @@ const WatchGenre = () => {
       />
 
 
-      {/* Crawler-only semantic content */}
-      <div style={{ position: 'absolute', left: '-9999px', overflow: 'hidden', width: 1, height: 1 }} aria-hidden="true">
-        <article dangerouslySetInnerHTML={{ __html: seo.longContent }} />
+      {/* Country index for crawlers and readers */}
+      <div className="sr-only">
         <nav>
-          <h2>Browse by Country</h2>
+          <h2>{t('genrePage.browseByCountry', { defaultValue: 'Browse by country' })}</h2>
           <ul>
             {countries.slice(0, 30).map(c => (
               <li key={c.name}>
@@ -196,6 +212,7 @@ const WatchGenre = () => {
           </ul>
         </nav>
       </div>
+
 
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Breadcrumb */}
@@ -216,7 +233,7 @@ const WatchGenre = () => {
             <Icon className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">Watch Free Live {genre.name} Channels Online</h1>
+            <h1 className="text-2xl font-bold">{copyLang === 'en' ? `Watch Free Live ${genre.name} Channels Online` : genreH1}</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-1">
               <Tv className="w-3 h-3" />
               {t('genrePage.channelCount', { count: channels.length, defaultValue: `${channels.length} channels` })}
@@ -289,10 +306,20 @@ const WatchGenre = () => {
           </p>
         )}
 
-        {/* SEO Content (visible) */}
+        {/* SEO Content (visible) — English essay, localized generated copy elsewhere */}
         <section className="mt-12 prose prose-sm prose-invert max-w-none">
-          <div dangerouslySetInnerHTML={{ __html: seo.longContent }} />
+          {copyLang === 'en' ? (
+            <div dangerouslySetInnerHTML={{ __html: seo.longContent }} />
+          ) : (
+            genreCopy.paragraphs.map((p) => (
+              <div key={p.heading}>
+                <h2>{p.heading}</h2>
+                <p>{p.body}</p>
+              </div>
+            ))
+          )}
         </section>
+
 
         {/* Other genres */}
         <section className="mt-10">

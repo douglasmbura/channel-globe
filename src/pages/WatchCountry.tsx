@@ -15,6 +15,7 @@ import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getCountrySEO } from '@/data/seo';
 import { GENRES } from '@/data/genres';
+import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 
 const WatchCountry = () => {
   const { lang, country: countrySlug } = useParams();
@@ -193,12 +194,26 @@ const WatchCountry = () => {
     },
   };
 
+  const copyLang = resolveCopyLang(lang);
+  const localizedCopy = buildLocalizedCopy({
+    lang: copyLang,
+    pageType: 'country',
+    seedKey: `watch/${countrySlug}`,
+    vars: { s: countryData.name, c: countryData.name, t: 'live TV', n: channels.length },
+  });
+  const localizedH1 = buildLocalizedHeading({
+    lang: copyLang,
+    pageType: 'country',
+    vars: { s: countryData.name, c: countryData.name, t: 'live TV' },
+  });
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        defaultTitle={`${countryData.name} Live TV – Free Channels | CartoTV`}
-        defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports and entertainment from ${countryData.name}.`}
+        defaultTitle={localizedCopy.title}
+        defaultDescription={localizedCopy.description}
       />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
@@ -219,7 +234,7 @@ const WatchCountry = () => {
           </Button>
           <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-10 h-7 object-cover rounded shadow-md" />
           <div>
-            <h1 className="text-2xl font-bold">Watch {countryData.name} TV Channels - Free Live Stream</h1>
+            <h1 className="text-2xl font-bold">{localizedH1}</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-1">
               <Tv className="w-3 h-3" />
               {loading ? t('channels.loading') : t('countryPage.channelCount', { filtered: filteredChannels.length, total: channels.length })}
@@ -311,19 +326,22 @@ const WatchCountry = () => {
           ))}
         </div>
 
-        {/* SEO Content */}
+        {/* SEO Content — English uses the hand-written country essay; every other
+            language gets its own generated, page-unique long-form copy so the
+            localized URL is not a translation-free duplicate of /en. */}
         <section className="mt-12 prose prose-sm prose-invert max-w-none">
-          {getCountrySEO(countryData.name) ? (
+          {copyLang === 'en' && getCountrySEO(countryData.name) ? (
             <div dangerouslySetInnerHTML={{ __html: getCountrySEO(countryData.name)! }} />
           ) : (
-            <>
-              <h2>{t('countryPage.watchTitle', { country: countryData.name })}</h2>
-              <p>{t('countryPage.watchDescription', { country: countryData.name })}</p>
-              <h3>{t('countryPage.howToWatch', { country: countryData.name })}</h3>
-              <p>{t('countryPage.howToWatchText')}</p>
-            </>
+            localizedCopy.paragraphs.map((p) => (
+              <div key={p.heading}>
+                <h2>{p.heading}</h2>
+                <p>{p.body}</p>
+              </div>
+            ))
           )}
         </section>
+
       </div>
       <Toaster />
     </div>

@@ -15,6 +15,7 @@ import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getChannelEnrichment } from '@/data/channelEnrichment';
 import { buildChannelCopy, buildChannelMetaDescription } from '@/utils/channelCopy';
+import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, type CopyParagraph } from '@/utils/localizedCopy';
 import { GENRES, matchesGenre } from '@/data/genres';
 import { getCrossCountrySameGenre } from '@/data/crossCountryGenre';
 
@@ -146,28 +147,49 @@ const WatchChannel = () => {
   if (!currentChannel) return null;
 
   const enrichment = channelSlug ? getChannelEnrichment(channelSlug) : undefined;
-  const channelTitle = `${currentChannel.name} Live – ${countryData.name} | CartoTV`;
-  const channelDescription = buildChannelMetaDescription({
-    channelName: currentChannel.name,
-    countryName: countryData.name,
-    category: currentChannel.category,
-    enrichment,
+  const copyLang = resolveCopyLang(lang);
+  const categoryLabel = (currentChannel.category || 'live TV').toLowerCase();
+  const localized = buildLocalizedCopy({
+    lang: copyLang,
+    pageType: 'channel',
+    seedKey: `watch/${countrySlug}/${channelSlug}`,
+    vars: { s: currentChannel.name, c: countryData.name, t: categoryLabel },
   });
-  const longCopy = buildChannelCopy({
-    channelName: currentChannel.name,
-    channelSlug: channelSlug || '',
-    countryName: countryData.name,
-    category: currentChannel.category,
-    enrichment,
+  const channelH1 = buildLocalizedHeading({
+    lang: copyLang,
+    pageType: 'channel',
+    vars: { s: currentChannel.name, c: countryData.name, t: categoryLabel },
   });
+  const channelTitle = copyLang === 'en'
+    ? `${currentChannel.name} Live – ${countryData.name} | CartoTV`
+    : localized.title;
+  const channelDescription = copyLang === 'en'
+    ? buildChannelMetaDescription({
+        channelName: currentChannel.name,
+        countryName: countryData.name,
+        category: currentChannel.category,
+        enrichment,
+      })
+    : localized.description;
+  // English keeps the enrichment-aware essay; other languages get long-form
+  // copy written in their own language so the URL is not a duplicate of /en.
+  const longCopy = copyLang === 'en'
+    ? buildChannelCopy({
+        channelName: currentChannel.name,
+        channelSlug: channelSlug || '',
+        countryName: countryData.name,
+        category: currentChannel.category,
+        enrichment,
+      })
+    : { paragraphs: localized.paragraphs };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
         defaultTitle={channelTitle}
         defaultDescription={channelDescription}
-        canonicalLang="en"
       />
+
       <ChannelJsonLd
         channelName={currentChannel.name}
         countryName={countryData.name}
@@ -218,7 +240,7 @@ const WatchChannel = () => {
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="text-2xl font-bold mb-1">Watch {currentChannel.name} Live - Free Stream from {countryData.name}</h1>
+            <h1 className="text-2xl font-bold mb-1">{channelH1}</h1>
             <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3">
               <span className="flex items-center gap-1">
                 <Eye className="w-3.5 h-3.5" />
@@ -292,7 +314,7 @@ const WatchChannel = () => {
         {/* SEO Content — deterministic unique per-channel copy (≥150 words)
             to eliminate thin-content duplicates across the ~8k channel pages. */}
         <section className="prose prose-sm prose-invert max-w-none mb-8">
-          {longCopy.paragraphs.map((p, i) => (
+          {longCopy.paragraphs.map((p: CopyParagraph | { heading?: string; body: string }, i: number) => (
             <div key={i}>
               {p.heading && <h2>{p.heading}</h2>}
               <p>{p.body}</p>

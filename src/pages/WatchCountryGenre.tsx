@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Toaster } from '@/components/ui/toaster';
+import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 
 const GENRE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   news: Newspaper, sports: Trophy, kids: Baby,
@@ -70,8 +71,25 @@ const WatchCountryGenre = () => {
   if (!genre) return <Navigate to={`/${lang}/watch/${countrySlug}`} replace />;
 
   const localizedGenreName = t(`genrePage.genres.${genre.slug}`, { defaultValue: genre.name });
-  const title = `Watch Free ${genre.name} TV Channels from ${countryData.name} Online | CartoTV`;
-  const description = `Stream free live ${genre.name.toLowerCase()} TV channels from ${countryData.name}. Watch instantly, no signup — every ${genre.name.toLowerCase()} broadcaster in ${countryData.name} in one place on CartoTV.`;
+  const copyLang = resolveCopyLang(lang);
+  const matrixCopy = buildLocalizedCopy({
+    lang: copyLang,
+    pageType: 'countryGenre',
+    seedKey: `watch/${countrySlug}/genre/${genre.slug}`,
+    vars: {
+      s: localizedGenreName,
+      c: countryData.name,
+      t: localizedGenreName.toLowerCase(),
+      n: genreChannels.length,
+    },
+  });
+  const matrixH1 = buildLocalizedHeading({
+    lang: copyLang,
+    pageType: 'countryGenre',
+    vars: { s: localizedGenreName, c: countryData.name, t: localizedGenreName.toLowerCase() },
+  });
+  const title = matrixCopy.title;
+  const description = matrixCopy.description;
   const canonicalUrl = `https://cartotv.com/${lang || 'en'}/watch/${countrySlug}/genre/${genre.slug}`;
   const Icon = GENRE_ICONS[genre.slug] || Tv;
 
@@ -119,21 +137,21 @@ const WatchCountryGenre = () => {
         />
       ))}
 
-      {/* Crawler-only semantic content */}
-      <div style={{ position: 'absolute', left: '-9999px', overflow: 'hidden', width: 1, height: 1 }} aria-hidden="true">
-        <article>
-          <h1>Watch Free {genre.name} TV Channels from {countryData.name} Online</h1>
-          <p>CartoTV streams every free-to-air {genre.name.toLowerCase()} television channel available from {countryData.name} in one place — no subscription, no signup, just click and watch. Whether you're an expatriate from {countryData.name} living abroad, a language learner studying {countryData.name}'s media, or simply curious about how {genre.name.toLowerCase()} is broadcast in {countryData.name}, every stream plays instantly in your browser on desktop, mobile and smart TVs.</p>
-          <h2>About {genre.name} TV in {countryData.name}</h2>
-          <p>The {genre.name.toLowerCase()} broadcasting landscape in {countryData.name} reflects the country's culture, language and viewing habits. Tune in live to follow {genre.name.toLowerCase()} programming exactly as locals see it, with no regional blackouts and no paywall. Use the search box to find a specific {genre.name.toLowerCase()} channel or browse the full list below.</p>
-          <h2>Browse Other Genres in {countryData.name}</h2>
+      {/* Genre index for crawlers and screen readers */}
+      <div className="sr-only">
+        <nav>
           <ul>
             {GENRES.filter(g => g.slug !== genre.slug).map(g => (
-              <li key={g.slug}><a href={`/${lang}/watch/${countrySlug}/genre/${g.slug}`}>{g.name} channels from {countryData.name}</a></li>
+              <li key={g.slug}>
+                <a href={`/${lang}/watch/${countrySlug}/genre/${g.slug}`}>
+                  {t(`genrePage.genres.${g.slug}`, { defaultValue: g.name })} — {countryData.name}
+                </a>
+              </li>
             ))}
           </ul>
-        </article>
+        </nav>
       </div>
+
 
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Breadcrumb */}
@@ -159,7 +177,7 @@ const WatchCountryGenre = () => {
             <Icon className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{genre.name} Channels from {countryData.name}</h1>
+            <h1 className="text-2xl font-bold">{matrixH1}</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-2">
               <img src={countryData.flag} alt="" className="w-4 h-3 object-cover rounded-sm" />
               {loading
@@ -226,6 +244,16 @@ const WatchCountryGenre = () => {
             </Link>
           ))}
         </div>
+
+        {/* Long-form, page-unique copy in the visitor's language */}
+        <section className="mt-12 prose prose-sm prose-invert max-w-none">
+          {matrixCopy.paragraphs.map((p) => (
+            <div key={p.heading}>
+              <h2>{p.heading}</h2>
+              <p>{p.body}</p>
+            </div>
+          ))}
+        </section>
 
         {/* Other genres in this country */}
         <section className="mt-10">
