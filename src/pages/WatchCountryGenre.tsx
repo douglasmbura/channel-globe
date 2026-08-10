@@ -177,7 +177,7 @@ const WatchCountryGenre = () => {
             <Icon className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{genre.name} Channels from {countryData.name}</h1>
+            <h1 className="text-2xl font-bold">{matrixH1}</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-2">
               <img src={countryData.flag} alt="" className="w-4 h-3 object-cover rounded-sm" />
               {loading
