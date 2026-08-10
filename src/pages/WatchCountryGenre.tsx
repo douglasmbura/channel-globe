@@ -245,6 +245,16 @@ const WatchCountryGenre = () => {
           ))}
         </div>
 
+        {/* Long-form, page-unique copy in the visitor's language */}
+        <section className="mt-12 prose prose-sm prose-invert max-w-none">
+          {matrixCopy.paragraphs.map((p) => (
+            <div key={p.heading}>
+              <h2>{p.heading}</h2>
+              <p>{p.body}</p>
+            </div>
+          ))}
+        </section>
+
         {/* Other genres in this country */}
         <section className="mt-10">
           <h2 className="text-sm font-semibold mb-3 text-muted-foreground">
