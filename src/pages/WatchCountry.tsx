@@ -194,12 +194,26 @@ const WatchCountry = () => {
     },
   };
 
+  const copyLang = resolveCopyLang(lang);
+  const localizedCopy = buildLocalizedCopy({
+    lang: copyLang,
+    pageType: 'country',
+    seedKey: `watch/${countrySlug}`,
+    vars: { s: countryData.name, c: countryData.name, t: 'live TV', n: channels.length },
+  });
+  const localizedH1 = buildLocalizedHeading({
+    lang: copyLang,
+    pageType: 'country',
+    vars: { s: countryData.name, c: countryData.name, t: 'live TV' },
+  });
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        defaultTitle={`${countryData.name} Live TV – Free Channels | CartoTV`}
-        defaultDescription={`Watch ${countryData.name} TV channels free online. Stream live news, sports and entertainment from ${countryData.name}.`}
+        defaultTitle={localizedCopy.title}
+        defaultDescription={localizedCopy.description}
       />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
