@@ -306,10 +306,20 @@ const WatchGenre = () => {
           </p>
         )}
 
-        {/* SEO Content (visible) */}
+        {/* SEO Content (visible) — English essay, localized generated copy elsewhere */}
         <section className="mt-12 prose prose-sm prose-invert max-w-none">
-          <div dangerouslySetInnerHTML={{ __html: seo.longContent }} />
+          {copyLang === 'en' ? (
+            <div dangerouslySetInnerHTML={{ __html: seo.longContent }} />
+          ) : (
+            genreCopy.paragraphs.map((p) => (
+              <div key={p.heading}>
+                <h2>{p.heading}</h2>
+                <p>{p.body}</p>
+              </div>
+            ))
+          )}
         </section>
+
 
         {/* Other genres */}
         <section className="mt-10">
