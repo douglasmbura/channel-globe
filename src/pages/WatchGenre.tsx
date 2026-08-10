@@ -233,7 +233,7 @@ const WatchGenre = () => {
             <Icon className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">Watch Free Live {genre.name} Channels Online</h1>
+            <h1 className="text-2xl font-bold">{copyLang === 'en' ? `Watch Free Live ${genre.name} Channels Online` : genreH1}</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-1">
               <Tv className="w-3 h-3" />
               {t('genrePage.channelCount', { count: channels.length, defaultValue: `${channels.length} channels` })}
