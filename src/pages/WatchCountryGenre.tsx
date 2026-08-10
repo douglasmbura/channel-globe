@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Toaster } from '@/components/ui/toaster';
+import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 
 const GENRE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   news: Newspaper, sports: Trophy, kids: Baby,
