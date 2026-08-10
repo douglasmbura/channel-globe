@@ -314,7 +314,7 @@ const WatchChannel = () => {
         {/* SEO Content — deterministic unique per-channel copy (≥150 words)
             to eliminate thin-content duplicates across the ~8k channel pages. */}
         <section className="prose prose-sm prose-invert max-w-none mb-8">
-          {longCopy.paragraphs.map((p, i) => (
+          {longCopy.paragraphs.map((p: CopyParagraph | { heading?: string; body: string }, i: number) => (
             <div key={i}>
               {p.heading && <h2>{p.heading}</h2>}
               <p>{p.body}</p>
