@@ -234,7 +234,7 @@ const WatchCountry = () => {
           </Button>
           <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-10 h-7 object-cover rounded shadow-md" />
           <div>
-            <h1 className="text-2xl font-bold">Watch {countryData.name} TV Channels - Free Live Stream</h1>
+            <h1 className="text-2xl font-bold">{localizedH1}</h1>
             <p className="text-sm text-muted-foreground flex items-center gap-1">
               <Tv className="w-3 h-3" />
               {loading ? t('channels.loading') : t('countryPage.channelCount', { filtered: filteredChannels.length, total: channels.length })}
