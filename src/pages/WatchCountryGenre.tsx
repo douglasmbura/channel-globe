@@ -137,21 +137,21 @@ const WatchCountryGenre = () => {
         />
       ))}
 
-      {/* Crawler-only semantic content */}
-      <div style={{ position: 'absolute', left: '-9999px', overflow: 'hidden', width: 1, height: 1 }} aria-hidden="true">
-        <article>
-          <h1>Watch Free {genre.name} TV Channels from {countryData.name} Online</h1>
-          <p>CartoTV streams every free-to-air {genre.name.toLowerCase()} television channel available from {countryData.name} in one place — no subscription, no signup, just click and watch. Whether you're an expatriate from {countryData.name} living abroad, a language learner studying {countryData.name}'s media, or simply curious about how {genre.name.toLowerCase()} is broadcast in {countryData.name}, every stream plays instantly in your browser on desktop, mobile and smart TVs.</p>
-          <h2>About {genre.name} TV in {countryData.name}</h2>
-          <p>The {genre.name.toLowerCase()} broadcasting landscape in {countryData.name} reflects the country's culture, language and viewing habits. Tune in live to follow {genre.name.toLowerCase()} programming exactly as locals see it, with no regional blackouts and no paywall. Use the search box to find a specific {genre.name.toLowerCase()} channel or browse the full list below.</p>
-          <h2>Browse Other Genres in {countryData.name}</h2>
+      {/* Genre index for crawlers and screen readers */}
+      <div className="sr-only">
+        <nav>
           <ul>
             {GENRES.filter(g => g.slug !== genre.slug).map(g => (
-              <li key={g.slug}><a href={`/${lang}/watch/${countrySlug}/genre/${g.slug}`}>{g.name} channels from {countryData.name}</a></li>
+              <li key={g.slug}>
+                <a href={`/${lang}/watch/${countrySlug}/genre/${g.slug}`}>
+                  {t(`genrePage.genres.${g.slug}`, { defaultValue: g.name })} — {countryData.name}
+                </a>
+              </li>
             ))}
           </ul>
-        </article>
+        </nav>
       </div>
+
 
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Breadcrumb */}
