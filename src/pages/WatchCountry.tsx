@@ -15,6 +15,7 @@ import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getCountrySEO } from '@/data/seo';
 import { GENRES } from '@/data/genres';
+import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 
 const WatchCountry = () => {
   const { lang, country: countrySlug } = useParams();
