@@ -704,3 +704,20 @@ export function buildLocalizedHeading(params: {
   };
   return fill(H[lang][pageType], vars);
 }
+
+/** Localized phrase used as the "country" slot on worldwide genre pages. */
+const WORLD: Record<CopyLang, string> = {
+  en: '179 countries',
+  es: '179 países',
+  fr: '179 pays',
+  de: '179 Ländern',
+  pt: '179 países',
+  ar: '179 دولة',
+  zh: '179 个国家',
+  hi: '179 देशों',
+  sw: 'nchi 179',
+  id: '179 negara',
+  ru: '179 стран',
+};
+
+export const worldTerm = (lang?: string): string => WORLD[resolveCopyLang(lang)];
