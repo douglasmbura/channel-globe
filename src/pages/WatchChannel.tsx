@@ -240,7 +240,7 @@ const WatchChannel = () => {
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="text-2xl font-bold mb-1">Watch {currentChannel.name} Live - Free Stream from {countryData.name}</h1>
+            <h1 className="text-2xl font-bold mb-1">{channelH1}</h1>
             <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3">
               <span className="flex items-center gap-1">
                 <Eye className="w-3.5 h-3.5" />
