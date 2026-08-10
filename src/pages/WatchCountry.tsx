@@ -326,19 +326,22 @@ const WatchCountry = () => {
           ))}
         </div>
 
-        {/* SEO Content */}
+        {/* SEO Content — English uses the hand-written country essay; every other
+            language gets its own generated, page-unique long-form copy so the
+            localized URL is not a translation-free duplicate of /en. */}
         <section className="mt-12 prose prose-sm prose-invert max-w-none">
-          {getCountrySEO(countryData.name) ? (
+          {copyLang === 'en' && getCountrySEO(countryData.name) ? (
             <div dangerouslySetInnerHTML={{ __html: getCountrySEO(countryData.name)! }} />
           ) : (
-            <>
-              <h2>{t('countryPage.watchTitle', { country: countryData.name })}</h2>
-              <p>{t('countryPage.watchDescription', { country: countryData.name })}</p>
-              <h3>{t('countryPage.howToWatch', { country: countryData.name })}</h3>
-              <p>{t('countryPage.howToWatchText')}</p>
-            </>
+            localizedCopy.paragraphs.map((p) => (
+              <div key={p.heading}>
+                <h2>{p.heading}</h2>
+                <p>{p.body}</p>
+              </div>
+            ))
           )}
         </section>
+
       </div>
       <Toaster />
     </div>
