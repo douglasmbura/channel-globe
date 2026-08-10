@@ -152,8 +152,24 @@ const WatchGenre = () => {
   const seo = getGenreSEO(genre.slug)!;
   const Icon = GENRE_ICONS[genre.slug] || Tv;
   const localizedGenreName = t(`genrePage.genres.${genre.slug}`, { defaultValue: genre.name });
-  const seoTitle = t(`genrePage.titles.${genre.slug}`, { defaultValue: seo.title });
-  const seoDescription = t(`genrePage.descriptions.${genre.slug}`, { defaultValue: seo.description });
+  const copyLang = resolveCopyLang(lang);
+  const genreCopy = buildLocalizedCopy({
+    lang: copyLang,
+    pageType: 'genre',
+    seedKey: `watch/genre/${genre.slug}`,
+    vars: { s: localizedGenreName, c: worldTerm(copyLang), t: localizedGenreName.toLowerCase(), n: channels.length },
+  });
+  const genreH1 = buildLocalizedHeading({
+    lang: copyLang,
+    pageType: 'genre',
+    vars: { s: localizedGenreName, c: worldTerm(copyLang), t: localizedGenreName.toLowerCase() },
+  });
+  const seoTitle = copyLang === 'en'
+    ? t(`genrePage.titles.${genre.slug}`, { defaultValue: seo.title })
+    : genreCopy.title;
+  const seoDescription = copyLang === 'en'
+    ? t(`genrePage.descriptions.${genre.slug}`, { defaultValue: seo.description })
+    : genreCopy.description;
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
