@@ -15,6 +15,7 @@ import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { getChannelEnrichment } from '@/data/channelEnrichment';
 import { buildChannelCopy, buildChannelMetaDescription } from '@/utils/channelCopy';
+import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, type CopyParagraph } from '@/utils/localizedCopy';
 import { GENRES, matchesGenre } from '@/data/genres';
 import { getCrossCountrySameGenre } from '@/data/crossCountryGenre';
 
