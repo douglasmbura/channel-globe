@@ -146,28 +146,49 @@ const WatchChannel = () => {
   if (!currentChannel) return null;
 
   const enrichment = channelSlug ? getChannelEnrichment(channelSlug) : undefined;
-  const channelTitle = `${currentChannel.name} Live – ${countryData.name} | CartoTV`;
-  const channelDescription = buildChannelMetaDescription({
-    channelName: currentChannel.name,
-    countryName: countryData.name,
-    category: currentChannel.category,
-    enrichment,
+  const copyLang = resolveCopyLang(lang);
+  const categoryLabel = (currentChannel.category || 'live TV').toLowerCase();
+  const localized = buildLocalizedCopy({
+    lang: copyLang,
+    pageType: 'channel',
+    seedKey: `watch/${countrySlug}/${channelSlug}`,
+    vars: { s: currentChannel.name, c: countryData.name, t: categoryLabel },
   });
-  const longCopy = buildChannelCopy({
-    channelName: currentChannel.name,
-    channelSlug: channelSlug || '',
-    countryName: countryData.name,
-    category: currentChannel.category,
-    enrichment,
+  const channelH1 = buildLocalizedHeading({
+    lang: copyLang,
+    pageType: 'channel',
+    vars: { s: currentChannel.name, c: countryData.name, t: categoryLabel },
   });
+  const channelTitle = copyLang === 'en'
+    ? `${currentChannel.name} Live – ${countryData.name} | CartoTV`
+    : localized.title;
+  const channelDescription = copyLang === 'en'
+    ? buildChannelMetaDescription({
+        channelName: currentChannel.name,
+        countryName: countryData.name,
+        category: currentChannel.category,
+        enrichment,
+      })
+    : localized.description;
+  // English keeps the enrichment-aware essay; other languages get long-form
+  // copy written in their own language so the URL is not a duplicate of /en.
+  const longCopy = copyLang === 'en'
+    ? buildChannelCopy({
+        channelName: currentChannel.name,
+        channelSlug: channelSlug || '',
+        countryName: countryData.name,
+        category: currentChannel.category,
+        enrichment,
+      })
+    : { paragraphs: localized.paragraphs };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
         defaultTitle={channelTitle}
         defaultDescription={channelDescription}
-        canonicalLang="en"
       />
+
       <ChannelJsonLd
         channelName={currentChannel.name}
         countryName={countryData.name}
