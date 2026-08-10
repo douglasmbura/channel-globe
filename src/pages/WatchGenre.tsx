@@ -199,11 +199,10 @@ const WatchGenre = () => {
       />
 
 
-      {/* Crawler-only semantic content */}
-      <div style={{ position: 'absolute', left: '-9999px', overflow: 'hidden', width: 1, height: 1 }} aria-hidden="true">
-        <article dangerouslySetInnerHTML={{ __html: seo.longContent }} />
+      {/* Country index for crawlers and readers */}
+      <div className="sr-only">
         <nav>
-          <h2>Browse by Country</h2>
+          <h2>{t('genrePage.browseByCountry', { defaultValue: 'Browse by country' })}</h2>
           <ul>
             {countries.slice(0, 30).map(c => (
               <li key={c.name}>
@@ -213,6 +212,7 @@ const WatchGenre = () => {
           </ul>
         </nav>
       </div>
+
 
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Breadcrumb */}
