@@ -1,6 +1,7 @@
-// Serves every child sitemap on demand, e.g. /sitemap-pages.xml,
-// /sitemap-watch-en.xml, /sitemap-channels-fr.xml. Generated in memory —
+// Serves every child sitemap on demand, e.g. /sitemaps/pages.xml,
+// /sitemaps/watch-en.xml, /sitemaps/channels-fr.xml. Generated in memory —
 // nothing is written to disk (the channel sitemaps alone are ~12 MB each).
+// Note: these live under /sitemaps/ so the "/$lang" route can't shadow them.
 import { createFileRoute } from "@tanstack/react-router";
 import { generateSitemapByName, xmlResponse } from "@/lib/sitemaps";
 
