@@ -39,7 +39,7 @@ function all(re: RegExp, s: string): string[] {
 const indexXml = generateSitemapIndex();
 if (!indexXml.includes("<sitemapindex")) errors.push("index: missing <sitemapindex> root");
 const indexLocs = all(/<sitemap>\s*<loc>([^<]+)<\/loc>/g, indexXml);
-const expected = listSitemapFilenames().map((f) => `${BASE_URL}/${f}`);
+const expected = listSitemapFilenames().map((f) => `${BASE_URL}/sitemaps/${f}.xml`);
 
 for (const loc of indexLocs) {
   if (!loc.startsWith(`${BASE_URL}/`)) errors.push(`index: non-absolute or off-domain loc "${loc}"`);
@@ -57,7 +57,7 @@ let totalUrls = 0;
 
 for (const loc of indexLocs) {
   const file = loc.slice(BASE_URL.length + 1);
-  const name = file.replace(/^sitemap-/, "").replace(/\.xml$/, "");
+  const name = file.replace(/^sitemaps\//, "").replace(/\.xml$/, "");
   const xml = generateSitemapByName(name);
   if (!xml) {
     errors.push(`${file}: does not render (generateSitemapByName returned null)`);
