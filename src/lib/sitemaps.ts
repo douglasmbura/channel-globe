@@ -75,7 +75,31 @@ function xmlHeader(): string {
 
 const GENRE_SLUGS = ["news", "sports", "kids", "entertainment", "music", "movies"];
 
-interface PathSpec { path: string; changefreq: string; priority: string; lastmod?: string }
+interface PathSpec { path: string; changefreq: string; priority: string; lastmod?: string; hreflang?: boolean }
+
+/**
+ * Core translated pages, per language.
+ * The blog index is English-only content, so it appears solely in the
+ * English pages sitemap and carries no hreflang alternates.
+ */
+function pagesPaths(lang: string): PathSpec[] {
+  const core = [
+    { path: "", changefreq: "daily", enPriority: "1.0", otherPriority: "0.9" },
+    { path: "/who-we-are", changefreq: "monthly", enPriority: "0.7", otherPriority: "0.6" },
+    { path: "/terms", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
+    { path: "/privacy", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
+  ];
+  const out: PathSpec[] = core.map((p) => ({
+    path: p.path,
+    changefreq: p.changefreq,
+    priority: lang === "en" ? p.enPriority : p.otherPriority,
+    hreflang: true,
+  }));
+  if (lang === "en") {
+    out.push({ path: "/blog", changefreq: "weekly", priority: "0.8", hreflang: false });
+  }
+  return out;
+}
 
 function watchPaths(): PathSpec[] {
   const out: PathSpec[] = [{ path: "/watch", changefreq: "daily", priority: "0.8" }];
@@ -126,13 +150,15 @@ function channelPaths(): PathSpec[] {
   return out;
 }
 
-const CONTENT_TYPES: Record<string, { paths: () => PathSpec[]; hreflang: boolean }> = {
+const CONTENT_TYPES: Record<string, { paths: (lang: string) => PathSpec[]; hreflang: boolean }> = {
+  "pages": { paths: pagesPaths, hreflang: true },
   "watch": { paths: watchPaths, hreflang: true },
   "genres": { paths: genrePaths, hreflang: true },
   "country-genres": { paths: countryGenrePaths, hreflang: true },
   "blog": { paths: blogPaths, hreflang: true },
   "channels": { paths: channelPaths, hreflang: true },
 };
+
 
 function chunkCount(total: number): number {
   return Math.max(1, Math.ceil(total / MAX_URLS_PER_SITEMAP));
