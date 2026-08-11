@@ -75,7 +75,31 @@ function xmlHeader(): string {
 
 const GENRE_SLUGS = ["news", "sports", "kids", "entertainment", "music", "movies"];
 
-interface PathSpec { path: string; changefreq: string; priority: string; lastmod?: string }
+interface PathSpec { path: string; changefreq: string; priority: string; lastmod?: string; hreflang?: boolean }
+
+/**
+ * Core translated pages, per language.
+ * The blog index is English-only content, so it appears solely in the
+ * English pages sitemap and carries no hreflang alternates.
+ */
+function pagesPaths(lang: string): PathSpec[] {
+  const core = [
+    { path: "", changefreq: "daily", enPriority: "1.0", otherPriority: "0.9" },
+    { path: "/who-we-are", changefreq: "monthly", enPriority: "0.7", otherPriority: "0.6" },
+    { path: "/terms", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
+    { path: "/privacy", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
+  ];
+  const out: PathSpec[] = core.map((p) => ({
+    path: p.path,
+    changefreq: p.changefreq,
+    priority: lang === "en" ? p.enPriority : p.otherPriority,
+    hreflang: true,
+  }));
+  if (lang === "en") {
+    out.push({ path: "/blog", changefreq: "weekly", priority: "0.8", hreflang: false });
+  }
+  return out;
+}
 
 function watchPaths(): PathSpec[] {
   const out: PathSpec[] = [{ path: "/watch", changefreq: "daily", priority: "0.8" }];
@@ -126,13 +150,15 @@ function channelPaths(): PathSpec[] {
   return out;
 }
 
-const CONTENT_TYPES: Record<string, { paths: () => PathSpec[]; hreflang: boolean }> = {
+const CONTENT_TYPES: Record<string, { paths: (lang: string) => PathSpec[]; hreflang: boolean }> = {
+  "pages": { paths: pagesPaths, hreflang: true },
   "watch": { paths: watchPaths, hreflang: true },
   "genres": { paths: genrePaths, hreflang: true },
   "country-genres": { paths: countryGenrePaths, hreflang: true },
   "blog": { paths: blogPaths, hreflang: true },
   "channels": { paths: channelPaths, hreflang: true },
 };
+
 
 function chunkCount(total: number): number {
   return Math.max(1, Math.ceil(total / MAX_URLS_PER_SITEMAP));
@@ -156,37 +182,38 @@ function filenamesFor(type: string, count: number): string[] {
  * Each is served at /sitemaps/<name>.xml.
  */
 export function listSitemapFilenames(): string[] {
-  const out: string[] = ["pages"];
+  const out: string[] = [];
   for (const [type, def] of Object.entries(CONTENT_TYPES)) {
-    out.push(...filenamesFor(type, def.paths().length));
+    out.push(...filenamesFor(type, def.paths("en").length));
   }
   return out;
 }
 
-/** Pages sitemap (translated core pages + English-only blog index). */
+/** Legacy alias: the English pages sitemap. */
 export function generatePagesSitemap(): string {
-  const multilingualPages = [
-    { path: "", changefreq: "daily", enPriority: "1.0", otherPriority: "0.9" },
-    { path: "/who-we-are", changefreq: "monthly", enPriority: "0.7", otherPriority: "0.6" },
-    { path: "/terms", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
-    { path: "/privacy", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
-  ];
-  const urls: string[] = [];
-  for (const page of multilingualPages) {
-    for (const lang of LANGUAGES) {
-      const priority = lang === "en" ? page.enPriority : page.otherPriority;
-      urls.push(urlEntry(lang, page.path, page.changefreq, priority, true));
-    }
-  }
-  urls.push(urlEntry("en", "/blog", "weekly", "0.8"));
+  return renderSitemap("pages", "en", 1)!;
+}
+
+function renderSitemap(type: string, lang: string, chunk: number): string | null {
+  const def = CONTENT_TYPES[type];
+  if (!def) return null;
+  const paths = def.paths(lang);
+  const chunks = chunkCount(def.paths("en").length);
+  if (chunk < 1 || chunk > chunks) return null;
+
+  const slice = paths.slice((chunk - 1) * MAX_URLS_PER_SITEMAP, chunk * MAX_URLS_PER_SITEMAP);
+  const urls = slice.map((p) =>
+    urlEntry(lang, p.path, p.changefreq, p.priority, p.hreflang ?? def.hreflang, p.lastmod),
+  );
   return `${xmlHeader()}\n\n${urls.join("\n\n")}\n\n</urlset>`;
 }
 
 /**
  * Render one named child sitemap on demand, or null when the name is unknown.
- * @param name e.g. "pages", "watch-en", "channels-fr", "channels-fr-2"
+ * @param name e.g. "pages-en", "watch-en", "channels-fr", "channels-fr-2"
  */
 export function generateSitemapByName(name: string): string | null {
+  // Legacy single-file pages sitemap.
   if (name === "pages") return generatePagesSitemap();
 
   // Parse `${type}-${lang}` or `${type}-${lang}-${chunk}`
@@ -197,17 +224,13 @@ export function generateSitemapByName(name: string): string | null {
   const def = CONTENT_TYPES[type];
   if (!def) return null;
 
-  const paths = def.paths();
-  const chunks = chunkCount(paths.length);
-  const chunk = chunkStr ? parseInt(chunkStr, 10) : 1;
-  if (chunk < 1 || chunk > chunks) return null;
+  const chunks = chunkCount(def.paths("en").length);
   if (chunks === 1 && chunkStr) return null;
   if (chunks > 1 && !chunkStr) return null;
 
-  const slice = paths.slice((chunk - 1) * MAX_URLS_PER_SITEMAP, chunk * MAX_URLS_PER_SITEMAP);
-  const urls = slice.map((p) => urlEntry(lang, p.path, p.changefreq, p.priority, def.hreflang, p.lastmod));
-  return `${xmlHeader()}\n\n${urls.join("\n\n")}\n\n</urlset>`;
+  return renderSitemap(type, lang, chunkStr ? parseInt(chunkStr, 10) : 1);
 }
+
 
 /** Sitemap index referencing every child sitemap. */
 export function generateSitemapIndex(): string {
