@@ -143,17 +143,20 @@ function filenamesFor(type: string, count: number): string[] {
   const out: string[] = [];
   for (const lang of LANGUAGES) {
     if (chunks === 1) {
-      out.push(`sitemap-${type}-${lang}.xml`);
+      out.push(`${type}-${lang}`);
     } else {
-      for (let i = 1; i <= chunks; i++) out.push(`sitemap-${type}-${lang}-${i}.xml`);
+      for (let i = 1; i <= chunks; i++) out.push(`${type}-${lang}-${i}`);
     }
   }
   return out;
 }
 
-/** All child sitemap filenames, computed without rendering any XML. */
+/**
+ * All child sitemap names, computed without rendering any XML.
+ * Each is served at /sitemaps/<name>.xml.
+ */
 export function listSitemapFilenames(): string[] {
-  const out: string[] = ["sitemap-pages.xml"];
+  const out: string[] = ["pages"];
   for (const [type, def] of Object.entries(CONTENT_TYPES)) {
     out.push(...filenamesFor(type, def.paths().length));
   }
@@ -209,7 +212,7 @@ export function generateSitemapByName(name: string): string | null {
 /** Sitemap index referencing every child sitemap. */
 export function generateSitemapIndex(): string {
   const entries = listSitemapFilenames()
-    .map((f) => `  <sitemap>\n    <loc>${BASE_URL}/${f}</loc>\n  </sitemap>`)
+    .map((f) => `  <sitemap>\n    <loc>${BASE_URL}/sitemaps/${f}.xml</loc>\n  </sitemap>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

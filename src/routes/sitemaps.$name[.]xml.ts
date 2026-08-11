@@ -4,7 +4,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { generateSitemapByName, xmlResponse } from "@/lib/sitemaps";
 
-export const Route = createFileRoute("/sitemap-$name.xml")({
+export const Route = createFileRoute("/sitemaps/$name.xml")({
   server: {
     handlers: {
       GET: async ({ params }: { params: { name: string } }) => {
