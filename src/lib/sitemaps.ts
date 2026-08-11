@@ -182,37 +182,38 @@ function filenamesFor(type: string, count: number): string[] {
  * Each is served at /sitemaps/<name>.xml.
  */
 export function listSitemapFilenames(): string[] {
-  const out: string[] = ["pages"];
+  const out: string[] = [];
   for (const [type, def] of Object.entries(CONTENT_TYPES)) {
-    out.push(...filenamesFor(type, def.paths().length));
+    out.push(...filenamesFor(type, def.paths("en").length));
   }
   return out;
 }
 
-/** Pages sitemap (translated core pages + English-only blog index). */
+/** Legacy alias: the English pages sitemap. */
 export function generatePagesSitemap(): string {
-  const multilingualPages = [
-    { path: "", changefreq: "daily", enPriority: "1.0", otherPriority: "0.9" },
-    { path: "/who-we-are", changefreq: "monthly", enPriority: "0.7", otherPriority: "0.6" },
-    { path: "/terms", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
-    { path: "/privacy", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
-  ];
-  const urls: string[] = [];
-  for (const page of multilingualPages) {
-    for (const lang of LANGUAGES) {
-      const priority = lang === "en" ? page.enPriority : page.otherPriority;
-      urls.push(urlEntry(lang, page.path, page.changefreq, priority, true));
-    }
-  }
-  urls.push(urlEntry("en", "/blog", "weekly", "0.8"));
+  return renderSitemap("pages", "en", 1)!;
+}
+
+function renderSitemap(type: string, lang: string, chunk: number): string | null {
+  const def = CONTENT_TYPES[type];
+  if (!def) return null;
+  const paths = def.paths(lang);
+  const chunks = chunkCount(def.paths("en").length);
+  if (chunk < 1 || chunk > chunks) return null;
+
+  const slice = paths.slice((chunk - 1) * MAX_URLS_PER_SITEMAP, chunk * MAX_URLS_PER_SITEMAP);
+  const urls = slice.map((p) =>
+    urlEntry(lang, p.path, p.changefreq, p.priority, p.hreflang ?? def.hreflang, p.lastmod),
+  );
   return `${xmlHeader()}\n\n${urls.join("\n\n")}\n\n</urlset>`;
 }
 
 /**
  * Render one named child sitemap on demand, or null when the name is unknown.
- * @param name e.g. "pages", "watch-en", "channels-fr", "channels-fr-2"
+ * @param name e.g. "pages-en", "watch-en", "channels-fr", "channels-fr-2"
  */
 export function generateSitemapByName(name: string): string | null {
+  // Legacy single-file pages sitemap.
   if (name === "pages") return generatePagesSitemap();
 
   // Parse `${type}-${lang}` or `${type}-${lang}-${chunk}`
@@ -223,17 +224,13 @@ export function generateSitemapByName(name: string): string | null {
   const def = CONTENT_TYPES[type];
   if (!def) return null;
 
-  const paths = def.paths();
-  const chunks = chunkCount(paths.length);
-  const chunk = chunkStr ? parseInt(chunkStr, 10) : 1;
-  if (chunk < 1 || chunk > chunks) return null;
+  const chunks = chunkCount(def.paths("en").length);
   if (chunks === 1 && chunkStr) return null;
   if (chunks > 1 && !chunkStr) return null;
 
-  const slice = paths.slice((chunk - 1) * MAX_URLS_PER_SITEMAP, chunk * MAX_URLS_PER_SITEMAP);
-  const urls = slice.map((p) => urlEntry(lang, p.path, p.changefreq, p.priority, def.hreflang, p.lastmod));
-  return `${xmlHeader()}\n\n${urls.join("\n\n")}\n\n</urlset>`;
+  return renderSitemap(type, lang, chunkStr ? parseInt(chunkStr, 10) : 1);
 }
+
 
 /** Sitemap index referencing every child sitemap. */
 export function generateSitemapIndex(): string {
