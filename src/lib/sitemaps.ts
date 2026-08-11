@@ -8,6 +8,7 @@
  */
 
 import manifest from "../../scripts/channel-manifest.json";
+import { blogPosts } from "@/data/blog/posts";
 
 const BASE_URL = "https://cartotv.com";
 export const LANGUAGES = ["en", "es", "fr", "de", "pt", "ar", "zh", "hi", "sw", "id", "ru"];
@@ -54,10 +55,11 @@ function hreflangBlock(path: string): string {
   return links.join("\n");
 }
 
-function urlEntry(lang: string, path: string, changefreq: string, priority: string, withHreflang = false): string {
+function urlEntry(lang: string, path: string, changefreq: string, priority: string, withHreflang = false, lastmod?: string): string {
   const hreflang = withHreflang ? `\n${hreflangBlock(path)}` : "";
+  const lastmodLine = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : "";
   return `  <url>
-    <loc>${BASE_URL}/${lang}${path}</loc>
+    <loc>${BASE_URL}/${lang}${path}</loc>${lastmodLine}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>${hreflang}
   </url>`;
@@ -69,25 +71,10 @@ function xmlHeader(): string {
         xmlns:xhtml="http://www.w3.org/1999/xhtml">`;
 }
 
-// Blog post slugs — keep in sync with src/data/blog/posts.ts
-const BLOG_SLUGS = [
-  "best-free-tv-channels-from-india", "best-free-tv-channels-from-united-states",
-  "best-free-tv-channels-from-united-kingdom", "best-free-tv-channels-from-france",
-  "best-free-tv-channels-from-brazil", "best-free-tv-channels-from-germany",
-  "best-free-tv-channels-from-japan", "watch-live-news-channels-free-worldwide",
-  "best-free-sports-channels-to-watch-online", "best-free-tv-channels-from-nigeria",
-  "best-free-tv-channels-from-turkey", "best-free-tv-channels-from-south-korea",
-  "best-free-tv-channels-from-mexico", "best-free-arabic-tv-channels-to-watch-online",
-  "best-free-tv-channels-from-italy", "best-free-tv-channels-from-spain",
-  "best-free-tv-channels-from-egypt", "best-free-tv-channels-from-russia",
-  "how-to-watch-free-tv-channels-online-without-cable", "best-free-tv-channels-from-china",
-  "best-free-tv-channels-from-kenya", "best-free-tv-channels-from-indonesia",
-  "best-free-tv-channels-from-pakistan", "best-free-tv-channels-from-argentina",
-];
 
 const GENRE_SLUGS = ["news", "sports", "kids", "entertainment", "music", "movies"];
 
-interface PathSpec { path: string; changefreq: string; priority: string }
+interface PathSpec { path: string; changefreq: string; priority: string; lastmod?: string }
 
 function watchPaths(): PathSpec[] {
   const out: PathSpec[] = [{ path: "/watch", changefreq: "daily", priority: "0.8" }];
@@ -116,8 +103,15 @@ function countryGenrePaths(): PathSpec[] {
   return out;
 }
 
+// <lastmod> comes from each post's own publication date in src/data/blog/posts.ts —
+// a page-specific timestamp, never the build date.
 function blogPaths(): PathSpec[] {
-  return BLOG_SLUGS.map((slug) => ({ path: `/blog/${slug}`, changefreq: "monthly", priority: "0.7" }));
+  return blogPosts.map((post) => ({
+    path: `/blog/${post.slug}`,
+    changefreq: "monthly",
+    priority: "0.7",
+    lastmod: post.date,
+  }));
 }
 
 function channelPaths(): PathSpec[] {
@@ -207,7 +201,7 @@ export function generateSitemapByName(name: string): string | null {
   if (chunks > 1 && !chunkStr) return null;
 
   const slice = paths.slice((chunk - 1) * MAX_URLS_PER_SITEMAP, chunk * MAX_URLS_PER_SITEMAP);
-  const urls = slice.map((p) => urlEntry(lang, p.path, p.changefreq, p.priority, def.hreflang));
+  const urls = slice.map((p) => urlEntry(lang, p.path, p.changefreq, p.priority, def.hreflang, p.lastmod));
   return `${xmlHeader()}\n\n${urls.join("\n\n")}\n\n</urlset>`;
 }
 
