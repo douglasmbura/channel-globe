@@ -24,7 +24,7 @@ import { Route as LangTermsRouteImport } from './routes/$lang.terms'
 import { Route as LangWhoWeAreRouteImport } from './routes/$lang.who-we-are'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
-import { Route as SitemapsNameDotxmlRouteImport } from './routes/sitemaps.$name[.]xml'
+import { Route as SitemapsNameRouteImport } from './routes/sitemaps.$name'
 import { Route as LangBlogIndexRouteImport } from './routes/$lang.blog.index'
 import { Route as LangBlogSlugRouteImport } from './routes/$lang.blog.$slug'
 import { Route as LangWatchIndexRouteImport } from './routes/$lang.watch.index'
@@ -113,9 +113,9 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SitemapsNameDotxmlRoute = SitemapsNameDotxmlRouteImport.update({
-  id: '/sitemaps/$name.xml',
-  path: '/sitemaps/$name.xml',
+const SitemapsNameRoute = SitemapsNameRouteImport.update({
+  id: '/sitemaps/$name',
+  path: '/sitemaps/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LangBlogIndexRoute = LangBlogIndexRouteImport.update({
@@ -186,7 +186,7 @@ export interface FileRoutesByFullPath {
   '/$lang/who-we-are': typeof LangWhoWeAreRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/sitemaps/$name.xml': typeof SitemapsNameDotxmlRoute
+  '/sitemaps/$name': typeof SitemapsNameRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/blog/$slug': typeof LangBlogSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -213,7 +213,7 @@ export interface FileRoutesByTo {
   '/$lang/who-we-are': typeof LangWhoWeAreRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/sitemaps/$name.xml': typeof SitemapsNameDotxmlRoute
+  '/sitemaps/$name': typeof SitemapsNameRoute
   '/$lang': typeof LangIndexRoute
   '/$lang/blog/$slug': typeof LangBlogSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -242,7 +242,7 @@ export interface FileRoutesById {
   '/$lang/who-we-are': typeof LangWhoWeAreRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/sitemaps/$name.xml': typeof SitemapsNameDotxmlRoute
+  '/sitemaps/$name': typeof SitemapsNameRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/blog/$slug': typeof LangBlogSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -272,7 +272,7 @@ export interface FileRouteTypes {
     | '/$lang/who-we-are'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
-    | '/sitemaps/$name.xml'
+    | '/sitemaps/$name'
     | '/$lang/'
     | '/$lang/blog/$slug'
     | '/.lovable/oauth/consent'
@@ -299,7 +299,7 @@ export interface FileRouteTypes {
     | '/$lang/who-we-are'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
-    | '/sitemaps/$name.xml'
+    | '/sitemaps/$name'
     | '/$lang'
     | '/$lang/blog/$slug'
     | '/.lovable/oauth/consent'
@@ -327,7 +327,7 @@ export interface FileRouteTypes {
     | '/$lang/who-we-are'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
-    | '/sitemaps/$name.xml'
+    | '/sitemaps/$name'
     | '/$lang/'
     | '/$lang/blog/$slug'
     | '/.lovable/oauth/consent'
@@ -352,7 +352,7 @@ export interface RootRouteChildren {
   WhoWeAreRoute: typeof WhoWeAreRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  SitemapsNameDotxmlRoute: typeof SitemapsNameDotxmlRoute
+  SitemapsNameRoute: typeof SitemapsNameRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
 }
@@ -464,11 +464,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemaps/$name.xml': {
-      id: '/sitemaps/$name.xml'
-      path: '/sitemaps/$name.xml'
-      fullPath: '/sitemaps/$name.xml'
-      preLoaderRoute: typeof SitemapsNameDotxmlRouteImport
+    '/sitemaps/$name': {
+      id: '/sitemaps/$name'
+      path: '/sitemaps/$name'
+      fullPath: '/sitemaps/$name'
+      preLoaderRoute: typeof SitemapsNameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$lang/blog/': {
@@ -590,7 +590,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
-  SitemapsNameDotxmlRoute: SitemapsNameDotxmlRoute,
+  SitemapsNameRoute: SitemapsNameRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
 }
