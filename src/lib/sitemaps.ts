@@ -3,8 +3,9 @@
  * (src/routes/sitemap*.xml.ts). Replaces the old build-time generator in
  * scripts/generate-sitemaps.ts; the files are no longer written to disk.
  *
- * <lastmod> is intentionally omitted: the old generator stamped the build date,
- * which is not a page-specific change timestamp.
+ * <lastmod> is emitted only where an authoritative, page-specific timestamp
+ * exists (blog post publication dates). It is never stamped from the build date.
+
  */
 
 import manifest from "../../scripts/channel-manifest.json";
