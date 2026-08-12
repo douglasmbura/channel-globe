@@ -270,7 +270,9 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
           <Preload all />
         </Suspense>
       </Canvas>
+      </div>
       </GlobeErrorBoundary>
+
 
     );
   }
