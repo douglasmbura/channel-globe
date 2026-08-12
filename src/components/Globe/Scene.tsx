@@ -1,4 +1,4 @@
-import { Suspense, useRef, useImperativeHandle, forwardRef, useState, Component, type ReactNode } from 'react';
+import { Suspense, useRef, useImperativeHandle, forwardRef, useState, useEffect, Component, type ReactNode } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars, Preload } from '@react-three/drei';
 import * as THREE from 'three';
