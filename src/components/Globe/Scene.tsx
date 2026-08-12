@@ -218,7 +218,9 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
 
     return (
       <GlobeErrorBoundary>
+      <div ref={containerRef} className="w-full h-full">
       <Canvas
+
         camera={{ position: [0, 0, 2.5], fov: 45 }}
         dpr={[1, 2]}
         frameloop="always"
