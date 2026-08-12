@@ -167,6 +167,30 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
     const controlsRef = useRef<any>(null);
     const [isPaused, setIsPaused] = useState(false);
     const [webglSupported] = useState(detectWebGL);
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    // In embedded/iframe contexts the initial resize observation can be missed,
+    // leaving the WebGL canvas at its default 300x150 and the globe invisible.
+    // Nudge the measurement a few times after mount until the canvas is sized.
+    useEffect(() => {
+      if (!webglSupported) return;
+      let tries = 0;
+      const kick = () => {
+        const canvas = containerRef.current?.querySelector('canvas');
+        const sized = canvas ? canvas.width > 320 : false;
+        if (!sized) window.dispatchEvent(new Event('resize'));
+        if (++tries > 12 || sized) {
+          window.clearInterval(id);
+        }
+      };
+      const id = window.setInterval(kick, 250);
+      const raf = requestAnimationFrame(kick);
+      return () => {
+        window.clearInterval(id);
+        cancelAnimationFrame(raf);
+      };
+    }, [webglSupported]);
+
     const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const pauseRotation = () => {
