@@ -7,7 +7,7 @@ import {
   Scripts,
   useRouter,
 } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -19,10 +19,12 @@ import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
 
+const CONSENT_KEY = "cartotv_consent";
+
 declare global {
   interface Window {
-    __cartotvActivateTrackers?: () => void;
     OneSignalDeferred?: Array<(oneSignal: { init: (options: Record<string, unknown>) => Promise<void> }) => void | Promise<void>>;
+    adsbygoogle?: unknown[];
   }
 }
 
@@ -190,8 +192,9 @@ function RootComponent() {
             <Toaster />
             <Sonner />
             <CookieConsent />
-            <ConsentAwareTrackers />
+            <Trackers />
             <Outlet />
+            <SitewideAdUnit />
           </TooltipProvider>
         </AuthProvider>
       </QueryClientProvider>
@@ -199,26 +202,16 @@ function RootComponent() {
   );
 }
 
-function ConsentAwareTrackers() {
-  const [enabled, setEnabled] = useState(false);
-
+function Trackers() {
   useEffect(() => {
-    const activate = () => setEnabled(true);
+    // Default posture is "accepted" — only an explicit prior rejection skips this.
+    let rejected = false;
     try {
-      if (localStorage.getItem("cartotv_consent") === "accepted") activate();
+      rejected = localStorage.getItem(CONSENT_KEY) === "rejected";
     } catch {
-      // Keep trackers disabled when storage is unavailable.
+      // If storage is unavailable, fall back to firing (default-accepted).
     }
-    window.addEventListener("cartotv:consent-accepted", activate);
-    window.__cartotvActivateTrackers = activate;
-    return () => {
-      window.removeEventListener("cartotv:consent-accepted", activate);
-      delete window.__cartotvActivateTrackers;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!enabled || document.querySelector("[data-cartotv-trackers]")) return;
+    if (rejected || document.querySelector("[data-cartotv-trackers]")) return;
 
     const marker = document.createElement("meta");
     marker.dataset.cartotvTrackers = "true";
@@ -231,16 +224,27 @@ function ConsentAwareTrackers() {
       document.head.appendChild(script);
     };
 
+    // Google Analytics
     const analyticsConfig = document.createElement("script");
     analyticsConfig.textContent =
       "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LVEWCM7QE2');";
     document.head.appendChild(analyticsConfig);
     appendScript("https://www.googletagmanager.com/gtag/js?id=G-LVEWCM7QE2", { async: "" });
+
+    // AdSense loader
     appendScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361", {
       async: "",
       crossorigin: "anonymous",
     });
 
+    // Auto Ads — tells Google to scan the page and place ads itself,
+    // no per-page <ins> tags required for this part.
+    const autoAdsConfig = document.createElement("script");
+    autoAdsConfig.textContent =
+      "(window.adsbygoogle = window.adsbygoogle || []).push({ google_ad_client: 'ca-pub-2116450199889361', enable_page_level_ads: true });";
+    document.head.appendChild(autoAdsConfig);
+
+    // OneSignal
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push(async (OneSignal) => {
       await OneSignal.init({
@@ -250,9 +254,39 @@ function ConsentAwareTrackers() {
       });
     });
     appendScript("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js", { defer: "" });
-  }, [enabled]);
+  }, []);
 
   return null;
+}
+
+/**
+ * One manual, responsive display ad unit rendered on every page via the root
+ * layout — sits below the page's main content (after <Outlet/>). This is
+ * separate from Auto Ads above: Auto Ads places ads Google chooses to place
+ * automatically; this is a guaranteed slot you control the position of.
+ * Replace data-ad-slot with a real slot ID from your AdSense dashboard.
+ */
+function SitewideAdUnit() {
+  useEffect(() => {
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {
+      // adsbygoogle.js may not have loaded yet (e.g. consent rejected) — ignore.
+    }
+  }, []);
+
+  return (
+    <div className="w-full flex justify-center py-4" data-testid="sitewide-ad-slot">
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block", width: "100%", maxWidth: "970px" }}
+        data-ad-client="ca-pub-2116450199889361"
+        data-ad-slot="9987172782"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </div>
+  );
 }
 
 function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
