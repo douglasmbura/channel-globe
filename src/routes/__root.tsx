@@ -35,7 +35,7 @@ import "@/i18n/config";
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.onesignal.com https://*.onesignal.com https://onesignal.com https://challenges.cloudflare.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com https://cdn.onesignal.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https: http:",
   "media-src 'self' blob: https: http:",
@@ -193,7 +193,6 @@ function RootComponent() {
             <CookieConsent />
             <Trackers />
             <Outlet />
-            <SitewideAdUnit />
           </TooltipProvider>
         </AuthProvider>
       </QueryClientProvider>
@@ -230,18 +229,13 @@ function Trackers() {
     document.head.appendChild(analyticsConfig);
     appendScript("https://www.googletagmanager.com/gtag/js?id=G-LVEWCM7QE2", { async: "" });
 
-    // AdSense loader
+    // AdSense loader — Auto Ads is enabled at the dashboard level, so no
+    // separate 'enable_page_level_ads' push is added here (pushing it again
+    // in code causes a "Only one 'enable_page_level_ads' allowed" error).
     appendScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361", {
       async: "",
       crossorigin: "anonymous",
     });
-
-    // Auto Ads — tells Google to scan the page and place ads itself,
-    // no per-page <ins> tags required for this part.
-    const autoAdsConfig = document.createElement("script");
-    autoAdsConfig.textContent =
-      "(window.adsbygoogle = window.adsbygoogle || []).push({ google_ad_client: 'ca-pub-2116450199889361', enable_page_level_ads: true });";
-    document.head.appendChild(autoAdsConfig);
 
     // OneSignal
     window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -256,37 +250,6 @@ function Trackers() {
   }, []);
 
   return null;
-}
-
-/**
- * One manual, responsive display ad unit rendered on every page via the root
- * layout — sits below the page's main content (after <Outlet/>). This is
- * separate from Auto Ads above: Auto Ads places ads Google chooses to place
- * automatically; this is a guaranteed slot you control the position of.
- * Replace data-ad-slot with a real slot ID from your AdSense dashboard.
- */
-
-function SitewideAdUnit() {
-  useEffect(() => {
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // adsbygoogle.js may not have loaded yet (e.g. consent rejected) — ignore.
-    }
-  }, []);
-
-  return (
-    <div className="w-full flex justify-center py-4" data-testid="sitewide-ad-slot">
-      <ins
-        className="adsbygoogle"
-        style={{ display: "block", width: "100%", maxWidth: "970px" }}
-        data-ad-client="ca-pub-2116450199889361"
-        data-ad-slot="XXXXXXXXX"
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
-    </div>
-  );
 }
 
 function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
