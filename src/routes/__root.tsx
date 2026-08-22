@@ -265,7 +265,7 @@ function Trackers() {
  * automatically; this is a guaranteed slot you control the position of.
  * Replace data-ad-slot with a real slot ID from your AdSense dashboard.
  */
-/**
+
 function SitewideAdUnit() {
   useEffect(() => {
     try {
@@ -288,7 +288,7 @@ function SitewideAdUnit() {
     </div>
   );
 }
-*/
+
 function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
