@@ -277,14 +277,18 @@ function SitewideAdUnit() {
 
   return (
     <div className="w-full flex justify-center py-4" data-testid="sitewide-ad-slot">
-      <ins
-        className="adsbygoogle"
-        style={{ display: "block", width: "100%", maxWidth: "970px" }}
-        data-ad-client="ca-pub-2116450199889361"
-        data-ad-slot="9987172782"
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361"
+     crossorigin="anonymous"></script>
+<!-- Carto-Responsive-Ad -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2116450199889361"
+     data-ad-slot="9987172782"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
     </div>
   );
 }
