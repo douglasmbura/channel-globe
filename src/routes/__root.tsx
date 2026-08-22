@@ -281,7 +281,7 @@ function SitewideAdUnit() {
         className="adsbygoogle"
         style={{ display: "block", width: "100%", maxWidth: "970px" }}
         data-ad-client="ca-pub-2116450199889361"
-        data-ad-slot="XXXXXXXXX_XXXX_PUT YOUR ID HERE"
+        data-ad-slot="XXXXXXXXX"
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
