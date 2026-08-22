@@ -265,6 +265,7 @@ function Trackers() {
  * automatically; this is a guaranteed slot you control the position of.
  * Replace data-ad-slot with a real slot ID from your AdSense dashboard.
  */
+/**
 function SitewideAdUnit() {
   useEffect(() => {
     try {
@@ -280,14 +281,14 @@ function SitewideAdUnit() {
         className="adsbygoogle"
         style={{ display: "block", width: "100%", maxWidth: "970px" }}
         data-ad-client="ca-pub-2116450199889361"
-        data-ad-slot="9987172782"
+        data-ad-slot="XXXXXXXXX_XXXX_PUT YOUR ID HERE"
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
     </div>
   );
 }
-
+*/
 function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
