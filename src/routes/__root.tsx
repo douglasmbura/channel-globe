@@ -7,7 +7,7 @@ import {
   Scripts,
   useRouter,
 } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -18,6 +18,13 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
+
+declare global {
+  interface Window {
+    __cartotvActivateTrackers?: () => void;
+    OneSignalDeferred?: Array<(oneSignal: { init: (options: Record<string, unknown>) => Promise<void> }) => void | Promise<void>>;
+  }
+}
 
 // ported from main.tsx — i18next init (11 languages; browser detection is internally guarded)
 import "@/i18n/config";
@@ -82,24 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "dns-prefetch", href: "https://cdn.onesignal.com" },
     ],
     scripts: [
-      // ported from index.html — AdSense
-      {
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361",
-        async: true,
-        crossOrigin: "anonymous",
-      },
-      // ported from index.html — Google Analytics (gtag.js)
-      { src: "https://www.googletagmanager.com/gtag/js?id=G-LVEWCM7QE2", async: true },
-      {
-        children:
-          "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LVEWCM7QE2');",
-      },
-      // ported from index.html — OneSignal
-      { src: "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js", defer: true },
-      {
-        children:
-          'window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async function(OneSignal) { await OneSignal.init({ appId: "4c598172-f798-4bd2-9483-90e2aefaf259" }); });',
-      },
+
     ],
   }),
   shellComponent: RootShell,
@@ -200,12 +190,69 @@ function RootComponent() {
             <Toaster />
             <Sonner />
             <CookieConsent />
+            <ConsentAwareTrackers />
             <Outlet />
           </TooltipProvider>
         </AuthProvider>
       </QueryClientProvider>
     </HelmetProvider>
   );
+}
+
+function ConsentAwareTrackers() {
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    const activate = () => setEnabled(true);
+    try {
+      if (localStorage.getItem("cartotv_consent") === "accepted") activate();
+    } catch {
+      // Keep trackers disabled when storage is unavailable.
+    }
+    window.addEventListener("cartotv:consent-accepted", activate);
+    window.__cartotvActivateTrackers = activate;
+    return () => {
+      window.removeEventListener("cartotv:consent-accepted", activate);
+      delete window.__cartotvActivateTrackers;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!enabled || document.querySelector("[data-cartotv-trackers]")) return;
+
+    const marker = document.createElement("meta");
+    marker.dataset.cartotvTrackers = "true";
+    document.head.appendChild(marker);
+
+    const appendScript = (src: string, attributes: Record<string, string> = {}) => {
+      const script = document.createElement("script");
+      script.src = src;
+      Object.entries(attributes).forEach(([key, value]) => script.setAttribute(key, value));
+      document.head.appendChild(script);
+    };
+
+    const analyticsConfig = document.createElement("script");
+    analyticsConfig.textContent =
+      "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LVEWCM7QE2');";
+    document.head.appendChild(analyticsConfig);
+    appendScript("https://www.googletagmanager.com/gtag/js?id=G-LVEWCM7QE2", { async: "" });
+    appendScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361", {
+      async: "",
+      crossorigin: "anonymous",
+    });
+
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async (OneSignal) => {
+      await OneSignal.init({
+        appId: "4c598172-f798-4bd2-9483-90e2aefaf259",
+        serviceWorkerPath: "/OneSignalSDKWorker.js",
+        serviceWorkerParam: { scope: "/" },
+      });
+    });
+    appendScript("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js", { defer: "" });
+  }, [enabled]);
+
+  return null;
 }
 
 function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
