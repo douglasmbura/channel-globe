@@ -34,19 +34,18 @@ import "@/i18n/config";
 // ported from index.html — sitewide Content-Security-Policy
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://cdn.onesignal.com https://*.onesignal.com https://onesignal.com https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.onesignal.com https://*.onesignal.com https://onesignal.com https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https: http:",
   "media-src 'self' blob: https: http:",
   "connect-src 'self' https: wss: http:",
-  "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.onesignal.com https://challenges.cloudflare.com",
+  "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.onesignal.com https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'self'",
 ].join("; ");
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -277,18 +276,14 @@ function SitewideAdUnit() {
 
   return (
     <div className="w-full flex justify-center py-4" data-testid="sitewide-ad-slot">
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361"
-     crossorigin="anonymous"></script>
-<!-- Carto-Responsive-Ad -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-2116450199889361"
-     data-ad-slot="9987172782"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block", width: "100%", maxWidth: "970px" }}
+        data-ad-client="ca-pub-2116450199889361"
+        data-ad-slot="9987172782"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </div>
   );
 }
