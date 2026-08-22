@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from '@/lib/router-compat';
@@ -93,27 +93,6 @@ export const SEOHead = ({
   const xDefaultHref = `${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
   
   const pageConfig = PAGE_CONFIG[pageType];
-
-  useEffect(() => {
-    document.querySelectorAll('link[rel="canonical"]:not([data-rh])').forEach(el => el.remove());
-    document.querySelectorAll('link[hreflang]:not([data-rh])').forEach(el => el.remove());
-    document.querySelectorAll('script[data-prerender]:not([data-rh]), script[data-seo-jsonld]:not([data-rh])').forEach(el => el.remove());
-    document.querySelectorAll([
-      'meta[name="description"]:not([data-rh])',
-      'meta[property="og:title"]:not([data-rh])',
-      'meta[property="og:description"]:not([data-rh])',
-      'meta[property="og:url"]:not([data-rh])',
-      'meta[property="og:image"]:not([data-rh])',
-      'meta[property="og:type"]:not([data-rh])',
-      'meta[property="og:site_name"]:not([data-rh])',
-      'meta[property="og:locale"]:not([data-rh])',
-      'meta[property="og:locale:alternate"]:not([data-rh])',
-      'meta[name="twitter:card"]:not([data-rh])',
-      'meta[name="twitter:title"]:not([data-rh])',
-      'meta[name="twitter:description"]:not([data-rh])',
-      'meta[name="twitter:image"]:not([data-rh])',
-    ].join(',')).forEach(el => el.remove());
-  }, [location.pathname]);
 
   // Generate JSON-LD structured data based on page type
   const generateJsonLd = useMemo(() => {
