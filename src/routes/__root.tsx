@@ -55,7 +55,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
       { name: "msvalidate.01", content: "54877744799106B3304BF9074BD01A16" },
       { httpEquiv: "Content-Security-Policy", content: CSP },
-      { title: "CartoTV – Free Live TV Channels Worldwide" },
+      { title: "Carto TV: Free Live TV Channels Worldwide" },
       {
         name: "description",
         content:

@@ -11,7 +11,12 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
+Disallow: /auth
+Disallow: /oauth
+Disallow: /mcp
+Disallow: /.mcp/
+Disallow: /.well-known/
 
-# Sitemap index containing 44+ sitemaps (5 content types × 11 languages)
-# Each URL includes self-referential hreflang for all 11 language variants
+# Sitemap index containing the generated multilingual content sitemaps.
+# Each translated URL includes self-referential hreflang for all 11 language variants.
 Sitemap: https://cartotv.com/sitemap-index.xml

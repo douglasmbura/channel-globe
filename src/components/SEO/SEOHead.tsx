@@ -20,6 +20,8 @@ interface SEOHeadProps {
    * routes consolidate to the English URL instead of self-canonicalizing.
    */
   canonicalLang?: string;
+  /** Prevent utility pages from appearing in search results. */
+  noindex?: boolean;
 }
 
 interface PageSEOConfig {
@@ -55,10 +57,11 @@ const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
 export const SEOHead = ({ 
   titleKey = 'seo.title',
   descriptionKey = 'seo.description',
-  defaultTitle = 'Carto TV - Live TV Streaming Worldwide',
+  defaultTitle = 'Carto TV: Free Live TV Channels Worldwide',
   defaultDescription = 'Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe.',
   pageType = 'home',
   ogType = 'website',
+  noindex = false,
 }: SEOHeadProps) => {
   const { t, i18n } = useTranslation();
   const location = useLocation();
@@ -320,6 +323,7 @@ export const SEOHead = ({
     <Helmet htmlAttributes={{ lang: currentLang, dir: currentLangData?.dir || 'ltr' }}>
       <title>{title}</title>
       <meta name="description" content={description} />
+      <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
       <link rel="canonical" href={canonicalUrl} />
       {alternateLinks.map((link) => (
         <link key={link.hreflang} rel={link.rel} hrefLang={link.hreflang} href={link.href} />
