@@ -102,6 +102,7 @@ export default function Auth() {
       <SEOHead
         defaultTitle="Sign in — Carto TV"
         defaultDescription="Sign in to Carto TV to save favourites, sync across devices, and access member features."
+        noindex
       />
       <Card className="w-full max-w-md">
         <CardHeader>
