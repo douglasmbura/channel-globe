@@ -17,6 +17,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
 import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { injectSpeedInsights } from "@vercel/speed-insights";
 import appCss from "../styles.css?url";
 
 const CONSENT_KEY = "cartotv_consent";
@@ -34,12 +35,12 @@ import "@/i18n/config";
 // ported from index.html — sitewide Content-Security-Policy
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.onesignal.com https://*.onesignal.com https://onesignal.com https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.onesignal.com https://*.onesignal.com https://onesignal.com https://challenges.cloudflare.com https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com https://cdn.onesignal.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https: http:",
   "media-src 'self' blob: https: http:",
-  "connect-src 'self' https: wss: http:",
+  "connect-src 'self' https: wss: http: https://vitals.vercel-insights.com",
   "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.onesignal.com https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
@@ -247,6 +248,9 @@ function Trackers() {
       });
     });
     appendScript("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js", { defer: "" });
+
+    // Vercel Speed Insights
+    injectSpeedInsights();
   }, []);
 
   return null;
