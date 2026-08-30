@@ -209,12 +209,6 @@ function Trackers() {
     } catch {
       // If storage is unavailable, fall back to firing (default-accepted).
     }
-    if (rejected || document.querySelector("[data-cartotv-trackers]")) return;
-
-    const marker = document.createElement("meta");
-    marker.dataset.cartotvTrackers = "true";
-    document.head.appendChild(marker);
-
     const appendScript = (src: string, attributes: Record<string, string> = {}) => {
       const script = document.createElement("script");
       script.src = src;
@@ -222,20 +216,30 @@ function Trackers() {
       document.head.appendChild(script);
     };
 
+    // AdSense Auto Ads is dashboard-managed and must not depend on cookie
+    // consent state. Load the global script exactly once for every route.
+    if (!document.querySelector("[data-cartotv-adsense]")) {
+      const adsenseMarker = document.createElement("meta");
+      adsenseMarker.dataset.cartotvAdsense = "true";
+      document.head.appendChild(adsenseMarker);
+      appendScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361", {
+        async: "",
+        crossorigin: "anonymous",
+      });
+    }
+
+    if (rejected || document.querySelector("[data-cartotv-trackers]")) return;
+
+    const marker = document.createElement("meta");
+    marker.dataset.cartotvTrackers = "true";
+    document.head.appendChild(marker);
+
     // Google Analytics
     const analyticsConfig = document.createElement("script");
     analyticsConfig.textContent =
       "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LVEWCM7QE2');";
     document.head.appendChild(analyticsConfig);
     appendScript("https://www.googletagmanager.com/gtag/js?id=G-LVEWCM7QE2", { async: "" });
-
-    // AdSense loader — Auto Ads is enabled at the dashboard level, so no
-    // separate 'enable_page_level_ads' push is added here (pushing it again
-    // in code causes a "Only one 'enable_page_level_ads' allowed" error).
-    appendScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361", {
-      async: "",
-      crossorigin: "anonymous",
-    });
 
     // OneSignal
     window.OneSignalDeferred = window.OneSignalDeferred || [];
