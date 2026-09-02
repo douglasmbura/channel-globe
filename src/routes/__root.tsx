@@ -17,13 +17,18 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
 import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import appCss from "../styles.css?url";
 
 const CONSENT_KEY = "cartotv_consent";
 
 declare global {
   interface Window {
-    OneSignalDeferred?: Array<(oneSignal: { init: (options: Record<string, unknown>) => Promise<void> }) => void | Promise<void>>;
+    OneSignalDeferred?: Array<
+      (oneSignal: {
+        init: (options: Record<string, unknown>) => Promise<void>;
+      }) => void | Promise<void>
+    >;
     adsbygoogle?: unknown[];
   }
 }
@@ -34,7 +39,7 @@ import "@/i18n/config";
 // ported from index.html — sitewide Content-Security-Policy
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.onesignal.com https://*.onesignal.com https://onesignal.com https://challenges.cloudflare.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.onesignal.com https://*.onesignal.com https://onesignal.com https://challenges.cloudflare.com https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com https://cdn.onesignal.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https: http:",
@@ -48,56 +53,66 @@ const CSP = [
   "form-action 'self'",
 ].join("; ");
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "UTF-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-      { name: "msvalidate.01", content: "54877744799106B3304BF9074BD01A16" },
-      { httpEquiv: "Content-Security-Policy", content: CSP },
-      { title: "Carto TV: Free Live TV Channels Worldwide" },
-      {
-        name: "description",
-        content:
-          "Watch live TV channels from around the world with CartoTV. Stream news, sports, movies, kids and entertainment channels online by country — No sign-up required.",
-      },
-      { name: "author", content: "Carto TV" },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
-      { name: "googlebot", content: "index, follow" },
-      { name: "bingbot", content: "index, follow" },
-      { name: "theme-color", content: "#00e6b8" },
-      { name: "application-name", content: "Carto TV" },
-      // Sitewide fallback OG image (per-route og:* comes from SEOHead after hydration)
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Carto TV" },
-      { property: "og:image", content: "https://cartotv.com/og-image.png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Carto TV - Interactive 3D Globe with Live TV Channels" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@CartoTV" },
-      { name: "twitter:creator", content: "@CartoTV" },
-      { name: "twitter:image", content: "https://cartotv.com/og-image.png" },
-      { name: "twitter:image:alt", content: "Carto TV - Interactive 3D Globe with Live TV Channels" },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "sitemap", type: "application/xml", href: "/sitemap-index.xml" },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/favicon.png" },
-      { rel: "preconnect", href: "https://www.googletagmanager.com" },
-      { rel: "preconnect", href: "https://pagead2.googlesyndication.com" },
-      { rel: "dns-prefetch", href: "https://cdn.onesignal.com" },
-    ],
-    scripts: [
-
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: RootRedirect,
-  errorComponent: RootErrorComponent,
-});
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
+  {
+    head: () => ({
+      meta: [
+        { charSet: "UTF-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+        { name: "msvalidate.01", content: "54877744799106B3304BF9074BD01A16" },
+        { httpEquiv: "Content-Security-Policy", content: CSP },
+        { title: "Carto TV: Free Live TV Channels Worldwide" },
+        {
+          name: "description",
+          content:
+            "Watch live TV channels from around the world with CartoTV. Stream news, sports, movies, kids and entertainment channels online by country — No sign-up required.",
+        },
+        { name: "author", content: "Carto TV" },
+        {
+          name: "robots",
+          content:
+            "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        },
+        { name: "googlebot", content: "index, follow" },
+        { name: "bingbot", content: "index, follow" },
+        { name: "theme-color", content: "#00e6b8" },
+        { name: "application-name", content: "Carto TV" },
+        // Sitewide fallback OG image (per-route og:* comes from SEOHead after hydration)
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "Carto TV" },
+        { property: "og:image", content: "https://cartotv.com/og-image.png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        {
+          property: "og:image:alt",
+          content: "Carto TV - Interactive 3D Globe with Live TV Channels",
+        },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:site", content: "@CartoTV" },
+        { name: "twitter:creator", content: "@CartoTV" },
+        { name: "twitter:image", content: "https://cartotv.com/og-image.png" },
+        {
+          name: "twitter:image:alt",
+          content: "Carto TV - Interactive 3D Globe with Live TV Channels",
+        },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "sitemap", type: "application/xml", href: "/sitemap-index.xml" },
+        { rel: "icon", type: "image/png", href: "/favicon.png" },
+        { rel: "apple-touch-icon", href: "/favicon.png" },
+        { rel: "preconnect", href: "https://www.googletagmanager.com" },
+        { rel: "preconnect", href: "https://pagead2.googlesyndication.com" },
+        { rel: "dns-prefetch", href: "https://cdn.onesignal.com" },
+      ],
+      scripts: [],
+    }),
+    shellComponent: RootShell,
+    component: RootComponent,
+    notFoundComponent: RootRedirect,
+    errorComponent: RootErrorComponent,
+  },
+);
 
 function RootShell({ children }: { children: ReactNode }) {
   // ported from index.html — noscript fallback for crawlers without JS
@@ -192,6 +207,7 @@ function RootComponent() {
             <Sonner />
             <CookieConsent />
             <Trackers />
+            <SpeedInsights />
             <Outlet />
           </TooltipProvider>
         </AuthProvider>
@@ -209,10 +225,15 @@ function Trackers() {
     } catch {
       // If storage is unavailable, fall back to firing (default-accepted).
     }
-    const appendScript = (src: string, attributes: Record<string, string> = {}) => {
+    const appendScript = (
+      src: string,
+      attributes: Record<string, string> = {},
+    ) => {
       const script = document.createElement("script");
       script.src = src;
-      Object.entries(attributes).forEach(([key, value]) => script.setAttribute(key, value));
+      Object.entries(attributes).forEach(([key, value]) =>
+        script.setAttribute(key, value),
+      );
       document.head.appendChild(script);
     };
 
@@ -222,10 +243,13 @@ function Trackers() {
       const adsenseMarker = document.createElement("meta");
       adsenseMarker.dataset.cartotvAdsense = "true";
       document.head.appendChild(adsenseMarker);
-      appendScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361", {
-        async: "",
-        crossorigin: "anonymous",
-      });
+      appendScript(
+        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361",
+        {
+          async: "",
+          crossorigin: "anonymous",
+        },
+      );
     }
 
     if (rejected || document.querySelector("[data-cartotv-trackers]")) return;
@@ -239,7 +263,9 @@ function Trackers() {
     analyticsConfig.textContent =
       "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LVEWCM7QE2');";
     document.head.appendChild(analyticsConfig);
-    appendScript("https://www.googletagmanager.com/gtag/js?id=G-LVEWCM7QE2", { async: "" });
+    appendScript("https://www.googletagmanager.com/gtag/js?id=G-LVEWCM7QE2", {
+      async: "",
+    });
 
     // OneSignal
     window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -250,13 +276,22 @@ function Trackers() {
         serviceWorkerParam: { scope: "/" },
       });
     });
-    appendScript("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js", { defer: "" });
+    appendScript(
+      "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js",
+      { defer: "" },
+    );
   }, []);
 
   return null;
 }
 
-function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function RootErrorComponent({
+  error,
+  reset,
+}: {
+  error: Error;
+  reset: () => void;
+}) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -265,7 +300,9 @@ function RootErrorComponent({ error, reset }: { error: Error; reset: () => void 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground gap-4 p-8">
       <h1 className="text-2xl font-bold">This page didn't load</h1>
-      <p className="text-muted-foreground">Something went wrong while loading Carto TV.</p>
+      <p className="text-muted-foreground">
+        Something went wrong while loading Carto TV.
+      </p>
       <div className="flex gap-3">
         <button
           className="px-4 py-2 rounded-md bg-primary text-primary-foreground"
