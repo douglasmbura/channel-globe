@@ -1,13 +1,12 @@
 # Robots.txt for CartoTV - Global Live TV Streaming
 # https://cartotv.com
-# Full multilingual site with 35,000+ prerendered pages in 11 languages
+# Full multilingual site with 104,248 sitemap URLs across 11 languages.
+# Public content is crawlable; account, protocol, and API surfaces are not.
 
-# Allow all crawlers full access. No crawl-delay — we welcome frequent indexing
-# to ensure all language variants are discovered and indexed properly.
 User-agent: *
 Allow: /
 
-# Disallow non-public paths
+# Keep non-public and utility surfaces out of search results.
 Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
@@ -16,7 +15,10 @@ Disallow: /oauth
 Disallow: /mcp
 Disallow: /.mcp/
 Disallow: /.well-known/
+# Localized auth and utility routes.
+Disallow: /*/auth
+Disallow: /*/oauth
+Disallow: /*/mcp
 
-# Sitemap index containing the generated multilingual content sitemaps.
-# Each translated URL includes self-referential hreflang for all 11 language variants.
+# Canonical sitemap index for all public multilingual content.
 Sitemap: https://cartotv.com/sitemap-index.xml
