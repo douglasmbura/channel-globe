@@ -216,6 +216,16 @@ function Trackers() {
       document.head.appendChild(script);
     };
 
+    if (!document.querySelector("[data-cartotv-adsense]")) {
+      const marker = document.createElement("meta");
+      marker.dataset.cartotvAdsense = "true";
+      document.head.appendChild(marker);
+      appendScript(
+        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361",
+        { async: "", crossorigin: "anonymous" },
+      );
+    }
+
     if (rejected || document.querySelector("[data-cartotv-trackers]")) return;
 
     const marker = document.createElement("meta");
