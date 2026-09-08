@@ -15,7 +15,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
-import { GoogleAd } from "@/components/GoogleAd";
 import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
@@ -193,7 +192,6 @@ function RootComponent() {
             <Sonner />
             <CookieConsent />
             <Trackers />
-            <GoogleAd />
             <Outlet />
           </TooltipProvider>
         </AuthProvider>
@@ -217,18 +215,6 @@ function Trackers() {
       Object.entries(attributes).forEach(([key, value]) => script.setAttribute(key, value));
       document.head.appendChild(script);
     };
-
-    // AdSense Auto Ads is dashboard-managed and must not depend on cookie
-    // consent state. Load the global script exactly once for every route.
-    if (!document.querySelector("[data-cartotv-adsense]")) {
-      const adsenseMarker = document.createElement("meta");
-      adsenseMarker.dataset.cartotvAdsense = "true";
-      document.head.appendChild(adsenseMarker);
-      appendScript("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2116450199889361", {
-        async: "",
-        crossorigin: "anonymous",
-      });
-    }
 
     if (rejected || document.querySelector("[data-cartotv-trackers]")) return;
 
