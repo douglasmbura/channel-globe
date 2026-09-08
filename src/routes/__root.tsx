@@ -15,7 +15,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
-import { GoogleAd } from "@/components/GoogleAd";
 import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
@@ -193,7 +192,6 @@ function RootComponent() {
             <Sonner />
             <CookieConsent />
             <Trackers />
-            <GoogleAd />
             <Outlet />
           </TooltipProvider>
         </AuthProvider>
