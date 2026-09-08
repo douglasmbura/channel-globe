@@ -217,6 +217,10 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
       pauseRotation,
     }));
 
+    if (webglSupported === null) {
+      return <div className="w-full h-full" />;
+    }
+
     if (!webglSupported) {
       return <GlobeUnavailable />;
     }
