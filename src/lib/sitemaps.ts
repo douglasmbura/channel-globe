@@ -83,11 +83,15 @@ interface PathSpec { path: string; changefreq: string; priority: string; lastmod
  * English pages sitemap and carries no hreflang alternates.
  */
 function pagesPaths(lang: string): PathSpec[] {
+  // Crawl-budget policy: the 11 language home pages are the top priority in
+  // every language (1.0), followed by blog content. Deep, long-tail listing
+  // pages are deliberately ranked lower so crawlers reach the important
+  // pages first.
   const core = [
-    { path: "", changefreq: "daily", enPriority: "1.0", otherPriority: "0.9" },
-    { path: "/who-we-are", changefreq: "monthly", enPriority: "0.7", otherPriority: "0.6" },
-    { path: "/terms", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
-    { path: "/privacy", changefreq: "yearly", enPriority: "0.5", otherPriority: "0.4" },
+    { path: "", changefreq: "daily", enPriority: "1.0", otherPriority: "1.0" },
+    { path: "/who-we-are", changefreq: "monthly", enPriority: "0.6", otherPriority: "0.5" },
+    { path: "/terms", changefreq: "yearly", enPriority: "0.3", otherPriority: "0.3" },
+    { path: "/privacy", changefreq: "yearly", enPriority: "0.3", otherPriority: "0.3" },
   ];
   const out: PathSpec[] = core.map((p) => ({
     path: p.path,
@@ -96,23 +100,23 @@ function pagesPaths(lang: string): PathSpec[] {
     hreflang: true,
   }));
   if (lang === "en") {
-    out.push({ path: "/blog", changefreq: "weekly", priority: "0.8", hreflang: false });
+    out.push({ path: "/blog", changefreq: "daily", priority: "0.9", hreflang: false });
   }
   return out;
 }
 
 function watchPaths(): PathSpec[] {
-  const out: PathSpec[] = [{ path: "/watch", changefreq: "daily", priority: "0.8" }];
+  const out: PathSpec[] = [{ path: "/watch", changefreq: "daily", priority: "0.7" }];
   for (const slug of COUNTRY_NAMES.map(toSlug)) {
-    out.push({ path: `/watch/${slug}`, changefreq: "weekly", priority: "0.7" });
+    out.push({ path: `/watch/${slug}`, changefreq: "weekly", priority: "0.6" });
   }
   return out;
 }
 
 function genrePaths(): PathSpec[] {
-  const out: PathSpec[] = [{ path: "/watch/genre", changefreq: "weekly", priority: "0.8" }];
+  const out: PathSpec[] = [{ path: "/watch/genre", changefreq: "weekly", priority: "0.7" }];
   for (const slug of GENRE_SLUGS) {
-    out.push({ path: `/watch/genre/${slug}`, changefreq: "daily", priority: "0.9" });
+    out.push({ path: `/watch/genre/${slug}`, changefreq: "daily", priority: "0.7" });
   }
   return out;
 }
@@ -122,7 +126,7 @@ function countryGenrePaths(): PathSpec[] {
   for (const country of COUNTRY_NAMES) {
     const cs = toSlug(country);
     for (const slug of GENRE_SLUGS) {
-      out.push({ path: `/watch/${cs}/genre/${slug}`, changefreq: "weekly", priority: "0.7" });
+      out.push({ path: `/watch/${cs}/genre/${slug}`, changefreq: "monthly", priority: "0.4" });
     }
   }
   return out;
@@ -133,8 +137,8 @@ function countryGenrePaths(): PathSpec[] {
 function blogPaths(): PathSpec[] {
   return blogPosts.map((post) => ({
     path: `/blog/${post.slug}`,
-    changefreq: "monthly",
-    priority: "0.7",
+    changefreq: "weekly",
+    priority: "0.9",
     lastmod: post.date,
   }));
 }

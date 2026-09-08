@@ -166,7 +166,12 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
   ({ selectedCountry, onSelectCountry }, ref) => {
     const controlsRef = useRef<any>(null);
     const [isPaused, setIsPaused] = useState(false);
-    const [webglSupported] = useState(detectWebGL);
+    // Detected after mount only: the server has no WebGL, so deciding during
+    // render would make the SSR HTML differ from the first client render.
+    const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
+    useEffect(() => {
+      setWebglSupported(detectWebGL());
+    }, []);
     const containerRef = useRef<HTMLDivElement>(null);
 
     // In embedded/iframe contexts the initial resize observation can be missed,
@@ -211,6 +216,10 @@ export const Scene = forwardRef<SceneHandle, SceneProps>(
       reset: () => controlsRef.current?.reset(),
       pauseRotation,
     }));
+
+    if (webglSupported === null) {
+      return <div className="w-full h-full" />;
+    }
 
     if (!webglSupported) {
       return <GlobeUnavailable />;
