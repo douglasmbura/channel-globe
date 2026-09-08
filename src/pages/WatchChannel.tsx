@@ -13,6 +13,7 @@ import { SEOHead } from '@/components/SEO/SEOHead';
 import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
+import { GoogleAd } from '@/components/GoogleAd';
 import { getChannelEnrichment } from '@/data/channelEnrichment';
 import { buildChannelCopy, buildChannelMetaDescription } from '@/utils/channelCopy';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, type CopyParagraph } from '@/utils/localizedCopy';
@@ -337,6 +338,7 @@ const WatchChannel = () => {
           )}
         </section>
 
+        <GoogleAd />
 
         {/* Internal-link block — boosts crawl depth on long-tail */}
         <nav

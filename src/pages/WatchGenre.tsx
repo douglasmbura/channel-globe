@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Toaster } from '@/components/ui/toaster';
+import { GoogleAd } from '@/components/GoogleAd';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, worldTerm } from '@/utils/localizedCopy';
 
 interface GenreChannel extends Channel {
@@ -336,6 +337,8 @@ const WatchGenre = () => {
             ))}
           </div>
         </section>
+
+        <GoogleAd />
       </div>
       <Toaster />
     </div>

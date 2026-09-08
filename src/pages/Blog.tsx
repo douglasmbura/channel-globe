@@ -4,6 +4,7 @@ import { getAllPosts } from '@/data/blog/posts';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Calendar, Clock, ArrowLeft, Tag } from 'lucide-react';
 import { SideMenu } from '@/components/UI/SideMenu';
+import { GoogleAd } from '@/components/GoogleAd';
 
 const Blog = () => {
   const { t } = useTranslation();
@@ -75,6 +76,8 @@ const Blog = () => {
             </Link>
           ))}
         </div>
+
+        <GoogleAd />
       </div>
     </div>
   );

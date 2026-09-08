@@ -10,7 +10,7 @@ declare global {
 }
 
 export function GoogleAd() {
-  const adRef = useRef<HTMLElement>(null);
+  const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
 
   useEffect(() => {

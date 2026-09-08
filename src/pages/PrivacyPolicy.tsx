@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { CrawlerContent } from '@/components/SEO/CrawlerContent';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
+import { GoogleAd } from '@/components/GoogleAd';
 
 const PrivacyPolicy = () => {
   const { t } = useTranslation();
@@ -117,6 +118,8 @@ const PrivacyPolicy = () => {
             </p>
           </section>
         </div>
+
+        <GoogleAd />
       </div>
     </div>
   );

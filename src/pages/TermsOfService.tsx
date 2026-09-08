@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { CrawlerContent } from '@/components/SEO/CrawlerContent';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
+import { GoogleAd } from '@/components/GoogleAd';
 
 const TermsOfService = () => {
   const { t } = useTranslation();
@@ -97,6 +98,8 @@ const TermsOfService = () => {
             </p>
           </section>
         </div>
+
+        <GoogleAd />
       </div>
     </div>
   );
