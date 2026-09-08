@@ -13,6 +13,7 @@ import { toast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
+import { GoogleAd } from '@/components/GoogleAd';
 import { getCountrySEO } from '@/data/seo';
 import { GENRES } from '@/data/genres';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
@@ -342,6 +343,7 @@ const WatchCountry = () => {
           )}
         </section>
 
+        <GoogleAd />
       </div>
       <Toaster />
     </div>

@@ -4,6 +4,7 @@ import { getPostBySlug } from '@/data/blog/posts';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Calendar, Clock, ArrowLeft, User } from 'lucide-react';
 import { SideMenu } from '@/components/UI/SideMenu';
+import { GoogleAd } from '@/components/GoogleAd';
 
 const BlogPost = () => {
   const { lang, slug } = useParams();
@@ -108,6 +109,8 @@ const BlogPost = () => {
             Launch Carto TV
           </Link>
         </div>
+
+        <GoogleAd />
       </article>
 
       {/* JSON-LD */}
