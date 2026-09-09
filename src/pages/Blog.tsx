@@ -14,8 +14,8 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        defaultTitle="Carto TV Blog - Free Live TV Streaming Tips & Guides"
-        defaultDescription="Discover the best free TV channels from around the world. Tips, guides, and country-by-country reviews to help you find great free television online."
+        defaultTitle="How to Watch Free TV Online: Guides by Country | Carto TV"
+        defaultDescription="Learn how to stream live TV for free without cable. Country-by-country guides to the best free TV channels, news, sports and movies you can watch online."
         canonicalLang="en"
       />
       <SideMenu />
