@@ -19,7 +19,7 @@ const links: AffiliateLink[] = [
     href: 'https://www.tubebuddy.com/pricing?a=specialgrowth',
     label: 'TubeBuddy - YouTube Growth Tool',
     tooltip: 'TubeBuddy — YouTube Growth Tool',
-    img: tubebuddyLogo.url,
+    img: `https://globe-channels-bloom.lovable.app${tubebuddyLogo.url}`,
     alt: 'TubeBuddy',
   },
 ];
