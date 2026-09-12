@@ -1,4 +1,4 @@
-import vidiqLogo from '@/assets/vidiq.png';
+import tubebuddyLogo from '@/assets/tubebuddy.png.asset.json';
 import {
   Tooltip,
   TooltipContent,
@@ -16,11 +16,11 @@ type AffiliateLink = {
 
 const links: AffiliateLink[] = [
   {
-    href: 'https://vidiq.com/goviral',
-    label: 'VidIQ - YouTube Growth Tool',
-    tooltip: 'VidIQ — YouTube Growth Tool',
-    img: vidiqLogo,
-    alt: 'VidIQ',
+    href: 'https://www.tubebuddy.com/pricing?a=specialgrowth',
+    label: 'TubeBuddy - YouTube Growth Tool',
+    tooltip: 'TubeBuddy — YouTube Growth Tool',
+    img: tubebuddyLogo.url,
+    alt: 'TubeBuddy',
   },
 ];
 
