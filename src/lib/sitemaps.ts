@@ -89,6 +89,7 @@ function pagesPaths(lang: string): PathSpec[] {
   // pages first.
   const core = [
     { path: "", changefreq: "daily", enPriority: "1.0", otherPriority: "1.0" },
+    { path: "/tv-guide", changefreq: "daily", enPriority: "0.9", otherPriority: "0.8" },
     { path: "/who-we-are", changefreq: "monthly", enPriority: "0.6", otherPriority: "0.5" },
     { path: "/terms", changefreq: "yearly", enPriority: "0.3", otherPriority: "0.3" },
     { path: "/privacy", changefreq: "yearly", enPriority: "0.3", otherPriority: "0.3" },
