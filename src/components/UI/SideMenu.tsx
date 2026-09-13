@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, Users, FileText, Shield, Twitter, Facebook, Youtube, Globe, BookOpen, LogOut } from 'lucide-react';
+import { Menu, X, Users, FileText, Shield, Twitter, Facebook, Youtube, Globe, BookOpen, LogOut, Tv } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
@@ -25,6 +25,7 @@ export const SideMenu = () => {
 
   const menuItems = [
     { icon: Globe, labelKey: 'menu.watchByCountry', path: '/watch' },
+    { icon: Tv, labelKey: 'menu.tvGuide', path: '/tv-guide' },
     { icon: BookOpen, labelKey: 'menu.blog', path: '/blog' },
     { icon: Users, labelKey: 'menu.whoWeAre', path: '/who-we-are' },
     { icon: FileText, labelKey: 'menu.terms', path: '/terms' },
