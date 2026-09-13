@@ -21,6 +21,7 @@ import { Route as LangIndexRouteImport } from './routes/$lang.index'
 import { Route as LangAuthRouteImport } from './routes/$lang.auth'
 import { Route as LangPrivacyRouteImport } from './routes/$lang.privacy'
 import { Route as LangTermsRouteImport } from './routes/$lang.terms'
+import { Route as LangTvGuideRouteImport } from './routes/$lang.tv-guide'
 import { Route as LangWhoWeAreRouteImport } from './routes/$lang.who-we-are'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -94,6 +95,11 @@ const LangPrivacyRoute = LangPrivacyRouteImport.update({
 const LangTermsRoute = LangTermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangTvGuideRoute = LangTvGuideRouteImport.update({
+  id: '/tv-guide',
+  path: '/tv-guide',
   getParentRoute: () => LangRoute,
 } as any)
 const LangWhoWeAreRoute = LangWhoWeAreRouteImport.update({
@@ -183,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/$lang/auth': typeof LangAuthRoute
   '/$lang/privacy': typeof LangPrivacyRoute
   '/$lang/terms': typeof LangTermsRoute
+  '/$lang/tv-guide': typeof LangTvGuideRoute
   '/$lang/who-we-are': typeof LangWhoWeAreRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -210,6 +217,7 @@ export interface FileRoutesByTo {
   '/$lang/auth': typeof LangAuthRoute
   '/$lang/privacy': typeof LangPrivacyRoute
   '/$lang/terms': typeof LangTermsRoute
+  '/$lang/tv-guide': typeof LangTvGuideRoute
   '/$lang/who-we-are': typeof LangWhoWeAreRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -239,6 +247,7 @@ export interface FileRoutesById {
   '/$lang/auth': typeof LangAuthRoute
   '/$lang/privacy': typeof LangPrivacyRoute
   '/$lang/terms': typeof LangTermsRoute
+  '/$lang/tv-guide': typeof LangTvGuideRoute
   '/$lang/who-we-are': typeof LangWhoWeAreRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -269,6 +278,7 @@ export interface FileRouteTypes {
     | '/$lang/auth'
     | '/$lang/privacy'
     | '/$lang/terms'
+    | '/$lang/tv-guide'
     | '/$lang/who-we-are'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -296,6 +306,7 @@ export interface FileRouteTypes {
     | '/$lang/auth'
     | '/$lang/privacy'
     | '/$lang/terms'
+    | '/$lang/tv-guide'
     | '/$lang/who-we-are'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -324,6 +335,7 @@ export interface FileRouteTypes {
     | '/$lang/auth'
     | '/$lang/privacy'
     | '/$lang/terms'
+    | '/$lang/tv-guide'
     | '/$lang/who-we-are'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -443,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangTermsRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/tv-guide': {
+      id: '/$lang/tv-guide'
+      path: '/tv-guide'
+      fullPath: '/$lang/tv-guide'
+      preLoaderRoute: typeof LangTvGuideRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/who-we-are': {
       id: '/$lang/who-we-are'
       path: '/who-we-are'
@@ -548,6 +567,7 @@ interface LangRouteChildren {
   LangAuthRoute: typeof LangAuthRoute
   LangPrivacyRoute: typeof LangPrivacyRoute
   LangTermsRoute: typeof LangTermsRoute
+  LangTvGuideRoute: typeof LangTvGuideRoute
   LangWhoWeAreRoute: typeof LangWhoWeAreRoute
   LangIndexRoute: typeof LangIndexRoute
   LangBlogSlugRoute: typeof LangBlogSlugRoute
@@ -564,6 +584,7 @@ const LangRouteChildren: LangRouteChildren = {
   LangAuthRoute: LangAuthRoute,
   LangPrivacyRoute: LangPrivacyRoute,
   LangTermsRoute: LangTermsRoute,
+  LangTvGuideRoute: LangTvGuideRoute,
   LangWhoWeAreRoute: LangWhoWeAreRoute,
   LangIndexRoute: LangIndexRoute,
   LangBlogSlugRoute: LangBlogSlugRoute,
