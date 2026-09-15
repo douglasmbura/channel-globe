@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams, Link } from '@/lib/router-compat';
-import { Tv, Play, Loader2, Search } from 'lucide-react';
+import { Tv, Play, Loader2, Search, ArrowLeft } from 'lucide-react';
 import { parseM3U, Channel, Country } from '@/data/countries';
 import { REGIONS } from '@/data/regions';
 import { toSlug } from '@/utils/countrySlug';
@@ -138,6 +138,13 @@ const TvGuide = () => {
 
       <div className="max-w-5xl mx-auto px-4 py-8">
         <header className="mb-6">
+          <Link
+            to={`/${langPrefix}`}
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-4"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            {t('common.backToGlobe')}
+          </Link>
           <h1 className="text-2xl md:text-3xl font-bold">{t('tvGuidePage.heading')}</h1>
           <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
             {t('tvGuidePage.intro')}
