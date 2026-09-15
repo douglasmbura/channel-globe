@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams, Link } from '@/lib/router-compat';
 import { Tv, Play, Loader2, Search } from 'lucide-react';
 import { parseM3U, Channel, Country } from '@/data/countries';
@@ -37,6 +38,7 @@ const ChannelLogo = ({ logo, name }: { logo?: string; name: string }) => {
 };
 
 const TvGuide = () => {
+  const { t } = useTranslation();
   const { lang } = useParams();
   const langPrefix = lang || 'en';
 
@@ -102,8 +104,8 @@ const TvGuide = () => {
     return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
   }, [channels, query]);
 
-  const title = `Free TV Guide by Region — Watch Live Channels Without Signup | CartoTV`;
-  const description = `Browse a free TV guide of live channels by region — Africa, the Americas, Europe, Asia and Oceania. Real channel logos, one-click watch links, no signup or subscription.`;
+  const title = t('tvGuidePage.seoTitle');
+  const description = t('tvGuidePage.seoDescription');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -136,10 +138,9 @@ const TvGuide = () => {
 
       <div className="max-w-5xl mx-auto px-4 py-8">
         <header className="mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold">Free TV Guide — Live Channels by Region</h1>
+          <h1 className="text-2xl md:text-3xl font-bold">{t('tvGuidePage.heading')}</h1>
           <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
-            Pick a region and start watching live TV instantly. Every channel below streams free in your
-            browser — no signup, no account, no subscription and no downloads.
+            {t('tvGuidePage.intro')}
           </p>
         </header>
 
