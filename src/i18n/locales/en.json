@@ -269,5 +269,11 @@
       "music": "Free music TV channels — pop, rock, hip hop, jazz, classical and global hits streaming live.",
       "movies": "Free movie channels — classic films, action, drama, comedy, horror, sci-fi and world cinema live."
     }
+  },
+  "tvGuidePage": {
+    "seoTitle": "Free TV Channels by Region — Watch Live TV Online, No Signup | CartoTV",
+    "seoDescription": "Free TV guide of live channels by region: Africa, the Americas, Europe, Asia and Oceania. Real channel logos, one-click watch links — no signup, no subscription.",
+    "heading": "Free TV Channels by Region",
+    "intro": "Pick a region and watch live TV channels free in your browser — no signup, no account, no subscription. Real channel logos and one-click watch links for every country."
   }
 }

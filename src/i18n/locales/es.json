@@ -269,5 +269,11 @@
       "music": "Canales de música gratis — pop, rock, hip hop, latina y éxitos globales en vivo.",
       "movies": "Canales de cine gratis — clásicos, acción, drama, comedia, terror y cine mundial en vivo."
     }
+  },
+  "tvGuidePage": {
+    "seoTitle": "Canales de TV gratis por región — Ver TV en vivo online, sin registro | CartoTV",
+    "seoDescription": "Guía gratuita de canales de TV en vivo por región: África, América, Europa, Asia y Oceanía. Logos reales, enlaces de un clic — sin registro ni suscripción.",
+    "heading": "Canales de TV gratis por región",
+    "intro": "Elige una región y mira canales de TV en vivo gratis en tu navegador — sin registro, sin cuenta, sin suscripción. Logos reales y enlaces de un clic para cada país."
   }
 }
