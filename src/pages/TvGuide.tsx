@@ -126,7 +126,12 @@ const TvGuide = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead defaultTitle={title} defaultDescription={description} />
+      <SEOHead
+        titleKey="tvGuidePage.seoTitle"
+        descriptionKey="tvGuidePage.seoDescription"
+        defaultTitle={title}
+        defaultDescription={description}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="max-w-5xl mx-auto px-4 py-8">

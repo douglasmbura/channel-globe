@@ -292,6 +292,22 @@ function buildRoutes(countryNames: string[], countrySEO: Record<string, string>,
   });
 
   routes.push({
+    pathWithoutLang: '/tv-guide',
+    getTitle: () => 'Free TV Guide by Region — Watch Live Channels Without Signup | CartoTV',
+    getDescription: () => 'Browse a free TV guide of live channels by region — Africa, the Americas, Europe, Asia and Oceania. Real channel logos, one-click watch links, no signup or subscription.',
+    getBodyContent: (lang) => {
+      const links = countryNames.map(c =>
+        `    <li><a href="/${lang}/watch/${toSlug(c)}">${c} TV channels</a></li>`
+      ).join('\n');
+      return `  <h1>Free TV Guide — Live Channels by Region</h1>\n  <p>Pick a region and watch live TV instantly. Every channel streams free in your browser — no signup, no account, no subscription.</p>\n  <nav aria-label="Countries"><h2>All countries</h2>\n  <ul>\n${links}\n  </ul></nav>`;
+    },
+    getJsonLd: (lang, url) => [{
+      "@context": "https://schema.org", "@type": "CollectionPage",
+      "name": "Free TV Guide by Region", "url": url
+    }]
+  });
+
+  routes.push({
     pathWithoutLang: '/terms',
     getTitle: (lang, tr) => getTranslation(tr, 'termsPage.seoTitle', 'Terms of Service - Carto TV'),
     getDescription: (lang, tr) => getTranslation(tr, 'termsPage.seoDescription', 'Read the terms of service for using Carto TV.'),
