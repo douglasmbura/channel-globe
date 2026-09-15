@@ -269,5 +269,11 @@
       "music": "Chaînes musicales gratuites — pop, rock, hip hop et hits mondiaux en direct.",
       "movies": "Chaînes de cinéma gratuites — classiques, action, drame, comédie, horreur et cinéma mondial."
     }
+  },
+  "tvGuidePage": {
+    "seoTitle": "Chaînes TV gratuites par région — Regarder la TV en direct, sans inscription | CartoTV",
+    "seoDescription": "Guide TV gratuit des chaînes en direct par région : Afrique, Amériques, Europe, Asie et Océanie. Logos réels, liens en un clic — sans inscription ni abonnement.",
+    "heading": "Chaînes TV gratuites par région",
+    "intro": "Choisissez une région et regardez des chaînes TV en direct gratuitement dans votre navigateur — sans inscription, sans compte, sans abonnement. Logos réels et liens en un clic pour chaque pays."
   }
 }
