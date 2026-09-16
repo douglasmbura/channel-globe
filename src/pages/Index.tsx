@@ -8,6 +8,7 @@ import { ZoomControls } from '@/components/UI/ZoomControls';
 
 import { SideMenu } from '@/components/UI/SideMenu';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
+import { GlobeAdPanel } from '@/components/UI/GlobeAdPanel';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { CrawlerContent } from '@/components/SEO/CrawlerContent';
 import { Country, Channel } from '@/data/countries';
