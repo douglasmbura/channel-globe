@@ -78,6 +78,8 @@ const Index = () => {
 
       <AffiliateButtons />
 
+      <GlobeAdPanel />
+
       <ZoomControls
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
