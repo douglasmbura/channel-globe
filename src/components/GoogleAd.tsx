@@ -9,12 +9,20 @@ declare global {
   }
 }
 
-export function GoogleAd() {
+interface GoogleAdProps {
+  /** Render as a horizontal, responsive banner instead of an auto-shaped unit. */
+  horizontal?: boolean;
+}
+
+export function GoogleAd({ horizontal = false }: GoogleAdProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
 
   useEffect(() => {
     if (pushedRef.current || !adRef.current) return;
+    // Don't initialize when the slot has no measurable width — AdSense
+    // throws "No slot size for availableWidth=0" in that case.
+    if (adRef.current.offsetWidth < 120) return;
 
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -23,6 +31,25 @@ export function GoogleAd() {
       console.error("Google AdSense failed to initialize", error);
     }
   }, []);
+
+  if (horizontal) {
+    // Fixed-height wrapper: AdSense never gets room to render a tall
+    // (vertical/square) creative — it only ever fills a leaderboard shape.
+    return (
+      <aside className="w-full min-w-0 overflow-hidden py-3" aria-label="Advertisement">
+        <div className="h-[50px] w-full overflow-hidden sm:h-[60px] md:h-[90px]">
+          <ins
+            ref={adRef}
+            className="adsbygoogle block w-full"
+            style={{ display: "block", width: "100%", height: "100%" }}
+            data-ad-client={ADSENSE_CLIENT}
+            data-ad-slot={ADSENSE_SLOT}
+            data-ad-format="horizontal"
+          />
+        </div>
+      </aside>
+    );
+  }
 
   return (
     <aside className="w-full min-w-0 overflow-hidden py-4" aria-label="Advertisement">
