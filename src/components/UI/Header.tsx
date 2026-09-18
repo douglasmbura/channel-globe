@@ -27,7 +27,7 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
       <div className="flex items-center justify-between gap-2">
         <div className="glass-panel px-3 py-2 sm:px-4 sm:py-3 min-w-0">
           <h1 className="text-sm sm:text-lg md:text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent truncate">
-            CartoTV — Live Streaming Worldwide
+            CartoTV
           </h1>
           <p className="hidden sm:block text-xs text-muted-foreground truncate">
             {t('header.tagline')}
