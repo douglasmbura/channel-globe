@@ -34,7 +34,7 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3 shrink-0">
           <div className="glass-panel px-4 py-2 flex items-center gap-4">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-primary" />
