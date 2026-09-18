@@ -32,19 +32,34 @@ export function GoogleAd({ horizontal = false }: GoogleAdProps) {
     }
   }, []);
 
+  if (horizontal) {
+    // Fixed-height wrapper: AdSense never gets room to render a tall
+    // (vertical/square) creative — it only ever fills a leaderboard shape.
+    return (
+      <aside className="w-full min-w-0 overflow-hidden py-3" aria-label="Advertisement">
+        <div className="h-[50px] w-full overflow-hidden sm:h-[60px] md:h-[90px]">
+          <ins
+            ref={adRef}
+            className="adsbygoogle block w-full"
+            style={{ display: "block", width: "100%", height: "100%" }}
+            data-ad-client={ADSENSE_CLIENT}
+            data-ad-slot={ADSENSE_SLOT}
+            data-ad-format="horizontal"
+          />
+        </div>
+      </aside>
+    );
+  }
+
   return (
     <aside className="w-full min-w-0 overflow-hidden py-4" aria-label="Advertisement">
       <ins
         ref={adRef}
-        className={
-          horizontal
-            ? "adsbygoogle block h-[50px] w-full min-w-0 overflow-hidden sm:h-[60px] md:h-[90px]"
-            : "adsbygoogle block min-h-24 w-full overflow-hidden"
-        }
+        className="adsbygoogle block min-h-24 w-full overflow-hidden"
         style={{ display: "block" }}
         data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={ADSENSE_SLOT}
-        data-ad-format={horizontal ? "horizontal" : "auto"}
+        data-ad-format="auto"
         data-full-width-responsive="true"
       />
     </aside>
