@@ -8,8 +8,8 @@ export const GlobeAdPanel = () => {
   if (!visible) return null;
 
   return (
-    <div className="fixed left-4 bottom-4 z-30 hidden lg:block w-[320px]">
-      <div className="glass-panel relative px-3 pb-2 pt-6 rounded-xl overflow-hidden">
+    <div className="fixed bottom-4 left-4 z-30 hidden w-[400px] lg:block">
+      <div className="glass-panel relative overflow-hidden rounded-xl px-3 pb-2 pt-6">
         <button
           type="button"
           onClick={() => setVisible(false)}
