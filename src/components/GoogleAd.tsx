@@ -12,9 +12,11 @@ declare global {
 interface GoogleAdProps {
   /** Render as a horizontal, responsive banner instead of an auto-shaped unit. */
   horizontal?: boolean;
+  /** Render as a responsive square/rectangle unit sized by AdSense (used on the globe home page). */
+  square?: boolean;
 }
 
-export function GoogleAd({ horizontal = false }: GoogleAdProps) {
+export function GoogleAd({ horizontal = false, square = false }: GoogleAdProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
 
@@ -31,6 +33,27 @@ export function GoogleAd({ horizontal = false }: GoogleAdProps) {
       console.error("Google AdSense failed to initialize", error);
     }
   }, []);
+
+  if (square) {
+    // Responsive rectangle/square: AdSense picks the creative shape and size
+    // (up to 336x280 large rectangle) based on the available width, so it
+    // works on mobile, tablet and desktop without fixed heights.
+    return (
+      <aside className="w-full min-w-0 overflow-hidden py-3" aria-label="Advertisement">
+        <div className="mx-auto flex w-full items-center justify-center overflow-hidden">
+          <ins
+            ref={adRef}
+            className="adsbygoogle block w-full"
+            style={{ display: "block" }}
+            data-ad-client={ADSENSE_CLIENT}
+            data-ad-slot={ADSENSE_SLOT}
+            data-ad-format="rectangle"
+            data-full-width-responsive="true"
+          />
+        </div>
+      </aside>
+    );
+  }
 
   if (horizontal) {
     // Fixed-height wrapper: AdSense never gets room to render a tall
