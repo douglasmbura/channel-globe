@@ -4,7 +4,6 @@ import { countries, Channel } from '@/data/countries';
 import { Button } from '@/components/ui/button';
 import { useFavorites } from '@/hooks/useFavorites';
 import { LanguageSelector } from '@/components/UI/LanguageSelector';
-import cartoTvLogo from '@/assets/carto-tv-logo.png';
 import {
   Sheet,
   SheetContent,
@@ -24,19 +23,18 @@ export const Header = ({ onPlayChannel }: HeaderProps) => {
   const totalCountries = countries.length;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 p-4">
-      <div className="flex items-center justify-between">
-        <div className="glass-panel px-4 py-3 flex items-center gap-3">
-          <img src={cartoTvLogo} alt="Carto TV" className="w-10 h-10 object-contain" />
-          <div>
-            <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Carto TV — Explore world TV
-            </h1>
-            <p className="text-xs text-muted-foreground">{t('header.tagline')}</p>
-          </div>
+    <header className="fixed top-0 left-0 right-0 z-40 p-4 pl-14">
+      <div className="flex items-center justify-between gap-2">
+        <div className="glass-panel px-3 py-2 sm:px-4 sm:py-3 min-w-0">
+          <h1 className="text-sm sm:text-lg md:text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent truncate">
+            CartoTV
+          </h1>
+          <p className="hidden sm:block text-xs text-muted-foreground truncate">
+            {t('header.tagline')}
+          </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3 shrink-0">
           <div className="glass-panel px-4 py-2 flex items-center gap-4">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-primary" />

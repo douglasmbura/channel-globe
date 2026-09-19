@@ -14,11 +14,11 @@ export const GlobeAdPanel = () => {
           type="button"
           onClick={() => setVisible(false)}
           aria-label="Close advertisement"
-          className="absolute top-1 right-1 p-1 rounded-md text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute top-0.5 right-0.5 z-10 p-1 rounded-md text-muted-foreground hover:text-foreground transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
-        <GoogleAd />
+        <GoogleAd horizontal />
       </div>
     </div>
   );
