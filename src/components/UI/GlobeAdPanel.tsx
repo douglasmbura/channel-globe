@@ -8,14 +8,8 @@ export const GlobeAdPanel = () => {
   if (!visible) return null;
 
   return (
-    // Docked bottom-left so it never collides with the zoom controls
-    // (bottom-right). Width leaves room for those controls on small screens
-    // and caps at a standard 728px leaderboard on desktop.
-    <div
-      className="fixed bottom-3 left-3 z-30 sm:bottom-4 sm:left-4"
-      style={{ width: 'min(calc(100vw - 7rem), 728px)' }}
-    >
-      <div className="glass-panel relative rounded-xl overflow-hidden">
+    <div className="fixed bottom-4 left-4 z-30 hidden w-[400px] lg:block">
+      <div className="glass-panel relative overflow-hidden rounded-xl px-3 pb-2 pt-6">
         <button
           type="button"
           onClick={() => setVisible(false)}

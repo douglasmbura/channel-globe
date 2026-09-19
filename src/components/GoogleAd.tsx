@@ -78,7 +78,7 @@ export function GoogleAd({ horizontal = false, square = false }: GoogleAdProps) 
     <aside className="w-full min-w-0 overflow-hidden py-4" aria-label="Advertisement">
       <ins
         ref={adRef}
-        className="adsbygoogle block min-h-24 w-full overflow-hidden"
+        className="adsbygoogle block aspect-square w-full overflow-hidden"
         style={{ display: "block" }}
         data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={ADSENSE_SLOT}
