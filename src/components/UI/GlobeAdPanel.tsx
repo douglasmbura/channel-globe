@@ -8,7 +8,7 @@ export const GlobeAdPanel = () => {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 z-30 hidden w-[400px] lg:block">
+    <div className="absolute bottom-4 left-4 z-30 hidden w-[min(336px,calc(100vw-2rem))] lg:block">
       <div className="glass-panel relative overflow-hidden rounded-xl px-3 pb-2 pt-6">
         <button
           type="button"
@@ -18,7 +18,7 @@ export const GlobeAdPanel = () => {
         >
           <X className="w-4 h-4" />
         </button>
-        <GoogleAd horizontal />
+        <GoogleAd square />
       </div>
     </div>
   );
