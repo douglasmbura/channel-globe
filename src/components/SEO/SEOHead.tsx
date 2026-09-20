@@ -61,6 +61,7 @@ export const SEOHead = ({
   defaultDescription = 'Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe.',
   pageType = 'home',
   ogType = 'website',
+  canonicalLang,
   noindex = false,
 }: SEOHeadProps) => {
   const { t, i18n } = useTranslation();
