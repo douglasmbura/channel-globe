@@ -83,17 +83,22 @@ export const SEOHead = ({
     return location.pathname;
   }, [location.pathname]);
 
-  const canonicalUrl = `${baseUrl}/${currentLang}${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  const canonicalLanguage = canonicalLang && languages.some((lang) => lang.code === canonicalLang)
+    ? canonicalLang
+    : currentLang;
+  const canonicalPath = pathWithoutLang === '/' ? '' : pathWithoutLang;
+  const canonicalUrl = `${baseUrl}/${canonicalLanguage}${canonicalPath}`;
   const ogImageUrl = `${baseUrl}/og-image.png`;
   const title = t(titleKey, { defaultValue: defaultTitle });
   const description = t(descriptionKey, { defaultValue: defaultDescription });
-  // ALL pages are fully multilingual with self-referential hreflang for every language
-  const alternateLinks = languages.map((lang) => ({
-    rel: 'alternate',
-    hreflang: lang.code,
-    href: `${baseUrl}/${lang.code}${pathWithoutLang === '/' ? '' : pathWithoutLang}`,
-  }));
-  const xDefaultHref = `${baseUrl}/en${pathWithoutLang === '/' ? '' : pathWithoutLang}`;
+  const alternateLinks = canonicalLang
+    ? [{ rel: 'alternate', hreflang: canonicalLanguage, href: canonicalUrl }]
+    : languages.map((lang) => ({
+        rel: 'alternate',
+        hreflang: lang.code,
+        href: `${baseUrl}/${lang.code}${canonicalPath}`,
+      }));
+  const xDefaultHref = canonicalLang ? canonicalUrl : `${baseUrl}/en${canonicalPath}`;
   
   const pageConfig = PAGE_CONFIG[pageType];
 
