@@ -1,15 +1,17 @@
-import { useParams, Link, Navigate } from '@/lib/router-compat';
-import { useTranslation } from 'react-i18next';
-import { getPostBySlug } from '@/data/blog/posts';
-import { SEOHead } from '@/components/SEO/SEOHead';
-import { Calendar, Clock, ArrowLeft, User } from 'lucide-react';
-import { SideMenu } from '@/components/UI/SideMenu';
-import { GoogleAd } from '@/components/GoogleAd';
+import { useParams, Link, Navigate } from "@/lib/router-compat";
+import { useTranslation } from "react-i18next";
+import { getLocalizedPost } from "@/data/blog/posts";
+import { SEOHead } from "@/components/SEO/SEOHead";
+import { Calendar, Clock, ArrowLeft, User } from "lucide-react";
+import { SideMenu } from "@/components/UI/SideMenu";
+import { GoogleAd } from "@/components/GoogleAd";
 
 const BlogPost = () => {
   const { lang, slug } = useParams();
   const { t } = useTranslation();
-  const post = slug ? getPostBySlug(slug) : undefined;
+  const post = slug
+    ? getLocalizedPost(slug, typeof lang === "string" ? lang : "en")
+    : undefined;
 
   if (!post) {
     return <Navigate to={`/${lang}/blog`} replace />;
@@ -18,12 +20,16 @@ const BlogPost = () => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": post.title,
-    "description": post.description,
-    "datePublished": post.date,
-    "author": { "@type": "Organization", "name": post.author },
-    "publisher": { "@type": "Organization", "name": "Carto TV", "url": "https://cartotv.com" },
-    "mainEntityOfPage": `https://cartotv.com/${lang}/blog/${post.slug}`,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    author: { "@type": "Organization", name: post.author },
+    publisher: {
+      "@type": "Organization",
+      name: "Carto TV",
+      url: "https://cartotv.com",
+    },
+    mainEntityOfPage: `https://cartotv.com/${lang}/blog/${post.slug}`,
   };
 
   return (
@@ -31,7 +37,6 @@ const BlogPost = () => {
       <SEOHead
         defaultTitle={`${post.title} | Carto TV`}
         defaultDescription={post.description}
-        canonicalLang="en"
         ogType="article"
       />
       <SideMenu />
@@ -58,7 +63,11 @@ const BlogPost = () => {
             </span>
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />
-              {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              {new Date(post.date).toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="w-4 h-4" />
@@ -100,7 +109,8 @@ const BlogPost = () => {
             Ready to start watching?
           </h3>
           <p className="text-muted-foreground mb-4">
-            Explore 10,000+ free TV channels from 179 countries on our interactive 3D globe.
+            Explore 10,000+ free TV channels from 179 countries on our
+            interactive 3D globe.
           </p>
           <Link
             to={`/${lang}`}

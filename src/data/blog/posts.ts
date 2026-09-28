@@ -9,11 +9,47 @@ export interface BlogPost {
   content: string; // HTML content
 }
 
+export type LocalizedBlogPost = BlogPost & { language: string };
+
+const localizedPosts: Record<
+  string,
+  Partial<
+    Record<string, Pick<BlogPost, "title" | "description" | "tags" | "content">>
+  >
+> = {
+  "best-free-tv-channels-from-india": {
+    es: {
+      title:
+        "Los mejores canales de televisión gratuitos de India para ver online en 2026",
+      description:
+        "Descubre los mejores canales de televisión indios gratuitos para ver online: entretenimiento de Bollywood, cricket y noticias en Carto TV.",
+      tags: ["India", "TV gratis", "Streaming"],
+      content: `<h2>Por qué ver televisión india online</h2><p>India tiene uno de los panoramas televisivos más diversos del mundo. Carto TV te permite descubrir noticias, entretenimiento y deportes indios desde cualquier lugar, sin suscripción.</p><h2>Canales indios gratuitos destacados</h2><ul><li><strong>NDTV 24x7</strong> — Noticias nacionales e internacionales en inglés.</li><li><strong>Aaj Tak</strong> — Noticias hindi durante todo el día.</li><li><strong>DD Sports</strong> — Cricket, hockey y otros deportes en abierto.</li><li><strong>Zee TV</strong> — Series, entretenimiento y programas populares.</li></ul><h2>Cómo ver canales indios gratis</h2><p>Abre India en el globo interactivo de Carto TV, elige un canal y empieza a verlo al instante. No necesitas registrarte ni pagar una suscripción.</p>`,
+    },
+    fr: {
+      title:
+        "Les meilleures chaînes TV indiennes gratuites à regarder en ligne en 2026",
+      description:
+        "Découvrez les meilleures chaînes indiennes gratuites en streaming : actualités, cricket et divertissement Bollywood sur Carto TV.",
+      tags: ["Inde", "TV gratuite", "Streaming"],
+      content: `<h2>Pourquoi regarder la télévision indienne en ligne ?</h2><p>L'Inde possède l'un des paysages télévisuels les plus riches au monde. Carto TV vous permet de découvrir des programmes indiens, des actualités et du sport depuis n'importe où, sans abonnement.</p><h2>Les chaînes indiennes gratuites à découvrir</h2><ul><li><strong>NDTV 24x7</strong> — Actualités nationales et internationales en anglais.</li><li><strong>Aaj Tak</strong> — Une chaîne d'information hindi disponible 24 heures sur 24.</li><li><strong>DD Sports</strong> — Cricket, hockey et autres sports en clair.</li><li><strong>Zee TV</strong> — Séries et divertissements populaires.</li></ul><h2>Comment regarder gratuitement</h2><p>Ouvrez l'Inde sur le globe interactif de Carto TV, choisissez une chaîne et commencez à regarder immédiatement. Aucune inscription n'est nécessaire.</p>`,
+    },
+    de: {
+      title: "Die besten kostenlosen indischen TV-Sender online ansehen 2026",
+      description:
+        "Entdecke kostenlose indische TV-Sender online: Bollywood-Unterhaltung, Cricket und Nachrichten auf Carto TV.",
+      tags: ["Indien", "Kostenloses Fernsehen", "Streaming"],
+      content: `<h2>Warum indisches Fernsehen online ansehen?</h2><p>Indien bietet eine der vielfältigsten Fernsehlandschaften der Welt. Mit Carto TV kannst du indische Nachrichten, Unterhaltung und Sport überall kostenlos entdecken.</p><h2>Beliebte kostenlose Sender</h2><ul><li><strong>NDTV 24x7</strong> — Nationale und internationale Nachrichten auf Englisch.</li><li><strong>Aaj Tak</strong> — Hindi-Nachrichten rund um die Uhr.</li><li><strong>DD Sports</strong> — Cricket, Hockey und weitere Sportarten.</li><li><strong>Zee TV</strong> — Serien und beliebte Unterhaltung.</li></ul><h2>So funktioniert es</h2><p>Öffne Indien auf dem interaktiven Carto-TV-Globus, wähle einen Sender und starte sofort. Eine Registrierung ist nicht erforderlich.</p>`,
+    },
+  },
+};
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "best-free-tv-channels-from-india",
     title: "Best Free TV Channels from India to Watch Online in 2026",
-    description: "Discover the top free Indian TV channels you can stream online. From Bollywood entertainment to cricket and news — all available free on Carto TV.",
+    description:
+      "Discover the top free Indian TV channels you can stream online. From Bollywood entertainment to cricket and news — all available free on Carto TV.",
     date: "2026-01-15",
     author: "Carto TV",
     tags: ["India", "Free TV", "Streaming"],
@@ -53,12 +89,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>How to Watch Indian TV Channels for Free</h2>
 <p>On Carto TV, watching Indian channels is simple: navigate to India on our interactive globe, browse the channel list, and click to start streaming instantly. No registration, no subscription — just free, unlimited access to Indian television.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-united-states",
     title: "Best Free American TV Channels to Stream Online in 2026",
-    description: "Stream top US TV channels for free online. Watch American news, sports, and entertainment channels live on Carto TV without a cable subscription.",
+    description:
+      "Stream top US TV channels for free online. Watch American news, sports, and entertainment channels live on Carto TV without a cable subscription.",
     date: "2026-01-20",
     author: "Carto TV",
     tags: ["United States", "Free TV", "Streaming"],
@@ -88,12 +125,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>How to Access Free US TV on Carto TV</h2>
 <p>Simply navigate to the United States on our interactive 3D globe, browse available channels, and start watching instantly. No sign-up required.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-united-kingdom",
     title: "Best Free UK TV Channels to Watch Online in 2026",
-    description: "Watch British TV channels free online. Stream BBC, ITV, Sky News, and more UK channels live on Carto TV — no license fee needed for streaming.",
+    description:
+      "Watch British TV channels free online. Stream BBC, ITV, Sky News, and more UK channels live on Carto TV — no license fee needed for streaming.",
     date: "2026-01-25",
     author: "Carto TV",
     tags: ["United Kingdom", "Free TV", "BBC", "Streaming"],
@@ -118,12 +156,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Watch UK TV Abroad</h2>
 <p>Whether you're a British expat or simply love UK television, Carto TV makes it easy to stream British channels from anywhere in the world, completely free.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-france",
     title: "Best Free French TV Channels to Stream Online in 2026",
-    description: "Watch French TV channels free online. Stream France 24, TF1, and more French channels live on Carto TV — perfect for Francophone viewers worldwide.",
+    description:
+      "Watch French TV channels free online. Stream France 24, TF1, and more French channels live on Carto TV — perfect for Francophone viewers worldwide.",
     date: "2026-02-01",
     author: "Carto TV",
     tags: ["France", "Free TV", "French", "Streaming"],
@@ -143,12 +182,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Why Stream French TV?</h2>
 <p>French TV is an excellent way to improve your French language skills while staying entertained. With Carto TV, you can access French channels instantly from anywhere in the world.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-brazil",
     title: "Best Free Brazilian TV Channels to Watch Online in 2026",
-    description: "Stream Brazilian TV channels free online. Watch Globo, Record TV, and more Brazilian channels live on Carto TV — no subscription needed.",
+    description:
+      "Stream Brazilian TV channels free online. Watch Globo, Record TV, and more Brazilian channels live on Carto TV — no subscription needed.",
     date: "2026-02-05",
     author: "Carto TV",
     tags: ["Brazil", "Free TV", "Portuguese", "Streaming"],
@@ -168,12 +208,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Stream Brazilian TV Worldwide</h2>
 <p>Whether you're a Brazilian expat missing home or learning Portuguese, Carto TV gives you instant access to Brazilian channels from anywhere on the globe.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-germany",
     title: "Best Free German TV Channels to Stream Online in 2026",
-    description: "Watch German TV channels free online. Stream ARD, ZDF, Deutsche Welle, and more live on Carto TV — ideal for German learners and expats.",
+    description:
+      "Watch German TV channels free online. Stream ARD, ZDF, Deutsche Welle, and more live on Carto TV — ideal for German learners and expats.",
     date: "2026-02-10",
     author: "Carto TV",
     tags: ["Germany", "Free TV", "German", "Streaming"],
@@ -193,12 +234,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Learn German Through TV</h2>
 <p>Watching German TV channels is one of the best ways to immerse yourself in the language. Start streaming free German channels on Carto TV today.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-japan",
     title: "Best Free Japanese TV Channels to Watch Online in 2026",
-    description: "Stream Japanese TV channels free online. Watch NHK World, anime channels, and more Japanese channels live on Carto TV without subscription.",
+    description:
+      "Stream Japanese TV channels free online. Watch NHK World, anime channels, and more Japanese channels live on Carto TV without subscription.",
     date: "2026-02-15",
     author: "Carto TV",
     tags: ["Japan", "Free TV", "Anime", "Streaming"],
@@ -219,12 +261,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Stream Japanese TV Worldwide</h2>
 <p>Experience authentic Japanese television from anywhere in the world. Navigate to Japan on Carto TV's interactive globe and start watching instantly.</p>
-`
+`,
   },
   {
     slug: "watch-live-news-channels-free-worldwide",
     title: "Watch Live News Channels Free Online from Around the World",
-    description: "Stream 500+ free live news channels from every country. Watch CNN, BBC, Al Jazeera, and more — all free on Carto TV with no registration.",
+    description:
+      "Stream 500+ free live news channels from every country. Watch CNN, BBC, Al Jazeera, and more — all free on Carto TV with no registration.",
     date: "2026-02-20",
     author: "Carto TV",
     tags: ["News", "Live TV", "Free Streaming", "World News"],
@@ -249,12 +292,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Why Watch News from Multiple Sources?</h2>
 <p>Consuming news from diverse sources helps you develop a more balanced understanding of world events. With Carto TV, you can easily compare how different countries cover the same story.</p>
-`
+`,
   },
   {
     slug: "best-free-sports-channels-to-watch-online",
     title: "Best Free Sports Channels to Watch Live Online in 2026",
-    description: "Watch free live sports channels online. Stream football, cricket, basketball, and more — find free sports broadcasting from around the world on Carto TV.",
+    description:
+      "Watch free live sports channels online. Stream football, cricket, basketball, and more — find free sports broadcasting from around the world on Carto TV.",
     date: "2026-02-25",
     author: "Carto TV",
     tags: ["Sports", "Live TV", "Free Streaming", "Football"],
@@ -280,12 +324,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Multi-Sport Channels</h2>
 <p>Many countries have public broadcasters that show diverse sports. From German Bundesliga on ARD to Japanese sumo on NHK, Carto TV helps you discover sports content from every continent.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-nigeria",
     title: "Best Free Nigerian TV Channels to Watch Online in 2026",
-    description: "Stream Nigerian TV channels free online. Watch Channels TV, AIT, TVC News, and more Nigerian channels live on Carto TV.",
+    description:
+      "Stream Nigerian TV channels free online. Watch Channels TV, AIT, TVC News, and more Nigerian channels live on Carto TV.",
     date: "2026-03-01",
     author: "Carto TV",
     tags: ["Nigeria", "Free TV", "Africa", "Streaming"],
@@ -308,12 +353,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Stream Nigerian TV Worldwide</h2>
 <p>Whether you're in Lagos or London, Carto TV makes it easy to watch Nigerian television for free from anywhere in the world.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-turkey",
     title: "Best Free Turkish TV Channels to Stream Online in 2026",
-    description: "Watch Turkish TV channels free online. Stream TRT, Kanal D, and more Turkish channels live on Carto TV — enjoy Turkish dramas worldwide.",
+    description:
+      "Watch Turkish TV channels free online. Stream TRT, Kanal D, and more Turkish channels live on Carto TV — enjoy Turkish dramas worldwide.",
     date: "2026-03-05",
     author: "Carto TV",
     tags: ["Turkey", "Free TV", "Turkish Drama", "Streaming"],
@@ -333,12 +379,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Turkish Dramas: A Cultural Export</h2>
 <p>Turkish dramas are now watched in over 150 countries. Whether you're a fan of "Magnificent Century" or "Kara Sevda", streaming Turkish channels is the best way to discover new series before they get dubbed.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-south-korea",
     title: "Best Free Korean TV Channels to Watch Online in 2026",
-    description: "Stream Korean TV channels free online. Watch KBS, MBC, Arirang TV, and more K-drama channels live on Carto TV — no subscription needed.",
+    description:
+      "Stream Korean TV channels free online. Watch KBS, MBC, Arirang TV, and more K-drama channels live on Carto TV — no subscription needed.",
     date: "2026-03-10",
     author: "Carto TV",
     tags: ["South Korea", "Free TV", "K-Drama", "K-Pop", "Streaming"],
@@ -360,12 +407,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Watch Korean TV for Free</h2>
 <p>Navigate to South Korea on Carto TV's globe and start streaming Korean channels instantly — perfect for Hallyu fans and Korean language learners alike.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-mexico",
     title: "Best Free Mexican TV Channels to Stream Online in 2026",
-    description: "Watch Mexican TV channels free online. Stream Televisa, TV Azteca, and more Mexican channels live on Carto TV — perfect for Spanish learners.",
+    description:
+      "Watch Mexican TV channels free online. Stream Televisa, TV Azteca, and more Mexican channels live on Carto TV — perfect for Spanish learners.",
     date: "2026-03-15",
     author: "Carto TV",
     tags: ["Mexico", "Free TV", "Spanish", "Telenovelas", "Streaming"],
@@ -385,12 +433,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Learn Spanish with Mexican TV</h2>
 <p>Mexican Spanish is one of the most widely understood dialects. Watching Mexican TV channels is an excellent way to improve your Spanish while enjoying great entertainment.</p>
-`
+`,
   },
   {
     slug: "best-free-arabic-tv-channels-to-watch-online",
     title: "Best Free Arabic TV Channels to Stream Online in 2026",
-    description: "Watch Arabic TV channels free online. Stream Al Jazeera, MBC, Al Arabiya, and more Arabic channels live on Carto TV from any country.",
+    description:
+      "Watch Arabic TV channels free online. Stream Al Jazeera, MBC, Al Arabiya, and more Arabic channels live on Carto TV from any country.",
     date: "2026-03-20",
     author: "Carto TV",
     tags: ["Arabic", "Middle East", "Free TV", "Al Jazeera", "Streaming"],
@@ -417,12 +466,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Stream Arabic TV Worldwide</h2>
 <p>Whether you're in the Middle East, Europe, or the Americas, Carto TV gives you instant access to Arabic channels from multiple countries including Saudi Arabia, UAE, Egypt, Qatar, and more.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-italy",
     title: "Best Free Italian TV Channels to Watch Online in 2026",
-    description: "Watch Italian TV channels free online. Stream RAI, Mediaset, and more Italian channels live on Carto TV — enjoy Italian culture from anywhere.",
+    description:
+      "Watch Italian TV channels free online. Stream RAI, Mediaset, and more Italian channels live on Carto TV — enjoy Italian culture from anywhere.",
     date: "2026-03-25",
     author: "Carto TV",
     tags: ["Italy", "Free TV", "Italian", "Streaming"],
@@ -445,12 +495,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Learn Italian Through Television</h2>
 <p>Immerse yourself in Italian language and culture by streaming Italian TV channels on Carto TV. It's the most enjoyable way to improve your Italian skills.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-spain",
     title: "Best Free Spanish TV Channels to Stream Online in 2026",
-    description: "Watch Spanish TV channels free online. Stream TVE, Antena 3, and more Spanish channels live on Carto TV — great for Spanish language learners.",
+    description:
+      "Watch Spanish TV channels free online. Stream TVE, Antena 3, and more Spanish channels live on Carto TV — great for Spanish language learners.",
     date: "2026-03-30",
     author: "Carto TV",
     tags: ["Spain", "Free TV", "Spanish", "La Liga", "Streaming"],
@@ -470,12 +521,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Spanish vs Latin American Channels</h2>
 <p>Carto TV offers both Castilian Spanish channels from Spain and Latin American channels, giving you exposure to different dialects and cultures within the Spanish-speaking world.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-egypt",
     title: "Best Free Egyptian TV Channels to Watch Online in 2026",
-    description: "Stream Egyptian TV channels free online. Watch Nile TV, CBC, and more Egyptian channels live on Carto TV — the heart of Arabic entertainment.",
+    description:
+      "Stream Egyptian TV channels free online. Watch Nile TV, CBC, and more Egyptian channels live on Carto TV — the heart of Arabic entertainment.",
     date: "2026-04-01",
     author: "Carto TV",
     tags: ["Egypt", "Free TV", "Arabic", "Streaming"],
@@ -495,12 +547,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Egyptian Ramadan Series</h2>
 <p>Egyptian TV truly shines during Ramadan, when networks premiere their biggest drama series. These "mosalsalat" become the talk of the entire Arab world and can be enjoyed through free Egyptian channels.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-russia",
     title: "Best Free Russian TV Channels to Stream Online in 2026",
-    description: "Watch Russian TV channels free online. Stream RT, Channel One Russia, and more Russian channels live on Carto TV from anywhere worldwide.",
+    description:
+      "Watch Russian TV channels free online. Stream RT, Channel One Russia, and more Russian channels live on Carto TV from anywhere worldwide.",
     date: "2026-04-05",
     author: "Carto TV",
     tags: ["Russia", "Free TV", "Russian", "Streaming"],
@@ -520,12 +573,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Russian Entertainment and Culture</h2>
 <p>Russian TV offers everything from classic literary adaptations to modern crime dramas. Watching Russian channels is an excellent way to learn Russian and understand the country's culture.</p>
-`
+`,
   },
   {
     slug: "how-to-watch-free-tv-channels-online-without-cable",
     title: "How to Watch Free TV Channels Online Without Cable in 2026",
-    description: "Complete guide to watching free TV online without cable. Discover legal ways to stream 10,000+ channels from 179 countries on Carto TV.",
+    description:
+      "Complete guide to watching free TV online without cable. Discover legal ways to stream 10,000+ channels from 179 countries on Carto TV.",
     date: "2026-04-10",
     author: "Carto TV",
     tags: ["Guide", "Free TV", "Cord Cutting", "Streaming"],
@@ -555,12 +609,13 @@ export const blogPosts: BlogPost[] = [
 <li><strong>Explore Different Countries</strong> — Don't just stick to your home country. Discover amazing content from around the world.</li>
 <li><strong>Save Favorites</strong> — Use Carto TV's favorites feature to bookmark channels you love.</li>
 </ol>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-china",
     title: "Best Free Chinese TV Channels to Watch Online in 2026",
-    description: "Stream Chinese TV channels free online. Watch CCTV, CGTN, Phoenix TV, and more Chinese channels live on Carto TV from anywhere.",
+    description:
+      "Stream Chinese TV channels free online. Watch CCTV, CGTN, Phoenix TV, and more Chinese channels live on Carto TV from anywhere.",
     date: "2026-04-15",
     author: "Carto TV",
     tags: ["China", "Free TV", "Chinese", "CCTV", "Streaming"],
@@ -582,12 +637,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Learn Mandarin Through TV</h2>
 <p>Watching Chinese TV is one of the most effective ways to improve your Mandarin listening skills. Many channels include subtitles, making them ideal for language learners.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-kenya",
     title: "Best Free Kenyan TV Channels to Watch Online in 2026",
-    description: "Watch Kenyan TV channels free online. Stream KTN News, Citizen TV, and more Kenyan channels live on Carto TV — East Africa's media hub.",
+    description:
+      "Watch Kenyan TV channels free online. Stream KTN News, Citizen TV, and more Kenyan channels live on Carto TV — East Africa's media hub.",
     date: "2026-04-20",
     author: "Carto TV",
     tags: ["Kenya", "Free TV", "Africa", "Swahili", "Streaming"],
@@ -610,12 +666,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Stream Kenyan TV from Anywhere</h2>
 <p>Stay connected to Kenyan news and entertainment from anywhere in the world with Carto TV. Navigate to Kenya on our interactive globe and start watching instantly.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-indonesia",
     title: "Best Free Indonesian TV Channels to Stream Online in 2026",
-    description: "Watch Indonesian TV channels free online. Stream TVRI, Metro TV, and more Indonesian channels live on Carto TV — Southeast Asia's largest market.",
+    description:
+      "Watch Indonesian TV channels free online. Stream TVRI, Metro TV, and more Indonesian channels live on Carto TV — Southeast Asia's largest market.",
     date: "2026-04-25",
     author: "Carto TV",
     tags: ["Indonesia", "Free TV", "Southeast Asia", "Streaming"],
@@ -638,12 +695,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Watch Indonesian TV Worldwide</h2>
 <p>Whether you're an Indonesian living abroad or curious about Southeast Asian culture, Carto TV gives you free instant access to Indonesian channels from anywhere.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-pakistan",
     title: "Best Free Pakistani TV Channels to Watch Online in 2026",
-    description: "Stream Pakistani TV channels free online. Watch ARY News, Geo TV, and more Pakistani channels live on Carto TV — enjoy Pakistani dramas worldwide.",
+    description:
+      "Stream Pakistani TV channels free online. Watch ARY News, Geo TV, and more Pakistani channels live on Carto TV — enjoy Pakistani dramas worldwide.",
     date: "2026-05-01",
     author: "Carto TV",
     tags: ["Pakistan", "Free TV", "Urdu", "Drama", "Streaming"],
@@ -666,12 +724,13 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Cricket Coverage</h2>
 <p>Cricket is Pakistan's most popular sport. PTV Sports and other channels offer live cricket coverage that Pakistani fans around the world can enjoy through Carto TV.</p>
-`
+`,
   },
   {
     slug: "best-free-tv-channels-from-argentina",
     title: "Best Free Argentine TV Channels to Stream Online in 2026",
-    description: "Watch Argentine TV channels free online. Stream TN, Canal 13, and more Argentine channels live on Carto TV — experience South American media.",
+    description:
+      "Watch Argentine TV channels free online. Stream TN, Canal 13, and more Argentine channels live on Carto TV — experience South American media.",
     date: "2026-05-05",
     author: "Carto TV",
     tags: ["Argentina", "Free TV", "Spanish", "Football", "Streaming"],
@@ -694,14 +753,30 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Discover Argentine Culture</h2>
 <p>From tango to asado, Argentine television reflects the country's rich cultural heritage. Stream Argentine channels on Carto TV to immerse yourself in South American culture.</p>
-`
-  }
+`,
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
-  return blogPosts.find(p => p.slug === slug);
+  return blogPosts.find((p) => p.slug === slug);
+}
+
+export function getLocalizedPost(
+  slug: string,
+  language = "en",
+): LocalizedBlogPost | undefined {
+  const post = getPostBySlug(slug);
+  if (!post) return undefined;
+  const translation = localizedPosts[slug]?.[language];
+  return { ...post, ...(translation ?? {}), language };
+}
+
+export function getTranslatedLanguages(slug: string): string[] {
+  return ["en", ...Object.keys(localizedPosts[slug] ?? {})];
 }
 
 export function getAllPosts(): BlogPost[] {
-  return [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return [...blogPosts].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+  );
 }
