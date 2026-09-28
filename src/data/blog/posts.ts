@@ -9,6 +9,31 @@ export interface BlogPost {
   content: string; // HTML content
 }
 
+export type LocalizedBlogPost = BlogPost & { language: string };
+
+const localizedPosts: Record<string, Partial<Record<string, Pick<BlogPost, "title" | "description" | "tags" | "content">>>> = {
+  "best-free-tv-channels-from-india": {
+    es: {
+      title: "Los mejores canales de televisión gratuitos de India para ver online en 2026",
+      description: "Descubre los mejores canales de televisión indios gratuitos para ver online: entretenimiento de Bollywood, cricket y noticias en Carto TV.",
+      tags: ["India", "TV gratis", "Streaming"],
+      content: `<h2>Por qué ver televisión india online</h2><p>India tiene uno de los panoramas televisivos más diversos del mundo. Carto TV te permite descubrir noticias, entretenimiento y deportes indios desde cualquier lugar, sin suscripción.</p><h2>Canales indios gratuitos destacados</h2><ul><li><strong>NDTV 24x7</strong> — Noticias nacionales e internacionales en inglés.</li><li><strong>Aaj Tak</strong> — Noticias hindi durante todo el día.</li><li><strong>DD Sports</strong> — Cricket, hockey y otros deportes en abierto.</li><li><strong>Zee TV</strong> — Series, entretenimiento y programas populares.</li></ul><h2>Cómo ver canales indios gratis</h2><p>Abre India en el globo interactivo de Carto TV, elige un canal y empieza a verlo al instante. No necesitas registrarte ni pagar una suscripción.</p>`
+    },
+    fr: {
+      title: "Les meilleures chaînes TV indiennes gratuites à regarder en ligne en 2026",
+      description: "Découvrez les meilleures chaînes indiennes gratuites en streaming : actualités, cricket et divertissement Bollywood sur Carto TV.",
+      tags: ["Inde", "TV gratuite", "Streaming"],
+      content: `<h2>Pourquoi regarder la télévision indienne en ligne ?</h2><p>L'Inde possède l'un des paysages télévisuels les plus riches au monde. Carto TV vous permet de découvrir des programmes indiens, des actualités et du sport depuis n'importe où, sans abonnement.</p><h2>Les chaînes indiennes gratuites à découvrir</h2><ul><li><strong>NDTV 24x7</strong> — Actualités nationales et internationales en anglais.</li><li><strong>Aaj Tak</strong> — Une chaîne d'information hindi disponible 24 heures sur 24.</li><li><strong>DD Sports</strong> — Cricket, hockey et autres sports en clair.</li><li><strong>Zee TV</strong> — Séries et divertissements populaires.</li></ul><h2>Comment regarder gratuitement</h2><p>Ouvrez l'Inde sur le globe interactif de Carto TV, choisissez une chaîne et commencez à regarder immédiatement. Aucune inscription n'est nécessaire.</p>`
+    },
+    de: {
+      title: "Die besten kostenlosen indischen TV-Sender online ansehen 2026",
+      description: "Entdecke kostenlose indische TV-Sender online: Bollywood-Unterhaltung, Cricket und Nachrichten auf Carto TV.",
+      tags: ["Indien", "Kostenloses Fernsehen", "Streaming"],
+      content: `<h2>Warum indisches Fernsehen online ansehen?</h2><p>Indien bietet eine der vielfältigsten Fernsehlandschaften der Welt. Mit Carto TV kannst du indische Nachrichten, Unterhaltung und Sport überall kostenlos entdecken.</p><h2>Beliebte kostenlose Sender</h2><ul><li><strong>NDTV 24x7</strong> — Nationale und internationale Nachrichten auf Englisch.</li><li><strong>Aaj Tak</strong> — Hindi-Nachrichten rund um die Uhr.</li><li><strong>DD Sports</strong> — Cricket, Hockey und weitere Sportarten.</li><li><strong>Zee TV</strong> — Serien und beliebte Unterhaltung.</li></ul><h2>So funktioniert es</h2><p>Öffne Indien auf dem interaktiven Carto-TV-Globus, wähle einen Sender und starte sofort. Eine Registrierung ist nicht erforderlich.</p>`
+    }
+  }
+};
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "best-free-tv-channels-from-india",
@@ -700,6 +725,17 @@ export const blogPosts: BlogPost[] = [
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find(p => p.slug === slug);
+}
+
+export function getLocalizedPost(slug: string, language = "en"): LocalizedBlogPost | undefined {
+  const post = getPostBySlug(slug);
+  if (!post) return undefined;
+  const translation = localizedPosts[slug]?.[language];
+  return { ...post, ...(translation ?? {}), language };
+}
+
+export function getTranslatedLanguages(slug: string): string[] {
+  return ["en", ...Object.keys(localizedPosts[slug] ?? {})];
 }
 
 export function getAllPosts(): BlogPost[] {

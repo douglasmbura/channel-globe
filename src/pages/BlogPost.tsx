@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
-import { getPostBySlug } from '@/data/blog/posts';
+import { getLocalizedPost } from '@/data/blog/posts';
 import { SEOHead } from '@/components/SEO/SEOHead';
 import { Calendar, Clock, ArrowLeft, User } from 'lucide-react';
 import { SideMenu } from '@/components/UI/SideMenu';
@@ -9,7 +9,7 @@ import { GoogleAd } from '@/components/GoogleAd';
 const BlogPost = () => {
   const { lang, slug } = useParams();
   const { t } = useTranslation();
-  const post = slug ? getPostBySlug(slug) : undefined;
+  const post = slug ? getLocalizedPost(slug, typeof lang === 'string' ? lang : 'en') : undefined;
 
   if (!post) {
     return <Navigate to={`/${lang}/blog`} replace />;

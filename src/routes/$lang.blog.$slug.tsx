@@ -1,16 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import BlogPost from "@/pages/BlogPost";
-import { getPostBySlug } from "@/data/blog/posts";
+import { getLocalizedPost, getTranslatedLanguages } from "@/data/blog/posts";
 import { languages } from "@/i18n/config";
 
 const baseUrl = "https://cartotv.com";
 
 export const Route = createFileRoute("/$lang/blog/$slug")({
   head: ({ params }) => {
-    const post = getPostBySlug(params.slug);
-    if (!post) return { meta: [{ name: "robots", content: "noindex, follow" }] };
     const lang = languages.some((item) => item.code === params.lang) ? params.lang : "en";
+    const post = getLocalizedPost(params.slug, lang);
+    if (!post) return { meta: [{ name: "robots", content: "noindex, follow" }] };
     const path = `/blog/${post.slug}`;
+    const translatedLanguages = getTranslatedLanguages(params.slug);
     const canonical = `${baseUrl}/${lang}${path}`;
     return {
       meta: [
@@ -26,7 +27,9 @@ export const Route = createFileRoute("/$lang/blog/$slug")({
       ],
       links: [
         { rel: "canonical", href: canonical },
-        ...languages.map((item) => ({ rel: "alternate", hrefLang: item.code, href: `${baseUrl}/${item.code}${path}` })),
+        ...languages
+          .filter((item) => translatedLanguages.includes(item.code))
+          .map((item) => ({ rel: "alternate", hrefLang: item.code, href: `${baseUrl}/${item.code}${path}` })),
         { rel: "alternate", hrefLang: "x-default", href: `${baseUrl}/en${path}` },
       ],
     };
