@@ -79,8 +79,8 @@ interface PathSpec { path: string; changefreq: string; priority: string; lastmod
 
 /**
  * Core translated pages, per language.
- * The blog index is English-only content, so it appears solely in the
- * English pages sitemap and carries no hreflang alternates.
+ * The blog index is translated per language and participates in the
+ * same hreflang cluster as the localized blog posts.
  */
 function pagesPaths(lang: string): PathSpec[] {
   // Crawl-budget policy: the 11 language home pages are the top priority in
@@ -100,9 +100,7 @@ function pagesPaths(lang: string): PathSpec[] {
     priority: lang === "en" ? p.enPriority : p.otherPriority,
     hreflang: true,
   }));
-  if (lang === "en") {
-    out.push({ path: "/blog", changefreq: "daily", priority: "0.9", hreflang: false });
-  }
+  out.push({ path: "/blog", changefreq: "daily", priority: lang === "en" ? "0.9" : "0.8", hreflang: true });
   return out;
 }
 
