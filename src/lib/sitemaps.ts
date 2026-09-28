@@ -12,51 +12,232 @@ import manifest from "../../scripts/channel-manifest.json";
 import { blogPosts } from "@/data/blog/posts";
 
 const BASE_URL = "https://cartotv.com";
-export const LANGUAGES = ["en", "es", "fr", "de", "pt", "ar", "zh", "hi", "sw", "id", "ru"];
+export const LANGUAGES = [
+  "en",
+  "es",
+  "fr",
+  "de",
+  "pt",
+  "ar",
+  "zh",
+  "hi",
+  "sw",
+  "id",
+  "ru",
+];
 const MAX_URLS_PER_SITEMAP = 15000;
 
 // Country names must match src/data/countries.ts exactly
 const COUNTRY_NAMES = [
-  "Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan",
-  "Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi",
-  "Côte d'Ivoire","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic",
-  "DR Congo","Denmark","Djibouti","Dominica","Dominican Republic",
-  "Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia",
-  "Fiji","Finland","France",
-  "Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana",
-  "Haiti","Honduras","Hungary",
-  "Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy",
-  "Jamaica","Japan","Jordan",
-  "Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan",
-  "Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg",
-  "Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Mauritania","Mauritius","Mexico","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar",
-  "Namibia","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway",
+  "Afghanistan",
+  "Albania",
+  "Algeria",
+  "Andorra",
+  "Angola",
+  "Antigua and Barbuda",
+  "Argentina",
+  "Armenia",
+  "Australia",
+  "Austria",
+  "Azerbaijan",
+  "Bahamas",
+  "Bahrain",
+  "Bangladesh",
+  "Barbados",
+  "Belarus",
+  "Belgium",
+  "Belize",
+  "Benin",
+  "Bhutan",
+  "Bolivia",
+  "Bosnia and Herzegovina",
+  "Botswana",
+  "Brazil",
+  "Brunei",
+  "Bulgaria",
+  "Burkina Faso",
+  "Burundi",
+  "Côte d'Ivoire",
+  "Cabo Verde",
+  "Cambodia",
+  "Cameroon",
+  "Canada",
+  "Central African Republic",
+  "Chad",
+  "Chile",
+  "China",
+  "Colombia",
+  "Comoros",
+  "Congo",
+  "Costa Rica",
+  "Croatia",
+  "Cuba",
+  "Cyprus",
+  "Czech Republic",
+  "DR Congo",
+  "Denmark",
+  "Djibouti",
+  "Dominica",
+  "Dominican Republic",
+  "Ecuador",
+  "Egypt",
+  "El Salvador",
+  "Equatorial Guinea",
+  "Eritrea",
+  "Estonia",
+  "Eswatini",
+  "Ethiopia",
+  "Fiji",
+  "Finland",
+  "France",
+  "Gabon",
+  "Gambia",
+  "Georgia",
+  "Germany",
+  "Ghana",
+  "Greece",
+  "Grenada",
+  "Guatemala",
+  "Guinea",
+  "Guinea-Bissau",
+  "Guyana",
+  "Haiti",
+  "Honduras",
+  "Hungary",
+  "Iceland",
+  "India",
+  "Indonesia",
+  "Iran",
+  "Iraq",
+  "Ireland",
+  "Israel",
+  "Italy",
+  "Jamaica",
+  "Japan",
+  "Jordan",
+  "Kazakhstan",
+  "Kenya",
+  "Kiribati",
+  "Kuwait",
+  "Kyrgyzstan",
+  "Laos",
+  "Latvia",
+  "Lebanon",
+  "Lesotho",
+  "Liberia",
+  "Libya",
+  "Liechtenstein",
+  "Lithuania",
+  "Luxembourg",
+  "Madagascar",
+  "Malawi",
+  "Malaysia",
+  "Maldives",
+  "Mali",
+  "Malta",
+  "Mauritania",
+  "Mauritius",
+  "Mexico",
+  "Moldova",
+  "Monaco",
+  "Mongolia",
+  "Montenegro",
+  "Morocco",
+  "Mozambique",
+  "Myanmar",
+  "Namibia",
+  "Nepal",
+  "Netherlands",
+  "New Zealand",
+  "Nicaragua",
+  "Niger",
+  "Nigeria",
+  "North Korea",
+  "North Macedonia",
+  "Norway",
   "Oman",
-  "Pakistan","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal",
+  "Pakistan",
+  "Panama",
+  "Papua New Guinea",
+  "Paraguay",
+  "Peru",
+  "Philippines",
+  "Poland",
+  "Portugal",
   "Qatar",
-  "Romania","Russia","Rwanda",
-  "Saudi Arabia","Senegal","Serbia","Sierra Leone","Singapore","Slovakia","Slovenia","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria",
-  "Taiwan","Tajikistan","Tanzania","Thailand","Togo","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan",
-  "Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan",
-  "Vatican City","Venezuela","Vietnam",
-  "Yemen","Zambia","Zimbabwe"
+  "Romania",
+  "Russia",
+  "Rwanda",
+  "Saudi Arabia",
+  "Senegal",
+  "Serbia",
+  "Sierra Leone",
+  "Singapore",
+  "Slovakia",
+  "Slovenia",
+  "Somalia",
+  "South Africa",
+  "South Korea",
+  "South Sudan",
+  "Spain",
+  "Sri Lanka",
+  "Sudan",
+  "Suriname",
+  "Sweden",
+  "Switzerland",
+  "Syria",
+  "Taiwan",
+  "Tajikistan",
+  "Tanzania",
+  "Thailand",
+  "Togo",
+  "Trinidad and Tobago",
+  "Tunisia",
+  "Turkey",
+  "Turkmenistan",
+  "Uganda",
+  "Ukraine",
+  "United Arab Emirates",
+  "United Kingdom",
+  "United States",
+  "Uruguay",
+  "Uzbekistan",
+  "Vatican City",
+  "Venezuela",
+  "Vietnam",
+  "Yemen",
+  "Zambia",
+  "Zimbabwe",
 ];
 
 const channelManifest = manifest as { countries: Record<string, string[]> };
 
 function toSlug(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 }
 
 function hreflangBlock(path: string): string {
   const links = LANGUAGES.map(
-    (lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${BASE_URL}/${lang}${path}" />`,
+    (lang) =>
+      `    <xhtml:link rel="alternate" hreflang="${lang}" href="${BASE_URL}/${lang}${path}" />`,
   );
-  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${path}" />`);
+  links.push(
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/en${path}" />`,
+  );
   return links.join("\n");
 }
 
-function urlEntry(lang: string, path: string, changefreq: string, priority: string, withHreflang = false, lastmod?: string): string {
+function urlEntry(
+  lang: string,
+  path: string,
+  changefreq: string,
+  priority: string,
+  withHreflang = false,
+  lastmod?: string,
+): string {
   const hreflang = withHreflang ? `\n${hreflangBlock(path)}` : "";
   const lastmodLine = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : "";
   return `  <url>
@@ -72,10 +253,22 @@ function xmlHeader(): string {
         xmlns:xhtml="http://www.w3.org/1999/xhtml">`;
 }
 
+const GENRE_SLUGS = [
+  "news",
+  "sports",
+  "kids",
+  "entertainment",
+  "music",
+  "movies",
+];
 
-const GENRE_SLUGS = ["news", "sports", "kids", "entertainment", "music", "movies"];
-
-interface PathSpec { path: string; changefreq: string; priority: string; lastmod?: string; hreflang?: boolean }
+interface PathSpec {
+  path: string;
+  changefreq: string;
+  priority: string;
+  lastmod?: string;
+  hreflang?: boolean;
+}
 
 /**
  * Core translated pages, per language.
@@ -89,10 +282,30 @@ function pagesPaths(lang: string): PathSpec[] {
   // pages first.
   const core = [
     { path: "", changefreq: "daily", enPriority: "1.0", otherPriority: "1.0" },
-    { path: "/tv-guide", changefreq: "daily", enPriority: "0.9", otherPriority: "0.8" },
-    { path: "/who-we-are", changefreq: "monthly", enPriority: "0.6", otherPriority: "0.5" },
-    { path: "/terms", changefreq: "yearly", enPriority: "0.3", otherPriority: "0.3" },
-    { path: "/privacy", changefreq: "yearly", enPriority: "0.3", otherPriority: "0.3" },
+    {
+      path: "/tv-guide",
+      changefreq: "daily",
+      enPriority: "0.9",
+      otherPriority: "0.8",
+    },
+    {
+      path: "/who-we-are",
+      changefreq: "monthly",
+      enPriority: "0.6",
+      otherPriority: "0.5",
+    },
+    {
+      path: "/terms",
+      changefreq: "yearly",
+      enPriority: "0.3",
+      otherPriority: "0.3",
+    },
+    {
+      path: "/privacy",
+      changefreq: "yearly",
+      enPriority: "0.3",
+      otherPriority: "0.3",
+    },
   ];
   const out: PathSpec[] = core.map((p) => ({
     path: p.path,
@@ -100,12 +313,19 @@ function pagesPaths(lang: string): PathSpec[] {
     priority: lang === "en" ? p.enPriority : p.otherPriority,
     hreflang: true,
   }));
-  out.push({ path: "/blog", changefreq: "daily", priority: lang === "en" ? "0.9" : "0.8", hreflang: true });
+  out.push({
+    path: "/blog",
+    changefreq: "daily",
+    priority: lang === "en" ? "0.9" : "0.8",
+    hreflang: true,
+  });
   return out;
 }
 
 function watchPaths(): PathSpec[] {
-  const out: PathSpec[] = [{ path: "/watch", changefreq: "daily", priority: "0.7" }];
+  const out: PathSpec[] = [
+    { path: "/watch", changefreq: "daily", priority: "0.7" },
+  ];
   for (const slug of COUNTRY_NAMES.map(toSlug)) {
     out.push({ path: `/watch/${slug}`, changefreq: "weekly", priority: "0.6" });
   }
@@ -113,9 +333,15 @@ function watchPaths(): PathSpec[] {
 }
 
 function genrePaths(): PathSpec[] {
-  const out: PathSpec[] = [{ path: "/watch/genre", changefreq: "weekly", priority: "0.7" }];
+  const out: PathSpec[] = [
+    { path: "/watch/genre", changefreq: "weekly", priority: "0.7" },
+  ];
   for (const slug of GENRE_SLUGS) {
-    out.push({ path: `/watch/genre/${slug}`, changefreq: "daily", priority: "0.7" });
+    out.push({
+      path: `/watch/genre/${slug}`,
+      changefreq: "daily",
+      priority: "0.7",
+    });
   }
   return out;
 }
@@ -125,7 +351,11 @@ function countryGenrePaths(): PathSpec[] {
   for (const country of COUNTRY_NAMES) {
     const cs = toSlug(country);
     for (const slug of GENRE_SLUGS) {
-      out.push({ path: `/watch/${cs}/genre/${slug}`, changefreq: "monthly", priority: "0.4" });
+      out.push({
+        path: `/watch/${cs}/genre/${slug}`,
+        changefreq: "monthly",
+        priority: "0.4",
+      });
     }
   }
   return out;
@@ -147,21 +377,27 @@ function channelPaths(): PathSpec[] {
   for (const [country, channels] of Object.entries(channelManifest.countries)) {
     const cs = toSlug(country);
     for (const ch of channels) {
-      out.push({ path: `/watch/${cs}/${toSlug(ch)}`, changefreq: "weekly", priority: "0.6" });
+      out.push({
+        path: `/watch/${cs}/${toSlug(ch)}`,
+        changefreq: "weekly",
+        priority: "0.6",
+      });
     }
   }
   return out;
 }
 
-const CONTENT_TYPES: Record<string, { paths: (lang: string) => PathSpec[]; hreflang: boolean }> = {
-  "pages": { paths: pagesPaths, hreflang: true },
-  "watch": { paths: watchPaths, hreflang: true },
-  "genres": { paths: genrePaths, hreflang: true },
+const CONTENT_TYPES: Record<
+  string,
+  { paths: (lang: string) => PathSpec[]; hreflang: boolean }
+> = {
+  pages: { paths: pagesPaths, hreflang: true },
+  watch: { paths: watchPaths, hreflang: true },
+  genres: { paths: genrePaths, hreflang: true },
   "country-genres": { paths: countryGenrePaths, hreflang: true },
-  "blog": { paths: blogPaths, hreflang: true },
-  "channels": { paths: channelPaths, hreflang: true },
+  blog: { paths: blogPaths, hreflang: true },
+  channels: { paths: channelPaths, hreflang: true },
 };
-
 
 function chunkCount(total: number): number {
   return Math.max(1, Math.ceil(total / MAX_URLS_PER_SITEMAP));
@@ -197,16 +433,30 @@ export function generatePagesSitemap(): string {
   return renderSitemap("pages", "en", 1)!;
 }
 
-function renderSitemap(type: string, lang: string, chunk: number): string | null {
+function renderSitemap(
+  type: string,
+  lang: string,
+  chunk: number,
+): string | null {
   const def = CONTENT_TYPES[type];
   if (!def) return null;
   const paths = def.paths(lang);
   const chunks = chunkCount(def.paths("en").length);
   if (chunk < 1 || chunk > chunks) return null;
 
-  const slice = paths.slice((chunk - 1) * MAX_URLS_PER_SITEMAP, chunk * MAX_URLS_PER_SITEMAP);
+  const slice = paths.slice(
+    (chunk - 1) * MAX_URLS_PER_SITEMAP,
+    chunk * MAX_URLS_PER_SITEMAP,
+  );
   const urls = slice.map((p) =>
-    urlEntry(lang, p.path, p.changefreq, p.priority, p.hreflang ?? def.hreflang, p.lastmod),
+    urlEntry(
+      lang,
+      p.path,
+      p.changefreq,
+      p.priority,
+      p.hreflang ?? def.hreflang,
+      p.lastmod,
+    ),
   );
   return `${xmlHeader()}\n\n${urls.join("\n\n")}\n\n</urlset>`;
 }
@@ -234,11 +484,13 @@ export function generateSitemapByName(name: string): string | null {
   return renderSitemap(type, lang, chunkStr ? parseInt(chunkStr, 10) : 1);
 }
 
-
 /** Sitemap index referencing every child sitemap. */
 export function generateSitemapIndex(): string {
   const entries = listSitemapFilenames()
-    .map((f) => `  <sitemap>\n    <loc>${BASE_URL}/sitemaps/${f}.xml</loc>\n  </sitemap>`)
+    .map(
+      (f) =>
+        `  <sitemap>\n    <loc>${BASE_URL}/sitemaps/${f}.xml</loc>\n  </sitemap>`,
+    )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

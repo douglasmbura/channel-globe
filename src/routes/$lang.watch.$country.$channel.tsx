@@ -7,17 +7,29 @@ import channelManifest from "../../scripts/channel-manifest.json";
 
 const baseUrl = "https://cartotv.com";
 
-const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 
 function resolveChannelName(countrySlug: string, channelSlug: string): string {
-  const countries = (channelManifest as { countries: Record<string, string[]> }).countries;
-  const entry = Object.entries(countries).find(([country]) => slugify(country) === countrySlug);
-  return entry?.[1].find((channel) => slugify(channel) === channelSlug) ?? channelSlug.replace(/-/g, " ");
+  const countries = (channelManifest as { countries: Record<string, string[]> })
+    .countries;
+  const entry = Object.entries(countries).find(
+    ([country]) => slugify(country) === countrySlug,
+  );
+  return (
+    entry?.[1].find((channel) => slugify(channel) === channelSlug) ??
+    channelSlug.replace(/-/g, " ")
+  );
 }
 
 export const Route = createFileRoute("/$lang/watch/$country/$channel")({
   head: ({ params }) => {
-    const lang = languages.some((item) => item.code === params.lang) ? params.lang : "en";
+    const lang = languages.some((item) => item.code === params.lang)
+      ? params.lang
+      : "en";
     const country = getCountryBySlug(params.country);
     const countryName = country?.name ?? params.country.replace(/-/g, " ");
     const channelName = resolveChannelName(params.country, params.channel);
@@ -43,8 +55,16 @@ export const Route = createFileRoute("/$lang/watch/$country/$channel")({
       ],
       links: [
         { rel: "canonical", href: canonical },
-        ...languages.map((item) => ({ rel: "alternate", hrefLang: item.code, href: `${baseUrl}/${item.code}${path}` })),
-        { rel: "alternate", hrefLang: "x-default", href: `${baseUrl}/en${path}` },
+        ...languages.map((item) => ({
+          rel: "alternate",
+          hrefLang: item.code,
+          href: `${baseUrl}/${item.code}${path}`,
+        })),
+        {
+          rel: "alternate",
+          hrefLang: "x-default",
+          href: `${baseUrl}/en${path}`,
+        },
       ],
     };
   },
