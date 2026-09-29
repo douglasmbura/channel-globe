@@ -36,7 +36,7 @@ export default defineTool({
             country_slug: cSlug,
             channel: name,
             channel_slug: toChannelSlug(name),
-            watchUrl: `https://cartotv.com/en/watch/${cSlug}/${toChannelSlug(name)}`,
+            watchUrl: `https://www.cartotv.com/en/watch/${cSlug}/${toChannelSlug(name)}`,
           });
           if (results.length >= cap) break outer;
         }

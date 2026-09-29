@@ -11,7 +11,7 @@
 import manifest from "../../scripts/channel-manifest.json";
 import { blogPosts } from "@/data/blog/posts";
 
-const BASE_URL = "https://cartotv.com";
+const BASE_URL = "https://www.cartotv.com";
 export const LANGUAGES = [
   "en",
   "es",

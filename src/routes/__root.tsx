@@ -70,14 +70,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Sitewide fallback OG image (per-route og:* comes from SEOHead after hydration)
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Carto TV" },
-      { property: "og:image", content: "https://cartotv.com/og-image.png" },
+      { property: "og:image", content: "https://www.cartotv.com/og-image.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Carto TV - Interactive 3D Globe with Live TV Channels" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@CartoTV" },
       { name: "twitter:creator", content: "@CartoTV" },
-      { name: "twitter:image", content: "https://cartotv.com/og-image.png" },
+      { name: "twitter:image", content: "https://www.cartotv.com/og-image.png" },
       { name: "twitter:image:alt", content: "Carto TV - Interactive 3D Globe with Live TV Channels" },
     ],
     links: [

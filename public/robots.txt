@@ -21,4 +21,4 @@ Disallow: /*/oauth
 Disallow: /*/mcp
 
 # Canonical sitemap index for all public multilingual content.
-Sitemap: https://cartotv.com/sitemap-index.xml
+Sitemap: https://www.cartotv.com/sitemap-index.xml

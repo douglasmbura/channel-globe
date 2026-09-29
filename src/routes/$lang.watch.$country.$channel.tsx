@@ -5,7 +5,7 @@ import { getCountryBySlug } from "@/utils/countrySlug";
 import { buildLocalizedCopy, resolveCopyLang } from "@/utils/localizedCopy";
 import channelManifest from "../../scripts/channel-manifest.json";
 
-const baseUrl = "https://cartotv.com";
+const baseUrl = "https://www.cartotv.com";
 
 const slugify = (value: string) =>
   value
