@@ -41,6 +41,12 @@ const localizedPosts: Record<
       tags: ["Indien", "Kostenloses Fernsehen", "Streaming"],
       content: `<h2>Warum indisches Fernsehen online ansehen?</h2><p>Indien bietet eine der vielfältigsten Fernsehlandschaften der Welt. Mit Carto TV kannst du indische Nachrichten, Unterhaltung und Sport überall kostenlos entdecken.</p><h2>Beliebte kostenlose Sender</h2><ul><li><strong>NDTV 24x7</strong> — Nationale und internationale Nachrichten auf Englisch.</li><li><strong>Aaj Tak</strong> — Hindi-Nachrichten rund um die Uhr.</li><li><strong>DD Sports</strong> — Cricket, Hockey und weitere Sportarten.</li><li><strong>Zee TV</strong> — Serien und beliebte Unterhaltung.</li></ul><h2>So funktioniert es</h2><p>Öffne Indien auf dem interaktiven Carto-TV-Globus, wähle einen Sender und starte sofort. Eine Registrierung ist nicht erforderlich.</p>`,
     },
+    hi: {
+      title: "2026 में ऑनलाइन देखने के लिए भारत के सर्वश्रेष्ठ मुफ्त टीवी चैनल",
+      description: "भारत के सर्वश्रेष्ठ मुफ्त टीवी चैनल ऑनलाइन देखें। Carto TV पर बॉलीवुड मनोरंजन, क्रिकेट और समाचार स्ट्रीम करें।",
+      tags: ["भारत", "मुफ्त टीवी", "स्ट्रीमिंग"],
+      content: `<h2>भारतीय टीवी चैनल ऑनलाइन क्यों देखें?</h2><p>भारत में दुनिया के सबसे विविध टेलीविजन परिदृश्यों में से एक है। Carto TV के साथ आप कहीं से भी भारतीय समाचार, मनोरंजन और खेल मुफ्त में देख सकते हैं।</p><h2>लोकप्रिय मुफ्त भारतीय चैनल</h2><ul><li><strong>NDTV 24x7</strong> — राष्ट्रीय और अंतरराष्ट्रीय समाचार।</li><li><strong>Aaj Tak</strong> — चौबीसों घंटे हिंदी समाचार।</li><li><strong>DD Sports</strong> — क्रिकेट, हॉकी और अन्य खेल।</li><li><strong>Zee TV</strong> — लोकप्रिय धारावाहिक और मनोरंजन।</li></ul><h2>मुफ्त भारतीय चैनल कैसे देखें</h2><p>Carto TV के इंटरैक्टिव ग्लोब पर भारत खोलें, कोई चैनल चुनें और तुरंत देखना शुरू करें। पंजीकरण या सदस्यता की आवश्यकता नहीं है।</p>`,
+    },
   },
 };
 
