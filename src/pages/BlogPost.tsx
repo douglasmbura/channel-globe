@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { getLocalizedPost } from "@/data/blog/posts";
@@ -8,9 +9,20 @@ import { GoogleAd } from "@/components/GoogleAd";
 
 const BlogPost = () => {
   const { lang, slug } = useParams();
-  const { t } = useTranslation();
+  const language = typeof lang === "string" ? lang : "en";
+  const { t, i18n } = useTranslation();
+  const localizedT = i18n.getFixedT(language);
+  useEffect(() => {
+    if (i18n.language !== language) void i18n.changeLanguage(language);
+  }, [i18n, language]);
+  const labels = {
+    back: { en: "Back to Blog", es: "Volver al blog", hi: "ब्लॉग पर वापस जाएं" }[language] ?? "Back to Blog",
+    ready: { en: "Ready to start watching?", es: "¿Listo para empezar a ver?", hi: "देखना शुरू करने के लिए तैयार हैं?" }[language] ?? "Ready to start watching?",
+    explore: { en: "Explore 10,000+ free TV channels from 179 countries on our interactive 3D globe.", es: "Explora más de 10.000 canales de televisión gratuitos de 179 países en nuestro globo 3D interactivo.", hi: "हमारे इंटरैक्टिव 3D ग्लोब पर 179 देशों के 10,000 से अधिक मुफ्त टीवी चैनल देखें।" }[language] ?? "Explore 10,000+ free TV channels from 179 countries on our interactive 3D globe.",
+    launch: { en: "Launch Carto TV", es: "Abrir Carto TV", hi: "Carto TV खोलें" }[language] ?? "Launch Carto TV",
+  };
   const post = slug
-    ? getLocalizedPost(slug, typeof lang === "string" ? lang : "en")
+    ? getLocalizedPost(slug, language)
     : undefined;
 
   if (!post) {
@@ -48,7 +60,7 @@ const BlogPost = () => {
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Blog
+          {labels.back}
         </Link>
 
         {/* Article Header */}
@@ -106,17 +118,16 @@ const BlogPost = () => {
         {/* CTA */}
         <div className="mt-12 p-6 rounded-xl bg-card border border-border text-center">
           <h3 className="text-xl font-semibold text-foreground mb-2">
-            Ready to start watching?
+            {labels.ready}
           </h3>
           <p className="text-muted-foreground mb-4">
-            Explore 10,000+ free TV channels from 179 countries on our
-            interactive 3D globe.
+            {labels.explore}
           </p>
           <Link
             to={`/${lang}`}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
           >
-            Launch Carto TV
+            {labels.launch}
           </Link>
         </div>
 

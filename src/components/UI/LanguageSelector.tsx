@@ -1,4 +1,5 @@
 import { Globe } from 'lucide-react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from '@/lib/router-compat';
 import { languages, LanguageCode } from '@/i18n/config';
@@ -15,7 +16,14 @@ export const LanguageSelector = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const currentLang = languages.find(l => l.code === i18n.language) || languages[0];
+  const routeLang = location.pathname.split('/').filter(Boolean)[0];
+  const currentLang = languages.find(l => l.code === routeLang) || languages.find(l => l.code === i18n.language) || languages[0];
+
+  useEffect(() => {
+    if (languages.some(l => l.code === routeLang) && i18n.language !== routeLang) {
+      void i18n.changeLanguage(routeLang);
+    }
+  }, [i18n, routeLang]);
 
   const handleLanguageChange = (langCode: LanguageCode) => {
     // Get the current path without the language prefix
