@@ -3,7 +3,7 @@ import BlogPost from "@/pages/BlogPost";
 import { getLocalizedPost, getTranslatedLanguages } from "@/data/blog/posts";
 import { languages } from "@/i18n/config";
 
-const baseUrl = "https://cartotv.com";
+const baseUrl = "https://www.cartotv.com";
 
 export const Route = createFileRoute("/$lang/blog/$slug")({
   head: ({ params }) => {
@@ -27,6 +27,9 @@ export const Route = createFileRoute("/$lang/blog/$slug")({
         { property: "og:url", content: canonical },
         { property: "og:locale", content: lang },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: `${post.title} | Carto TV` },
+        { name: "twitter:description", content: post.description },
+        { name: "twitter:url", content: canonical },
       ],
       links: [
         { rel: "canonical", href: canonical },

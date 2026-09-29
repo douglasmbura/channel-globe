@@ -39,9 +39,9 @@ const BlogPost = () => {
     publisher: {
       "@type": "Organization",
       name: "Carto TV",
-      url: "https://cartotv.com",
+      url: "https://www.cartotv.com",
     },
-    mainEntityOfPage: `https://cartotv.com/${lang}/blog/${post.slug}`,
+    mainEntityOfPage: `https://www.cartotv.com/${lang}/blog/${post.slug}`,
   };
 
   return (

@@ -27,7 +27,7 @@ export const ChannelJsonLd = ({
   lang,
 }: ChannelJsonLdProps) => {
   useEffect(() => {
-    const baseUrl = 'https://cartotv.com';
+    const baseUrl = 'https://www.cartotv.com';
     const pageUrl = `${baseUrl}/${lang}/watch/${countrySlug}/${channelSlug}`;
     const enrichment = getChannelEnrichment(channelSlug);
 

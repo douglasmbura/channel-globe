@@ -91,7 +91,7 @@ const WatchCountryGenre = () => {
   });
   const title = matrixCopy.title;
   const description = matrixCopy.description;
-  const canonicalUrl = `https://cartotv.com/${lang || 'en'}/watch/${countrySlug}/genre/${genre.slug}`;
+  const canonicalUrl = `https://www.cartotv.com/${lang || 'en'}/watch/${countrySlug}/genre/${genre.slug}`;
   const Icon = GENRE_ICONS[genre.slug] || Tv;
 
   const jsonLd = [
@@ -99,9 +99,9 @@ const WatchCountryGenre = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://cartotv.com/${lang}` },
-        { "@type": "ListItem", "position": 2, "name": "Watch", "item": `https://cartotv.com/${lang}/watch` },
-        { "@type": "ListItem", "position": 3, "name": countryData.name, "item": `https://cartotv.com/${lang}/watch/${countrySlug}` },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://www.cartotv.com/${lang}` },
+        { "@type": "ListItem", "position": 2, "name": "Watch", "item": `https://www.cartotv.com/${lang}/watch` },
+        { "@type": "ListItem", "position": 3, "name": countryData.name, "item": `https://www.cartotv.com/${lang}/watch/${countrySlug}` },
         { "@type": "ListItem", "position": 4, "name": genre.name, "item": canonicalUrl },
       ],
     },
@@ -111,14 +111,14 @@ const WatchCountryGenre = () => {
       "name": `${genre.name} TV Channels from ${countryData.name}`,
       "description": description,
       "url": canonicalUrl,
-      "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://cartotv.com" },
+      "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://www.cartotv.com" },
       "mainEntity": {
         "@type": "ItemList",
         "numberOfItems": genreChannels.length,
         "itemListElement": genreChannels.slice(0, 50).map((ch, i) => ({
           "@type": "ListItem",
           "position": i + 1,
-          "url": `https://cartotv.com/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
+          "url": `https://www.cartotv.com/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
           "name": ch.name,
         })),
       },
