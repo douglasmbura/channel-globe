@@ -44,29 +44,8 @@ export const Route = createFileRoute("/$lang/watch/$country/$channel")({
     const path = `/watch/${params.country}/${params.channel}`;
     const canonical = `${baseUrl}/${lang}${path}`;
     return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { name: "robots", content: "index, follow, max-image-preview:large" },
-        { property: "og:type", content: "website" },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:url", content: canonical },
-      ],
-      links: [
-        { rel: "canonical", href: canonical },
-        ...languages.map((item) => ({
-          rel: "alternate",
-          hrefLang: item.code,
-          href: `${baseUrl}/${item.code}${path}`,
-        })),
-        {
-          rel: "alternate",
-          hrefLang: "x-default",
-          href: `${baseUrl}/en${path}`,
-        },
-      ],
-    };
+      meta: [{ name: "robots", content: "index, follow, max-image-preview:large" }],
+          };
   },
   component: WatchChannel,
 });

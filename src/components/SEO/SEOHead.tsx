@@ -55,8 +55,8 @@ const PAGE_CONFIG: Record<PageType, PageSEOConfig> = {
 };
 
 export const SEOHead = ({ 
-  titleKey = 'seo.title',
-  descriptionKey = 'seo.description',
+  titleKey,
+  descriptionKey,
   defaultTitle = 'Carto TV: Free Live TV Channels Worldwide',
   defaultDescription = 'Watch 10,000+ free TV channels from 179 countries. Browse on an interactive 3D satellite globe.',
   pageType = 'home',
@@ -64,13 +64,19 @@ export const SEOHead = ({
   canonicalLang,
   noindex = false,
 }: SEOHeadProps) => {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const location = useLocation();
   
   const baseUrl = 'https://www.cartotv.com';
   const routeLang = location.pathname.split('/').filter(Boolean)[0];
   const currentLang = languages.some(l => l.code === routeLang) ? routeLang : i18n.language;
   const currentLangData = languages.find(l => l.code === currentLang);
+  // Always translate in the page's own language (route prefix), also during SSR.
+  const t = useMemo(() => {
+    const fixed = i18n.getFixedT(currentLang);
+    return (key: string | undefined, opts: { defaultValue: string }) =>
+      key ? (fixed(key, opts) as string) : opts.defaultValue;
+  }, [i18n, currentLang]);
   
   // Get the path without language prefix for building alternate URLs
   const pathWithoutLang = useMemo(() => {
