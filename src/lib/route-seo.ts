@@ -26,7 +26,7 @@ export function routeLanguage(lang?: string): string {
 
 export function localizedChannelMetadata(lang: string, countrySlug: string, channelSlug: string) {
   const country = getCountryBySlug(countrySlug);
-  const channel = country?.channels?.find((item) => toChannelSlug(item.name) === channelSlug);
+  const channel = (country as { channels?: { name: string }[] } | undefined)?.channels?.find((item) => toChannelSlug(item.name) === channelSlug);
   const countryName = country?.name ?? countrySlug.replaceAll("-", " ");
   const channelName = channel?.name ?? channelSlug.replaceAll("-", " ");
   const copy = labels[routeLanguage(lang)] ?? labels.en;
@@ -59,7 +59,7 @@ export function localizedAlternates(path: string) {
 
 export function channelExists(countrySlug: string, channelSlug: string) {
   const country = countries.find((item) => item.name.toLowerCase().replaceAll(" ", "-") === countrySlug);
-  return Boolean(country?.channels?.some((item) => toChannelSlug(item.name) === channelSlug));
+  return Boolean((country as { channels?: { name: string }[] } | undefined)?.channels?.some((item) => toChannelSlug(item.name) === channelSlug));
 }
 
 export { BASE_URL, blogPosts };
@@ -125,5 +125,5 @@ export function countryNameFromSlug(slug: string) {
 }
 
 export function channelNameFromSlug(countrySlug: string, slug: string) {
-  return getCountryBySlug(countrySlug)?.channels?.find((channel) => toChannelSlug(channel.name) === slug)?.name ?? slug.replaceAll("-", " ");
+  return (getCountryBySlug(countrySlug) as { channels?: { name: string }[] } | undefined)?.channels?.find((channel) => toChannelSlug(channel.name) === slug)?.name ?? slug.replaceAll("-", " ");
 }
