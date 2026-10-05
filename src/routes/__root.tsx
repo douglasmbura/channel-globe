@@ -56,29 +56,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
       { name: "msvalidate.01", content: "54877744799106B3304BF9074BD01A16" },
       { httpEquiv: "Content-Security-Policy", content: CSP },
-      { title: "Carto TV: Free Live TV Channels Worldwide" },
-      {
-        name: "description",
-        content:
-          "Watch live TV channels from around the world with CartoTV. Stream news, sports, movies, kids and entertainment channels online by country — No sign-up required.",
-      },
       { name: "author", content: "Carto TV" },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "googlebot", content: "index, follow" },
       { name: "bingbot", content: "index, follow" },
       { name: "theme-color", content: "#00e6b8" },
       { name: "application-name", content: "Carto TV" },
       // Sitewide fallback OG image (per-route og:* comes from SEOHead after hydration)
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Carto TV" },
-      { property: "og:image", content: "https://www.cartotv.com/og-image.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Carto TV - Interactive 3D Globe with Live TV Channels" },
-      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@CartoTV" },
       { name: "twitter:creator", content: "@CartoTV" },
-      { name: "twitter:image", content: "https://www.cartotv.com/og-image.png" },
       { name: "twitter:image:alt", content: "Carto TV - Interactive 3D Globe with Live TV Channels" },
     ],
     links: [
@@ -105,7 +93,7 @@ function RootShell({ children }: { children: ReactNode }) {
   const noscriptHtml = `
     <div style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e0e0e0;background:#0a0a1a;">
       <header>
-        <h1>Carto TV – Watch Free Live TV Channels Worldwide</h1>
+        <p><strong>Carto TV – Watch Free Live TV Channels Worldwide</strong></p>
         <p>Stream 10,000+ live TV channels from 179 countries on an interactive 3D satellite globe. No registration required.</p>
       </header>
       <main>

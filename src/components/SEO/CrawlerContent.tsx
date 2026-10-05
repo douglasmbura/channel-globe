@@ -29,14 +29,15 @@ const srOnlyStyle: React.CSSProperties = {
 };
 
 export const CrawlerContent = ({ pageType }: CrawlerContentProps) => {
-  const { t } = useTranslation();
+  const { i18n } = useTranslation();
   const { lang = 'en' } = useParams<{ lang: string }>();
+  const t = i18n.getFixedT(lang);
 
   return (
     <div style={srOnlyStyle}>
       {pageType === 'home' && (
         <article>
-          <h2>{t('seo.title')}</h2>
+          <h1>{t('seo.title')}</h1>
           <p>{t('seo.description')}</p>
           <section>
             <h3>{t('crawler.home.streamingTitle')}</h3>
