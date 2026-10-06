@@ -268,7 +268,9 @@
       "entertainment": "Free entertainment TV — variety shows, lifestyle, reality TV, talk shows streaming live worldwide.",
       "music": "Free music TV channels — pop, rock, hip hop, jazz, classical and global hits streaming live.",
       "movies": "Free movie channels — classic films, action, drama, comedy, horror, sci-fi and world cinema live."
-    }
+    },
+    "indexHeading": "Browse TV Channels by Genre",
+    "indexSubheading": "Pick a category to start streaming"
   },
   "tvGuidePage": {
     "seoTitle": "Free TV Channels by Region — Watch Live TV Online, No Signup | CartoTV",

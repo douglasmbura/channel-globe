@@ -272,7 +272,9 @@
       "entertainment": "Burudani ya TV bure — vipindi vya aina mbalimbali, mitindo na maongezi.",
       "music": "Vituo vya muziki bure — pop, rock, hip hop na nyimbo maarufu duniani.",
       "movies": "Vituo vya filamu bure — klasiki, vitendo, drama, vichekesho na sinema ya kimataifa."
-    }
+    },
+    "indexHeading": "Vinjari Vituo vya TV kwa Aina",
+    "indexSubheading": "Chagua kategoria ili kuanza kutazama"
   },
   "tvGuidePage": {
     "seoTitle": "Vituo vya TV vya Bure kwa Kanda — Tazama TV Moja kwa Moja, Bila Kujisajili | CartoTV",

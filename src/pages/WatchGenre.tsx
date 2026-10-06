@@ -125,8 +125,8 @@ const WatchGenre = () => {
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <div>
-              <h1 className="text-2xl font-bold">Browse TV Channels by Genre</h1>
-              <p className="text-sm text-muted-foreground">Pick a category to start streaming</p>
+              <h1 className="text-2xl font-bold">{t('genrePage.indexHeading')}</h1>
+              <p className="text-sm text-muted-foreground">{t('genrePage.indexSubheading')}</p>
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

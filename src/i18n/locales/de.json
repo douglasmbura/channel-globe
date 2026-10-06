@@ -272,7 +272,9 @@
       "entertainment": "Kostenlose Unterhaltung — Varieté, Lifestyle, Reality-TV und Talkshows live.",
       "music": "Kostenlose Musiksender — Pop, Rock, Hip-Hop und globale Hits live.",
       "movies": "Kostenlose Filmsender — Klassiker, Action, Drama, Komödie, Horror und Weltkino live."
-    }
+    },
+    "indexHeading": "TV-Sender nach Genre durchsuchen",
+    "indexSubheading": "Wähle eine Kategorie, um loszulegen"
   },
   "tvGuidePage": {
     "seoTitle": "Kostenlose TV-Sender nach Region — Live-TV online, ohne Anmeldung | CartoTV",

@@ -268,7 +268,9 @@
       "entertainment": "Entretenimiento TV gratis — variedades, lifestyle, reality y talk shows en vivo.",
       "music": "Canales de música gratis — pop, rock, hip hop, latina y éxitos globales en vivo.",
       "movies": "Canales de cine gratis — clásicos, acción, drama, comedia, terror y cine mundial en vivo."
-    }
+    },
+    "indexHeading": "Explorar canales de TV por género",
+    "indexSubheading": "Elige una categoría para empezar a ver"
   },
   "tvGuidePage": {
     "seoTitle": "Canales de TV gratis por región — Ver TV en vivo online, sin registro | CartoTV",
