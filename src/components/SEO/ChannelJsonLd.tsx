@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { getChannelEnrichment } from '@/data/channelEnrichment';
 
 interface ChannelJsonLdProps {
@@ -12,7 +11,7 @@ interface ChannelJsonLdProps {
 }
 
 /**
- * Injects VideoObject + BroadcastEvent + BroadcastService + TVSeries + BreadcrumbList
+ * Server-renders VideoObject + BroadcastEvent + BroadcastService + TVSeries + BreadcrumbList
  * JSON-LD for individual channel pages. Wikidata enrichment (when available) feeds
  * description, owner, language, country, sameAs URLs — the highest-value entity signals
  * for Google Knowledge Graph matching.
@@ -26,7 +25,7 @@ export const ChannelJsonLd = ({
   logo,
   lang,
 }: ChannelJsonLdProps) => {
-  useEffect(() => {
+  {
     const baseUrl = 'https://www.cartotv.com';
     const pageUrl = `${baseUrl}/${lang}/watch/${countrySlug}/${channelSlug}`;
     const enrichment = getChannelEnrichment(channelSlug);
@@ -132,21 +131,17 @@ export const ChannelJsonLd = ({
       },
     ];
 
-    // Inject scripts
-    const scriptElements: HTMLScriptElement[] = [];
-    schemas.forEach((schema, i) => {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-channel-jsonld', `channel-${i}`);
-      script.textContent = JSON.stringify(schema);
-      document.head.appendChild(script);
-      scriptElements.push(script);
-    });
-
-    return () => {
-      scriptElements.forEach(el => el.remove());
-    };
-  }, [channelName, countryName, countrySlug, channelSlug, category, logo, lang]);
-
-  return null;
+    return (
+      <>
+        {schemas.map((schema, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            data-channel-jsonld={`channel-${i}`}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+          />
+        ))}
+      </>
+    );
+  }
 };
