@@ -111,6 +111,9 @@ const WatchCountryGenre = () => {
       "name": `${genre.name} TV Channels from ${countryData.name}`,
       "description": description,
       "url": canonicalUrl,
+      "inLanguage": lang || 'en',
+      "genre": genre.name,
+      "about": { "@type": "Country", "name": countryData.name },
       "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://www.cartotv.com" },
       "mainEntity": {
         "@type": "ItemList",

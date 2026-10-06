@@ -181,7 +181,17 @@ const WatchCountry = () => {
     "@type": "CollectionPage",
     "name": `${countryData.name} TV Channels`,
     "description": `Free live TV channels available to watch from ${countryData.name} on Carto TV.`,
-    "url": `https://www.cartotv.com/en/watch/${countrySlug}`,
+    "url": `https://www.cartotv.com/${lang || 'en'}/watch/${countrySlug}`,
+    "inLanguage": lang || 'en',
+    "about": { "@type": "Country", "name": countryData.name },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://www.cartotv.com/${lang || 'en'}` },
+        { "@type": "ListItem", "position": 2, "name": "Watch", "item": `https://www.cartotv.com/${lang || 'en'}/watch` },
+        { "@type": "ListItem", "position": 3, "name": countryData.name, "item": `https://www.cartotv.com/${lang || 'en'}/watch/${countrySlug}` },
+      ],
+    },
     "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://www.cartotv.com" },
     "mainEntity": {
       "@type": "ItemList",
@@ -189,7 +199,7 @@ const WatchCountry = () => {
       "itemListElement": channels.slice(0, 50).map((ch, i) => ({
         "@type": "ListItem",
         "position": i + 1,
-        "url": `https://www.cartotv.com/en/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
+        "url": `https://www.cartotv.com/${lang || 'en'}/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
         "name": ch.name,
       })),
     },
