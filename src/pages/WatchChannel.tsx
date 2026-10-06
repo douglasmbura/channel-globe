@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { getRouteApi } from '@tanstack/react-router';
 import { useParams, useNavigate, Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Tv, Heart, Share2, Play, Eye, Loader2, ChevronRight } from 'lucide-react';
@@ -20,21 +21,32 @@ import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, type CopyPa
 import { GENRES, matchesGenre } from '@/data/genres';
 import { getCrossCountrySameGenre } from '@/data/crossCountryGenre';
 
+const channelRouteApi = getRouteApi('/$lang/watch/$country/$channel');
+
 const WatchChannel = () => {
   const { lang, country: countrySlug, channel: channelSlug } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { isFavorite, toggleFavorite } = useFavorites();
+  const loaderData = channelRouteApi.useLoaderData();
 
-  const [channels, setChannels] = useState<Channel[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [channels, setChannels] = useState<Channel[]>(loaderData?.channels ?? []);
+  const [loading, setLoading] = useState(!loaderData);
   const [error, setError] = useState<string | null>(null);
   
 
   const countryData = countrySlug ? getCountryBySlug(countrySlug) : undefined;
 
+  // Server-loaded data (SSR + client navigations) — keep state in sync.
   useEffect(() => {
-    if (!countryData) return;
+    if (loaderData) {
+      setChannels(loaderData.channels);
+      setLoading(false);
+    }
+  }, [loaderData]);
+
+  useEffect(() => {
+    if (!countryData || loaderData) return;
     const fetchChannels = async () => {
       setLoading(true);
       setError(null);
@@ -51,7 +63,7 @@ const WatchChannel = () => {
       }
     };
     fetchChannels();
-  }, [countryData, t]);
+  }, [countryData, loaderData, t]);
 
   const currentChannel = useMemo(() => {
     if (!channelSlug || channels.length === 0) return null;
