@@ -268,7 +268,9 @@
       "entertainment": "TV divertissement gratuite — variétés, lifestyle, télé-réalité et talk-shows en direct.",
       "music": "Chaînes musicales gratuites — pop, rock, hip hop et hits mondiaux en direct.",
       "movies": "Chaînes de cinéma gratuites — classiques, action, drame, comédie, horreur et cinéma mondial."
-    }
+    },
+    "indexHeading": "Parcourir les chaînes TV par genre",
+    "indexSubheading": "Choisissez une catégorie pour commencer"
   },
   "tvGuidePage": {
     "seoTitle": "Chaînes TV gratuites par région — Regarder la TV en direct, sans inscription | CartoTV",
