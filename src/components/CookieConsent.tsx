@@ -25,6 +25,8 @@ export const CookieConsent = () => {
       // ignore
     }
     setVisible(false);
+    // Let floating panels (e.g. the globe ad) drop back into the corner.
+    window.dispatchEvent(new Event('cartotv-consent-changed'));
   };
 
   const reject = () => {
