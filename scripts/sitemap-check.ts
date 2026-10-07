@@ -38,7 +38,10 @@ function all(re: RegExp, s: string): string[] {
 // 1. Index
 const indexXml = generateSitemapIndex();
 if (!indexXml.includes("<sitemapindex")) errors.push("index: missing <sitemapindex> root");
-const indexLocs = all(/<sitemap>\s*<loc>([^<]+)<\/loc>/g, indexXml);
+// The live channel sitemap is fetched at request time; skip it here.
+const indexLocs = all(/<sitemap>\s*<loc>([^<]+)<\/loc>/g, indexXml).filter(
+  (l) => !l.endsWith("/sitemaps/channels-live.xml"),
+);
 const expected = listSitemapFilenames().map((f) => `${BASE_URL}/sitemaps/${f}.xml`);
 
 for (const loc of indexLocs) {

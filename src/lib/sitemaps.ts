@@ -396,8 +396,10 @@ const CONTENT_TYPES: Record<
   genres: { paths: genrePaths, hreflang: true },
   "country-genres": { paths: countryGenrePaths, hreflang: true },
   blog: { paths: blogPaths, hreflang: true },
-  channels: { paths: channelPaths, hreflang: true },
 };
+// Channel pages are served by the live sitemap (/sitemaps/channels-live.xml).
+void channelPaths;
+export const LIVE_CHANNEL_SITEMAP = "channels-live";
 
 function chunkCount(total: number): number {
   return Math.max(1, Math.ceil(total / MAX_URLS_PER_SITEMAP));
@@ -486,7 +488,7 @@ export function generateSitemapByName(name: string): string | null {
 
 /** Sitemap index referencing every child sitemap. */
 export function generateSitemapIndex(): string {
-  const entries = listSitemapFilenames()
+  const entries = [...listSitemapFilenames(), LIVE_CHANNEL_SITEMAP]
     .map(
       (f) =>
         `  <sitemap>\n    <loc>${BASE_URL}/sitemaps/${f}.xml</loc>\n  </sitemap>`,
