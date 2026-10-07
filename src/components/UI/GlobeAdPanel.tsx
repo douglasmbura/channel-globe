@@ -8,7 +8,7 @@ export const GlobeAdPanel = () => {
   if (!visible) return null;
 
   return (
-    <div className="absolute bottom-4 left-4 z-30 hidden w-[min(336px,calc(100vw-2rem))] lg:block">
+    <div className="fixed bottom-3 left-3 z-30 w-[min(250px,calc(100vw-1.5rem))] sm:bottom-4 sm:left-4 sm:w-[min(336px,calc(100vw-2rem))]">
       <div className="glass-panel relative overflow-hidden rounded-xl px-3 pb-2 pt-6">
         <button
           type="button"
