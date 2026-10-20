@@ -49,7 +49,7 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
-    // Canonical host is the bare domain; www (and the Lovable host) redirect to it.
+    // Canonical host is the bare domain; www is redirected to it permanently.
     if (url.hostname === "www.cartotv.com") {
       url.hostname = "cartotv.com";
       return Response.redirect(url.toString(), 301);
@@ -59,7 +59,8 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
-      return await maybeServeLeanHtml(request, normalized);
+      const deduped = await dedupeHeadFallbacks(normalized);
+      return await maybeServeLeanHtml(request, deduped);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
