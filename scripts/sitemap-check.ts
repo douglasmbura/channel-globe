@@ -22,7 +22,7 @@ import {
   listSitemapFilenames,
 } from "../src/lib/sitemaps";
 
-const BASE_URL = "https://www.cartotv.com";
+const BASE_URL = "https://cartotv.com";
 const MAX_URLS = 50000;
 
 const errors: string[] = [];

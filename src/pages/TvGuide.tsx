@@ -112,8 +112,8 @@ const TvGuide = () => {
     '@type': 'CollectionPage',
     name: 'Free TV Guide by Region',
     description,
-    url: `https://www.cartotv.com/${langPrefix}/tv-guide`,
-    isPartOf: { '@type': 'WebSite', name: 'Carto TV', url: 'https://www.cartotv.com' },
+    url: `https://cartotv.com/${langPrefix}/tv-guide`,
+    isPartOf: { '@type': 'WebSite', name: 'Carto TV', url: 'https://cartotv.com' },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: REGIONS.length,
@@ -121,7 +121,7 @@ const TvGuide = () => {
         '@type': 'ListItem',
         position: i + 1,
         name: `${r.name} TV channels`,
-        url: `https://www.cartotv.com/${langPrefix}/tv-guide`,
+        url: `https://cartotv.com/${langPrefix}/tv-guide`,
       })),
     },
   };

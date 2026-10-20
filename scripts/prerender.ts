@@ -33,7 +33,7 @@ const LANGUAGES = [
   { code: 'hi', dir: 'ltr' }, { code: 'zh', dir: 'ltr' }, { code: 'sw', dir: 'ltr' },
   { code: 'id', dir: 'ltr' }, { code: 'ru', dir: 'ltr' },
 ];
-const BASE_URL = 'https://www.cartotv.com';
+const BASE_URL = 'https://cartotv.com';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const toSlug = (name: string): string =>

@@ -125,9 +125,9 @@ const WatchGenre = () => {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": t('genrePage.indexHeading'),
-            "url": `https://www.cartotv.com/${lang || 'en'}/watch/genre`,
+            "url": `https://cartotv.com/${lang || 'en'}/watch/genre`,
             "inLanguage": lang || 'en',
-            "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://www.cartotv.com" },
+            "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://cartotv.com" },
             "mainEntity": {
               "@type": "ItemList",
               "numberOfItems": GENRES.length,
@@ -135,7 +135,7 @@ const WatchGenre = () => {
                 "@type": "ListItem",
                 "position": i + 1,
                 "name": t(`genrePage.genres.${g.slug}`, { defaultValue: g.name }),
-                "url": `https://www.cartotv.com/${lang || 'en'}/watch/genre/${g.slug}`,
+                "url": `https://cartotv.com/${lang || 'en'}/watch/genre/${g.slug}`,
               })),
             },
           }) }}
@@ -198,16 +198,16 @@ const WatchGenre = () => {
     "@type": "CollectionPage",
     "name": `${genre.name} TV Channels`,
     "description": seoDescription,
-    "url": `https://www.cartotv.com/${lang || 'en'}/watch/genre/${genre.slug}`,
+    "url": `https://cartotv.com/${lang || 'en'}/watch/genre/${genre.slug}`,
     "inLanguage": lang || 'en',
     "genre": genre.name,
-    "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://www.cartotv.com" },
+    "isPartOf": { "@type": "WebSite", "name": "Carto TV", "url": "https://cartotv.com" },
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://www.cartotv.com/${lang || 'en'}` },
-        { "@type": "ListItem", "position": 2, "name": "Genres", "item": `https://www.cartotv.com/${lang || 'en'}/watch/genre` },
-        { "@type": "ListItem", "position": 3, "name": localizedGenreName, "item": `https://www.cartotv.com/${lang || 'en'}/watch/genre/${genre.slug}` },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://cartotv.com/${lang || 'en'}` },
+        { "@type": "ListItem", "position": 2, "name": "Genres", "item": `https://cartotv.com/${lang || 'en'}/watch/genre` },
+        { "@type": "ListItem", "position": 3, "name": localizedGenreName, "item": `https://cartotv.com/${lang || 'en'}/watch/genre/${genre.slug}` },
       ],
     },
     "mainEntity": {
@@ -216,7 +216,7 @@ const WatchGenre = () => {
       "itemListElement": channels.slice(0, 50).map((ch, i) => ({
         "@type": "ListItem",
         "position": i + 1,
-        "url": `https://www.cartotv.com/${lang || 'en'}/watch/${ch.countrySlug}/${toChannelSlug(ch.name)}`,
+        "url": `https://cartotv.com/${lang || 'en'}/watch/${ch.countrySlug}/${toChannelSlug(ch.name)}`,
         "name": ch.name,
       })),
     },

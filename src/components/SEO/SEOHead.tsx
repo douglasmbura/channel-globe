@@ -67,7 +67,7 @@ export const SEOHead = ({
   const { i18n } = useTranslation();
   const location = useLocation();
   
-  const baseUrl = 'https://www.cartotv.com';
+  const baseUrl = 'https://cartotv.com';
   const routeLang = location.pathname.split('/').filter(Boolean)[0];
   const currentLang = languages.some(l => l.code === routeLang) ? routeLang : i18n.language;
   const currentLangData = languages.find(l => l.code === currentLang);
