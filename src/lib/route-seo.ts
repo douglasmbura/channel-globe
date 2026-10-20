@@ -4,7 +4,7 @@ import { toChannelSlug } from "@/utils/channelSlug";
 import { countries } from "@/data/countries";
 
 export const SEO_LANGUAGES = ["en", "es", "fr", "de", "pt", "ar", "zh", "hi", "sw", "id", "ru"] as const;
-const BASE_URL = "https://www.cartotv.com";
+const BASE_URL = "https://cartotv.com";
 
 const labels: Record<string, { watch: string; live: string; from: string; blog: string }> = {
   en: { watch: "Watch", live: "Live TV", from: "from", blog: "Blog" },

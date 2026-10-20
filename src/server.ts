@@ -49,7 +49,7 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
     if (url.hostname === "cartotv.com") {
-      url.hostname = "www.cartotv.com";
+      url.hostname = "cartotv.com";
       return Response.redirect(url.toString(), 301);
     }
 

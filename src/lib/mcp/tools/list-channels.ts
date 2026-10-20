@@ -82,7 +82,7 @@ export default defineTool({
       url: c.url,
       logo: c.logo,
       category: c.category,
-      watchUrl: `https://www.cartotv.com/en/watch/${country_slug}/${toChannelSlug(c.name)}`,
+      watchUrl: `https://cartotv.com/en/watch/${country_slug}/${toChannelSlug(c.name)}`,
     }));
     return {
       content: [
