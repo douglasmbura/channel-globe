@@ -48,7 +48,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
-    if (url.hostname === "cartotv.com") {
+    // Canonical host is the bare domain; www (and the Lovable host) redirect to it.
+    if (url.hostname === "www.cartotv.com") {
       url.hostname = "cartotv.com";
       return Response.redirect(url.toString(), 301);
     }
