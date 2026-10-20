@@ -18,6 +18,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
 import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/head-fallback";
 import appCss from "../styles.css?url";
 
 const CONSENT_KEY = "cartotv_consent";
@@ -54,8 +55,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "UTF-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-      { title: "CartoTV – Watch Free Live TV Channels Worldwide" },
-      { name: "description", content: "Stream 10,000+ free live TV channels from 179 countries on an interactive 3D globe. No registration, no subscription." },
+      { title: DEFAULT_TITLE },
+      { name: "description", content: DEFAULT_DESCRIPTION },
       { name: "msvalidate.01", content: "54877744799106B3304BF9074BD01A16" },
       { httpEquiv: "Content-Security-Policy", content: CSP },
       { name: "author", content: "Carto TV" },
