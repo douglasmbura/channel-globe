@@ -45,7 +45,7 @@ const scoreMatch = (haystack: string, needle: string): number | null => {
   const idx = haystack.indexOf(needle);
   if (idx === -1) return null;
   if (idx === 0) return haystack.length === needle.length ? 0 : 1;
-  const boundary = /[\s\-–—:|,([{"']/[({"'/.test("") || /[\s\-–—:|,([{'"]/.test(haystack[idx - 1]);
+  const boundary = /[\s\-–—:|,([{'"]/.test(haystack[idx - 1]);
   return boundary ? 2 : 3;
 };
 
