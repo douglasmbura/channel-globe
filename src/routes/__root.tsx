@@ -6,6 +6,7 @@ import {
   Outlet,
   Scripts,
   useRouter,
+  useRouterState,
 } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect } from "react";
@@ -17,6 +18,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
 import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { SEO_LANGUAGES } from "@/lib/seo-head";
 import appCss from "../styles.css?url";
 
 const CONSENT_KEY = "cartotv_consent";
@@ -153,8 +155,10 @@ function RootShell({ children }: { children: ReactNode }) {
       </footer>
     </div>`;
 
+  const firstSegment = useRouterState({ select: (s) => s.location.pathname.split("/").filter(Boolean)[0] });
+  const htmlLang = firstSegment && SEO_LANGUAGES.includes(firstSegment as never) ? firstSegment : "en";
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={htmlLang} dir={htmlLang === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
