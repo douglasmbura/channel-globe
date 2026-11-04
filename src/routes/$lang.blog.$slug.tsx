@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { blogPostHead } from "@/lib/seo-head";
 import BlogPost from "@/pages/BlogPost";
 
-// Title, description, canonical and hreflang are rendered once by SEOHead in the page.
 export const Route = createFileRoute("/$lang/blog/$slug")({
+  head: ({ params }) => blogPostHead(params.lang, params.slug),
   component: BlogPost,
 });
