@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { channelHead } from "@/lib/seo-head";
 import WatchChannel from "@/pages/WatchChannel";
 import { getCountryBySlug } from "@/utils/countrySlug";
 import { findChannelBySlug } from "@/utils/channelSlug";
@@ -31,5 +32,6 @@ export const Route = createFileRoute("/$lang/watch/$country/$channel")({
     }
   },
   staleTime: 5 * 60_000,
+  head: ({ params, loaderData }) => channelHead(params.lang, params.country, params.channel, loaderData),
   component: WatchChannel,
 });

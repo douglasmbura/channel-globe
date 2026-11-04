@@ -10,7 +10,6 @@ import { Channel, parseM3U } from '@/data/countries';
 import { Button } from '@/components/ui/button';
 import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
-import { SEOHead } from '@/components/SEO/SEOHead';
 import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
@@ -198,10 +197,6 @@ const WatchChannel = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead
-        defaultTitle={channelTitle}
-        defaultDescription={channelDescription}
-      />
 
       <ChannelJsonLd
         channelName={currentChannel.name}

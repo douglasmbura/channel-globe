@@ -9,7 +9,6 @@ import { toSlug } from '@/utils/countrySlug';
 import { toChannelSlug } from '@/utils/channelSlug';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { SEOHead } from '@/components/SEO/SEOHead';
 import { Toaster } from '@/components/ui/toaster';
 import { GoogleAd } from '@/components/GoogleAd';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, worldTerm } from '@/utils/localizedCopy';
@@ -115,10 +114,6 @@ const WatchGenre = () => {
   if (!genre) {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <SEOHead
-          defaultTitle="Browse Free TV Channels by Genre | CartoTV"
-          defaultDescription="Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly, no signup required."
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -224,7 +219,6 @@ const WatchGenre = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead defaultTitle={seoTitle} defaultDescription={seoDescription} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}

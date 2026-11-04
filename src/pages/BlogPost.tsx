@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { useTranslation } from "react-i18next";
 import { getLocalizedPost } from "@/data/blog/posts";
-import { SEOHead } from "@/components/SEO/SEOHead";
 import { Calendar, Clock, ArrowLeft, User } from "lucide-react";
 import { SideMenu } from "@/components/UI/SideMenu";
 import { GoogleAd } from "@/components/GoogleAd";
@@ -46,11 +45,6 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead
-        defaultTitle={`${post.title} | Carto TV`}
-        defaultDescription={post.description}
-        ogType="article"
-      />
       <SideMenu />
 
       <article className="max-w-3xl mx-auto px-4 py-20">

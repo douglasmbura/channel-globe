@@ -6,11 +6,11 @@ import {
   Outlet,
   Scripts,
   useRouter,
+  useRouterState,
 } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
-import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -18,7 +18,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
 import { RootRedirect } from "@/components/LangRedirect";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/head-fallback";
+import { SEO_LANGUAGES } from "@/lib/seo-head";
 import appCss from "../styles.css?url";
 
 const CONSENT_KEY = "cartotv_consent";
@@ -55,16 +55,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "UTF-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-      { title: DEFAULT_TITLE },
-      { name: "description", content: DEFAULT_DESCRIPTION },
       { name: "msvalidate.01", content: "54877744799106B3304BF9074BD01A16" },
       { httpEquiv: "Content-Security-Policy", content: CSP },
       { name: "author", content: "Carto TV" },
-      { name: "googlebot", content: "index, follow" },
-      { name: "bingbot", content: "index, follow" },
       { name: "theme-color", content: "#00e6b8" },
       { name: "application-name", content: "Carto TV" },
-      // Sitewide fallback OG image (per-route og:* comes from SEOHead after hydration)
+      // Sitewide OG image dimensions (per-route og:* comes from each route's head())
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Carto TV - Interactive 3D Globe with Live TV Channels" },
@@ -159,8 +155,10 @@ function RootShell({ children }: { children: ReactNode }) {
       </footer>
     </div>`;
 
+  const firstSegment = useRouterState({ select: (s) => s.location.pathname.split("/").filter(Boolean)[0] });
+  const htmlLang = firstSegment && SEO_LANGUAGES.includes(firstSegment as never) ? firstSegment : "en";
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={htmlLang} dir={htmlLang === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -176,7 +174,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
-    <HelmetProvider>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <TooltipProvider>
@@ -188,7 +185,6 @@ function RootComponent() {
           </TooltipProvider>
         </AuthProvider>
       </QueryClientProvider>
-    </HelmetProvider>
   );
 }
 
