@@ -8,7 +8,6 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { SEOHead } from "@/components/SEO/SEOHead";
 import { useAuth } from "@/hooks/useAuth";
 import { useServerFn } from "@tanstack/react-start";
 import { authGate } from "@/lib/auth.functions";
@@ -99,11 +98,6 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <SEOHead
-        defaultTitle="Sign in — Carto TV"
-        defaultDescription="Sign in to Carto TV to save favourites, sync across devices, and access member features."
-        noindex
-      />
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Welcome to Carto TV</CardTitle>

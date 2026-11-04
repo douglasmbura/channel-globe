@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
-import { SEOHead } from '@/components/SEO/SEOHead';
 import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { GoogleAd } from '@/components/GoogleAd';
@@ -103,10 +102,6 @@ const WatchCountry = () => {
   if (!countrySlug) {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <SEOHead
-          defaultTitle="Watch Live TV Free Online - All Countries | Carto TV"
-          defaultDescription="Browse 179 countries and watch free live TV channels online. Select a country to start streaming."
-        />
         <div className="max-w-4xl mx-auto px-4 py-8">
           <div className="flex items-center gap-3 mb-6">
             <Button variant="ghost" size="icon" aria-label={t('common.back', { defaultValue: 'Back' })} onClick={() => navigate(`/${lang}`)}>
@@ -220,10 +215,6 @@ const WatchCountry = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead
-        defaultTitle={localizedCopy.title}
-        defaultDescription={localizedCopy.description}
-      />
 
       <script
         type="application/ld+json"

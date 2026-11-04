@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from '@/lib/router-compat';
 import { getAllPosts } from '@/data/blog/posts';
-import { SEOHead } from '@/components/SEO/SEOHead';
 import { Calendar, Clock, ArrowLeft, Tag } from 'lucide-react';
 import { SideMenu } from '@/components/UI/SideMenu';
 import { GoogleAd } from '@/components/GoogleAd';
@@ -13,11 +12,6 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead
-        defaultTitle="How to Watch Free TV Online: Guides by Country | Carto TV"
-        defaultDescription="Learn how to stream live TV for free without cable. Country-by-country guides to the best free TV channels, news, sports and movies you can watch online."
-        canonicalLang="en"
-      />
       <SideMenu />
       
       <div className="max-w-4xl mx-auto px-4 py-20">

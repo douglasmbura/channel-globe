@@ -1,7 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
-import { SEOHead } from '@/components/SEO/SEOHead';
 import { CrawlerContent } from '@/components/SEO/CrawlerContent';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 import { GoogleAd } from '@/components/GoogleAd';
@@ -12,11 +11,6 @@ const TermsOfService = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead 
-        titleKey="terms.seo.title"
-        descriptionKey="terms.seo.description"
-        pageType="terms"
-      />
       <CrawlerContent pageType="terms" />
       
       <div className="max-w-4xl mx-auto px-4 py-8">

@@ -9,7 +9,6 @@ import { ZoomControls } from '@/components/UI/ZoomControls';
 import { SideMenu } from '@/components/UI/SideMenu';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
 import { GlobeAdPanel } from '@/components/UI/GlobeAdPanel';
-import { SEOHead } from '@/components/SEO/SEOHead';
 import { CrawlerContent } from '@/components/SEO/CrawlerContent';
 import { Country, Channel } from '@/data/countries';
 import { Toaster } from '@/components/ui/toaster';
@@ -47,11 +46,6 @@ const Index = () => {
 
   return (
     <div className="relative w-full h-screen overflow-hidden bg-background">
-      <SEOHead 
-        titleKey="seo.title"
-        descriptionKey="seo.description"
-        pageType="home"
-      />
       <CrawlerContent pageType="home" />
       
       {/* Background gradient */}

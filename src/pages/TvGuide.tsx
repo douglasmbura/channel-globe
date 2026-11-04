@@ -8,7 +8,6 @@ import { toSlug } from '@/utils/countrySlug';
 import { toChannelSlug } from '@/utils/channelSlug';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { SEOHead } from '@/components/SEO/SEOHead';
 import { GoogleAd } from '@/components/GoogleAd';
 
 interface GuideChannel extends Channel {
@@ -128,12 +127,6 @@ const TvGuide = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEOHead
-        titleKey="tvGuidePage.seoTitle"
-        descriptionKey="tvGuidePage.seoDescription"
-        defaultTitle={title}
-        defaultDescription={description}
-      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="max-w-5xl mx-auto px-4 py-8">
