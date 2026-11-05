@@ -17,6 +17,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
 import { RootRedirect } from "@/components/LangRedirect";
+import { SearchDialog } from "@/components/UI/SearchDialog";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { SEO_LANGUAGES } from "@/lib/seo-head";
 import appCss from "../styles.css?url";
@@ -181,6 +182,7 @@ function RootComponent() {
             <Sonner />
             <CookieConsent />
             <Trackers />
+            <SearchDialog />
             <Outlet />
           </TooltipProvider>
         </AuthProvider>
