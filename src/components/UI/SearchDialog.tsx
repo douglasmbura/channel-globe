@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from '@/lib/router-compat';
+import { useNavigate } from '@/lib/router-compat';
 import { Loader2, Tv, Globe2, SearchX } from 'lucide-react';
 import { searchCatalog, type SearchResults } from '@/lib/search.functions';
 import { GENRES } from '@/data/genres';
 import { toChannelSlug } from '@/utils/channelSlug';
-import { toSlug } from '@/utils/countrySlug';
 import {
   CommandDialog,
   CommandInput,
@@ -14,6 +14,7 @@ import {
   CommandGroup,
   CommandItem,
 } from '@/components/ui/command';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 type Scope = 'all' | 'channels' | 'countries';
@@ -26,6 +27,13 @@ const SCOPES: Array<{ value: Scope; key: string }> = [
 
 const MIN_QUERY_LENGTH = 2;
 const DEBOUNCE_MS = 250;
+const OPEN_SEARCH_EVENT = 'cartotv:open-search';
+
+export const openSearchDialog = () => {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
+  }
+};
 
 const langFromPath = (pathname: string): string => {
   const first = pathname.split('/').filter(Boolean)[0];
@@ -34,11 +42,12 @@ const langFromPath = (pathname: string): string => {
 
 /**
  * Unified search dialog: channels + countries in one command palette.
- * Opens on the trigger button or with ⌘K / Ctrl+K anywhere it is mounted.
+ * Mounted once in the root layout so the shortcut works on every route.
  */
-export const SearchDialog = ({ trigger }: { trigger?: ReactNode }) => {
+export const SearchDialog = () => {
   const { t } = useTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
   const langPrefix = langFromPath(location.pathname);
 
   const [open, setOpen] = useState(false);
@@ -54,14 +63,19 @@ export const SearchDialog = ({ trigger }: { trigger?: ReactNode }) => {
 
   // Global keyboard shortcut.
   useEffect(() => {
+    const onOpen = () => setOpen(true);
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setOpen((prev) => !prev);
       }
     };
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpen);
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, []);
 
   // Reset transient state when the dialog closes.
@@ -71,6 +85,7 @@ export const SearchDialog = ({ trigger }: { trigger?: ReactNode }) => {
       setResults(null);
       setSearched(false);
       setLoading(false);
+      requestIdRef.current += 1;
       if (debounceRef.current) clearTimeout(debounceRef.current);
     }
   }, [open]);
@@ -135,26 +150,17 @@ export const SearchDialog = ({ trigger }: { trigger?: ReactNode }) => {
 
   const go = (countrySlug: string, channelName?: string) => {
     setOpen(false);
-    window.location.assign(watchUrl(countrySlug, channelName));
+    navigate(watchUrl(countrySlug, channelName));
   };
 
+  const countries = results?.countries ?? [];
+  const channels = results?.channels ?? [];
   const hasResults =
-    !!results && (results.countries.length > 0 || results.channels.length > 0);
+    countries.length > 0 || channels.length > 0;
   const trimmed = query.trim();
 
   return (
     <>
-      {trigger && (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={t('search.open')}
-          className="contents"
-        >
-          {trigger}
-        </button>
-      )}
-
       <CommandDialog
         open={open}
         onOpenChange={setOpen}
@@ -169,47 +175,41 @@ export const SearchDialog = ({ trigger }: { trigger?: ReactNode }) => {
         {/* Filters: scope + genre chips */}
         <div className="flex flex-wrap items-center gap-1.5 border-b px-3 py-2">
           {SCOPES.map((s) => (
-            <button
+            <Button
               key={s.value}
               type="button"
+              variant={scope === s.value ? 'default' : 'outline'}
+              size="sm"
               onClick={() => changeScope(s.value)}
-              className={cn(
-                'rounded-full border px-2.5 py-0.5 text-xs transition-colors',
-                scope === s.value
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'border-border text-muted-foreground hover:bg-secondary',
-              )}
+              aria-pressed={scope === s.value}
+              className="h-7 rounded-full px-2.5 text-xs"
             >
               {t(s.key)}
-            </button>
+            </Button>
           ))}
           <span className="mx-1 h-4 w-px bg-border" aria-hidden="true" />
-          <button
+          <Button
             type="button"
+            variant={genre === null ? 'default' : 'outline'}
+            size="sm"
             onClick={() => changeGenre(null)}
-            className={cn(
-              'rounded-full border px-2.5 py-0.5 text-xs transition-colors',
-              genre === null
-                ? 'bg-primary text-primary-foreground border-primary'
-                : 'border-border text-muted-foreground hover:bg-secondary',
-            )}
+            aria-pressed={genre === null}
+            className="h-7 rounded-full px-2.5 text-xs"
           >
             {t('search.genreAll')}
-          </button>
+          </Button>
           {GENRES.map((g) => (
-            <button
+            <Button
               key={g.slug}
               type="button"
+              variant={genre === g.slug ? 'default' : 'outline'}
+              size="sm"
               onClick={() => changeGenre(g.slug)}
-              className={cn(
-                'rounded-full border px-2.5 py-0.5 text-xs transition-colors',
-                genre === g.slug
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'border-border text-muted-foreground hover:bg-secondary',
-              )}
+              aria-pressed={genre === g.slug}
+              className="h-7 rounded-full px-2.5 text-xs"
             >
               {t(`genrePage.genres.${g.slug}`)}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -238,12 +238,12 @@ export const SearchDialog = ({ trigger }: { trigger?: ReactNode }) => {
 
           {!loading && hasResults && (
             <>
-              {(scope === 'all' || scope === 'countries') && results!.countries.length > 0 && (
+              {(scope === 'all' || scope === 'countries') && countries.length > 0 && (
                 <CommandGroup heading={t('search.countries')}>
-                  {results!.countries.map((c) => (
+                  {countries.map((c) => (
                     <CommandItem
                       key={`country-${c.slug}`}
-                      value={`country-${c.slug}`}
+                      value={`country-${c.name}-${c.slug}`}
                       onSelect={() => go(c.slug)}
                       className="gap-3"
                     >
@@ -261,12 +261,12 @@ export const SearchDialog = ({ trigger }: { trigger?: ReactNode }) => {
                   ))}
                 </CommandGroup>
               )}
-              {(scope === 'all' || scope === 'channels') && results!.channels.length > 0 && (
+              {(scope === 'all' || scope === 'channels') && channels.length > 0 && (
                 <CommandGroup heading={t('search.channels')}>
-                  {results!.channels.map((ch) => (
+                  {channels.map((ch) => (
                     <CommandItem
                       key={`channel-${ch.countrySlug}-${toChannelSlug(ch.name)}`}
-                      value={`channel-${ch.countrySlug}-${toChannelSlug(ch.name)}`}
+                      value={`channel-${ch.displayName}-${ch.country}`}
                       onSelect={() => go(ch.countrySlug, ch.name)}
                       className="gap-3"
                     >
@@ -288,10 +288,10 @@ export const SearchDialog = ({ trigger }: { trigger?: ReactNode }) => {
                 </CommandGroup>
               )}
               <div className="sr-only">
-                {results!.countries.map((c) => (
+                {countries.map((c) => (
                   <a key={`sr-${c.slug}`} href={watchUrl(c.slug)}>{c.name}</a>
                 ))}
-                {results!.channels.map((ch) => (
+                {channels.map((ch) => (
                   <a
                     key={`sr-ch-${ch.countrySlug}-${toChannelSlug(ch.name)}`}
                     href={watchUrl(ch.countrySlug, ch.name)}
