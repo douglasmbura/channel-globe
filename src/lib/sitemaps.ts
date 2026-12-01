@@ -313,12 +313,14 @@ function pagesPaths(lang: string): PathSpec[] {
     priority: lang === "en" ? p.enPriority : p.otherPriority,
     hreflang: true,
   }));
-  out.push({
-    path: "/blog",
-    changefreq: "daily",
-    priority: lang === "en" ? "0.9" : "0.8",
-    hreflang: true,
-  });
+  if (lang === "en") {
+    out.push({
+      path: "/blog",
+      changefreq: "daily",
+      priority: "0.9",
+      hreflang: false,
+    });
+  }
   return out;
 }
 
@@ -363,7 +365,8 @@ function countryGenrePaths(): PathSpec[] {
 
 // <lastmod> comes from each post's own publication date in src/data/blog/posts.ts —
 // a page-specific timestamp, never the build date.
-function blogPaths(): PathSpec[] {
+function blogPaths(lang: string): PathSpec[] {
+  if (lang !== "en") return [];
   return blogPosts.map((post) => ({
     path: `/blog/${post.slug}`,
     changefreq: "weekly",
@@ -389,13 +392,13 @@ function channelPaths(): PathSpec[] {
 
 const CONTENT_TYPES: Record<
   string,
-  { paths: (lang: string) => PathSpec[]; hreflang: boolean }
+  { paths: (lang: string) => PathSpec[]; hreflang: boolean; languages?: readonly string[] }
 > = {
   pages: { paths: pagesPaths, hreflang: true },
   watch: { paths: watchPaths, hreflang: true },
   genres: { paths: genrePaths, hreflang: true },
   "country-genres": { paths: countryGenrePaths, hreflang: true },
-  blog: { paths: blogPaths, hreflang: true },
+  blog: { paths: blogPaths, hreflang: false, languages: ["en"] },
 };
 // Channel pages are served by the live sitemap (/sitemaps/channels-live.xml).
 void channelPaths;
@@ -405,10 +408,14 @@ function chunkCount(total: number): number {
   return Math.max(1, Math.ceil(total / MAX_URLS_PER_SITEMAP));
 }
 
-function filenamesFor(type: string, count: number): string[] {
+function filenamesFor(
+  type: string,
+  count: number,
+  languages: readonly string[] = LANGUAGES,
+): string[] {
   const chunks = chunkCount(count);
   const out: string[] = [];
-  for (const lang of LANGUAGES) {
+  for (const lang of languages) {
     if (chunks === 1) {
       out.push(`${type}-${lang}`);
     } else {
@@ -425,7 +432,7 @@ function filenamesFor(type: string, count: number): string[] {
 export function listSitemapFilenames(): string[] {
   const out: string[] = [];
   for (const [type, def] of Object.entries(CONTENT_TYPES)) {
-    out.push(...filenamesFor(type, def.paths("en").length));
+    out.push(...filenamesFor(type, def.paths("en").length, def.languages));
   }
   return out;
 }
@@ -441,7 +448,7 @@ function renderSitemap(
   chunk: number,
 ): string | null {
   const def = CONTENT_TYPES[type];
-  if (!def) return null;
+  if (!def || (def.languages && !def.languages.includes(lang))) return null;
   const paths = def.paths(lang);
   const chunks = chunkCount(def.paths("en").length);
   if (chunk < 1 || chunk > chunks) return null;

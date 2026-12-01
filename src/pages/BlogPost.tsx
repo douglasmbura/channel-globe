@@ -40,7 +40,7 @@ const BlogPost = () => {
       name: "Carto TV",
       url: "https://cartotv.com",
     },
-    mainEntityOfPage: `https://cartotv.com/${lang}/blog/${post.slug}`,
+    mainEntityOfPage: `https://cartotv.com/en/blog/${post.slug}`,
   };
 
   return (

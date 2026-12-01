@@ -494,6 +494,7 @@ export function blogIndexHead(lang: string) {
     description:
       "Learn how to stream live TV for free without cable. Country-by-country guides to the best free TV channels, news, sports and movies you can watch online.",
     canonicalLang: "en",
+    noindex: routeLanguage(lang) !== "en",
   });
 }
 
@@ -507,6 +508,8 @@ export function blogPostHead(lang: string, slug: string) {
     title: `${post.title} | Carto TV`,
     description: post.description,
     ogType: "article",
+    canonicalLang: "en",
+    noindex: routeLanguage(lang) !== "en",
   });
 }
 
