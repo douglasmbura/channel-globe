@@ -12,6 +12,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { GoogleAd } from '@/components/GoogleAd';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 
+const NO_CHANNELS: never[] = [];
+
 const GENRE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   news: Newspaper, sports: Trophy, kids: Baby,
   entertainment: Sparkles, music: Music, movies: Film,
@@ -27,7 +29,7 @@ const WatchCountryGenre = () => {
 
   // Channels (already filtered to this genre) come from the route loader.
   const loaderData = useLoaderData({ strict: false }) as { channels?: Channel[] } | undefined;
-  const channels = loaderData?.channels ?? [];
+  const channels = loaderData?.channels ?? NO_CHANNELS;
   const loading = false;
   const [searchQuery, setSearchQuery] = useState('');
 

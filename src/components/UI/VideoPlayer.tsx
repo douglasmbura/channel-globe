@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { X, Volume2, VolumeX, Maximize2, Minimize2, Play, Pause, SkipBack, SkipForward, Loader2 } from 'lucide-react';
-import Hls from 'hls.js';
+import type Hls from 'hls.js';
 import { Channel } from '@/data/countries';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -39,44 +39,53 @@ export const VideoPlayer = ({ channel, onClose }: VideoPlayerProps) => {
     const url = channel.url;
     const isHLS = url.includes('.m3u8') || url.includes('m3u8');
 
-    if (isHLS && Hls.isSupported()) {
-      const hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: true,
-        backBufferLength: 90,
-      });
-      hlsRef.current = hls;
+    let cancelled = false;
 
-      hls.loadSource(url);
-      hls.attachMedia(video);
+    // hls.js (~500 KB) is loaded only when a stream is actually played.
+    const start = async () => {
+      const Hls = isHLS ? (await import('hls.js')).default : null;
+      if (cancelled) return;
+      if (isHLS && Hls && Hls.isSupported()) {
+        const hls = new Hls({
+          enableWorker: true,
+          lowLatencyMode: true,
+          backBufferLength: 90,
+        });
+        hlsRef.current = hls;
 
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        setIsLoading(false);
-        video.play().then(() => setIsPlaying(true)).catch(() => {});
-      });
+        hls.loadSource(url);
+        hls.attachMedia(video);
 
-      hls.on(Hls.Events.ERROR, (_, data) => {
-        if (data.fatal) {
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          setIsLoading(false);
+          video.play().then(() => setIsPlaying(true)).catch(() => {});
+        });
+
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) {
+            setError('Stream unavailable. Try another channel.');
+            setIsLoading(false);
+          }
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl') || !isHLS) {
+        video.src = url;
+        video.load();
+      
+        video.oncanplay = () => {
+          setIsLoading(false);
+          video.play().then(() => setIsPlaying(true)).catch(() => {});
+        };
+
+        video.onerror = () => {
           setError('Stream unavailable. Try another channel.');
           setIsLoading(false);
-        }
-      });
-    } else if (video.canPlayType('application/vnd.apple.mpegurl') || !isHLS) {
-      video.src = url;
-      video.load();
-      
-      video.oncanplay = () => {
-        setIsLoading(false);
-        video.play().then(() => setIsPlaying(true)).catch(() => {});
-      };
-
-      video.onerror = () => {
-        setError('Stream unavailable. Try another channel.');
-        setIsLoading(false);
-      };
-    }
+        };
+      }
+    };
+    start();
 
     return () => {
+      cancelled = true;
       if (hlsRef.current) {
         hlsRef.current.destroy();
         hlsRef.current = null;

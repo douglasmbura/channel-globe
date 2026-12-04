@@ -14,6 +14,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { GoogleAd } from '@/components/GoogleAd';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, worldTerm } from '@/utils/localizedCopy';
 
+const NO_CHANNELS: never[] = [];
+
 const MAX_DISPLAY = 500;
 
 const GENRE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -34,7 +36,7 @@ const WatchGenre = () => {
 
   // Channels come from the route loader (server-rendered).
   const loaderData = useLoaderData({ strict: false }) as { channels?: CatalogChannel[] } | undefined;
-  const channels = loaderData?.channels ?? [];
+  const channels = loaderData?.channels ?? NO_CHANNELS;
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredChannels = useMemo(() => {

@@ -16,6 +16,8 @@ import { getCountrySEO } from '@/data/seo';
 import { GENRES } from '@/data/genres';
 import { buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 
+const NO_CHANNELS: never[] = [];
+
 const WatchCountry = () => {
   const { lang, country: countrySlug } = useParams();
   const { t } = useTranslation();
@@ -24,7 +26,7 @@ const WatchCountry = () => {
 
   // Channels come from the route loader, so they are in the server-rendered HTML.
   const loaderData = useLoaderData({ strict: false }) as { channels?: Channel[]; failed?: boolean } | undefined;
-  const channels = loaderData?.channels ?? [];
+  const channels = loaderData?.channels ?? NO_CHANNELS;
   const loading = false;
   const error = loaderData?.failed ? t('channels.error') : null;
   const [searchQuery, setSearchQuery] = useState('');

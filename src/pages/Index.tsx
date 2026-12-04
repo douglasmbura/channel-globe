@@ -1,6 +1,9 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Scene, SceneHandle } from '@/components/Globe/Scene';
+import type { SceneHandle } from '@/components/Globe/Scene';
+
+// three.js and the globe load after first paint, in their own chunk.
+const Scene = lazy(() => import('@/components/Globe/Scene').then((m) => ({ default: m.Scene })));
 import { Header } from '@/components/UI/Header';
 import { ChannelsPanel } from '@/components/UI/ChannelsPanel';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
@@ -20,6 +23,10 @@ const Index = () => {
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [playingChannel, setPlayingChannel] = useState<Channel | null>(null);
   const sceneRef = useRef<SceneHandle>(null);
+  const [showGlobe, setShowGlobe] = useState(false);
+  useEffect(() => {
+    setShowGlobe(true);
+  }, []);
 
   const handleSelectCountry = (country: Country | null) => {
     setSelectedCountry(country);
@@ -55,11 +62,15 @@ const Index = () => {
       
       {/* 3D Globe */}
       <div className="absolute inset-0">
-        <Scene
-          ref={sceneRef}
-          selectedCountry={selectedCountry}
-          onSelectCountry={handleSelectCountry}
-        />
+        {showGlobe && (
+          <Suspense fallback={null}>
+            <Scene
+              ref={sceneRef}
+              selectedCountry={selectedCountry}
+              onSelectCountry={handleSelectCountry}
+            />
+          </Suspense>
+        )}
       </div>
 
       {/* UI Overlays */}
