@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo } from 'react';
+import { useLoaderData } from '@tanstack/react-router';
 import { useParams, useNavigate, Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Search, Tv, Play, Loader2, Heart, Share2, Filter, ArrowLeft, Globe } from 'lucide-react';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
-import { toChannelSlug } from '@/utils/channelSlug';
-import { countries, Country, Channel, parseM3U } from '@/data/countries';
+import { countries, Country, Channel } from '@/data/countries';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useFavorites } from '@/hooks/useFavorites';
@@ -23,9 +23,11 @@ const WatchCountry = () => {
   const navigate = useNavigate();
   const { isFavorite, toggleFavorite } = useFavorites();
 
-  const [channels, setChannels] = useState<Channel[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // Channels come from the route loader, so they are in the server-rendered HTML.
+  const loaderData = useLoaderData({ strict: false }) as { channels?: Channel[]; failed?: boolean } | undefined;
+  const channels = loaderData?.channels ?? [];
+  const loading = false;
+  const error = loaderData?.failed ? t('channels.error') : null;
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [countrySearch, setCountrySearch] = useState('');
@@ -41,27 +43,11 @@ const WatchCountry = () => {
     );
   }, [countrySearch]);
 
+  // Reset filters when moving to another country.
   useEffect(() => {
-    if (!countryData) return;
-    const fetchChannels = async () => {
-      setLoading(true);
-      setError(null);
-      try {
-        const res = await fetch(countryData.url);
-        if (!res.ok) throw new Error('Failed to fetch');
-        const parsed = parseM3U(await res.text());
-        setChannels(parsed);
-      } catch {
-        setError(t('channels.error'));
-        setChannels([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchChannels();
     setSearchQuery('');
     setSelectedCategory('All');
-  }, [countryData, t]);
+  }, [countrySlug]);
 
   const filteredChannels = useMemo(() => {
     return channels.filter(ch => {

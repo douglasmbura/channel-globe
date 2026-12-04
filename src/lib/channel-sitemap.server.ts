@@ -1,39 +1,26 @@
-// Live channel sitemap: built from the current iptv-org playlists at request
-// time, so new/removed channels appear automatically. English-only canonicals
-// (channel copy is English); geo-blocked and part-time streams are excluded.
-import { countries } from "@/data/countries";
-import { isIndexableChannel } from "@/lib/m3u";
-import { getChannelsForCountry } from "@/lib/playlists";
-import { toSlug } from "@/utils/countrySlug";
+// Channel sitemap: built from the catalog snapshot (src/data/channel-index.json,
+// refreshed by scripts/build-channel-index.ts). English-only canonicals; geo-blocked
+// and part-time streams are excluded. Using the snapshot avoids fetching ~180
+// playlists per request, which exceeds Cloudflare's subrequest limits.
+import { catalogByCountry } from "@/lib/channel-index";
 import { SITE_URL } from "@/lib/site";
 
-const TTL = 6 * 60 * 60 * 1000;
-let cache: { at: number; xml: string } | null = null;
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-const esc = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+let cache: string | null = null;
 
 export async function buildLiveChannelSitemap(): Promise<string> {
-  if (cache && Date.now() - cache.at < TTL) return cache.xml;
+  if (cache) return cache;
   const seen = new Set<string>();
-  const results = await Promise.allSettled(
-    countries.map(async (c) => {
-      const cs = toSlug(c.name);
-      return (await getChannelsForCountry(c))
-        .filter(isIndexableChannel)
-        .map((ch) => `${SITE_URL}/en/watch/${cs}/${ch.slug}`);
-    }),
-  );
   const urls: string[] = [];
-  for (const r of results) {
-    if (r.status !== "fulfilled") continue;
-    for (const u of r.value) {
+  for (const { channels } of catalogByCountry()) {
+    for (const ch of channels) {
+      const u = `${SITE_URL}/en/watch/${ch.countrySlug}/${ch.slug}`;
       if (seen.has(u) || urls.length >= 50000) continue;
       seen.add(u);
-      urls.push(`  <url>\n    <loc>${esc(u)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>`);
+      urls.push(`  <url>\n    <loc>${esc(u)}</loc>\n  </url>`);
     }
   }
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`;
-  if (urls.length) cache = { at: Date.now(), xml };
-  return xml;
+  cache = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`;
+  return cache;
 }

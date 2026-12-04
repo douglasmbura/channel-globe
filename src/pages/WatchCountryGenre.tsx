@@ -1,10 +1,10 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useParams, useNavigate, Link, Navigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Tv, Search, Play, Loader2, ChevronRight, Newspaper, Trophy, Baby, Sparkles, Music, Film } from 'lucide-react';
 import { getCountryBySlug } from '@/utils/countrySlug';
-import { toChannelSlug } from '@/utils/channelSlug';
-import { Channel, parseM3U } from '@/data/countries';
+import { Channel } from '@/data/countries';
+import { useLoaderData } from '@tanstack/react-router';
 import { GENRES, getGenreBySlug, matchesGenre } from '@/data/genres';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -25,36 +25,11 @@ const WatchCountryGenre = () => {
   const countryData = countrySlug ? getCountryBySlug(countrySlug) : undefined;
   const genre = genreSlug ? getGenreBySlug(genreSlug) : undefined;
 
-  const [channels, setChannels] = useState<Channel[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Channels (already filtered to this genre) come from the route loader.
+  const loaderData = useLoaderData({ strict: false }) as { channels?: Channel[] } | undefined;
+  const channels = loaderData?.channels ?? [];
+  const loading = false;
   const [searchQuery, setSearchQuery] = useState('');
-
-  useEffect(() => {
-    if (!countryData) return;
-    let cancelled = false;
-    const load = async () => {
-      setLoading(true);
-      try {
-        const cacheKey = `m3u:${countryData.url}`;
-        let parsed: Channel[] | null = null;
-        const cached = sessionStorage.getItem(cacheKey);
-        if (cached) { try { parsed = JSON.parse(cached); } catch { parsed = null; } }
-        if (!parsed) {
-          const res = await fetch(countryData.url);
-          if (!res.ok) throw new Error('fetch failed');
-          parsed = parseM3U(await res.text());
-          try { sessionStorage.setItem(cacheKey, JSON.stringify(parsed)); } catch {}
-        }
-        if (!cancelled) setChannels(parsed || []);
-      } catch {
-        if (!cancelled) setChannels([]);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-    load();
-    return () => { cancelled = true; };
-  }, [countryData]);
 
   const genreChannels = useMemo(() => {
     if (!genre) return [];

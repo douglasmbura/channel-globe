@@ -1,23 +1,18 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useMemo } from 'react';
+import { useLoaderData } from '@tanstack/react-router';
 import { useParams, useNavigate, Link, Navigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
-import { Search, Tv, Play, Loader2, ArrowLeft, Newspaper, Trophy, Baby, Sparkles, Music, Film } from 'lucide-react';
-import { countries, parseM3U, Channel } from '@/data/countries';
-import { GENRES, getGenreBySlug, matchesGenre, Genre } from '@/data/genres';
+import { Search, Tv, Play, ArrowLeft, Newspaper, Trophy, Baby, Sparkles, Music, Film } from 'lucide-react';
+import { countries } from '@/data/countries';
+import type { CatalogChannel } from '@/lib/channel-index';
+import { GENRES, getGenreBySlug } from '@/data/genres';
 import { getGenreSEO } from '@/data/seo/genres';
 import { toSlug } from '@/utils/countrySlug';
-import { toChannelSlug } from '@/utils/channelSlug';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Toaster } from '@/components/ui/toaster';
 import { GoogleAd } from '@/components/GoogleAd';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, worldTerm } from '@/utils/localizedCopy';
-
-interface GenreChannel extends Channel {
-  countryName: string;
-  countrySlug: string;
-  countryFlag: string;
-}
 
 const MAX_DISPLAY = 500;
 
@@ -37,63 +32,10 @@ const WatchGenre = () => {
 
   const genre = genreSlug ? getGenreBySlug(genreSlug) : undefined;
 
-  // Loaded channels matching this genre (progressive)
-  const [channels, setChannels] = useState<GenreChannel[]>([]);
-  const [loadedCountries, setLoadedCountries] = useState(0);
+  // Channels come from the route loader (server-rendered).
+  const loaderData = useLoaderData({ strict: false }) as { channels?: CatalogChannel[] } | undefined;
+  const channels = loaderData?.channels ?? [];
   const [searchQuery, setSearchQuery] = useState('');
-  const cancelRef = useRef(false);
-
-  useEffect(() => {
-    if (!genre) return;
-    cancelRef.current = false;
-    setChannels([]);
-    setLoadedCountries(0);
-
-    const collected: GenreChannel[] = [];
-    let processed = 0;
-
-    const fetchOne = async (country: typeof countries[number]) => {
-      try {
-        const cacheKey = `m3u:${country.url}`;
-        let parsed: Channel[] | null = null;
-        const cached = sessionStorage.getItem(cacheKey);
-        if (cached) {
-          try { parsed = JSON.parse(cached); } catch { parsed = null; }
-        }
-        if (!parsed) {
-          const res = await fetch(country.url);
-          if (!res.ok) throw new Error('fetch failed');
-          parsed = parseM3U(await res.text());
-          try { sessionStorage.setItem(cacheKey, JSON.stringify(parsed)); } catch { /* quota */ }
-        }
-        if (cancelRef.current) return;
-        const matched = parsed.filter(ch => matchesGenre(ch.category, genre));
-        if (matched.length) {
-          const slug = toSlug(country.name);
-          for (const ch of matched) {
-            collected.push({
-              ...ch,
-              countryName: country.name,
-              countrySlug: slug,
-              countryFlag: country.flag,
-            });
-          }
-        }
-      } catch {
-        /* ignore individual country failures */
-      } finally {
-        processed++;
-        if (!cancelRef.current && (processed % 10 === 0 || processed === countries.length)) {
-          setChannels([...collected]);
-          setLoadedCountries(processed);
-        }
-      }
-    };
-
-    Promise.allSettled(countries.map(fetchOne));
-
-    return () => { cancelRef.current = true; };
-  }, [genre]);
 
   const filteredChannels = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -262,12 +204,6 @@ const WatchGenre = () => {
             <p className="text-sm text-muted-foreground flex items-center gap-1">
               <Tv className="w-3 h-3" />
               {t('genrePage.channelCount', { count: channels.length, defaultValue: `${channels.length} channels` })}
-              {loadedCountries < countries.length && (
-                <span className="ml-2 inline-flex items-center gap-1 text-xs">
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                  {t('genrePage.loading', { defaultValue: 'Loading…' })} ({loadedCountries}/{countries.length})
-                </span>
-              )}
             </p>
           </div>
         </div>
@@ -284,13 +220,7 @@ const WatchGenre = () => {
         </div>
 
         {/* Channel List */}
-        {channels.length === 0 && loadedCountries < countries.length && (
-          <div className="flex justify-center py-12">
-            <Loader2 className="w-8 h-8 animate-spin text-primary" />
-          </div>
-        )}
-
-        {channels.length === 0 && loadedCountries >= countries.length && (
+        {channels.length === 0 && (
           <p className="text-center py-12 text-muted-foreground">{t('channels.noChannels')}</p>
         )}
 
