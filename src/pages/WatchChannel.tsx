@@ -18,7 +18,6 @@ import { getChannelEnrichment } from '@/data/channelEnrichment';
 import { buildChannelCopy, buildChannelMetaDescription } from '@/utils/channelCopy';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, type CopyParagraph } from '@/utils/localizedCopy';
 import { GENRES, matchesGenre } from '@/data/genres';
-import { getCrossCountrySameGenre } from '@/data/crossCountryGenre';
 
 const channelRouteApi = getRouteApi('/$lang/watch/$country/$channel');
 
@@ -92,10 +91,7 @@ const WatchChannel = () => {
   );
 
   // 3 same-genre channels from OTHER countries (cross-country crawl boost).
-  const crossCountryGenre = useMemo(() => {
-    if (!matchedGenre || !countryData) return [];
-    return getCrossCountrySameGenre(matchedGenre, countryData.name, 3);
-  }, [matchedGenre, countryData]);
+  const crossCountryGenre = loaderData?.crossCountry ?? [];
 
   const handleFavorite = (channel: Channel) => {
     if (!countryData) return;
@@ -390,12 +386,12 @@ const WatchChannel = () => {
                 </h3>
                 <ul className="space-y-1.5 text-sm">
                   {crossCountryGenre.map(s => (
-                    <li key={`${s.countrySlug}-${s.channelSlug}`}>
+                    <li key={`${s.countrySlug}-${s.slug}`}>
                       <Link
-                        to={`/${lang}/watch/${s.countrySlug}/${s.channelSlug}`}
+                        to={`/${lang}/watch/${s.countrySlug}/${s.slug}`}
                         className="text-primary hover:underline"
                       >
-                        {s.channelName}
+                        {s.name}
                       </Link>
                       <span className="text-muted-foreground"> — {s.countryName}</span>
                     </li>

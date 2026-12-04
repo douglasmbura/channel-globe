@@ -34,7 +34,7 @@ export const GlobeAdPanel = () => {
 
   return (
     <div
-      className={`fixed left-3 z-30 w-[min(250px,calc(100vw-1.5rem))] sm:left-4 sm:w-[min(336px,calc(100vw-2rem))] ${
+      className={`absolute left-3 z-30 w-[min(250px,calc(100vw-1.5rem))] sm:left-4 sm:w-[min(336px,calc(100vw-2rem))] ${
         lifted ? 'bottom-[168px]' : 'bottom-3 sm:bottom-4'
       }`}
     >

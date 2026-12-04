@@ -27,7 +27,7 @@ const links: AffiliateLink[] = [
 export const AffiliateButtons = () => {
   return (
     <TooltipProvider delayDuration={150}>
-      <div className="fixed right-4 bottom-44 z-40 flex flex-col gap-3">
+      <div className="absolute right-4 bottom-44 z-40 flex flex-col gap-3">
         {links.map((link) => (
           <Tooltip key={link.href}>
             <TooltipTrigger asChild>

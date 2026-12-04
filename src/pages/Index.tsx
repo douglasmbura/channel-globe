@@ -10,11 +10,14 @@ import { SideMenu } from '@/components/UI/SideMenu';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
 import { GlobeAdPanel } from '@/components/UI/GlobeAdPanel';
 import { CrawlerContent } from '@/components/SEO/CrawlerContent';
+import { HomeDirectory } from '@/components/SEO/HomeDirectory';
+import { useParams } from '@/lib/router-compat';
 import { Country, Channel } from '@/data/countries';
 import { Toaster } from '@/components/ui/toaster';
 
 const Index = () => {
   const { t } = useTranslation();
+  const { lang = 'en' } = useParams<{ lang: string }>();
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [playingChannel, setPlayingChannel] = useState<Channel | null>(null);
   const sceneRef = useRef<SceneHandle>(null);
@@ -45,6 +48,7 @@ const Index = () => {
   };
 
   return (
+    <>
     <div className="relative w-full h-screen overflow-hidden bg-background">
       <CrawlerContent pageType="home" />
       
@@ -90,6 +94,8 @@ const Index = () => {
 
       <Toaster />
     </div>
+    <HomeDirectory lang={lang} />
+    </>
   );
 };
 
