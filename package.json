@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "enrich:wikidata": "bun run scripts/fetch-wikidata-enrichment.ts",
-    "check:sitemap": "bun run scripts/sitemap-check.ts"
+    "check:sitemap": "bun run scripts/sitemap-check.ts",
+    "data:channels": "npx tsx scripts/build-channel-index.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.6",
