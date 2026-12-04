@@ -166,19 +166,6 @@ const WatchGenre = () => {
       />
 
 
-      {/* Country index for crawlers and readers */}
-      <div className="sr-only">
-        <nav>
-          <h2>{t('genrePage.browseByCountry', { defaultValue: 'Browse by country' })}</h2>
-          <ul>
-            {countries.slice(0, 30).map(c => (
-              <li key={c.name}>
-                <a href={`/${lang}/watch/${toSlug(c.name)}`}>{c.name}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
 
 
       <div className="max-w-4xl mx-auto px-4 py-8">
@@ -257,19 +244,13 @@ const WatchGenre = () => {
           </p>
         )}
 
-        {/* SEO Content (visible) — English essay, localized generated copy elsewhere */}
-        <section className="mt-12 prose prose-sm prose-invert max-w-none">
-          {copyLang === 'en' ? (
+        {/* Hand-written genre guide (English). Other languages are noindex and show
+            no generated filler text. */}
+        {copyLang === 'en' && (
+          <section className="mt-12 prose prose-sm prose-invert max-w-none">
             <div dangerouslySetInnerHTML={{ __html: seo.longContent }} />
-          ) : (
-            genreCopy.paragraphs.map((p) => (
-              <div key={p.heading}>
-                <h2>{p.heading}</h2>
-                <p>{p.body}</p>
-              </div>
-            ))
-          )}
-        </section>
+          </section>
+        )}
 
 
         {/* Other genres */}

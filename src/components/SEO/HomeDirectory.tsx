@@ -21,9 +21,9 @@ export const HomeDirectory = ({ lang }: { lang: string }) => {
       className="relative bg-background text-foreground border-t border-border"
     >
       <div className="max-w-6xl mx-auto px-4 py-10">
-        <h2 id="home-directory-heading" className="text-2xl font-bold mb-2">
-          {t('home.directory.title', { defaultValue: 'Browse free live TV by country' })}
-        </h2>
+        <h1 id="home-directory-heading" className="text-2xl font-bold mb-2">
+          {t('home.directory.title', { defaultValue: 'Free live TV channels from around the world' })}
+        </h1>
         <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
           {t('seo.description')}
         </p>

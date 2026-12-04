@@ -11,12 +11,10 @@ import { Button } from '@/components/ui/button';
 import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
 import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
-import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { GoogleAd } from '@/components/GoogleAd';
-import { getChannelEnrichment } from '@/data/channelEnrichment';
-import { buildChannelCopy, buildChannelMetaDescription } from '@/utils/channelCopy';
-import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, type CopyParagraph } from '@/utils/localizedCopy';
+import { buildChannelMetaDescription } from '@/utils/channelCopy';
+import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 import { GENRES, matchesGenre } from '@/data/genres';
 
 const channelRouteApi = getRouteApi('/$lang/watch/$country/$channel');
@@ -152,7 +150,6 @@ const WatchChannel = () => {
 
   if (!currentChannel) return null;
 
-  const enrichment = channelSlug ? getChannelEnrichment(channelSlug) : undefined;
   const copyLang = resolveCopyLang(lang);
   const categoryLabel = (currentChannel.category || 'live TV').toLowerCase();
   const localized = buildLocalizedCopy({
@@ -174,20 +171,8 @@ const WatchChannel = () => {
         channelName: currentChannel.name,
         countryName: countryData.name,
         category: currentChannel.category,
-        enrichment,
       })
     : localized.description;
-  // English keeps the enrichment-aware essay; other languages get long-form
-  // copy written in their own language so the URL is not a duplicate of /en.
-  const longCopy = copyLang === 'en'
-    ? buildChannelCopy({
-        channelName: currentChannel.name,
-        channelSlug: channelSlug || '',
-        countryName: countryData.name,
-        category: currentChannel.category,
-        enrichment,
-      })
-    : { paragraphs: localized.paragraphs };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -200,15 +185,6 @@ const WatchChannel = () => {
         category={currentChannel.category}
         logo={currentChannel.logo}
         lang={lang || 'en'}
-      />
-      <ChannelCrawlerContent
-        type="channel"
-        channelName={currentChannel.name}
-        countryName={countryData.name}
-        countrySlug={countrySlug}
-        category={currentChannel.category}
-        lang={lang}
-        relatedChannels={relatedChannels}
       />
 
       <div className="max-w-5xl mx-auto px-4 py-6">
@@ -271,53 +247,30 @@ const WatchChannel = () => {
           </div>
         </div>
 
-        {/* About — Wikidata enrichment when available */}
-        {enrichment && (
-          <section className="mb-6 p-4 rounded-lg bg-secondary/30 border border-border/50">
-            <h2 className="text-base font-semibold mb-2">About {currentChannel.name}</h2>
-            {enrichment.description && (
-              <p className="text-sm text-muted-foreground mb-3">{enrichment.description}.</p>
-            )}
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              {enrichment.founded && (
-                <div><dt className="text-muted-foreground">Founded</dt><dd className="font-medium">{enrichment.founded}</dd></div>
-              )}
-              {enrichment.owner && (
-                <div><dt className="text-muted-foreground">Owner</dt><dd className="font-medium">{enrichment.owner}</dd></div>
-              )}
-              {enrichment.country && (
-                <div><dt className="text-muted-foreground">Country</dt><dd className="font-medium">{enrichment.country}</dd></div>
-              )}
-              {enrichment.language && (
-                <div><dt className="text-muted-foreground">Language</dt><dd className="font-medium">{enrichment.language}</dd></div>
-              )}
-            </dl>
-            {(enrichment.website || enrichment.wikipedia) && (
-              <div className="flex gap-3 mt-3 text-xs">
-                {enrichment.website && (
-                  <a href={enrichment.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                    Official site →
-                  </a>
-                )}
-                {enrichment.wikipedia && (
-                  <a href={enrichment.wikipedia} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                    Wikipedia →
-                  </a>
-                )}
-              </div>
-            )}
-          </section>
-        )}
 
-        {/* SEO Content — deterministic unique per-channel copy (≥150 words)
-            to eliminate thin-content duplicates across the ~8k channel pages. */}
+        {/* Facts about this stream, from the playlist itself. No generated filler text. */}
         <section className="prose prose-sm prose-invert max-w-none mb-8">
-          {longCopy.paragraphs.map((p: CopyParagraph | { heading?: string; body: string }, i: number) => (
-            <div key={i}>
-              {p.heading && <h2>{p.heading}</h2>}
-              <p>{p.body}</p>
+          <h2>About {currentChannel.name}</h2>
+          <p>
+            {currentChannel.name} is a {categoryLabel} channel from {countryData.name}. CartoTV plays its free
+            public stream, listed in the community-maintained{' '}
+            <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener noreferrer">iptv-org</a> playlists.
+            {currentChannel.notAlways && ' This stream is not on air 24 hours a day, so it may be offline when you visit.'}
+            {currentChannel.geoBlocked && ` The broadcaster limits this stream to viewers in ${countryData.name}.`}
+          </p>
+          <dl className="not-prose grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs my-4">
+            <div><dt className="text-muted-foreground">Country</dt><dd className="font-medium">{countryData.name}</dd></div>
+            <div><dt className="text-muted-foreground">Category</dt><dd className="font-medium">{currentChannel.category || 'General'}</dd></div>
+            {currentChannel.quality && (
+              <div><dt className="text-muted-foreground">Stream quality</dt><dd className="font-medium">{currentChannel.quality}</dd></div>
+            )}
+            <div>
+              <dt className="text-muted-foreground">Availability</dt>
+              <dd className="font-medium">
+                {currentChannel.geoBlocked ? 'Geo-blocked' : currentChannel.notAlways ? 'Part-time' : '24/7'}
+              </dd>
             </div>
-          ))}
+          </dl>
           <h3>How to watch {currentChannel.name}</h3>
           <ol>
             <li>Press play on the stream embedded above — it starts instantly.</li>

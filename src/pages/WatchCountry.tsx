@@ -10,12 +10,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
-import { ChannelCrawlerContent } from '@/components/SEO/ChannelCrawlerContent';
 import { Toaster } from '@/components/ui/toaster';
 import { GoogleAd } from '@/components/GoogleAd';
 import { getCountrySEO } from '@/data/seo';
 import { GENRES } from '@/data/genres';
-import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
+import { buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 
 const WatchCountry = () => {
   const { lang, country: countrySlug } = useParams();
@@ -186,12 +185,6 @@ const WatchCountry = () => {
   };
 
   const copyLang = resolveCopyLang(lang);
-  const localizedCopy = buildLocalizedCopy({
-    lang: copyLang,
-    pageType: 'country',
-    seedKey: `watch/${countrySlug}`,
-    vars: { s: countryData.name, c: countryData.name, t: 'live TV', n: channels.length },
-  });
   const localizedH1 = buildLocalizedHeading({
     lang: copyLang,
     pageType: 'country',
@@ -204,13 +197,6 @@ const WatchCountry = () => {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
-      />
-      <ChannelCrawlerContent
-        type="country"
-        countryName={countryData.name}
-        countrySlug={countrySlug}
-        lang={lang}
-        channels={channels}
       />
 
       <div className="max-w-4xl mx-auto px-4 py-8">
@@ -309,21 +295,13 @@ const WatchCountry = () => {
           ))}
         </div>
 
-        {/* SEO Content — English uses the hand-written country essay; every other
-            language gets its own generated, page-unique long-form copy so the
-            localized URL is not a translation-free duplicate of /en. */}
-        <section className="mt-12 prose prose-sm prose-invert max-w-none">
-          {copyLang === 'en' && getCountrySEO(countryData.name) ? (
+        {/* Hand-written country guide (English). Other languages are noindex and show
+            no generated filler text. */}
+        {copyLang === 'en' && getCountrySEO(countryData.name) && (
+          <section className="mt-12 prose prose-sm prose-invert max-w-none">
             <div dangerouslySetInnerHTML={{ __html: getCountrySEO(countryData.name)! }} />
-          ) : (
-            localizedCopy.paragraphs.map((p) => (
-              <div key={p.heading}>
-                <h2>{p.heading}</h2>
-                <p>{p.body}</p>
-              </div>
-            ))
-          )}
-        </section>
+          </section>
+        )}
 
         <GoogleAd />
       </div>

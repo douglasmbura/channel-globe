@@ -16,7 +16,6 @@ import { getCountryBySlug } from "@/utils/countrySlug";
 import { getGenreBySlug } from "@/data/genres";
 import { getGenreSEO } from "@/data/seo/genres";
 import { getLocalizedPost } from "@/data/blog/posts";
-import { getChannelEnrichment } from "@/data/channelEnrichment";
 import { buildChannelMetaDescription } from "@/utils/channelCopy";
 import { buildLocalizedCopy, resolveCopyLang, worldTerm } from "@/utils/localizedCopy";
 
@@ -497,7 +496,6 @@ export function channelHead(
       channelName,
       countryName,
       category,
-      enrichment: getChannelEnrichment(channelSlug),
     });
   } else {
     const copy = buildLocalizedCopy({

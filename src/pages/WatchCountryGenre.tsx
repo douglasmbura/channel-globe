@@ -113,20 +113,6 @@ const WatchCountryGenre = () => {
         />
       ))}
 
-      {/* Genre index for crawlers and screen readers */}
-      <div className="sr-only">
-        <nav>
-          <ul>
-            {GENRES.filter(g => g.slug !== genre.slug).map(g => (
-              <li key={g.slug}>
-                <a href={`/${lang}/watch/${countrySlug}/genre/${g.slug}`}>
-                  {t(`genrePage.genres.${g.slug}`, { defaultValue: g.name })} — {countryData.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
 
 
       <div className="max-w-4xl mx-auto px-4 py-6">
@@ -217,14 +203,16 @@ const WatchCountryGenre = () => {
           ))}
         </div>
 
-        {/* Long-form, page-unique copy in the visitor's language */}
+        {/* Short factual summary instead of generated filler text. */}
         <section className="mt-12 prose prose-sm prose-invert max-w-none">
-          {matrixCopy.paragraphs.map((p) => (
-            <div key={p.heading}>
-              <h2>{p.heading}</h2>
-              <p>{p.body}</p>
-            </div>
-          ))}
+          <p>
+            {genreChannels.length === 1
+              ? `1 free ${genre.name.toLowerCase()} channel from ${countryData.name} is listed on CartoTV.`
+              : `${genreChannels.length} free ${genre.name.toLowerCase()} channels from ${countryData.name} are listed on CartoTV.`}{' '}
+            Each one plays in your browser with no account. Streams come from the public{' '}
+            <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener noreferrer">iptv-org</a>{' '}
+            playlists and some may be offline at times.
+          </p>
         </section>
 
         {/* Other genres in this country */}

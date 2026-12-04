@@ -9,7 +9,6 @@ import { ZoomControls } from '@/components/UI/ZoomControls';
 import { SideMenu } from '@/components/UI/SideMenu';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
 import { GlobeAdPanel } from '@/components/UI/GlobeAdPanel';
-import { CrawlerContent } from '@/components/SEO/CrawlerContent';
 import { HomeDirectory } from '@/components/SEO/HomeDirectory';
 import { useParams } from '@/lib/router-compat';
 import { Country, Channel } from '@/data/countries';
@@ -50,7 +49,6 @@ const Index = () => {
   return (
     <>
     <div className="relative w-full h-screen overflow-hidden bg-background">
-      <CrawlerContent pageType="home" />
       
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-[hsl(var(--space-dark))]" />

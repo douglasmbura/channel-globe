@@ -89,72 +89,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  // ported from index.html — noscript fallback for crawlers without JS
-  const noscriptHtml = `
-    <div style="max-width:960px;margin:0 auto;padding:2rem;font-family:system-ui,sans-serif;color:#e0e0e0;background:#0a0a1a;">
-      <header>
-        <p><strong>Carto TV – Watch Free Live TV Channels Worldwide</strong></p>
-        <p>Stream 10,000+ live TV channels from 179 countries on an interactive 3D satellite globe. No registration required.</p>
-      </header>
-      <main>
-        <section>
-          <h2>Watch Live TV by Category</h2>
-          <ul>
-            <li><strong>News</strong> – Live news from BBC, Al Jazeera, CNN, France 24, DW and more</li>
-            <li><strong>Sports</strong> – Football, cricket, basketball, tennis channels worldwide</li>
-            <li><strong>Entertainment</strong> – Movies, comedy, drama, reality TV from every continent</li>
-            <li><strong>Kids</strong> – Children's channels and cartoons from around the world</li>
-            <li><strong>Music</strong> – Music TV channels and live concerts</li>
-            <li><strong>Documentary</strong> – Nature, science, history documentaries</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Browse by Region</h2>
-          <p>Click any country on our interactive 3D globe to discover local TV channels. Coverage spans Africa, Asia, Europe, North America, South America, and Oceania.</p>
-        </section>
-        <section>
-          <h2>Why Carto TV?</h2>
-          <ul>
-            <li>100% free – no subscription, no credit card</li>
-            <li>No account or registration needed</li>
-            <li>10,000+ channels from 179 countries</li>
-            <li>Available in 11 languages</li>
-            <li>Works on any device with a web browser</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Frequently Asked Questions</h2>
-          <dl>
-            <dt>Is Carto TV free?</dt><dd>Yes, completely free with no registration required.</dd>
-            <dt>How many channels are available?</dt><dd>Over 10,000 live TV channels from 179 countries.</dd>
-            <dt>What languages are supported?</dt><dd>English, Spanish, French, German, Portuguese, Arabic, Chinese, Hindi, Swahili, Indonesian, and Russian.</dd>
-          </dl>
-        </section>
-      </main>
-      <nav>
-        <h2>Pages</h2>
-        <ul>
-          <li><a href="/en">Home (English)</a></li>
-          <li><a href="/es">Inicio (Español)</a></li>
-          <li><a href="/fr">Accueil (Français)</a></li>
-          <li><a href="/de">Startseite (Deutsch)</a></li>
-          <li><a href="/pt">Início (Português)</a></li>
-          <li><a href="/ar">الرئيسية (العربية)</a></li>
-          <li><a href="/zh">首页 (中文)</a></li>
-          <li><a href="/hi">होम (हिन्दी)</a></li>
-          <li><a href="/sw">Nyumbani (Kiswahili)</a></li>
-          <li><a href="/id">Beranda (Bahasa Indonesia)</a></li>
-          <li><a href="/ru">Главная (Русский)</a></li>
-          <li><a href="/en/who-we-are">About Us</a></li>
-          <li><a href="/en/terms">Terms of Service</a></li>
-          <li><a href="/en/privacy">Privacy Policy</a></li>
-        </ul>
-      </nav>
-      <footer>
-        <p>&copy; 2024-2026 Carto TV. Live streaming worldwide.</p>
-        <p>Contact: <a href="mailto:hello@cartotv.com">hello@cartotv.com</a></p>
-      </footer>
-    </div>`;
 
   const firstSegment = useRouterState({ select: (s) => s.location.pathname.split("/").filter(Boolean)[0] });
   const htmlLang = firstSegment && SEO_LANGUAGES.includes(firstSegment as never) ? firstSegment : "en";
@@ -165,7 +99,6 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <noscript dangerouslySetInnerHTML={{ __html: noscriptHtml }} />
         <Scripts />
       </body>
     </html>
