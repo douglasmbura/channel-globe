@@ -3,6 +3,7 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { SEO_LANGUAGES } from "./lib/seo-head";
+import { STATUS_OVERRIDE_HEADER } from "./lib/site";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -43,6 +44,21 @@ function isH3SwallowedErrorBody(body: string): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * TanStack Router only renders 200, 404 or 500. A route that needs another status
+ * (the channel page answers 503 during a playlist outage) sets STATUS_OVERRIDE_HEADER.
+ */
+function applyStatusOverride(response: Response): Response {
+  const wanted = Number(response.headers.get(STATUS_OVERRIDE_HEADER));
+  if (!response.headers.has(STATUS_OVERRIDE_HEADER)) return response;
+  const headers = new Headers(response.headers);
+  headers.delete(STATUS_OVERRIDE_HEADER);
+  // Only replace a normal render: a 404/500 from the router stays as it is.
+  const status =
+    response.status === 200 && Number.isInteger(wanted) && wanted >= 200 && wanted <= 599 ? wanted : response.status;
+  return new Response(response.body, { status, statusText: "", headers });
 }
 
 const LEGACY_PATHS = new Set(["/privacy", "/terms", "/who-we-are"]);
@@ -100,7 +116,7 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
-      return normalized;
+      return applyStatusOverride(normalized);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

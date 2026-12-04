@@ -25,6 +25,8 @@ const WatchChannel = () => {
   const navigate = useNavigate();
   const { isFavorite, toggleFavorite } = useFavorites();
   const loaderData = channelRouteApi.useLoaderData();
+  // Playlist outage: details come from the snapshot and there is no stream to play.
+  const unavailable = loaderData?.unavailable ?? false;
 
   const [channels, setChannels] = useState<Channel[]>(loaderData?.channels ?? []);
   const [loading, setLoading] = useState(!loaderData);
@@ -138,8 +140,12 @@ const WatchChannel = () => {
       <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <div className="text-center">
           <Tv className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
-          <h1 className="text-xl font-bold mb-2">Channel not found</h1>
-          <p className="text-muted-foreground mb-4">This channel may no longer be available.</p>
+          <h1 className="text-xl font-bold mb-2">{unavailable ? 'Channel temporarily unavailable' : 'Channel not found'}</h1>
+          <p className="text-muted-foreground mb-4">
+            {unavailable
+              ? 'We could not load the channel list right now. Please try again in a little while.'
+              : 'This channel may no longer be available.'}
+          </p>
           <Button onClick={() => navigate(`/${lang}/watch/${countrySlug}`)}>
             Browse {countryData.name} channels
           </Button>
@@ -204,7 +210,15 @@ const WatchChannel = () => {
 
         {/* Player */}
         <div className="mb-6">
-          <InlineVideoPlayer channel={currentChannel} />
+          {currentChannel.url ? (
+            <InlineVideoPlayer channel={currentChannel} />
+          ) : (
+            <div className="aspect-video w-full rounded-lg bg-secondary/50 flex flex-col items-center justify-center text-center p-6">
+              <Tv className="w-10 h-10 mb-3 text-muted-foreground" />
+              <p className="font-medium">The stream is temporarily unavailable</p>
+              <p className="text-sm text-muted-foreground">We could not reach the stream list. Please try again in a little while.</p>
+            </div>
+          )}
         </div>
 
         {/* Channel Info */}
@@ -231,10 +245,12 @@ const WatchChannel = () => {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={() => handleFavorite(currentChannel)}>
-                <Heart className={`w-4 h-4 mr-1 ${isFavorite(currentChannel.url) ? 'fill-red-500 text-red-500' : ''}`} />
-                {isFavorite(currentChannel.url) ? 'Saved' : 'Save'}
-              </Button>
+              {currentChannel.url && (
+                <Button variant="outline" size="sm" onClick={() => handleFavorite(currentChannel)}>
+                  <Heart className={`w-4 h-4 mr-1 ${isFavorite(currentChannel.url) ? 'fill-red-500 text-red-500' : ''}`} />
+                  {isFavorite(currentChannel.url) ? 'Saved' : 'Save'}
+                </Button>
+              )}
               <Button variant="outline" size="sm" onClick={() => handleShare(currentChannel)}>
                 <Share2 className="w-4 h-4 mr-1" />
                 Share

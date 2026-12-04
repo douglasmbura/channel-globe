@@ -7,6 +7,7 @@ import data from "@/data/channel-index.json";
 import { countries, type Country } from "@/data/countries";
 import { GENRES, matchesGenre, type Genre } from "@/data/genres";
 import { toSlug } from "@/utils/countrySlug";
+import type { Channel } from "@/lib/m3u";
 
 type Row = [name: string, slug: string, category: string, logo: string, flags: number];
 
@@ -38,6 +39,25 @@ const toChannel = (row: Row, country: Country): CatalogChannel => ({
 /** Indexable channels (24/7, not geo-blocked) of one country, from the snapshot. */
 export function catalogChannelsFor(country: Country): CatalogChannel[] {
   return (index.countries[country.name] ?? []).filter((r) => r[4] === 0).map((r) => toChannel(r, country));
+}
+
+/**
+ * Every channel of one country from the snapshot (indexable or not), in playlist
+ * order and in the shape the watch pages use. The snapshot has no stream URLs, so
+ * `url` is empty: callers must link to channel pages and never try to play these.
+ * Used when the live playlist cannot be fetched.
+ */
+export function snapshotPlaylistFor(country: Country): Channel[] {
+  return (index.countries[country.name] ?? []).map((r) => ({
+    name: r[0],
+    slug: r[1],
+    url: "",
+    category: r[2],
+    logo: r[3],
+    geoBlocked: (r[4] & 1) !== 0,
+    notAlways: (r[4] & 2) !== 0,
+    legacySlugs: [],
+  }));
 }
 
 /** Every indexable channel, grouped by country (countries with none are skipped). */

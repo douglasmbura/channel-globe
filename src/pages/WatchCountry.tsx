@@ -281,9 +281,12 @@ const WatchCountry = () => {
                 </div>
               </Link>
               <div className="flex items-center gap-0.5 flex-shrink-0">
-                <Button variant="ghost" size="icon" aria-label={isFavorite(ch.url) ? `Remove ${ch.name} from favorites` : `Add ${ch.name} to favorites`} className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleFavorite(ch)}>
-                  <Heart className={`w-4 h-4 ${isFavorite(ch.url) ? 'fill-red-500 text-red-500' : ''}`} />
-                </Button>
+                {/* Snapshot channels (playlist outage) have no stream URL to save. */}
+                {ch.url && (
+                  <Button variant="ghost" size="icon" aria-label={isFavorite(ch.url) ? `Remove ${ch.name} from favorites` : `Add ${ch.name} to favorites`} className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleFavorite(ch)}>
+                    <Heart className={`w-4 h-4 ${isFavorite(ch.url) ? 'fill-red-500 text-red-500' : ''}`} />
+                  </Button>
+                )}
                 <Button variant="ghost" size="icon" aria-label={`Share ${ch.name}`} className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleShare(ch)}>
                   <Share2 className="w-4 h-4" />
                 </Button>
