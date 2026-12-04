@@ -199,7 +199,7 @@ const TvGuide = () => {
                 {list.map((ch, i) => (
                   <li key={`${ch.name}-${i}`}>
                     <Link
-                      to={`/${langPrefix}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}
+                      to={`/${langPrefix}/watch/${countrySlug}/${ch.slug}`}
                       className="flex flex-col h-full gap-2 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
                     >
                       <div className="w-full h-16 rounded-md bg-background/60 flex items-center justify-center overflow-hidden">

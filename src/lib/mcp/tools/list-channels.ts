@@ -1,41 +1,10 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { countries, Channel } from "../../../data/countries";
+import { countries } from "../../../data/countries";
+import type { Channel } from "../../../lib/m3u";
+import { getChannelsForCountry } from "../../../lib/playlists";
 import { toSlug } from "../../../utils/countrySlug";
-import { toChannelSlug } from "../../../utils/channelSlug";
 import { GENRES, matchesGenre } from "../../../data/genres";
-
-// Minimal M3U parser — mirrors the app's own logic, kept inline so the tool is self-contained.
-function parseM3U(text: string): Channel[] {
-  const lines = text.split(/\r?\n/);
-  const out: Channel[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (!line.startsWith("#EXTINF")) continue;
-    // Skip garbled/embedded lines that mistakenly contain multiple EXTINF fragments.
-    if (line.includes("User-Agent") || (line.match(/group-title=/g) ?? []).length > 1) continue;
-    const nameMatch = line.match(/,(.+)$/);
-    const logoMatch = line.match(/tvg-logo="([^"]*)"/);
-    const groupMatch = line.match(/group-title="([^"]*)"/);
-    let url = "";
-    for (let j = i + 1; j < lines.length; j++) {
-      const next = lines[j].trim();
-      if (!next || next.startsWith("#")) continue;
-      url = next;
-      break;
-    }
-    if (!nameMatch || !url) continue;
-    if (!/^https?:\/\//i.test(url)) continue;
-    out.push({
-      name: nameMatch[1].trim(),
-      url,
-      logo: logoMatch?.[1],
-      category: groupMatch?.[1],
-      liveViews: 0,
-    });
-  }
-  return out;
-}
 
 export default defineTool({
   name: "list_channels",
@@ -63,9 +32,7 @@ export default defineTool({
     }
     let channels: Channel[];
     try {
-      const res = await fetch(country.url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      channels = parseM3U(await res.text());
+      channels = await getChannelsForCountry(country);
     } catch (e) {
       return {
         content: [{ type: "text", text: `Failed to fetch playlist: ${(e as Error).message}` }],
@@ -78,11 +45,11 @@ export default defineTool({
     }
     const trimmed = channels.slice(0, limit ?? 100).map((c) => ({
       name: c.name,
-      slug: toChannelSlug(c.name),
+      slug: c.slug,
       url: c.url,
       logo: c.logo,
       category: c.category,
-      watchUrl: `https://cartotv.com/en/watch/${country_slug}/${toChannelSlug(c.name)}`,
+      watchUrl: `https://cartotv.com/en/watch/${country_slug}/${c.slug}`,
     }));
     return {
       content: [

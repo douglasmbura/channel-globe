@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
-import { Search, Tv, Play, Eye, Loader2, Heart, Share2, Filter, ArrowLeft, Globe } from 'lucide-react';
+import { Search, Tv, Play, Loader2, Heart, Share2, Filter, ArrowLeft, Globe } from 'lucide-react';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
 import { toChannelSlug } from '@/utils/channelSlug';
@@ -76,7 +76,6 @@ const WatchCountry = () => {
     return ['All', ...Array.from(cats)];
   }, [channels]);
 
-  const formatViews = (v: number) => v >= 1000 ? `${(v / 1000).toFixed(0)}K` : v.toString();
 
   const handleFavorite = (channel: Channel) => {
     if (!countryData) return;
@@ -194,7 +193,7 @@ const WatchCountry = () => {
       "itemListElement": channels.slice(0, 50).map((ch, i) => ({
         "@type": "ListItem",
         "position": i + 1,
-        "url": `https://cartotv.com/${lang || 'en'}/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
+        "url": `https://cartotv.com/${lang || 'en'}/watch/${countrySlug}/${ch.slug}`,
         "name": ch.name,
       })),
     },
@@ -286,7 +285,7 @@ const WatchCountry = () => {
         <div className="space-y-2">
           {filteredChannels.map((ch, i) => (
             <div key={`${ch.name}-${i}`} className="group flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors">
-              <Link to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`} className="flex items-center gap-3 min-w-0 flex-1">
+              <Link to={`/${lang}/watch/${countrySlug}/${ch.slug}`} className="flex items-center gap-3 min-w-0 flex-1">
                 <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
                   {ch.logo ? (
                     <img src={ch.logo} alt={`${ch.name} logo`} className="w-full h-full object-cover" loading="lazy"
@@ -299,10 +298,6 @@ const WatchCountry = () => {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium truncate">{ch.name}</p>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                      <Eye className="w-3 h-3" />
-                      <span className="text-red-400">{formatViews(ch.liveViews)}</span>
-                    </span>
                     {ch.category && (
                       <span className="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] truncate max-w-[80px]">
                         {ch.category}
@@ -318,7 +313,7 @@ const WatchCountry = () => {
                 <Button variant="ghost" size="icon" aria-label={`Share ${ch.name}`} className="h-8 w-8 md:opacity-0 md:group-hover:opacity-100 transition-opacity" onClick={() => handleShare(ch)}>
                   <Share2 className="w-4 h-4" />
                 </Button>
-                <Link to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`} aria-label={`Watch ${ch.name}`}>
+                <Link to={`/${lang}/watch/${countrySlug}/${ch.slug}`} aria-label={`Watch ${ch.name}`}>
                   <Button variant="ghost" size="icon" aria-label={`Watch ${ch.name}`} className="h-8 w-8 text-primary">
                     <Play className="w-4 h-4" />
                   </Button>

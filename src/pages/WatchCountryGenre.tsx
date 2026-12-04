@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link, Navigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Tv, Search, Play, Eye, Loader2, ChevronRight, Newspaper, Trophy, Baby, Sparkles, Music, Film } from 'lucide-react';
+import { ArrowLeft, Tv, Search, Play, Loader2, ChevronRight, Newspaper, Trophy, Baby, Sparkles, Music, Film } from 'lucide-react';
 import { getCountryBySlug } from '@/utils/countrySlug';
 import { toChannelSlug } from '@/utils/channelSlug';
 import { Channel, parseM3U } from '@/data/countries';
@@ -120,14 +120,13 @@ const WatchCountryGenre = () => {
         "itemListElement": genreChannels.slice(0, 50).map((ch, i) => ({
           "@type": "ListItem",
           "position": i + 1,
-          "url": `https://cartotv.com/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`,
+          "url": `https://cartotv.com/${lang}/watch/${countrySlug}/${ch.slug}`,
           "name": ch.name,
         })),
       },
     },
   ];
 
-  const formatViews = (v: number) => v >= 1000 ? `${(v / 1000).toFixed(0)}K` : v.toString();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -221,7 +220,7 @@ const WatchCountryGenre = () => {
           {filtered.map((ch, i) => (
             <Link
               key={`${ch.name}-${i}`}
-              to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}
+              to={`/${lang}/watch/${countrySlug}/${ch.slug}`}
               className="group flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
             >
               <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -236,10 +235,6 @@ const WatchCountryGenre = () => {
                 <p className="text-sm font-medium truncate">{ch.name}</p>
                 <p className="text-xs text-muted-foreground flex items-center gap-2">
                   {ch.category && <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary">{ch.category}</span>}
-                  <span className="flex items-center gap-1">
-                    <Eye className="w-3 h-3" />
-                    <span className="text-red-400">{formatViews(ch.liveViews)}</span>
-                  </span>
                 </p>
               </div>
               <Play className="w-4 h-4 text-primary flex-shrink-0" />

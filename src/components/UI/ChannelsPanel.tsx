@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { X, Tv, Eye, Play, Loader2, Heart, Share2, Search, Filter } from 'lucide-react';
+import { X, Tv, Play, Loader2, Heart, Share2, Search, Filter } from 'lucide-react';
 
 interface ChannelLogoProps {
   logo?: string;
@@ -120,12 +120,6 @@ export const ChannelsPanel = ({ country, onClose, onPlayChannel }: ChannelsPanel
 
   if (!country) return null;
 
-  const formatViews = (views: number) => {
-    if (views >= 1000) {
-      return `${(views / 1000).toFixed(0)}K`;
-    }
-    return views.toString();
-  };
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:right-auto md:left-6 md:bottom-6 z-50 md:w-[380px] lg:w-[420px] max-h-[70vh] md:max-h-[80vh] glass-panel animate-fade-in flex flex-col overflow-hidden">
@@ -228,10 +222,6 @@ export const ChannelsPanel = ({ country, onClose, onPlayChannel }: ChannelsPanel
                   {channel.name}
                 </p>
                 <div className="flex items-center gap-1 md:gap-2 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <Eye className="w-3 h-3" />
-                    <span className="text-red-400">{formatViews(channel.liveViews)}</span>
-                  </span>
                   {channel.category && (
                     <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] truncate max-w-[60px]">
                       {channel.category}

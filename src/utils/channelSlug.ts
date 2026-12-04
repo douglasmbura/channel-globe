@@ -1,20 +1,10 @@
-/**
- * Converts a channel name to a URL-friendly slug.
- * e.g. "Tolo TV" → "tolo-tv", "BBC News HD" → "bbc-news-hd"
- */
-export const toChannelSlug = (name: string): string =>
-  name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+import { cleanChannelName, toChannelSlug as slugify } from '@/lib/m3u';
 
 /**
- * Find a channel in a list by matching its slug.
+ * Slug for a channel name. Quality labels such as "(1080p)" and "[Geo-blocked]"
+ * are removed first so URLs stay stable when the playlist changes them.
+ * e.g. "Tolo TV (720p)" → "tolo-tv"
  */
-export const findChannelBySlug = (
-  channels: { name: string }[],
-  slug: string
-): number => {
-  const normalizedSlug = slug.toLowerCase();
-  return channels.findIndex(ch => toChannelSlug(ch.name) === normalizedSlug);
-};
+export const toChannelSlug = (name: string): string => slugify(cleanChannelName(name).name);
+
+export { findChannel } from '@/lib/m3u';

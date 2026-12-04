@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useParams, useNavigate, Link, Navigate } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
-import { Search, Tv, Play, Eye, Loader2, ArrowLeft, Newspaper, Trophy, Baby, Sparkles, Music, Film } from 'lucide-react';
+import { Search, Tv, Play, Loader2, ArrowLeft, Newspaper, Trophy, Baby, Sparkles, Music, Film } from 'lucide-react';
 import { countries, parseM3U, Channel } from '@/data/countries';
 import { GENRES, getGenreBySlug, matchesGenre, Genre } from '@/data/genres';
 import { getGenreSEO } from '@/data/seo/genres';
@@ -103,7 +103,6 @@ const WatchGenre = () => {
     return list.slice(0, MAX_DISPLAY);
   }, [channels, searchQuery]);
 
-  const formatViews = (v: number) => v >= 1000 ? `${(v / 1000).toFixed(0)}K` : v.toString();
 
   // Invalid genre slug → redirect to watch index
   if (genreSlug && !genre) {
@@ -211,7 +210,7 @@ const WatchGenre = () => {
       "itemListElement": channels.slice(0, 50).map((ch, i) => ({
         "@type": "ListItem",
         "position": i + 1,
-        "url": `https://cartotv.com/${lang || 'en'}/watch/${ch.countrySlug}/${toChannelSlug(ch.name)}`,
+        "url": `https://cartotv.com/${lang || 'en'}/watch/${ch.countrySlug}/${ch.slug}`,
         "name": ch.name,
       })),
     },
@@ -299,7 +298,7 @@ const WatchGenre = () => {
           {filteredChannels.map((ch, i) => (
             <Link
               key={`${ch.countrySlug}-${ch.name}-${i}`}
-              to={`/${lang}/watch/${ch.countrySlug}/${toChannelSlug(ch.name)}`}
+              to={`/${lang}/watch/${ch.countrySlug}/${ch.slug}`}
               className="group flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
             >
               <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -315,10 +314,6 @@ const WatchGenre = () => {
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <img src={ch.countryFlag} alt="" className="w-4 h-3 object-cover rounded-sm" />
                   <span>{ch.countryName}</span>
-                  <span className="flex items-center gap-1">
-                    <Eye className="w-3 h-3" />
-                    <span className="text-red-400">{formatViews(ch.liveViews)}</span>
-                  </span>
                 </div>
               </div>
               <Play className="w-4 h-4 text-primary flex-shrink-0" />

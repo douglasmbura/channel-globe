@@ -2,10 +2,10 @@ import { useState, useEffect, useMemo } from 'react';
 import { getRouteApi } from '@tanstack/react-router';
 import { useParams, useNavigate, Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Tv, Heart, Share2, Play, Eye, Loader2, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Tv, Heart, Share2, Play, Loader2, ChevronRight } from 'lucide-react';
 import { InlineVideoPlayer } from '@/components/UI/InlineVideoPlayer';
 import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
-import { toChannelSlug, findChannelBySlug } from '@/utils/channelSlug';
+import { findChannel } from '@/utils/channelSlug';
 import { Channel, parseM3U } from '@/data/countries';
 import { Button } from '@/components/ui/button';
 import { useFavorites } from '@/hooks/useFavorites';
@@ -66,14 +66,13 @@ const WatchChannel = () => {
 
   const currentChannel = useMemo(() => {
     if (!channelSlug || channels.length === 0) return null;
-    const idx = findChannelBySlug(channels, channelSlug);
-    return idx >= 0 ? channels[idx] : null;
+    return findChannel(channels, channelSlug)?.channel ?? null;
   }, [channels, channelSlug]);
 
   const relatedChannels = useMemo(() => {
     if (!currentChannel) return channels.slice(0, 12);
     return channels
-      .filter(ch => ch.name !== currentChannel.name)
+      .filter(ch => ch.slug !== currentChannel.slug)
       .filter(ch => ch.category === currentChannel.category)
       .slice(0, 12);
   }, [channels, currentChannel]);
@@ -83,7 +82,7 @@ const WatchChannel = () => {
   const siblingChannels = useMemo(() => {
     if (!currentChannel) return [];
     return channels
-      .filter(ch => ch.name !== currentChannel.name)
+      .filter(ch => ch.slug !== currentChannel.slug)
       .slice(0, 5);
   }, [channels, currentChannel]);
 
@@ -118,7 +117,6 @@ const WatchChannel = () => {
     }
   };
 
-  const formatViews = (v: number) => v >= 1000 ? `${(v / 1000).toFixed(0)}K` : v.toString();
 
   // Not found states
   if (!countryData) {
@@ -250,10 +248,6 @@ const WatchChannel = () => {
           <div className="flex-1 min-w-0">
             <h1 className="text-2xl font-bold mb-1">{channelH1}</h1>
             <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3">
-              <span className="flex items-center gap-1">
-                <Eye className="w-3.5 h-3.5" />
-                <span className="text-red-400">{formatViews(currentChannel.liveViews)} watching</span>
-              </span>
               {currentChannel.category && (
                 <span className="px-2 py-0.5 rounded bg-primary/20 text-primary text-xs">
                   {currentChannel.category}
@@ -420,7 +414,7 @@ const WatchChannel = () => {
                   {siblingChannels.map(ch => (
                     <li key={ch.name}>
                       <Link
-                        to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}
+                        to={`/${lang}/watch/${countrySlug}/${ch.slug}`}
                         className="text-primary hover:underline"
                       >
                         {ch.name}
@@ -443,7 +437,7 @@ const WatchChannel = () => {
               {relatedChannels.map((ch, i) => (
                 <Link
                   key={`${ch.name}-${i}`}
-                  to={`/${lang}/watch/${countrySlug}/${toChannelSlug(ch.name)}`}
+                  to={`/${lang}/watch/${countrySlug}/${ch.slug}`}
                   className="group flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
                 >
                   <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -456,8 +450,6 @@ const WatchChannel = () => {
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium truncate">{ch.name}</p>
                     <p className="text-xs text-muted-foreground flex items-center gap-1">
-                      <Eye className="w-3 h-3" />
-                      <span className="text-red-400">{formatViews(ch.liveViews)}</span>
                     </p>
                   </div>
                   <Play className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />

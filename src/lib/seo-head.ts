@@ -13,8 +13,6 @@
 import i18n from "@/i18n/config";
 import { languages, type LanguageCode } from "@/i18n/config";
 import { getCountryBySlug } from "@/utils/countrySlug";
-import { toChannelSlug } from "@/utils/channelSlug";
-import { countries } from "@/data/countries";
 import { getGenreBySlug } from "@/data/genres";
 import { getGenreSEO } from "@/data/seo/genres";
 import { getLocalizedPost } from "@/data/blog/posts";
@@ -344,12 +342,8 @@ function countryNameFromSlug(slug: string): string {
   return getCountryBySlug(slug)?.name ?? slug.replaceAll("-", " ");
 }
 
-function channelNameFromSlug(countrySlug: string, slug: string): string {
-  const country = countries.find((item) => item.name.toLowerCase().replaceAll(" ", "-") === countrySlug);
-  const channel = (country as { channels?: { name: string }[] } | undefined)?.channels?.find(
-    (item) => toChannelSlug(item.name) === slug,
-  );
-  return channel?.name ?? slug.replaceAll("-", " ");
+function channelNameFromSlug(slug: string): string {
+  return slug.replaceAll("-", " ");
 }
 
 /** /:lang/watch — the all-countries browse page (fixed wording, as rendered today). */
@@ -449,7 +443,7 @@ export function channelHead(
   loaderData?: { channels?: { name: string; category?: string }[] } | null,
 ) {
   const ssrChannel = loaderData?.channels?.[0];
-  const channelName = ssrChannel?.name ?? channelNameFromSlug(countrySlug, channelSlug);
+  const channelName = ssrChannel?.name ?? channelNameFromSlug(channelSlug);
   const category = ssrChannel?.category ?? "live TV";
   const countryName = countryNameFromSlug(countrySlug);
   const copyLang = resolveCopyLang(lang);

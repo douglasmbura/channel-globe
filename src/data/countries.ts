@@ -7,13 +7,8 @@ export interface Country {
   flag: string;
 }
 
-export interface Channel {
-  name: string;
-  url: string;
-  liveViews: number;
-  category?: string;
-  logo?: string;
-}
+export type { Channel } from '@/lib/m3u';
+export { parseM3U } from '@/lib/m3u';
 
 export const countries: Country[] = [
   { name: "Afghanistan", url: "https://iptv-org.github.io/iptv/countries/af.m3u", lat: 33.93911, lng: 67.709953, color: '#1a5276', flag: 'https://flagcdn.com/w80/af.png' },
@@ -218,88 +213,3 @@ export const CATEGORIES = [
   'Religious',
   'General',
 ] as const;
-
-// Parse M3U playlist content with category extraction
-// Validate URL to ensure it's a safe http/https URL
-const isValidStreamUrl = (url: string): boolean => {
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
-};
-
-// Validate logo URL - must be http/https and from allowed image domains
-const isValidLogoUrl = (url: string): boolean => {
-  if (!url) return false;
-  try {
-    const parsed = new URL(url);
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      return false;
-    }
-    // Basic check for image-like paths
-    const path = parsed.pathname.toLowerCase();
-    return path.endsWith('.png') || path.endsWith('.jpg') || path.endsWith('.jpeg') || 
-           path.endsWith('.gif') || path.endsWith('.webp') || path.endsWith('.svg') ||
-           path.includes('logo') || path.includes('image');
-  } catch {
-    return false;
-  }
-};
-
-// Sanitize text content - remove potential HTML/script injection
-const sanitizeText = (text: string): string => {
-  return text.replace(/<[^>]*>/g, '').substring(0, 200);
-};
-
-export const parseM3U = (content: string): Channel[] => {
-  // Limit content size to prevent DoS
-  const MAX_CONTENT_SIZE = 5 * 1024 * 1024; // 5MB
-  if (content.length > MAX_CONTENT_SIZE) {
-    console.warn('M3U content exceeds maximum size limit');
-    content = content.substring(0, MAX_CONTENT_SIZE);
-  }
-
-  const lines = content.split('\n');
-  const channels: Channel[] = [];
-  let currentName = '';
-  let currentCategory = 'General';
-  let currentLogo = '';
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (line.startsWith('#EXTINF:')) {
-      const nameMatch = line.match(/,(.+)$/);
-      currentName = nameMatch ? sanitizeText(nameMatch[1].trim()) : 'Unknown Channel';
-      
-      // Extract category from group-title
-      const categoryMatch = line.match(/group-title="([^"]+)"/);
-      if (categoryMatch) {
-        const cats = categoryMatch[1].split(';');
-        currentCategory = sanitizeText(cats[0] || 'General');
-      }
-      
-      // Extract and validate logo
-      const logoMatch = line.match(/tvg-logo="([^"]+)"/);
-      const logoUrl = logoMatch ? logoMatch[1] : '';
-      currentLogo = isValidLogoUrl(logoUrl) ? logoUrl : '';
-    } else if (line && !line.startsWith('#') && currentName) {
-      // Only add channels with valid stream URLs
-      if (isValidStreamUrl(line)) {
-        channels.push({
-          name: currentName,
-          url: line,
-          liveViews: Math.floor(Math.random() * 90 + 10) * 1000,
-          category: currentCategory,
-          logo: currentLogo,
-        });
-      }
-      currentName = '';
-      currentCategory = 'General';
-      currentLogo = '';
-    }
-  }
-
-  return channels;
-};

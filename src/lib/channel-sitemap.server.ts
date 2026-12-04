@@ -1,12 +1,12 @@
 // Live channel sitemap: built from the current iptv-org playlists at request
 // time, so new/removed channels appear automatically. English-only canonicals
 // (channel copy is English); geo-blocked and part-time streams are excluded.
-import { countries, parseM3U } from "@/data/countries";
-import { toChannelSlug } from "@/utils/channelSlug";
+import { countries } from "@/data/countries";
+import { isIndexableChannel } from "@/lib/m3u";
+import { getChannelsForCountry } from "@/lib/playlists";
 import { toSlug } from "@/utils/countrySlug";
 import { SITE_URL } from "@/lib/site";
 
-const EXCLUDE = /\[(geo-blocked|not 24\/7)\]/i;
 const TTL = 6 * 60 * 60 * 1000;
 let cache: { at: number; xml: string } | null = null;
 
@@ -18,14 +18,10 @@ export async function buildLiveChannelSitemap(): Promise<string> {
   const seen = new Set<string>();
   const results = await Promise.allSettled(
     countries.map(async (c) => {
-      const res = await fetch(c.url);
-      if (!res.ok) return [] as string[];
       const cs = toSlug(c.name);
-      return parseM3U(await res.text())
-        .filter((ch) => !EXCLUDE.test(ch.name))
-        .map((ch) => toChannelSlug(ch.name))
-        .filter(Boolean)
-        .map((slug) => `${SITE_URL}/en/watch/${cs}/${slug}`);
+      return (await getChannelsForCountry(c))
+        .filter(isIndexableChannel)
+        .map((ch) => `${SITE_URL}/en/watch/${cs}/${ch.slug}`);
     }),
   );
   const urls: string[] = [];
