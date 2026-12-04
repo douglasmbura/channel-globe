@@ -233,6 +233,7 @@
   "countryPage": {
     "watchLiveTV": "Tonton TV Langsung per Negara",
     "selectCountry": "Pilih negara untuk menelusuri saluran",
+    "noChannelsYet": "Belum ada saluran",
     "searchCountries": "Cari negara...",
     "countryNotFound": "Negara tidak ditemukan",
     "browseAll": "Telusuri semua negara",

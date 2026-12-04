@@ -3,13 +3,15 @@
  *
  * The globe is WebGL, so clicking a country there is not a link search engines can
  * follow. This section gives every country, genre and hub page a real <a href> from
- * the home page, which is the strongest internal link on the site.
+ * the home page, which is the strongest internal link on the site. Countries with no
+ * indexable channels are listed as plain text, not links.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from '@/lib/router-compat';
 import { REGIONS } from '@/data/regions';
 import { GENRES } from '@/data/genres';
 import { toSlug } from '@/utils/countrySlug';
+import { hasIndexableChannels } from '@/data/indexableCountries';
 
 export const HomeDirectory = ({ lang }: { lang: string }) => {
   const { i18n } = useTranslation();
@@ -61,9 +63,17 @@ export const HomeDirectory = ({ lang }: { lang: string }) => {
               <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-sm">
                 {region.countries.map((c) => (
                   <li key={c.name}>
-                    <Link to={`/${lang}/watch/${toSlug(c.name)}`} className="hover:text-primary hover:underline">
-                      {c.name}
-                    </Link>
+                    {hasIndexableChannels(c.name) ? (
+                      <Link to={`/${lang}/watch/${toSlug(c.name)}`} className="hover:text-primary hover:underline">
+                        {c.name}
+                      </Link>
+                    ) : (
+                      // No indexable channels: plain text, so crawlers are not sent to an empty page.
+                      <span className="text-muted-foreground">
+                        {c.name}{' '}
+                        <span className="text-xs">({t('countryPage.noChannelsYet', { defaultValue: 'No channels yet' })})</span>
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

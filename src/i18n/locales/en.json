@@ -229,6 +229,7 @@
   "countryPage": {
     "watchLiveTV": "Watch Live TV by Country",
     "selectCountry": "Select a country to browse channels",
+    "noChannelsYet": "No channels yet",
     "searchCountries": "Search countries...",
     "countryNotFound": "Country not found",
     "browseAll": "Browse all countries",

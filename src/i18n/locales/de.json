@@ -233,6 +233,7 @@
   "countryPage": {
     "watchLiveTV": "Live-TV nach Land ansehen",
     "selectCountry": "Wählen Sie ein Land, um Sender zu durchsuchen",
+    "noChannelsYet": "Noch keine Sender",
     "searchCountries": "Länder suchen...",
     "countryNotFound": "Land nicht gefunden",
     "browseAll": "Alle Länder durchsuchen",

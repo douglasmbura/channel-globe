@@ -233,6 +233,7 @@
   "countryPage": {
     "watchLiveTV": "Assistir TV ao Vivo por País",
     "selectCountry": "Selecione um país para explorar canais",
+    "noChannelsYet": "Ainda sem canais",
     "searchCountries": "Pesquisar países...",
     "countryNotFound": "País não encontrado",
     "browseAll": "Explorar todos os países",

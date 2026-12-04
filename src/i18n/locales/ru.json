@@ -229,6 +229,7 @@
   "countryPage": {
     "watchLiveTV": "Смотреть ТВ по странам",
     "selectCountry": "Выберите страну для просмотра каналов",
+    "noChannelsYet": "Каналов пока нет",
     "searchCountries": "Поиск стран...",
     "countryNotFound": "Страна не найдена",
     "browseAll": "Просмотреть все страны",

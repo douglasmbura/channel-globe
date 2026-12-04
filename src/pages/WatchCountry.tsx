@@ -1,11 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useLoaderData } from '@tanstack/react-router';
+import { useLoaderData, Link as RouterLink } from '@tanstack/react-router';
 import { useParams, useNavigate, Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
 import { Search, Tv, Play, Loader2, Heart, Share2, Filter, ArrowLeft, Globe } from 'lucide-react';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
 import { countries, Country, Channel } from '@/data/countries';
+import { hasIndexableChannels } from '@/data/indexableCountries';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useFavorites } from '@/hooks/useFavorites';
@@ -126,16 +127,38 @@ const WatchCountry = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {filteredCountries.map(c => (
-              <button
-                key={c.name}
-                onClick={() => navigate(`/${lang}/watch/${toSlug(c.name)}`)}
-                className="flex items-center gap-2 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-left"
-              >
+            {filteredCountries.map(c => {
+              const flag = (
                 <img src={c.flag} alt={`Flag of ${c.name}`} className="w-8 h-6 object-cover rounded shadow-sm" onError={e => { e.currentTarget.style.display = 'none'; }} />
-                <span className="text-sm font-medium truncate">{c.name}</span>
-              </button>
-            ))}
+              );
+              // Countries with no indexable channels get no link, so crawlers are not
+              // sent to an empty page.
+              if (!hasIndexableChannels(c.name)) {
+                return (
+                  <div
+                    key={c.name}
+                    className="flex items-center gap-2 p-3 rounded-lg bg-secondary/20 text-muted-foreground"
+                  >
+                    <span className="flex-shrink-0 opacity-60">{flag}</span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-medium truncate">{c.name}</span>
+                      <span className="block text-xs">{t('countryPage.noChannelsYet', { defaultValue: 'No channels yet' })}</span>
+                    </span>
+                  </div>
+                );
+              }
+              return (
+                <RouterLink
+                  key={c.name}
+                  to="/$lang/watch/$country"
+                  params={{ lang: lang ?? 'en', country: toSlug(c.name) }}
+                  className="flex items-center gap-2 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {flag}
+                  <span className="text-sm font-medium truncate">{c.name}</span>
+                </RouterLink>
+              );
+            })}
           </div>
         </div>
         <Toaster />

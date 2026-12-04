@@ -1,5 +1,5 @@
 /**
- * Builds src/data/channel-index.json: every country's channels, parsed with the
+ * Builds src/data/channel-index.json (and src/data/indexable-countries.json): every country's channels, parsed with the
  * app's own parser, in a compact form the server uses for genre pages, sitemaps,
  * search and cross-country links (so those never fetch ~180 playlists per request).
  *
@@ -51,6 +51,15 @@ async function main() {
   const file = path.resolve(import.meta.dirname, "../src/data/channel-index.json");
   fs.writeFileSync(file, JSON.stringify({ generatedAt: new Date().toISOString(), countries: sorted }));
   console.log(`Wrote ${total} channels from ${Object.keys(out).length} countries to ${file}`);
+
+  // Small list the browser can load: countries with at least one indexable channel
+  // (flags 0). The watch hub and home directory link only to these.
+  const indexable = Object.entries(sorted)
+    .filter(([, rows]) => rows.some((r) => r[4] === 0))
+    .map(([name]) => name);
+  const listFile = path.resolve(import.meta.dirname, "../src/data/indexable-countries.json");
+  fs.writeFileSync(listFile, JSON.stringify(indexable, null, 1) + "\n");
+  console.log(`Wrote ${indexable.length} indexable countries to ${listFile}`);
 }
 
 main().catch((e) => {

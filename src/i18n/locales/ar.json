@@ -233,6 +233,7 @@
   "countryPage": {
     "watchLiveTV": "شاهد التلفزيون المباشر حسب البلد",
     "selectCountry": "اختر بلداً لتصفح القنوات",
+    "noChannelsYet": "لا توجد قنوات بعد",
     "searchCountries": "ابحث عن بلدان...",
     "countryNotFound": "البلد غير موجود",
     "browseAll": "تصفح جميع البلدان",

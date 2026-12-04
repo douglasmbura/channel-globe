@@ -229,6 +229,7 @@
   "countryPage": {
     "watchLiveTV": "按国家观看直播电视",
     "selectCountry": "选择一个国家来浏览频道",
+    "noChannelsYet": "暂无频道",
     "searchCountries": "搜索国家...",
     "countryNotFound": "未找到国家",
     "browseAll": "浏览所有国家",
