@@ -16,7 +16,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/useAuth";
 import { CookieConsent } from "@/components/CookieConsent";
-import { RootRedirect } from "@/components/LangRedirect";
+import NotFound from "@/pages/NotFound";
 import { SearchDialog } from "@/components/UI/SearchDialog";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { SEO_LANGUAGES } from "@/lib/seo-head";
@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: RootRedirect,
+  notFoundComponent: NotFound,
   errorComponent: RootErrorComponent,
 });
 

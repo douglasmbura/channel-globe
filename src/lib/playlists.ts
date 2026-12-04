@@ -23,6 +23,8 @@ async function fetchPlaylist(country: Country): Promise<Channel[]> {
       // Cloudflare Workers edge cache; ignored by browsers.
       cf: { cacheTtl: TTL_MS / 1000, cacheEverything: true },
     } as RequestInit);
+    // iptv-org removes a country's playlist when it has no streams left: that is "no channels", not an outage.
+    if (res.status === 404) return [];
     if (!res.ok) throw new Error(`Playlist ${country.name}: HTTP ${res.status}`);
     return parseM3U(await res.text());
   } finally {

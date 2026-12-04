@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { countryGenreHead } from "@/lib/seo-head";
 import WatchCountryGenre from "@/pages/WatchCountryGenre";
 import { getCountryBySlug } from "@/utils/countrySlug";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/$lang/watch/$country/genre/$genre")({
   loader: async ({ params }): Promise<{ channels: Channel[]; failed: boolean }> => {
     const country = getCountryBySlug(params.country);
     const genre = getGenreBySlug(params.genre);
-    if (!country || !genre) return { channels: [], failed: false };
+    if (!country || !genre) throw notFound();
     try {
       const channels = (await getChannelsForCountry(country))
         .filter((c) => matchesGenre(c.category, genre))

@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { channelHead } from "@/lib/seo-head";
 import WatchChannel from "@/pages/WatchChannel";
 import { getCountryBySlug } from "@/utils/countrySlug";
@@ -12,17 +12,14 @@ import { getChannelsForCountry } from "@/lib/playlists";
  * Old slugs (with "-1080p", "-geo-blocked" etc.) 301 to the clean URL.
  */
 export const Route = createFileRoute("/$lang/watch/$country/$channel")({
-  loader: async ({ params }): Promise<{ channels: Channel[] } | null> => {
+  loader: async ({ params }): Promise<{ channels: Channel[] }> => {
     const country = getCountryBySlug(params.country);
-    if (!country) return null;
-    let all: Channel[];
-    try {
-      all = await getChannelsForCountry(country);
-    } catch {
-      return null;
-    }
+    if (!country) throw notFound();
+    // A playlist outage throws, which renders the error page with a 5xx so
+    // crawlers retry later instead of indexing an empty page.
+    const all = await getChannelsForCountry(country);
     const found = findChannel(all, params.channel);
-    if (!found) return { channels: [] };
+    if (!found) throw notFound();
     const current = found.channel;
     if (found.legacy) {
       throw redirect({

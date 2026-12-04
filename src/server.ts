@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { SEO_LANGUAGES } from "./lib/seo-head";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -44,6 +45,45 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+const LEGACY_PATHS = new Set(["/privacy", "/terms", "/who-we-are"]);
+
+/** Pick the best supported language from Accept-Language, defaulting to English. */
+function preferredLanguage(header: string | null): string {
+  const supported = SEO_LANGUAGES as readonly string[];
+  const ranked = (header ?? "")
+    .split(",")
+    .map((part) => {
+      const [tag, q] = part.trim().split(";q=");
+      return { lang: tag.toLowerCase().split("-")[0], q: q ? Number(q) : 1 };
+    })
+    .filter((x) => x.lang && !Number.isNaN(x.q))
+    .sort((a, b) => b.q - a.q);
+  return ranked.find((x) => supported.includes(x.lang))?.lang ?? "en";
+}
+
+/**
+ * Redirects answered before rendering, so crawlers get real HTTP redirects instead
+ * of a 200 page that redirects in JavaScript.
+ */
+function earlyRedirect(request: Request, url: URL): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  if (url.pathname === "/") {
+    const target = new URL(`/${preferredLanguage(request.headers.get("accept-language"))}`, url);
+    target.search = url.search;
+    return new Response(null, {
+      status: 302,
+      headers: { location: target.toString(), vary: "Accept-Language", "cache-control": "private, max-age=0" },
+    });
+  }
+  const path = url.pathname.replace(/\/$/, "");
+  if (LEGACY_PATHS.has(path)) {
+    const target = new URL(`/en${path}`, url);
+    target.search = url.search;
+    return Response.redirect(target.toString(), 301);
+  }
+  return null;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
@@ -52,6 +92,9 @@ export default {
       url.hostname = "cartotv.com";
       return Response.redirect(url.toString(), 301);
     }
+
+    const early = earlyRedirect(request, url);
+    if (early) return early;
 
     try {
       const handler = await getServerEntry();

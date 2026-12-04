@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { countryHead } from "@/lib/seo-head";
 import WatchCountry from "@/pages/WatchCountry";
 import { getCountryBySlug } from "@/utils/countrySlug";
@@ -15,7 +15,7 @@ export interface CountryLoaderData {
 export const Route = createFileRoute("/$lang/watch/$country/")({
   loader: async ({ params }): Promise<CountryLoaderData> => {
     const country = getCountryBySlug(params.country);
-    if (!country) return { channels: [], failed: false };
+    if (!country) throw notFound();
     try {
       const channels = (await getChannelsForCountry(country)).map((c) => ({ ...c, legacySlugs: [] }));
       return { channels, failed: false };
