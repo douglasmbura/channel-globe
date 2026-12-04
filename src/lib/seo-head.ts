@@ -30,7 +30,7 @@ const OG_LOCALE: Record<string, string> = {
 };
 
 const INDEX_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-const NOINDEX_ROBOTS = "noindex, nofollow";
+const NOINDEX_ROBOTS = "noindex, follow";
 
 export interface SeoHeadInput {
   /** Route language, e.g. "en". */
@@ -338,6 +338,18 @@ export function rootHomeHead() {
   });
 }
 
+/**
+ * Listing pages (watch index, countries, genres, country x genre) are indexed in
+ * English only for now: the other languages are machine-assembled copy, and Google
+ * should first index one strong version of each page. Visitors can still use them.
+ */
+function englishOnly(lang: string) {
+  return { canonicalLang: "en", noindex: routeLanguage(lang) !== "en" };
+}
+
+/** Country x genre pages need this many watchable channels to be indexed. */
+export const MIN_INDEXABLE_CHANNELS = 3;
+
 function countryNameFromSlug(slug: string): string {
   return getCountryBySlug(slug)?.name ?? slug.replaceAll("-", " ");
 }
@@ -353,11 +365,12 @@ export function watchIndexHead(lang: string) {
     path: "/watch",
     title: "Watch Live TV Free Online - All Countries | Carto TV",
     description: "Browse 179 countries and watch free live TV channels online. Select a country to start streaming.",
+    ...englishOnly(lang),
   });
 }
 
 /** /:lang/watch/:country — long-form copy engine, same wording the page renders. */
-export function countryHead(lang: string, countrySlug: string) {
+export function countryHead(lang: string, countrySlug: string, indexableChannels?: number) {
   const copyLang = resolveCopyLang(lang);
   const countryName = countryNameFromSlug(countrySlug);
   const copy = buildLocalizedCopy({
@@ -366,7 +379,16 @@ export function countryHead(lang: string, countrySlug: string) {
     seedKey: `watch/${countrySlug}`,
     vars: { s: countryName, c: countryName, t: "live TV" },
   });
-  return seoHead({ lang, path: `/watch/${countrySlug}`, title: copy.title, description: copy.description });
+  const base = englishOnly(lang);
+  return seoHead({
+    lang,
+    path: `/watch/${countrySlug}`,
+    title: copy.title,
+    description: copy.description,
+    canonicalLang: base.canonicalLang,
+    // A country with no watchable channels is an empty page.
+    noindex: base.noindex || indexableChannels === 0,
+  });
 }
 
 /** /:lang/watch/genre — the genre hub (fixed wording, as rendered today). */
@@ -377,6 +399,7 @@ export function genreHubHead(lang: string) {
     title: "Browse Free TV Channels by Genre | CartoTV",
     description:
       "Browse free live TV channels by genre — news, sports, kids, entertainment, music and movies. Watch instantly, no signup required.",
+    ...englishOnly(lang),
   });
 }
 
@@ -398,6 +421,7 @@ export function genreHead(lang: string, genreSlug: string) {
       description: t(`genrePage.descriptions.${genre.slug}`, {
         defaultValue: seo?.description ?? "",
       }) as string,
+      ...englishOnly(lang),
     });
   }
 
@@ -407,11 +431,22 @@ export function genreHead(lang: string, genreSlug: string) {
     seedKey: `watch/genre/${genre.slug}`,
     vars: { s: localizedGenreName, c: worldTerm(copyLang), t: localizedGenreName.toLowerCase() },
   });
-  return seoHead({ lang, path: `/watch/genre/${genre.slug}`, title: copy.title, description: copy.description });
+  return seoHead({
+    lang,
+    path: `/watch/genre/${genre.slug}`,
+    title: copy.title,
+    description: copy.description,
+    ...englishOnly(lang),
+  });
 }
 
 /** /:lang/watch/:country/genre/:genre — country × genre matrix page. */
-export function countryGenreHead(lang: string, countrySlug: string, genreSlug: string) {
+export function countryGenreHead(
+  lang: string,
+  countrySlug: string,
+  genreSlug: string,
+  indexableChannels?: number,
+) {
   const genre = getGenreBySlug(genreSlug);
   if (!genre) return countryHead(lang, countrySlug);
 
@@ -429,6 +464,10 @@ export function countryGenreHead(lang: string, countrySlug: string, genreSlug: s
     path: `/watch/${countrySlug}/genre/${genre.slug}`,
     title: copy.title,
     description: copy.description,
+    canonicalLang: "en",
+    noindex:
+      englishOnly(lang).noindex ||
+      (indexableChannels !== undefined && indexableChannels < MIN_INDEXABLE_CHANNELS),
   });
 }
 
@@ -440,7 +479,9 @@ export function channelHead(
   lang: string,
   countrySlug: string,
   channelSlug: string,
-  loaderData?: { channels?: { name: string; category?: string }[] } | null,
+  loaderData?: {
+    channels?: { name: string; category?: string; geoBlocked?: boolean; notAlways?: boolean }[];
+  } | null,
 ) {
   const ssrChannel = loaderData?.channels?.[0];
   const channelName = ssrChannel?.name ?? channelNameFromSlug(channelSlug);
@@ -475,7 +516,8 @@ export function channelHead(
     title,
     description,
     canonicalLang: "en",
-    noindex: copyLang !== "en",
+    // Geo-blocked and part-time streams fail for most visitors: keep them out of the index.
+    noindex: copyLang !== "en" || !!ssrChannel?.geoBlocked || !!ssrChannel?.notAlways,
   });
 }
 

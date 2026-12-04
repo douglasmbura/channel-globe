@@ -8,8 +8,9 @@
 
  */
 
-import manifest from "../../scripts/channel-manifest.json";
 import { blogPosts } from "@/data/blog/posts";
+import { catalogByCountry, catalogGenreCounts } from "@/lib/channel-index";
+import { toSlug as countrySlug } from "@/utils/countrySlug";
 
 const BASE_URL = "https://cartotv.com";
 export const LANGUAGES = [
@@ -27,197 +28,8 @@ export const LANGUAGES = [
 ];
 const MAX_URLS_PER_SITEMAP = 15000;
 
-// Country names must match src/data/countries.ts exactly
-const COUNTRY_NAMES = [
-  "Afghanistan",
-  "Albania",
-  "Algeria",
-  "Andorra",
-  "Angola",
-  "Antigua and Barbuda",
-  "Argentina",
-  "Armenia",
-  "Australia",
-  "Austria",
-  "Azerbaijan",
-  "Bahamas",
-  "Bahrain",
-  "Bangladesh",
-  "Barbados",
-  "Belarus",
-  "Belgium",
-  "Belize",
-  "Benin",
-  "Bhutan",
-  "Bolivia",
-  "Bosnia and Herzegovina",
-  "Botswana",
-  "Brazil",
-  "Brunei",
-  "Bulgaria",
-  "Burkina Faso",
-  "Burundi",
-  "Côte d'Ivoire",
-  "Cabo Verde",
-  "Cambodia",
-  "Cameroon",
-  "Canada",
-  "Central African Republic",
-  "Chad",
-  "Chile",
-  "China",
-  "Colombia",
-  "Comoros",
-  "Congo",
-  "Costa Rica",
-  "Croatia",
-  "Cuba",
-  "Cyprus",
-  "Czech Republic",
-  "DR Congo",
-  "Denmark",
-  "Djibouti",
-  "Dominica",
-  "Dominican Republic",
-  "Ecuador",
-  "Egypt",
-  "El Salvador",
-  "Equatorial Guinea",
-  "Eritrea",
-  "Estonia",
-  "Eswatini",
-  "Ethiopia",
-  "Fiji",
-  "Finland",
-  "France",
-  "Gabon",
-  "Gambia",
-  "Georgia",
-  "Germany",
-  "Ghana",
-  "Greece",
-  "Grenada",
-  "Guatemala",
-  "Guinea",
-  "Guinea-Bissau",
-  "Guyana",
-  "Haiti",
-  "Honduras",
-  "Hungary",
-  "Iceland",
-  "India",
-  "Indonesia",
-  "Iran",
-  "Iraq",
-  "Ireland",
-  "Israel",
-  "Italy",
-  "Jamaica",
-  "Japan",
-  "Jordan",
-  "Kazakhstan",
-  "Kenya",
-  "Kiribati",
-  "Kuwait",
-  "Kyrgyzstan",
-  "Laos",
-  "Latvia",
-  "Lebanon",
-  "Lesotho",
-  "Liberia",
-  "Libya",
-  "Liechtenstein",
-  "Lithuania",
-  "Luxembourg",
-  "Madagascar",
-  "Malawi",
-  "Malaysia",
-  "Maldives",
-  "Mali",
-  "Malta",
-  "Mauritania",
-  "Mauritius",
-  "Mexico",
-  "Moldova",
-  "Monaco",
-  "Mongolia",
-  "Montenegro",
-  "Morocco",
-  "Mozambique",
-  "Myanmar",
-  "Namibia",
-  "Nepal",
-  "Netherlands",
-  "New Zealand",
-  "Nicaragua",
-  "Niger",
-  "Nigeria",
-  "North Korea",
-  "North Macedonia",
-  "Norway",
-  "Oman",
-  "Pakistan",
-  "Panama",
-  "Papua New Guinea",
-  "Paraguay",
-  "Peru",
-  "Philippines",
-  "Poland",
-  "Portugal",
-  "Qatar",
-  "Romania",
-  "Russia",
-  "Rwanda",
-  "Saudi Arabia",
-  "Senegal",
-  "Serbia",
-  "Sierra Leone",
-  "Singapore",
-  "Slovakia",
-  "Slovenia",
-  "Somalia",
-  "South Africa",
-  "South Korea",
-  "South Sudan",
-  "Spain",
-  "Sri Lanka",
-  "Sudan",
-  "Suriname",
-  "Sweden",
-  "Switzerland",
-  "Syria",
-  "Taiwan",
-  "Tajikistan",
-  "Tanzania",
-  "Thailand",
-  "Togo",
-  "Trinidad and Tobago",
-  "Tunisia",
-  "Turkey",
-  "Turkmenistan",
-  "Uganda",
-  "Ukraine",
-  "United Arab Emirates",
-  "United Kingdom",
-  "United States",
-  "Uruguay",
-  "Uzbekistan",
-  "Vatican City",
-  "Venezuela",
-  "Vietnam",
-  "Yemen",
-  "Zambia",
-  "Zimbabwe",
-];
 
-const channelManifest = manifest as { countries: Record<string, string[]> };
 
-function toSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
 
 function hreflangBlock(path: string): string {
   const links = LANGUAGES.map(
@@ -324,12 +136,16 @@ function pagesPaths(lang: string): PathSpec[] {
   return out;
 }
 
+/** Minimum indexable channels for a country x genre page to be listed. */
+const MIN_COUNTRY_GENRE_CHANNELS = 3;
+
 function watchPaths(): PathSpec[] {
   const out: PathSpec[] = [
     { path: "/watch", changefreq: "daily", priority: "0.7" },
   ];
-  for (const slug of COUNTRY_NAMES.map(toSlug)) {
-    out.push({ path: `/watch/${slug}`, changefreq: "weekly", priority: "0.6" });
+  // Only countries that currently have watchable channels.
+  for (const { country } of catalogByCountry()) {
+    out.push({ path: `/watch/${countrySlug(country.name)}`, changefreq: "weekly", priority: "0.6" });
   }
   return out;
 }
@@ -350,12 +166,14 @@ function genrePaths(): PathSpec[] {
 
 function countryGenrePaths(): PathSpec[] {
   const out: PathSpec[] = [];
-  for (const country of COUNTRY_NAMES) {
-    const cs = toSlug(country);
+  for (const { country } of catalogByCountry()) {
+    const cs = countrySlug(country.name);
+    const counts = catalogGenreCounts(country);
     for (const slug of GENRE_SLUGS) {
+      if ((counts[slug] ?? 0) < MIN_COUNTRY_GENRE_CHANNELS) continue;
       out.push({
         path: `/watch/${cs}/genre/${slug}`,
-        changefreq: "monthly",
+        changefreq: "weekly",
         priority: "0.4",
       });
     }
@@ -375,33 +193,20 @@ function blogPaths(lang: string): PathSpec[] {
   }));
 }
 
-function channelPaths(): PathSpec[] {
-  const out: PathSpec[] = [];
-  for (const [country, channels] of Object.entries(channelManifest.countries)) {
-    const cs = toSlug(country);
-    for (const ch of channels) {
-      out.push({
-        path: `/watch/${cs}/${toSlug(ch)}`,
-        changefreq: "weekly",
-        priority: "0.6",
-      });
-    }
-  }
-  return out;
-}
 
 const CONTENT_TYPES: Record<
   string,
   { paths: (lang: string) => PathSpec[]; hreflang: boolean; languages?: readonly string[] }
 > = {
   pages: { paths: pagesPaths, hreflang: true },
-  watch: { paths: watchPaths, hreflang: true },
-  genres: { paths: genrePaths, hreflang: true },
-  "country-genres": { paths: countryGenrePaths, hreflang: true },
+  // Listing pages are indexed in English only until the core pages are indexed;
+  // the other languages stay available to visitors but are noindex.
+  watch: { paths: watchPaths, hreflang: false, languages: ["en"] },
+  genres: { paths: genrePaths, hreflang: false, languages: ["en"] },
+  "country-genres": { paths: countryGenrePaths, hreflang: false, languages: ["en"] },
   blog: { paths: blogPaths, hreflang: false, languages: ["en"] },
 };
 // Channel pages are served by the live sitemap (/sitemaps/channels-live.xml).
-void channelPaths;
 export const LIVE_CHANNEL_SITEMAP = "channels-live";
 
 function chunkCount(total: number): number {

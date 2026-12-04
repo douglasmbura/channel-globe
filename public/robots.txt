@@ -1,6 +1,6 @@
 # Robots.txt for CartoTV - Global Live TV Streaming
 # https://cartotv.com
-# Full multilingual site with 104,248 sitemap URLs across 11 languages.
+# Listing and channel pages are indexed in English; home and static pages in 11 languages.
 # Public content is crawlable; account, protocol, and API surfaces are not.
 
 User-agent: *

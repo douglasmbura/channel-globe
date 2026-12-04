@@ -4,7 +4,7 @@ import WatchCountryGenre from "@/pages/WatchCountryGenre";
 import { getCountryBySlug } from "@/utils/countrySlug";
 import { getGenreBySlug, matchesGenre } from "@/data/genres";
 import { getChannelsForCountry } from "@/lib/playlists";
-import type { Channel } from "@/lib/m3u";
+import { isIndexableChannel, type Channel } from "@/lib/m3u";
 
 export const Route = createFileRoute("/$lang/watch/$country/genre/$genre")({
   loader: async ({ params }): Promise<{ channels: Channel[]; failed: boolean }> => {
@@ -21,6 +21,12 @@ export const Route = createFileRoute("/$lang/watch/$country/genre/$genre")({
     }
   },
   staleTime: 5 * 60_000,
-  head: ({ params }) => countryGenreHead(params.lang, params.country, params.genre),
+  head: ({ params, loaderData }) =>
+    countryGenreHead(
+      params.lang,
+      params.country,
+      params.genre,
+      loaderData && !loaderData.failed ? loaderData.channels.filter(isIndexableChannel).length : undefined,
+    ),
   component: WatchCountryGenre,
 });

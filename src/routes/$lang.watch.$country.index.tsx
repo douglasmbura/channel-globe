@@ -3,7 +3,7 @@ import { countryHead } from "@/lib/seo-head";
 import WatchCountry from "@/pages/WatchCountry";
 import { getCountryBySlug } from "@/utils/countrySlug";
 import { getChannelsForCountry } from "@/lib/playlists";
-import type { Channel } from "@/lib/m3u";
+import { isIndexableChannel, type Channel } from "@/lib/m3u";
 
 export interface CountryLoaderData {
   channels: Channel[];
@@ -24,6 +24,11 @@ export const Route = createFileRoute("/$lang/watch/$country/")({
     }
   },
   staleTime: 5 * 60_000,
-  head: ({ params }) => countryHead(params.lang, params.country),
+  head: ({ params, loaderData }) =>
+    countryHead(
+      params.lang,
+      params.country,
+      loaderData && !loaderData.failed ? loaderData.channels.filter(isIndexableChannel).length : undefined,
+    ),
   component: WatchCountry,
 });
