@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -58,6 +58,7 @@
   --font-sans: 'Space Grotesk', sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --font-reading: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -231,3 +232,135 @@
     border-radius: 2px;
   }
 }
+
+/*
+ * Blog article typography. Post bodies are HTML strings (src/data/blog), so they are
+ * styled here rather than with utility classes. Body copy uses Inter for long-form
+ * reading; headings keep the brand's Space Grotesk. Colours are checked against the
+ * page background: body text 13.4:1, links 13.5:1 (told apart by colour,
+ * underline and weight), secondary text 8.5:1. The old muted grey was 5.5:1.
+ */
+.blog-article {
+  --blog-text: hsl(215 25% 84%);
+  --blog-strong: hsl(210 40% 98%);
+  --blog-soft: hsl(215 18% 68%);
+  --blog-link: hsl(188 90% 70%);
+  --blog-link-hover: hsl(188 100% 84%);
+  --blog-rule: hsl(220 20% 20%);
+  font-family: var(--font-reading);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--blog-text);
+  font-feature-settings: "cv11", "ss01";
+  overflow-wrap: break-word;
+}
+@media (min-width: 768px) {
+  .blog-article { font-size: 1.125rem; }
+}
+.blog-article > :first-child { margin-top: 0; }
+.blog-article > :first-child:is(p) {
+  font-size: 1.1em;
+  line-height: 1.7;
+  color: var(--blog-strong);
+}
+.blog-article p { margin: 0 0 1.25em; }
+.blog-article h2,
+.blog-article h3,
+.blog-article h4 {
+  font-family: var(--font-display);
+  color: var(--blog-strong);
+  letter-spacing: -0.01em;
+  scroll-margin-top: 5rem;
+}
+.blog-article h2 {
+  font-size: 1.6em;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 2em 0 0.75em;
+  padding-top: 1em;
+  border-top: 1px solid var(--blog-rule);
+}
+.blog-article h3 {
+  font-size: 1.25em;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 1.8em 0 0.6em;
+}
+.blog-article h2 + h3 { margin-top: 0.8em; }
+.blog-article strong { color: var(--blog-strong); font-weight: 600; }
+.blog-article em { color: var(--blog-strong); }
+.blog-article a {
+  color: var(--blog-link);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: hsl(188 90% 70% / 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.blog-article a:hover {
+  color: var(--blog-link-hover);
+  text-decoration-color: currentColor;
+}
+.blog-article a:focus-visible {
+  outline: 2px solid var(--blog-link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.blog-article strong a, .blog-article a strong { font-weight: 600; }
+.blog-article ul,
+.blog-article ol { margin: 0 0 1.5em; padding-left: 1.4em; }
+.blog-article ul { list-style: disc; }
+.blog-article ol { list-style: decimal; }
+.blog-article li { margin: 0.5em 0; padding-left: 0.25em; }
+.blog-article li::marker { color: hsl(188 70% 60%); }
+.blog-article code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: hsl(220 25% 12%);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.blog-article hr { border: 0; border-top: 1px solid var(--blog-rule); margin: 2.5em 0; }
+/* Tables scroll sideways on small screens instead of squashing columns. */
+.blog-article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5em 0 2em;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+.blog-article thead th {
+  font-family: var(--font-display);
+  text-align: left;
+  font-weight: 600;
+  color: var(--blog-strong);
+  background: hsl(220 25% 11%);
+  border-bottom: 2px solid hsl(188 60% 40% / 0.6);
+}
+.blog-article th,
+.blog-article td {
+  padding: 0.65em 0.9em;
+  vertical-align: top;
+  border-bottom: 1px solid var(--blog-rule);
+  min-width: 7rem;
+}
+.blog-article tbody tr:nth-child(even) { background: hsl(220 25% 7%); }
+.blog-article p > em:only-child { color: var(--blog-soft); font-size: 0.92em; }
+.blog-article > h2:first-child { border-top: 0; padding-top: 0; }
+
+/* "On this page" list above long posts. */
+.blog-toc {
+  font-family: var(--font-reading);
+  border: 1px solid hsl(220 20% 18%);
+  background: hsl(220 25% 7%);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin: 0 0 2.5rem;
+}
+.blog-toc ol { list-style: decimal; padding-left: 1.25rem; margin: 0.5rem 0 0; }
+.blog-toc li { margin: 0.3rem 0; color: hsl(215 18% 68%); font-size: 0.95rem; line-height: 1.5; }
+.blog-toc a { color: hsl(188 90% 70%); text-decoration: none; }
+.blog-toc a:hover { color: hsl(188 100% 84%); text-decoration: underline; text-underline-offset: 0.2em; }
