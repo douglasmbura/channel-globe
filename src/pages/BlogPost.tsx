@@ -5,6 +5,7 @@ import { getLocalizedPost } from "@/data/blog/posts";
 import { Calendar, Clock, ArrowLeft, User } from "lucide-react";
 import { SideMenu } from "@/components/UI/SideMenu";
 import { GoogleAd } from "@/components/GoogleAd";
+import { getAuthor, authorPath } from "@/data/blog/authors";
 
 const BlogPost = () => {
   const { lang, slug } = useParams();
@@ -28,13 +29,29 @@ const BlogPost = () => {
     return <Navigate to={`/${lang}/blog`} replace />;
   }
 
+  const author = getAuthor(post.authorSlug);
+  const authorUrl = author
+    ? `https://cartotv.com${authorPath("en", author.slug)}`
+    : undefined;
+  const fmt = (iso: string) =>
+    new Date(iso).toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: { "@type": "Organization", name: post.author },
+    dateModified: post.dateModified ?? post.date,
+    author: {
+      "@type": author?.type ?? "Organization",
+      name: author?.name ?? post.author,
+      ...(authorUrl ? { url: authorUrl } : {}),
+    },
     publisher: {
       "@type": "Organization",
       name: "Carto TV",
@@ -65,16 +82,30 @@ const BlogPost = () => {
           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <User className="w-4 h-4" />
-              {post.author}
+              {author ? (
+                <Link
+                  to={authorPath(language, author.slug)}
+                  rel="author"
+                  className="hover:text-primary hover:underline"
+                >
+                  {author.name}
+                </Link>
+              ) : (
+                post.author
+              )}
             </span>
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />
-              {new Date(post.date).toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
+              <time dateTime={post.date}>{fmt(post.date)}</time>
             </span>
+            {post.dateModified && post.dateModified !== post.date && (
+              <span className="flex items-center gap-1.5">
+                Updated{" "}
+                <time dateTime={post.dateModified}>
+                  {fmt(post.dateModified)}
+                </time>
+              </span>
+            )}
             <span className="flex items-center gap-1.5">
               <Clock className="w-4 h-4" />
               {post.readingTime} min read
@@ -108,6 +139,32 @@ const BlogPost = () => {
             ))}
           </div>
         </div>
+
+        {/* Author box */}
+        {author && (
+          <aside
+            className="mt-12 p-6 rounded-xl bg-card border border-border"
+            aria-label="About the author"
+          >
+            <p className="text-sm uppercase tracking-wide text-muted-foreground mb-1">
+              Written by
+            </p>
+            <Link
+              to={authorPath(language, author.slug)}
+              rel="author"
+              className="text-lg font-semibold text-foreground hover:text-primary hover:underline"
+            >
+              {author.name}
+            </Link>
+            <p className="mt-2 text-muted-foreground">{author.shortBio}</p>
+            <Link
+              to={authorPath(language, author.slug)}
+              className="mt-3 inline-block text-primary hover:underline"
+            >
+              About the author and how we check our guides
+            </Link>
+          </aside>
+        )}
 
         {/* CTA */}
         <div className="mt-12 p-6 rounded-xl bg-card border border-border text-center">

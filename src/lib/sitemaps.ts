@@ -9,6 +9,7 @@
  */
 
 import { blogPosts } from "@/data/blog/posts";
+import { blogAuthors } from "@/data/blog/authors";
 import { catalogByCountry, catalogGenreCounts } from "@/lib/channel-index";
 import { toSlug as countrySlug } from "@/utils/countrySlug";
 
@@ -181,16 +182,30 @@ function countryGenrePaths(): PathSpec[] {
   return out;
 }
 
-// <lastmod> comes from each post's own publication date in src/data/blog/posts.ts —
-// a page-specific timestamp, never the build date.
+// <lastmod> comes from each post's own dates in src/data/blog/posts.ts (dateModified,
+// falling back to the publication date) — a page-specific timestamp, never the build date.
+// Author bio pages are listed with the blog and take the newest date of their posts.
 function blogPaths(lang: string): PathSpec[] {
   if (lang !== "en") return [];
-  return blogPosts.map((post) => ({
+  const posts = blogPosts.map((post) => ({
     path: `/blog/${post.slug}`,
     changefreq: "weekly",
     priority: "0.9",
-    lastmod: post.date,
+    lastmod: post.dateModified ?? post.date,
   }));
+  const authors = blogAuthors.map((author) => {
+    const dates = blogPosts
+      .filter((post) => post.authorSlug === author.slug)
+      .map((post) => post.dateModified ?? post.date)
+      .sort();
+    return {
+      path: `/authors/${author.slug}`,
+      changefreq: "monthly",
+      priority: "0.5",
+      ...(dates.length ? { lastmod: dates[dates.length - 1] } : {}),
+    };
+  });
+  return [...posts, ...authors];
 }
 
 
