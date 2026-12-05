@@ -27,6 +27,7 @@ import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as SitemapsNameRouteImport } from './routes/sitemaps.$name'
 import { Route as SitemapsChannelsLiveDotxmlRouteImport } from './routes/sitemaps.channels-live[.]xml'
+import { Route as LangAuthorsAuthorRouteImport } from './routes/$lang.authors.$author'
 import { Route as LangBlogIndexRouteImport } from './routes/$lang.blog.index'
 import { Route as LangBlogSlugRouteImport } from './routes/$lang.blog.$slug'
 import { Route as LangWatchIndexRouteImport } from './routes/$lang.watch.index'
@@ -131,6 +132,11 @@ const SitemapsChannelsLiveDotxmlRoute =
     path: '/sitemaps/channels-live.xml',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LangAuthorsAuthorRoute = LangAuthorsAuthorRouteImport.update({
+  id: '/authors/$author',
+  path: '/authors/$author',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangBlogIndexRoute = LangBlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -203,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/sitemaps/$name': typeof SitemapsNameRoute
   '/sitemaps/channels-live.xml': typeof SitemapsChannelsLiveDotxmlRoute
   '/$lang/': typeof LangIndexRoute
+  '/$lang/authors/$author': typeof LangAuthorsAuthorRoute
   '/$lang/blog/$slug': typeof LangBlogSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -232,6 +239,7 @@ export interface FileRoutesByTo {
   '/sitemaps/$name': typeof SitemapsNameRoute
   '/sitemaps/channels-live.xml': typeof SitemapsChannelsLiveDotxmlRoute
   '/$lang': typeof LangIndexRoute
+  '/$lang/authors/$author': typeof LangAuthorsAuthorRoute
   '/$lang/blog/$slug': typeof LangBlogSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -263,6 +271,7 @@ export interface FileRoutesById {
   '/sitemaps/$name': typeof SitemapsNameRoute
   '/sitemaps/channels-live.xml': typeof SitemapsChannelsLiveDotxmlRoute
   '/$lang/': typeof LangIndexRoute
+  '/$lang/authors/$author': typeof LangAuthorsAuthorRoute
   '/$lang/blog/$slug': typeof LangBlogSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -295,6 +304,7 @@ export interface FileRouteTypes {
     | '/sitemaps/$name'
     | '/sitemaps/channels-live.xml'
     | '/$lang/'
+    | '/$lang/authors/$author'
     | '/$lang/blog/$slug'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -324,6 +334,7 @@ export interface FileRouteTypes {
     | '/sitemaps/$name'
     | '/sitemaps/channels-live.xml'
     | '/$lang'
+    | '/$lang/authors/$author'
     | '/$lang/blog/$slug'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -354,6 +365,7 @@ export interface FileRouteTypes {
     | '/sitemaps/$name'
     | '/sitemaps/channels-live.xml'
     | '/$lang/'
+    | '/$lang/authors/$author'
     | '/$lang/blog/$slug'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -511,6 +523,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapsChannelsLiveDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/authors/$author': {
+      id: '/$lang/authors/$author'
+      path: '/authors/$author'
+      fullPath: '/$lang/authors/$author'
+      preLoaderRoute: typeof LangAuthorsAuthorRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/blog/': {
       id: '/$lang/blog/'
       path: '/blog'
@@ -591,6 +610,7 @@ interface LangRouteChildren {
   LangTvGuideRoute: typeof LangTvGuideRoute
   LangWhoWeAreRoute: typeof LangWhoWeAreRoute
   LangIndexRoute: typeof LangIndexRoute
+  LangAuthorsAuthorRoute: typeof LangAuthorsAuthorRoute
   LangBlogSlugRoute: typeof LangBlogSlugRoute
   LangBlogIndexRoute: typeof LangBlogIndexRoute
   LangWatchIndexRoute: typeof LangWatchIndexRoute
@@ -608,6 +628,7 @@ const LangRouteChildren: LangRouteChildren = {
   LangTvGuideRoute: LangTvGuideRoute,
   LangWhoWeAreRoute: LangWhoWeAreRoute,
   LangIndexRoute: LangIndexRoute,
+  LangAuthorsAuthorRoute: LangAuthorsAuthorRoute,
   LangBlogSlugRoute: LangBlogSlugRoute,
   LangBlogIndexRoute: LangBlogIndexRoute,
   LangWatchIndexRoute: LangWatchIndexRoute,

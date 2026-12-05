@@ -15,7 +15,8 @@ import { languages, type LanguageCode } from "@/i18n/config";
 import { getCountryBySlug } from "@/utils/countrySlug";
 import { getGenreBySlug } from "@/data/genres";
 import { getGenreSEO } from "@/data/seo/genres";
-import { getLocalizedPost } from "@/data/blog/posts";
+import { blogPosts, getLocalizedPost } from "@/data/blog/posts";
+import { getAuthor } from "@/data/blog/authors";
 import { buildFactsMetaDescription, channelPageTitle, type ChannelFacts } from "@/lib/channel-facts";
 import { buildLocalizedCopy, resolveCopyLang, worldTerm } from "@/utils/localizedCopy";
 
@@ -549,6 +550,53 @@ export function blogPostHead(lang: string, slug: string) {
     ogType: "article",
     canonicalLang: "en",
     noindex: routeLanguage(lang) !== "en",
+  });
+}
+
+/** /:lang/authors/:author — visible author bio page; English is canonical. */
+export function blogAuthorHead(lang: string, slug: string) {
+  const author = getAuthor(slug);
+  if (!author) return blogIndexHead(lang);
+  const url = `${SEO_BASE_URL}/en/authors/${author.slug}`;
+  const posts = blogPosts.filter((p) => (p.authorSlug ?? "") === author.slug);
+  return seoHead({
+    lang,
+    path: `/authors/${author.slug}`,
+    title: `${author.name} | Carto TV Blog`,
+    description: author.shortBio,
+    ogType: "profile",
+    canonicalLang: "en",
+    noindex: routeLanguage(lang) !== "en",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url,
+        mainEntity: {
+          "@type": author.type,
+          name: author.name,
+          url,
+          description: author.shortBio,
+          email: author.email,
+          ...(author.type === "Organization"
+            ? {
+                parentOrganization: {
+                  "@type": "Organization",
+                  name: "Carto TV",
+                  url: SEO_BASE_URL,
+                },
+              }
+            : {}),
+        },
+        hasPart: posts.slice(0, 50).map((p) => ({
+          "@type": "BlogPosting",
+          headline: p.title,
+          url: `${SEO_BASE_URL}/en/blog/${p.slug}`,
+          datePublished: p.date,
+          dateModified: p.dateModified ?? p.date,
+        })),
+      },
+    ],
   });
 }
 

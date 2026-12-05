@@ -1,9 +1,13 @@
+import { guidePosts } from "./guides";
+
 export interface BlogPost {
   slug: string;
   title: string;
   description: string;
-  date: string; // ISO date
+  date: string; // ISO date of first publication
+  dateModified?: string; // ISO date of the last substantive update
   author: string;
+  authorSlug?: string; // key into src/data/blog/authors.ts
   tags: string[];
   readingTime: number; // minutes
   content: string; // HTML content
@@ -24,7 +28,7 @@ const localizedPosts: Record<
       description:
         "Descubre los mejores canales de televisión indios gratuitos para ver online: entretenimiento de Bollywood, cricket y noticias en Carto TV.",
       tags: ["India", "TV gratis", "Streaming"],
-      content: `<h2>Por qué ver televisión india online</h2><p>India tiene uno de los panoramas televisivos más diversos del mundo. Carto TV te permite descubrir noticias, entretenimiento y deportes indios desde cualquier lugar, sin suscripción.</p><h2>Canales indios gratuitos destacados</h2><ul><li><strong>NDTV 24x7</strong> — Noticias nacionales e internacionales en inglés.</li><li><strong>Aaj Tak</strong> — Noticias hindi durante todo el día.</li><li><strong>DD Sports</strong> — Cricket, hockey y otros deportes en abierto.</li><li><strong>Zee TV</strong> — Series, entretenimiento y programas populares.</li></ul><h2>Cómo ver canales indios gratis</h2><p>Abre India en el globo interactivo de Carto TV, elige un canal y empieza a verlo al instante. No necesitas registrarte ni pagar una suscripción.</p>`,
+      content: `<h2>Por qué ver televisión india online</h2><p>India tiene uno de los panoramas televisivos más diversos del mundo. Carto TV te permite descubrir noticias, entretenimiento y deportes indios desde cualquier lugar, sin suscripción.</p><h2>Canales indios gratuitos destacados</h2><ul><li><strong><a href="/en/watch/india/ndtv-24x7">NDTV 24x7</a></strong> — Noticias nacionales e internacionales en inglés.</li><li><strong><a href="/en/watch/india/aaj-tak">Aaj Tak</a></strong> — Noticias hindi durante todo el día.</li><li><strong><a href="/en/watch/india/dd-sports">DD Sports</a></strong> — Cricket, hockey y otros deportes en abierto.</li></ul><h2>Cómo ver canales indios gratis</h2><p>Abre India en el globo interactivo de Carto TV, elige un canal y empieza a verlo al instante. No necesitas registrarte ni pagar una suscripción.</p>`,
     },
     fr: {
       title:
@@ -32,32 +36,34 @@ const localizedPosts: Record<
       description:
         "Découvrez les meilleures chaînes indiennes gratuites en streaming : actualités, cricket et divertissement Bollywood sur Carto TV.",
       tags: ["Inde", "TV gratuite", "Streaming"],
-      content: `<h2>Pourquoi regarder la télévision indienne en ligne ?</h2><p>L'Inde possède l'un des paysages télévisuels les plus riches au monde. Carto TV vous permet de découvrir des programmes indiens, des actualités et du sport depuis n'importe où, sans abonnement.</p><h2>Les chaînes indiennes gratuites à découvrir</h2><ul><li><strong>NDTV 24x7</strong> — Actualités nationales et internationales en anglais.</li><li><strong>Aaj Tak</strong> — Une chaîne d'information hindi disponible 24 heures sur 24.</li><li><strong>DD Sports</strong> — Cricket, hockey et autres sports en clair.</li><li><strong>Zee TV</strong> — Séries et divertissements populaires.</li></ul><h2>Comment regarder gratuitement</h2><p>Ouvrez l'Inde sur le globe interactif de Carto TV, choisissez une chaîne et commencez à regarder immédiatement. Aucune inscription n'est nécessaire.</p>`,
+      content: `<h2>Pourquoi regarder la télévision indienne en ligne ?</h2><p>L'Inde possède l'un des paysages télévisuels les plus riches au monde. Carto TV vous permet de découvrir des programmes indiens, des actualités et du sport depuis n'importe où, sans abonnement.</p><h2>Les chaînes indiennes gratuites à découvrir</h2><ul><li><strong><a href="/en/watch/india/ndtv-24x7">NDTV 24x7</a></strong> — Actualités nationales et internationales en anglais.</li><li><strong><a href="/en/watch/india/aaj-tak">Aaj Tak</a></strong> — Une chaîne d'information hindi disponible 24 heures sur 24.</li><li><strong><a href="/en/watch/india/dd-sports">DD Sports</a></strong> — Cricket, hockey et autres sports en clair.</li></ul><h2>Comment regarder gratuitement</h2><p>Ouvrez l'Inde sur le globe interactif de Carto TV, choisissez une chaîne et commencez à regarder immédiatement. Aucune inscription n'est nécessaire.</p>`,
     },
     de: {
       title: "Die besten kostenlosen indischen TV-Sender online ansehen 2026",
       description:
         "Entdecke kostenlose indische TV-Sender online: Bollywood-Unterhaltung, Cricket und Nachrichten auf Carto TV.",
       tags: ["Indien", "Kostenloses Fernsehen", "Streaming"],
-      content: `<h2>Warum indisches Fernsehen online ansehen?</h2><p>Indien bietet eine der vielfältigsten Fernsehlandschaften der Welt. Mit Carto TV kannst du indische Nachrichten, Unterhaltung und Sport überall kostenlos entdecken.</p><h2>Beliebte kostenlose Sender</h2><ul><li><strong>NDTV 24x7</strong> — Nationale und internationale Nachrichten auf Englisch.</li><li><strong>Aaj Tak</strong> — Hindi-Nachrichten rund um die Uhr.</li><li><strong>DD Sports</strong> — Cricket, Hockey und weitere Sportarten.</li><li><strong>Zee TV</strong> — Serien und beliebte Unterhaltung.</li></ul><h2>So funktioniert es</h2><p>Öffne Indien auf dem interaktiven Carto-TV-Globus, wähle einen Sender und starte sofort. Eine Registrierung ist nicht erforderlich.</p>`,
+      content: `<h2>Warum indisches Fernsehen online ansehen?</h2><p>Indien bietet eine der vielfältigsten Fernsehlandschaften der Welt. Mit Carto TV kannst du indische Nachrichten, Unterhaltung und Sport überall kostenlos entdecken.</p><h2>Beliebte kostenlose Sender</h2><ul><li><strong><a href="/en/watch/india/ndtv-24x7">NDTV 24x7</a></strong> — Nationale und internationale Nachrichten auf Englisch.</li><li><strong><a href="/en/watch/india/aaj-tak">Aaj Tak</a></strong> — Hindi-Nachrichten rund um die Uhr.</li><li><strong><a href="/en/watch/india/dd-sports">DD Sports</a></strong> — Cricket, Hockey und weitere Sportarten.</li></ul><h2>So funktioniert es</h2><p>Öffne Indien auf dem interaktiven Carto-TV-Globus, wähle einen Sender und starte sofort. Eine Registrierung ist nicht erforderlich.</p>`,
     },
     hi: {
       title: "2026 में ऑनलाइन देखने के लिए भारत के सर्वश्रेष्ठ मुफ्त टीवी चैनल",
       description: "भारत के सर्वश्रेष्ठ मुफ्त टीवी चैनल ऑनलाइन देखें। Carto TV पर बॉलीवुड मनोरंजन, क्रिकेट और समाचार स्ट्रीम करें।",
       tags: ["भारत", "मुफ्त टीवी", "स्ट्रीमिंग"],
-      content: `<h2>भारतीय टीवी चैनल ऑनलाइन क्यों देखें?</h2><p>भारत में दुनिया के सबसे विविध टेलीविजन परिदृश्यों में से एक है। Carto TV के साथ आप कहीं से भी भारतीय समाचार, मनोरंजन और खेल मुफ्त में देख सकते हैं।</p><h2>लोकप्रिय मुफ्त भारतीय चैनल</h2><ul><li><strong>NDTV 24x7</strong> — राष्ट्रीय और अंतरराष्ट्रीय समाचार।</li><li><strong>Aaj Tak</strong> — चौबीसों घंटे हिंदी समाचार।</li><li><strong>DD Sports</strong> — क्रिकेट, हॉकी और अन्य खेल।</li><li><strong>Zee TV</strong> — लोकप्रिय धारावाहिक और मनोरंजन।</li></ul><h2>मुफ्त भारतीय चैनल कैसे देखें</h2><p>Carto TV के इंटरैक्टिव ग्लोब पर भारत खोलें, कोई चैनल चुनें और तुरंत देखना शुरू करें। पंजीकरण या सदस्यता की आवश्यकता नहीं है।</p>`,
+      content: `<h2>भारतीय टीवी चैनल ऑनलाइन क्यों देखें?</h2><p>भारत में दुनिया के सबसे विविध टेलीविजन परिदृश्यों में से एक है। Carto TV के साथ आप कहीं से भी भारतीय समाचार, मनोरंजन और खेल मुफ्त में देख सकते हैं।</p><h2>लोकप्रिय मुफ्त भारतीय चैनल</h2><ul><li><strong><a href="/en/watch/india/ndtv-24x7">NDTV 24x7</a></strong> — राष्ट्रीय और अंतरराष्ट्रीय समाचार।</li><li><strong><a href="/en/watch/india/aaj-tak">Aaj Tak</a></strong> — चौबीसों घंटे हिंदी समाचार।</li><li><strong><a href="/en/watch/india/dd-sports">DD Sports</a></strong> — क्रिकेट, हॉकी और अन्य खेल।</li></ul><h2>मुफ्त भारतीय चैनल कैसे देखें</h2><p>Carto TV के इंटरैक्टिव ग्लोब पर भारत खोलें, कोई चैनल चुनें और तुरंत देखना शुरू करें। पंजीकरण या सदस्यता की आवश्यकता नहीं है।</p>`,
     },
   },
 };
 
-export const blogPosts: BlogPost[] = [
+const basePosts: BlogPost[] = [
   {
     slug: "best-free-tv-channels-from-india",
     title: "Best Free TV Channels from India to Watch Online in 2026",
     description:
       "Discover the top free Indian TV channels you can stream online. From Bollywood entertainment to cricket and news — all available free on Carto TV.",
     date: "2026-01-15",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["India", "Free TV", "Streaming"],
     readingTime: 6,
     content: `
@@ -67,27 +73,25 @@ export const blogPosts: BlogPost[] = [
 <h2>Top Free Indian News Channels</h2>
 <p>India's news channels are among the most-watched globally. Here are the best ones you can stream for free:</p>
 <ul>
-<li><strong>NDTV 24x7</strong> — India's most trusted English news channel, offering comprehensive coverage of national and international events.</li>
-<li><strong>Republic TV</strong> — Known for its high-energy debate format and breaking news coverage.</li>
-<li><strong>India Today</strong> — Provides in-depth analysis and reporting on Indian politics, economy, and society.</li>
-<li><strong>Aaj Tak</strong> — India's number one Hindi news channel with round-the-clock coverage.</li>
-<li><strong>ABP News</strong> — Comprehensive Hindi news coverage with strong investigative journalism.</li>
+<li><strong><a href="/en/watch/india/ndtv-24x7">NDTV 24x7</a></strong> — India's most trusted English news channel, offering comprehensive coverage of national and international events.</li>
+<li><strong><a href="/en/watch/india/republic-tv">Republic TV</a></strong> — Known for its high-energy debate format and breaking news coverage.</li>
+<li><strong><a href="/en/watch/india/india-today">India Today</a></strong> — Provides in-depth analysis and reporting on Indian politics, economy, and society.</li>
+<li><strong><a href="/en/watch/india/aaj-tak">Aaj Tak</a></strong> — India's number one Hindi news channel with round-the-clock coverage.</li>
+<li><strong><a href="/en/watch/india/abp-news">ABP News</a></strong> — Comprehensive Hindi news coverage with strong investigative journalism.</li>
 </ul>
 
 <h2>Entertainment & Bollywood Channels</h2>
 <p>Indian entertainment channels offer a rich mix of drama, comedy, reality shows, and Bollywood content:</p>
 <ul>
-<li><strong>Zee TV</strong> — One of India's oldest and most popular entertainment channels.</li>
-<li><strong>Colors TV</strong> — Home to popular reality shows and drama series.</li>
-<li><strong>Star Plus</strong> — Premium entertainment with high-quality productions.</li>
-<li><strong>Sony TV</strong> — Known for its diverse entertainment programming.</li>
+<li><strong><a href="/en/watch/india/colors">Colors TV</a></strong> — Home to popular reality shows and drama series.</li>
+<li><strong><a href="/en/watch/united-kingdom/starplus">Star Plus</a></strong> — Premium entertainment with high-quality productions.</li>
+<li><strong><a href="/en/watch/india/sony-entertainment-television-hd">Sony TV</a></strong> — Known for its diverse entertainment programming.</li>
 </ul>
 
 <h2>Sports Channels for Cricket Fans</h2>
 <p>Cricket is more than a sport in India — it's a religion. Watch live cricket and other sports on these channels:</p>
 <ul>
-<li><strong>DD Sports</strong> — India's free-to-air sports channel covering cricket, hockey, and more.</li>
-<li><strong>Star Sports</strong> — Premium sports coverage including IPL and international cricket.</li>
+<li><strong><a href="/en/watch/india/dd-sports">DD Sports</a></strong> — India's free-to-air sports channel covering cricket, hockey, and more.</li>
 </ul>
 
 <h2>Regional Language Channels</h2>
@@ -95,6 +99,10 @@ export const blogPosts: BlogPost[] = [
 
 <h2>How to Watch Indian TV Channels for Free</h2>
 <p>On Carto TV, watching Indian channels is simple: navigate to India on our interactive globe, browse the channel list, and click to start streaming instantly. No registration, no subscription — just free, unlimited access to Indian television.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/india">India</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
@@ -103,7 +111,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "Stream top US TV channels for free online. Watch American news, sports, and entertainment channels live on Carto TV without a cable subscription.",
     date: "2026-01-20",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["United States", "Free TV", "Streaming"],
     readingTime: 5,
     content: `
@@ -112,18 +122,16 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top US News Channels</h2>
 <ul>
-<li><strong>ABC News Live</strong> — 24/7 streaming news from ABC with live coverage of major events.</li>
-<li><strong>CBS News</strong> — Trusted news coverage with streaming access to CBS's award-winning journalism.</li>
-<li><strong>NBC News NOW</strong> — Live and on-demand news streaming from NBC.</li>
-<li><strong>Bloomberg TV</strong> — The go-to channel for financial news and market analysis.</li>
-<li><strong>NewsNation</strong> — Unbiased news coverage of national and local stories.</li>
+<li><strong><a href="/en/watch/united-states/abc-news-live-1">ABC News Live</a></strong> — 24/7 streaming news from ABC with live coverage of major events.</li>
+<li><strong><a href="/en/watch/united-states/cbs-news-24-7">CBS News</a></strong> — Trusted news coverage with streaming access to CBS's award-winning journalism.</li>
+<li><strong><a href="/en/watch/united-states/nbc-news-now">NBC News NOW</a></strong> — Live and on-demand news streaming from NBC.</li>
+<li><strong><a href="/en/watch/united-states/bloomberg-tv">Bloomberg TV</a></strong> — The go-to channel for financial news and market analysis.</li>
 </ul>
 
 <h2>Entertainment & Lifestyle</h2>
 <ul>
-<li><strong>Pluto TV</strong> — Hundreds of free channels including movies, comedy, and reality TV.</li>
-<li><strong>Comet TV</strong> — Sci-fi movies and TV shows, completely free to stream.</li>
-<li><strong>Buzzr</strong> — Classic American game shows from decades past.</li>
+<li><strong><a href="/en/watch/united-states/comet">Comet TV</a></strong> — Sci-fi movies and TV shows, completely free to stream.</li>
+<li><strong><a href="/en/watch/united-states/buzzr">Buzzr</a></strong> — Classic American game shows from decades past.</li>
 </ul>
 
 <h2>Sports Channels</h2>
@@ -131,15 +139,21 @@ export const blogPosts: BlogPost[] = [
 
 <h2>How to Access Free US TV on Carto TV</h2>
 <p>Simply navigate to the United States on our interactive 3D globe, browse available channels, and start watching instantly. No sign-up required.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/united-states">United States</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-united-kingdom",
     title: "Best Free UK TV Channels to Watch Online in 2026",
     description:
-      "Watch British TV channels free online. Stream BBC, ITV, Sky News, and more UK channels live on Carto TV — no license fee needed for streaming.",
+      "Watch British TV channels free online. Stream BBC One, BBC News, Channel 4, and more UK channels live on Carto TV — no license fee needed for streaming.",
     date: "2026-01-25",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["United Kingdom", "Free TV", "BBC", "Streaming"],
     readingTime: 5,
     content: `
@@ -148,20 +162,22 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Free UK News Channels</h2>
 <ul>
-<li><strong>BBC News</strong> — The world's most recognized news brand, delivering impartial journalism 24/7.</li>
-<li><strong>Sky News</strong> — Breaking news and in-depth analysis, free to stream worldwide.</li>
-<li><strong>GB News</strong> — Britain's newest news channel with a fresh perspective on UK affairs.</li>
+<li><strong><a href="/en/watch/united-kingdom/bbc-news-uk-hd">BBC News</a></strong> — The world's most recognized news brand, delivering impartial journalism 24/7.</li>
+<li><strong><a href="/en/watch/united-kingdom/gb-news">GB News</a></strong> — Britain's newest news channel with a fresh perspective on UK affairs.</li>
 </ul>
 
 <h2>Entertainment Channels</h2>
 <ul>
-<li><strong>BBC One</strong> — The BBC's flagship channel with drama, comedy, and entertainment.</li>
-<li><strong>ITV</strong> — Commercial broadcaster with popular shows and live events.</li>
-<li><strong>Channel 4</strong> — Known for edgy, innovative programming and documentaries.</li>
+<li><strong><a href="/en/watch/united-kingdom/bbc-one">BBC One</a></strong> — The BBC's flagship channel with drama, comedy, and entertainment.</li>
+<li><strong><a href="/en/watch/united-kingdom/channel-4-united-kingdom">Channel 4</a></strong> — Known for edgy, innovative programming and documentaries.</li>
 </ul>
 
 <h2>Watch UK TV Abroad</h2>
 <p>Whether you're a British expat or simply love UK television, Carto TV makes it easy to stream British channels from anywhere in the world, completely free.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/united-kingdom">United Kingdom</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
@@ -170,7 +186,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "Watch French TV channels free online. Stream France 24, TF1, and more French channels live on Carto TV — perfect for Francophone viewers worldwide.",
     date: "2026-02-01",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["France", "Free TV", "French", "Streaming"],
     readingTime: 5,
     content: `
@@ -179,24 +197,30 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free French Channels</h2>
 <ul>
-<li><strong>France 24</strong> — France's international news channel, broadcasting in French, English, and Arabic.</li>
-<li><strong>TF1</strong> — France's most-watched private TV channel with entertainment and news.</li>
-<li><strong>France 2</strong> — Public broadcaster with quality drama, news, and cultural programming.</li>
-<li><strong>BFM TV</strong> — 24-hour French news channel with real-time coverage of breaking events.</li>
-<li><strong>Arte</strong> — Franco-German cultural channel known for documentaries and cinema.</li>
+<li><strong><a href="/en/watch/france/france-24">France 24</a></strong> — France's international news channel, broadcasting in French, English, and Arabic.</li>
+<li><strong><a href="/en/watch/france/tf1">TF1</a></strong> — France's most-watched private TV channel with entertainment and news.</li>
+<li><strong><a href="/en/watch/france/france-2">France 2</a></strong> — Public broadcaster with quality drama, news, and cultural programming.</li>
+<li><strong><a href="/en/watch/france/bfm-tv">BFM TV</a></strong> — 24-hour French news channel with real-time coverage of breaking events.</li>
+<li><strong><a href="/en/watch/france/arte-france">Arte</a></strong> — Franco-German cultural channel known for documentaries and cinema.</li>
 </ul>
 
 <h2>Why Stream French TV?</h2>
 <p>French TV is an excellent way to improve your French language skills while staying entertained. With Carto TV, you can access French channels instantly from anywhere in the world.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/france">France</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-brazil",
     title: "Best Free Brazilian TV Channels to Watch Online in 2026",
     description:
-      "Stream Brazilian TV channels free online. Watch Globo, Record TV, and more Brazilian channels live on Carto TV — no subscription needed.",
+      "Stream Brazilian TV channels free online. Watch Globo, Record, and more Brazilian channels live on Carto TV — no subscription needed.",
     date: "2026-02-05",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Brazil", "Free TV", "Portuguese", "Streaming"],
     readingTime: 5,
     content: `
@@ -205,24 +229,30 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Brazilian Channels</h2>
 <ul>
-<li><strong>TV Globo</strong> — Brazil's biggest broadcaster, home to world-famous telenovelas.</li>
-<li><strong>Record TV</strong> — Major Brazilian network with news, entertainment, and religious programming.</li>
-<li><strong>Band</strong> — Known for sports coverage and journalism.</li>
-<li><strong>TV Cultura</strong> — Educational and cultural programming from São Paulo.</li>
-<li><strong>GloboNews</strong> — 24-hour Brazilian news channel with comprehensive coverage.</li>
+<li><strong><a href="/en/watch/brazil/rede-globo">TV Globo</a></strong> — Brazil's biggest broadcaster, home to world-famous telenovelas.</li>
+<li><strong><a href="/en/watch/brazil/record">Record TV</a></strong> — Major Brazilian network with news, entertainment, and religious programming.</li>
+<li><strong><a href="/en/watch/brazil/band">Band</a></strong> — Known for sports coverage and journalism.</li>
+<li><strong><a href="/en/watch/brazil/tv-cultura">TV Cultura</a></strong> — Educational and cultural programming from São Paulo.</li>
+<li><strong><a href="/en/watch/brazil/globonews">GloboNews</a></strong> — 24-hour Brazilian news channel with comprehensive coverage.</li>
 </ul>
 
 <h2>Stream Brazilian TV Worldwide</h2>
 <p>Whether you're a Brazilian expat missing home or learning Portuguese, Carto TV gives you instant access to Brazilian channels from anywhere on the globe.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/brazil">Brazil</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-germany",
     title: "Best Free German TV Channels to Stream Online in 2026",
     description:
-      "Watch German TV channels free online. Stream ARD, ZDF, Deutsche Welle, and more live on Carto TV — ideal for German learners and expats.",
+      "Watch German TV channels free online. Stream Das Erste, ZDF, n-tv, and more live on Carto TV — ideal for German learners and expats.",
     date: "2026-02-10",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Germany", "Free TV", "German", "Streaming"],
     readingTime: 5,
     content: `
@@ -231,24 +261,29 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free German Channels</h2>
 <ul>
-<li><strong>Deutsche Welle (DW)</strong> — Germany's international broadcaster in English and German.</li>
-<li><strong>ARD/Das Erste</strong> — Germany's premier public broadcaster with news, drama, and entertainment.</li>
-<li><strong>ZDF</strong> — Second public broadcaster with excellent documentaries and news.</li>
-<li><strong>N-TV</strong> — 24-hour German news channel with business and market coverage.</li>
-<li><strong>Phoenix</strong> — Parliamentary and documentary channel for in-depth political coverage.</li>
+<li><strong><a href="/en/watch/germany/dw-russian">DW Russian</a></strong> — Deutsche Welle's Russian-language channel. DW's English channel streams on dw.com; see our <a href="/en/blog/dw-live-stream-watch-free-online">DW guide</a>.</li>
+<li><strong><a href="/en/watch/germany/das-erste-hd">ARD/Das Erste</a></strong> — Germany's premier public broadcaster with news, drama, and entertainment.</li>
+<li><strong><a href="/en/watch/germany/zdf">ZDF</a></strong> — Second public broadcaster with excellent documentaries and news.</li>
+<li><strong><a href="/en/watch/germany/n-tv">N-TV</a></strong> — 24-hour German news channel with business and market coverage.</li>
 </ul>
 
 <h2>Learn German Through TV</h2>
 <p>Watching German TV channels is one of the best ways to immerse yourself in the language. Start streaming free German channels on Carto TV today.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/germany">Germany</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-japan",
     title: "Best Free Japanese TV Channels to Watch Online in 2026",
     description:
-      "Stream Japanese TV channels free online. Watch NHK World, anime channels, and more Japanese channels live on Carto TV without subscription.",
+      "Stream Japanese TV channels free online. Watch NHK General TV, Nippon TV, and more Japanese channels live on Carto TV without subscription.",
     date: "2026-02-15",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Japan", "Free TV", "Anime", "Streaming"],
     readingTime: 5,
     content: `
@@ -257,9 +292,8 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Japanese Channels</h2>
 <ul>
-<li><strong>NHK World-Japan</strong> — Japan's international news channel broadcasting in English 24/7.</li>
-<li><strong>TBS News</strong> — One of Japan's major commercial broadcasters with news coverage.</li>
-<li><strong>TV Asahi</strong> — Popular Japanese channel with anime, drama, and entertainment.</li>
+<li><strong><a href="/en/watch/japan/nhk-general-tv-jojg-dtv">NHK General TV</a></strong> — The main channel of Japan's public broadcaster NHK, on air since 1953 according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
+<li><strong><a href="/en/watch/japan/nippon-tv">Nippon TV</a></strong> — A Japanese general entertainment channel, also launched in 1953 according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
 </ul>
 
 <h2>Anime and Entertainment</h2>
@@ -267,15 +301,21 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Stream Japanese TV Worldwide</h2>
 <p>Experience authentic Japanese television from anywhere in the world. Navigate to Japan on Carto TV's interactive globe and start watching instantly.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/japan">Japan</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "watch-live-news-channels-free-worldwide",
     title: "Watch Live News Channels Free Online from Around the World",
     description:
-      "Stream 500+ free live news channels from every country. Watch CNN, BBC, Al Jazeera, and more — all free on Carto TV with no registration.",
+      "Stream free live news channels from around the world. Watch France 24, Euronews, ABC News Live and more — all free on Carto TV with no registration.",
     date: "2026-02-20",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["News", "Live TV", "Free Streaming", "World News"],
     readingTime: 7,
     content: `
@@ -284,20 +324,26 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top International News Channels</h2>
 <ul>
-<li><strong>BBC World News</strong> — Impartial global news coverage from the world's most trusted broadcaster.</li>
-<li><strong>Al Jazeera English</strong> — Award-winning journalism from the Middle East and beyond.</li>
-<li><strong>France 24 English</strong> — French perspective on world events in English.</li>
-<li><strong>DW News</strong> — Germany's international news with European and global focus.</li>
-<li><strong>NHK World</strong> — Asian and global news from Japan's premier broadcaster.</li>
-<li><strong>RT</strong> — International news from a Russian perspective.</li>
-<li><strong>CGTN</strong> — China's global television network with English programming.</li>
+<li><strong><a href="/en/watch/france/france-24">France 24</a></strong> — French public international news, in four languages. See our <a href="/en/blog/france-24-live-stream-watch-free-online">France 24 guide</a>.</li>
+<li><strong><a href="/en/watch/germany/dw-russian">DW Russian</a></strong> — Deutsche Welle's Russian-language channel. See our <a href="/en/blog/dw-live-stream-watch-free-online">DW guide</a>.</li>
+<li><strong><a href="/en/watch/poland/euronews">Euronews</a></strong> — Pan-European news in 19 languages. See our <a href="/en/blog/euronews-live-stream-watch-free-online">Euronews guide</a>.</li>
+<li><strong><a href="/en/watch/south-korea/arirang-tv">Arirang TV</a></strong> — South Korea's English-language international channel. See our <a href="/en/blog/arirang-tv-live-stream-watch-free-online">Arirang TV guide</a>.</li>
+<li><strong><a href="/en/watch/australia/abc-news-australia">ABC News (Australia)</a></strong> — The Australian Broadcasting Corporation's 24-hour news channel. See our <a href="/en/blog/abc-news-australia-live-stream-watch-free-online">ABC News Australia guide</a>.</li>
+<li><strong><a href="/en/watch/united-states/abc-news-live-1">ABC News Live</a></strong> — ABC News' free 24/7 streaming channel. See our <a href="/en/blog/abc-news-live-stream-watch-free-online">ABC News Live guide</a>.</li>
+<li><strong><a href="/en/watch/united-states/nbc-news-now">NBC News NOW</a></strong> — NBC News' free streaming news channel. See our <a href="/en/blog/nbc-news-now-live-stream-watch-free-online">NBC News NOW guide</a>.</li>
+<li><strong><a href="/en/watch/morocco/medi1tv-afrique">Medi1TV Afrique</a></strong> — French-language news from Medi1TV in Tangier, aimed at West Africa. See our <a href="/en/blog/medi1tv-live-stream-watch-free-online">Medi1TV guide</a>.</li>
+<li><strong><a href="/en/watch/nigeria/news-central">News Central TV</a></strong> — Pan-African news from Lagos. See our <a href="/en/blog/news-central-tv-live-stream-watch-free-online">News Central guide</a>.</li>
 </ul>
 
 <h2>Regional News Coverage</h2>
-<p>Beyond international channels, Carto TV gives you access to local news from 179 countries. Get the local perspective on events that matter, whether it's African news from channels like Channels TV Nigeria, Latin American coverage from TeleSUR, or Asian news from WION India.</p>
+<p>Beyond international channels, Carto TV gives you access to local news from 179 countries. Get the local perspective on events that matter, whether it's African news from channels like <a href="/en/watch/nigeria/channels-tv">Channels TV</a> in Nigeria or Latin American coverage from <a href="/en/watch/venezuela/telesur">teleSUR</a>.</p>
 
 <h2>Why Watch News from Multiple Sources?</h2>
 <p>Consuming news from diverse sources helps you develop a more balanced understanding of world events. With Carto TV, you can easily compare how different countries cover the same story.</p>
+
+<h2>Keep exploring</h2>
+<p>For checked, sourced guides, see our <a href="/en/blog/france-24-live-stream-watch-free-online">France 24</a>, <a href="/en/blog/euronews-live-stream-watch-free-online">Euronews</a> and <a href="/en/blog/abc-news-live-stream-watch-free-online">ABC News Live</a> live stream guides, or our country lists for <a href="/en/blog/kenya-tv-channels-list">Kenya</a>, <a href="/en/blog/nigeria-tv-channels-list">Nigeria</a> and <a href="/en/blog/colombia-tv-channels-list">Colombia</a>.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
@@ -306,7 +352,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "Watch free live sports channels online. Stream football, cricket, basketball, and more — find free sports broadcasting from around the world on Carto TV.",
     date: "2026-02-25",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Sports", "Live TV", "Free Streaming", "Football"],
     readingTime: 6,
     content: `
@@ -315,30 +363,34 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Football (Soccer) Channels</h2>
 <ul>
-<li><strong>DD Sports (India)</strong> — Free coverage of Indian football and international matches.</li>
-<li><strong>TRT Spor (Turkey)</strong> — Turkish Super League and international football coverage.</li>
-<li><strong>Sport TV (Portugal)</strong> — Portuguese league and European football.</li>
-<li><strong>beIN Sports (Middle East)</strong> — Comprehensive football coverage in Arabic.</li>
+<li><strong><a href="/en/watch/india/dd-sports">DD Sports (India)</a></strong> — Free coverage of Indian football and international matches.</li>
+<li><strong><a href="/en/watch/turkey/trt-spor">TRT Spor (Turkey)</a></strong> — Turkish Super League and international football coverage.</li>
+<li><strong><a href="/en/watch/portugal/sport-tv">Sport TV (Portugal)</a></strong> — Portuguese league and European football.</li>
 </ul>
 
 <h2>Cricket Channels</h2>
 <ul>
-<li><strong>PTV Sports (Pakistan)</strong> — Pakistan cricket and international matches.</li>
-<li><strong>DD Sports (India)</strong> — India's free-to-air cricket channel.</li>
-<li><strong>Channel Eye (Sri Lanka)</strong> — Sri Lankan cricket coverage.</li>
+<li><strong><a href="/en/watch/pakistan/ptv-sports">PTV Sports (Pakistan)</a></strong> — Pakistan cricket and international matches.</li>
+<li><strong><a href="/en/watch/india/dd-sports">DD Sports (India)</a></strong> — India's free-to-air cricket channel.</li>
 </ul>
 
 <h2>Multi-Sport Channels</h2>
-<p>Many countries have public broadcasters that show diverse sports. From German Bundesliga on ARD to Japanese sumo on NHK, Carto TV helps you discover sports content from every continent.</p>
+<p>Many countries have public broadcasters that show diverse sports. Public broadcasters such as <a href="/en/watch/germany/das-erste-hd">Das Erste</a> in Germany and <a href="/en/watch/japan/nhk-general-tv-jojg-dtv">NHK General TV</a> in Japan carry sport alongside their other programmes, and Carto TV helps you discover sports content from every continent.</p>
+
+<h2>Keep exploring</h2>
+<p>For checked, sourced guides, see our <a href="/en/blog/france-24-live-stream-watch-free-online">France 24</a>, <a href="/en/blog/euronews-live-stream-watch-free-online">Euronews</a> and <a href="/en/blog/abc-news-live-stream-watch-free-online">ABC News Live</a> live stream guides, or our country lists for <a href="/en/blog/kenya-tv-channels-list">Kenya</a>, <a href="/en/blog/nigeria-tv-channels-list">Nigeria</a> and <a href="/en/blog/colombia-tv-channels-list">Colombia</a>.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-nigeria",
     title: "Best Free Nigerian TV Channels to Watch Online in 2026",
     description:
-      "Stream Nigerian TV channels free online. Watch Channels TV, AIT, TVC News, and more Nigerian channels live on Carto TV.",
+      "Stream Nigerian TV channels free online. Watch Channels TV, News Central, and more Nigerian channels live on Carto TV.",
     date: "2026-03-01",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Nigeria", "Free TV", "Africa", "Streaming"],
     readingTime: 5,
     content: `
@@ -347,11 +399,10 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Nigerian Channels</h2>
 <ul>
-<li><strong>Channels TV</strong> — Nigeria's most authoritative news channel with comprehensive coverage.</li>
-<li><strong>AIT (African Independent Television)</strong> — Leading private broadcaster with news and entertainment.</li>
-<li><strong>TVC News</strong> — 24-hour news channel from Television Continental.</li>
-<li><strong>NTA (Nigerian Television Authority)</strong> — Nigeria's national public broadcaster.</li>
-<li><strong>Arise News</strong> — Global news channel with an African perspective.</li>
+<li><strong><a href="/en/watch/nigeria/channels-tv">Channels TV</a></strong> — Nigeria's most authoritative news channel with comprehensive coverage.</li>
+<li><strong><a href="/en/watch/nigeria/news-central">News Central TV</a></strong> — A pan-African news channel based in Lagos. See our <a href="/en/blog/news-central-tv-live-stream-watch-free-online">News Central guide</a>.</li>
+<li><strong><a href="/en/watch/nigeria/channels-24">Channels 24</a></strong> — A news channel from the Channels TV group according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
+<li><strong><a href="/en/watch/nigeria/tvc-nigeria">TVC (Nigeria)</a></strong> — TVC's entertainment channel (not TVC News) according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
 </ul>
 
 <h2>Nollywood and Entertainment</h2>
@@ -359,15 +410,21 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Stream Nigerian TV Worldwide</h2>
 <p>Whether you're in Lagos or London, Carto TV makes it easy to watch Nigerian television for free from anywhere in the world.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/nigeria">Nigeria</a> on the CartoTV globe. For a checked list with owners, official websites and what is on, see our <a href="/en/blog/nigeria-tv-channels-list">Nigeria TV channels list</a>.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-turkey",
     title: "Best Free Turkish TV Channels to Stream Online in 2026",
     description:
-      "Watch Turkish TV channels free online. Stream TRT, Kanal D, and more Turkish channels live on Carto TV — enjoy Turkish dramas worldwide.",
+      "Watch Turkish TV channels free online. Stream TRT 1, Kanal D, and more Turkish channels live on Carto TV — enjoy Turkish dramas worldwide.",
     date: "2026-03-05",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Turkey", "Free TV", "Turkish Drama", "Streaming"],
     readingTime: 5,
     content: `
@@ -376,24 +433,28 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Turkish Channels</h2>
 <ul>
-<li><strong>TRT 1</strong> — Turkey's public broadcaster, home to blockbuster series like "Diriliş: Ertuğrul".</li>
-<li><strong>Kanal D</strong> — One of Turkey's most popular private channels with hit drama series.</li>
-<li><strong>ATV</strong> — Major Turkish broadcaster with entertainment and news programming.</li>
-<li><strong>Show TV</strong> — Popular channel known for reality shows and Turkish dramas.</li>
-<li><strong>TRT World</strong> — Turkey's English-language news channel with global coverage.</li>
+<li><strong><a href="/en/watch/turkey/trt-1">TRT 1</a></strong> — Turkey's public broadcaster, home to blockbuster series like "Diriliş: Ertuğrul".</li>
+<li><strong><a href="/en/watch/turkey/kanal-d-turkiye">Kanal D</a></strong> — One of Turkey's most popular private channels with hit drama series.</li>
+<li><strong><a href="/en/watch/turkey/atv-turkiye">ATV</a></strong> — Major Turkish broadcaster with entertainment and news programming.</li>
 </ul>
 
 <h2>Turkish Dramas: A Cultural Export</h2>
 <p>Turkish dramas are now watched in over 150 countries. Whether you're a fan of "Magnificent Century" or "Kara Sevda", streaming Turkish channels is the best way to discover new series before they get dubbed.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/turkey">Turkey</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-south-korea",
     title: "Best Free Korean TV Channels to Watch Online in 2026",
     description:
-      "Stream Korean TV channels free online. Watch KBS, MBC, Arirang TV, and more K-drama channels live on Carto TV — no subscription needed.",
+      "Stream Korean TV channels free online. Watch Arirang TV, YTN, and more Korean channels live on Carto TV — no subscription needed.",
     date: "2026-03-10",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["South Korea", "Free TV", "K-Drama", "K-Pop", "Streaming"],
     readingTime: 5,
     content: `
@@ -402,10 +463,8 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Korean Channels</h2>
 <ul>
-<li><strong>KBS World</strong> — Korea's premier public broadcaster with K-dramas and variety shows.</li>
-<li><strong>Arirang TV</strong> — Korea's international English-language channel.</li>
-<li><strong>MBC</strong> — One of Korea's "Big Three" broadcasters with popular drama series.</li>
-<li><strong>YTN</strong> — Korea's 24-hour news network with breaking news coverage.</li>
+<li><strong><a href="/en/watch/south-korea/arirang-tv">Arirang TV</a></strong> — Korea's international English-language channel.</li>
+<li><strong><a href="/en/watch/south-korea/ytn">YTN</a></strong> — Korea's 24-hour news network with breaking news coverage.</li>
 </ul>
 
 <h2>K-Drama and K-Pop Content</h2>
@@ -413,6 +472,10 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Watch Korean TV for Free</h2>
 <p>Navigate to South Korea on Carto TV's globe and start streaming Korean channels instantly — perfect for Hallyu fans and Korean language learners alike.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/south-korea">South Korea</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
@@ -421,7 +484,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "Watch Mexican TV channels free online. Stream Televisa, TV Azteca, and more Mexican channels live on Carto TV — perfect for Spanish learners.",
     date: "2026-03-15",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Mexico", "Free TV", "Spanish", "Telenovelas", "Streaming"],
     readingTime: 5,
     content: `
@@ -430,48 +495,55 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Mexican Channels</h2>
 <ul>
-<li><strong>Las Estrellas (Televisa)</strong> — Mexico's most-watched channel, famous for telenovelas.</li>
-<li><strong>Azteca Uno</strong> — TV Azteca's flagship channel with diverse programming.</li>
-<li><strong>Azteca 7</strong> — Sports and entertainment from TV Azteca.</li>
-<li><strong>Canal Once</strong> — Mexico's oldest cultural and educational channel.</li>
-<li><strong>Milenio TV</strong> — 24-hour Mexican news channel with in-depth coverage.</li>
+<li><strong><a href="/en/watch/mexico/las-estrellas">Las Estrellas (Televisa)</a></strong> — Mexico's most-watched channel, famous for telenovelas.</li>
+<li><strong><a href="/en/watch/mexico/azteca-uno">Azteca Uno</a></strong> — TV Azteca's flagship channel with diverse programming.</li>
+<li><strong><a href="/en/watch/mexico/azteca-7">Azteca 7</a></strong> — Sports and entertainment from TV Azteca.</li>
+<li><strong><a href="/en/watch/mexico/canal-once">Canal Once</a></strong> — Mexico's oldest cultural and educational channel.</li>
+<li><strong><a href="/en/watch/mexico/milenio-television">Milenio TV</a></strong> — 24-hour Mexican news channel with in-depth coverage.</li>
 </ul>
 
 <h2>Learn Spanish with Mexican TV</h2>
 <p>Mexican Spanish is one of the most widely understood dialects. Watching Mexican TV channels is an excellent way to improve your Spanish while enjoying great entertainment.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/mexico">Mexico</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-arabic-tv-channels-to-watch-online",
     title: "Best Free Arabic TV Channels to Stream Online in 2026",
     description:
-      "Watch Arabic TV channels free online. Stream Al Jazeera, MBC, Al Arabiya, and more Arabic channels live on Carto TV from any country.",
+      "Watch Arabic TV channels free online. Stream MBC, LBC, Rotana Cinema, and more Arabic channels live on Carto TV from any country.",
     date: "2026-03-20",
-    author: "Carto TV",
-    tags: ["Arabic", "Middle East", "Free TV", "Al Jazeera", "Streaming"],
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
+    tags: ["Arabic", "Middle East", "Free TV", "News", "Streaming"],
     readingTime: 6,
     content: `
 <h2>Arabic Television: A Window into the Arab World</h2>
-<p>Arabic TV channels serve over 400 million Arabic speakers worldwide. From news giants like Al Jazeera to entertainment powerhouses like MBC, Arabic television offers a rich media landscape.</p>
+<p>Arabic TV channels serve over 400 million Arabic speakers worldwide. From news channels to entertainment networks like MBC, Arabic television offers a rich media landscape.</p>
 
 <h2>Top Arabic News Channels</h2>
 <ul>
-<li><strong>Al Jazeera Arabic</strong> — The most influential Arabic news channel, based in Qatar.</li>
-<li><strong>Al Arabiya</strong> — Saudi-based news channel with pan-Arab coverage.</li>
-<li><strong>Sky News Arabia</strong> — Abu Dhabi-based news channel with modern presentation.</li>
-<li><strong>BBC Arabic</strong> — BBC's Arabic-language news service.</li>
-<li><strong>France 24 Arabic</strong> — French international news in Arabic.</li>
+<li><strong><a href="/en/watch/saudi-arabia/al-arabiya-english">Al Arabiya English</a></strong> — The English-language news service of MBC Group's Al Arabiya according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
+<li><strong><a href="/en/watch/morocco/medi1tv-arabic">Medi1TV Arabic</a></strong> — Arabic-language news from Medi1TV in Tangier. See our <a href="/en/blog/medi1tv-live-stream-watch-free-online">Medi1TV guide</a>.</li>
 </ul>
 
 <h2>Entertainment Channels</h2>
 <ul>
-<li><strong>MBC 1</strong> — The Middle East's leading free-to-air entertainment channel.</li>
-<li><strong>Rotana Cinema</strong> — Arabic movies and entertainment.</li>
-<li><strong>LBC</strong> — Lebanese Broadcasting Corporation with popular drama and variety shows.</li>
+<li><strong><a href="/en/watch/egypt/mbc-1-egypt">MBC 1</a></strong> — The Middle East's leading free-to-air entertainment channel.</li>
+<li><strong><a href="/en/watch/saudi-arabia/rotana-cinema-ksa">Rotana Cinema</a></strong> — Arabic movies and entertainment.</li>
+<li><strong><a href="/en/watch/saudi-arabia/lbc">LBC</a></strong> — Lebanese Broadcasting Corporation with popular drama and variety shows.</li>
 </ul>
 
 <h2>Stream Arabic TV Worldwide</h2>
 <p>Whether you're in the Middle East, Europe, or the Americas, Carto TV gives you instant access to Arabic channels from multiple countries including Saudi Arabia, UAE, Egypt, Qatar, and more.</p>
+
+<h2>Keep exploring</h2>
+<p>For checked, sourced guides, see our <a href="/en/blog/france-24-live-stream-watch-free-online">France 24</a>, <a href="/en/blog/euronews-live-stream-watch-free-online">Euronews</a> and <a href="/en/blog/abc-news-live-stream-watch-free-online">ABC News Live</a> live stream guides, or our country lists for <a href="/en/blog/kenya-tv-channels-list">Kenya</a>, <a href="/en/blog/nigeria-tv-channels-list">Nigeria</a> and <a href="/en/blog/colombia-tv-channels-list">Colombia</a>.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
@@ -480,7 +552,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "Watch Italian TV channels free online. Stream RAI, Mediaset, and more Italian channels live on Carto TV — enjoy Italian culture from anywhere.",
     date: "2026-03-25",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Italy", "Free TV", "Italian", "Streaming"],
     readingTime: 5,
     content: `
@@ -489,11 +563,11 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Italian Channels</h2>
 <ul>
-<li><strong>RAI 1</strong> — Italy's premier public broadcaster with news, drama, and entertainment.</li>
-<li><strong>RAI News 24</strong> — Italy's 24-hour news channel from the RAI network.</li>
-<li><strong>Canale 5</strong> — Mediaset's flagship entertainment channel.</li>
-<li><strong>Italia 1</strong> — Youth-oriented channel with films, series, and anime.</li>
-<li><strong>La7</strong> — Independent channel known for political talk shows and journalism.</li>
+<li><strong><a href="/en/watch/italy/rai-1">RAI 1</a></strong> — Italy's premier public broadcaster with news, drama, and entertainment.</li>
+<li><strong><a href="/en/watch/italy/rai-news-24">RAI News 24</a></strong> — Italy's 24-hour news channel from the RAI network.</li>
+<li><strong><a href="/en/watch/italy/canale-5-hd">Canale 5</a></strong> — Mediaset's flagship entertainment channel.</li>
+<li><strong><a href="/en/watch/italy/italia-1-hd">Italia 1</a></strong> — Youth-oriented channel with films, series, and anime.</li>
+<li><strong><a href="/en/watch/italy/la7-hd">La7</a></strong> — Independent channel known for political talk shows and journalism.</li>
 </ul>
 
 <h2>Watch Italian Football (Serie A)</h2>
@@ -501,6 +575,10 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Learn Italian Through Television</h2>
 <p>Immerse yourself in Italian language and culture by streaming Italian TV channels on Carto TV. It's the most enjoyable way to improve your Italian skills.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/italy">Italy</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
@@ -509,7 +587,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "Watch Spanish TV channels free online. Stream TVE, Antena 3, and more Spanish channels live on Carto TV — great for Spanish language learners.",
     date: "2026-03-30",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Spain", "Free TV", "Spanish", "La Liga", "Streaming"],
     readingTime: 5,
     content: `
@@ -518,24 +598,28 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Spanish Channels</h2>
 <ul>
-<li><strong>TVE (La 1)</strong> — Spain's public broadcaster with quality news and drama.</li>
-<li><strong>Antena 3</strong> — Popular private channel with entertainment and news.</li>
-<li><strong>Telecinco</strong> — Mediaset España's flagship entertainment channel.</li>
-<li><strong>La Sexta</strong> — Known for investigative journalism and political commentary.</li>
-<li><strong>24 Horas (TVE)</strong> — Spain's 24-hour public news channel.</li>
+<li><strong><a href="/en/watch/spain/antena-3-internacional">Antena 3</a></strong> — Popular private channel with entertainment and news.</li>
+<li><strong><a href="/en/watch/spain/la-2">La 2</a></strong> — RTVE's second public channel, launched in 1966 according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
+<li><strong><a href="/en/watch/spain/tve-internacional-europe">TVE Internacional</a></strong> — RTVE's international channel according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
 </ul>
 
 <h2>Spanish vs Latin American Channels</h2>
 <p>Carto TV offers both Castilian Spanish channels from Spain and Latin American channels, giving you exposure to different dialects and cultures within the Spanish-speaking world.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/spain">Spain</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-egypt",
     title: "Best Free Egyptian TV Channels to Watch Online in 2026",
     description:
-      "Stream Egyptian TV channels free online. Watch Nile TV, CBC, and more Egyptian channels live on Carto TV — the heart of Arabic entertainment.",
+      "Stream Egyptian TV channels free online. Watch MBC Masr, Al Masriyah, Nile Drama, and more Egyptian channels live on Carto TV — the heart of Arabic entertainment.",
     date: "2026-04-01",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Egypt", "Free TV", "Arabic", "Streaming"],
     readingTime: 5,
     content: `
@@ -544,24 +628,29 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Egyptian Channels</h2>
 <ul>
-<li><strong>Nile TV International</strong> — Egypt's international channel broadcasting in English and French.</li>
-<li><strong>CBC</strong> — Popular Egyptian entertainment and talk show channel.</li>
-<li><strong>Al Hayat TV</strong> — Egyptian channel with dramas, talk shows, and news.</li>
-<li><strong>Extra News</strong> — Egypt's 24-hour news channel.</li>
-<li><strong>DMC</strong> — Modern Egyptian entertainment channel with quality productions.</li>
+<li><strong><a href="/en/watch/egypt/mbc-masr">MBC Masr</a></strong> — MBC Group's channel for Egypt, launched in 2012.</li>
+<li><strong><a href="/en/watch/egypt/mbc-masr-drama">MBC Masr Drama</a></strong> — MBC Group's Egyptian drama channel.</li>
+<li><strong><a href="/en/watch/egypt/al-masriyah">Al Masriyah</a></strong> — The state channel formerly known as the Egyptian Space Channel, launched in 1990.</li>
+<li><strong><a href="/en/watch/egypt/nile-drama">Nile Drama</a></strong> — One of the Egyptian Radio and Television Union's thematic Nile channels.</li>
 </ul>
 
 <h2>Egyptian Ramadan Series</h2>
 <p>Egyptian TV truly shines during Ramadan, when networks premiere their biggest drama series. These "mosalsalat" become the talk of the entire Arab world and can be enjoyed through free Egyptian channels.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/egypt">Egypt</a> on the CartoTV globe. For a checked list with owners, official websites and what is on, see our <a href="/en/blog/egypt-tv-channels-list">Egypt TV channels list</a>.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-russia",
     title: "Best Free Russian TV Channels to Stream Online in 2026",
     description:
-      "Watch Russian TV channels free online. Stream RT, Channel One Russia, and more Russian channels live on Carto TV from anywhere worldwide.",
+      "Watch Russian TV channels free online. Stream Channel One Russia, Russia 24, and more Russian channels live on Carto TV from anywhere worldwide.",
     date: "2026-04-05",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Russia", "Free TV", "Russian", "Streaming"],
     readingTime: 5,
     content: `
@@ -570,15 +659,18 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Russian Channels</h2>
 <ul>
-<li><strong>RT (Russia Today)</strong> — Russia's international English-language news channel.</li>
-<li><strong>Channel One Russia (Pervyi Kanal)</strong> — Russia's most-watched channel with diverse programming.</li>
-<li><strong>Russia 24</strong> — 24-hour Russian news channel with comprehensive domestic and international coverage.</li>
-<li><strong>NTV</strong> — Major Russian channel with news, detective series, and entertainment.</li>
-<li><strong>Mir TV</strong> — Inter-state channel of the CIS countries.</li>
+<li><strong><a href="/en/watch/russia/channel-one-russia">Channel One Russia (Pervyi Kanal)</a></strong> — Russia's most-watched channel with diverse programming.</li>
+<li><strong><a href="/en/watch/russia/russia-24">Russia 24</a></strong> — 24-hour Russian news channel with comprehensive domestic and international coverage.</li>
+<li><strong><a href="/en/watch/russia/ntv-russia">NTV</a></strong> — Major Russian channel with news, detective series, and entertainment.</li>
+<li><strong><a href="/en/watch/russia/mir">Mir TV</a></strong> — Inter-state channel of the CIS countries.</li>
 </ul>
 
 <h2>Russian Entertainment and Culture</h2>
 <p>Russian TV offers everything from classic literary adaptations to modern crime dramas. Watching Russian channels is an excellent way to learn Russian and understand the country's culture.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/russia">Russia</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
@@ -587,7 +679,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "Complete guide to watching free TV online without cable. Discover legal ways to stream 10,000+ channels from 179 countries on Carto TV.",
     date: "2026-04-10",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Guide", "Free TV", "Cord Cutting", "Streaming"],
     readingTime: 8,
     content: `
@@ -600,9 +694,13 @@ export const blogPosts: BlogPost[] = [
 <h2>What Kind of Channels Are Available Free?</h2>
 <ul>
 <li><strong>Public Broadcasters</strong> — BBC, ARD, NHK, RAI — funded by license fees, free to stream.</li>
-<li><strong>International News</strong> — Al Jazeera, France 24, DW, RT — free 24/7 news from multiple perspectives.</li>
+
+<li><strong>International News</strong> — <a href="/en/watch/france/france-24">France 24</a>, <a href="/en/watch/germany/dw-russian">DW</a>, <a href="/en/watch/poland/euronews">Euronews</a> — free 24/7 news from multiple perspectives.</li>
+
 <li><strong>Ad-Supported Channels</strong> — Many commercial channels stream free online with advertising.</li>
+
 <li><strong>Government Channels</strong> — State broadcasters from most countries stream freely.</li>
+
 </ul>
 
 <h2>How Carto TV Makes It Easy</h2>
@@ -611,19 +709,29 @@ export const blogPosts: BlogPost[] = [
 <h2>Tips for the Best Free TV Experience</h2>
 <ol>
 <li><strong>Good Internet Connection</strong> — Most channels stream in SD or HD, requiring 2-10 Mbps.</li>
+
 <li><strong>Updated Browser</strong> — Use Chrome, Firefox, or Edge for the best streaming experience.</li>
+
 <li><strong>Explore Different Countries</strong> — Don't just stick to your home country. Discover amazing content from around the world.</li>
+
 <li><strong>Save Favorites</strong> — Use Carto TV's favorites feature to bookmark channels you love.</li>
+
 </ol>
+
+<h2>Keep exploring</h2>
+<p>For checked, sourced guides, see our <a href="/en/blog/france-24-live-stream-watch-free-online">France 24</a>, <a href="/en/blog/euronews-live-stream-watch-free-online">Euronews</a> and <a href="/en/blog/abc-news-live-stream-watch-free-online">ABC News Live</a> live stream guides, or our country lists for <a href="/en/blog/kenya-tv-channels-list">Kenya</a>, <a href="/en/blog/nigeria-tv-channels-list">Nigeria</a> and <a href="/en/blog/colombia-tv-channels-list">Colombia</a>.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-china",
     title: "Best Free Chinese TV Channels to Watch Online in 2026",
     description:
-      "Stream Chinese TV channels free online. Watch CCTV, CGTN, Phoenix TV, and more Chinese channels live on Carto TV from anywhere.",
+      "Stream Chinese TV channels free online. Watch CCTV-1, CCTV-13, and more Chinese channels live on Carto TV from anywhere.",
     date: "2026-04-15",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["China", "Free TV", "Chinese", "CCTV", "Streaming"],
     readingTime: 5,
     content: `
@@ -632,10 +740,8 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Chinese Channels</h2>
 <ul>
-<li><strong>CGTN</strong> — China's English-language global news network.</li>
-<li><strong>CCTV-4</strong> — International Chinese-language channel from China Central Television.</li>
-<li><strong>Phoenix TV</strong> — Hong Kong-based Chinese-language channel with pan-Chinese coverage.</li>
-<li><strong>CCTV News</strong> — 24-hour English news from China's state broadcaster.</li>
+<li><strong><a href="/en/watch/china/cctv-1">CCTV-1</a></strong> — China Central Television's main general channel, on air since 1958 according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
+<li><strong><a href="/en/watch/china/cctv-13">CCTV-13</a></strong> — China Central Television's news channel, launched in 2003 according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
 </ul>
 
 <h2>Chinese Entertainment</h2>
@@ -643,15 +749,21 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Learn Mandarin Through TV</h2>
 <p>Watching Chinese TV is one of the most effective ways to improve your Mandarin listening skills. Many channels include subtitles, making them ideal for language learners.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/china">China</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-kenya",
     title: "Best Free Kenyan TV Channels to Watch Online in 2026",
     description:
-      "Watch Kenyan TV channels free online. Stream KTN News, Citizen TV, and more Kenyan channels live on Carto TV — East Africa's media hub.",
+      "Watch Kenyan TV channels free online. Stream K24, Inooro TV, and more Kenyan channels live on Carto TV — East Africa's media hub.",
     date: "2026-04-20",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Kenya", "Free TV", "Africa", "Swahili", "Streaming"],
     readingTime: 5,
     content: `
@@ -660,11 +772,9 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Kenyan Channels</h2>
 <ul>
-<li><strong>KTN News</strong> — Kenya's leading 24-hour news channel.</li>
-<li><strong>Citizen TV</strong> — Kenya's most-watched TV station with news and entertainment.</li>
-<li><strong>NTV Kenya</strong> — Nation Media Group's flagship TV channel.</li>
-<li><strong>KBC</strong> — Kenya Broadcasting Corporation, the national public broadcaster.</li>
-<li><strong>K24 TV</strong> — Independent Kenyan news and entertainment channel.</li>
+<li><strong><a href="/en/watch/kenya/k24">K24 TV</a></strong> — Independent Kenyan news and entertainment channel.</li>
+<li><strong><a href="/en/watch/kenya/inooro-tv">Inooro TV</a></strong> — Royal Media Services' Kikuyu-language station, launched in 2015. See our <a href="/en/blog/inooro-tv-live-stream-watch-free-online">Inooro TV guide</a>.</li>
+<li><strong><a href="/en/watch/kenya/akili-kids">Akili Kids!</a></strong> — A children's channel owned by Akili Network according to the <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener">iptv-org database</a>.</li>
 </ul>
 
 <h2>Swahili Language Content</h2>
@@ -672,6 +782,10 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Stream Kenyan TV from Anywhere</h2>
 <p>Stay connected to Kenyan news and entertainment from anywhere in the world with Carto TV. Navigate to Kenya on our interactive globe and start watching instantly.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/kenya">Kenya</a> on the CartoTV globe. For a checked list with owners, official websites and what is on, see our <a href="/en/blog/kenya-tv-channels-list">Kenya TV channels list</a>.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
@@ -680,7 +794,9 @@ export const blogPosts: BlogPost[] = [
     description:
       "Watch Indonesian TV channels free online. Stream TVRI, Metro TV, and more Indonesian channels live on Carto TV — Southeast Asia's largest market.",
     date: "2026-04-25",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Indonesia", "Free TV", "Southeast Asia", "Streaming"],
     readingTime: 5,
     content: `
@@ -689,11 +805,10 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Indonesian Channels</h2>
 <ul>
-<li><strong>TVRI</strong> — Indonesia's national public broadcaster with news and cultural programming.</li>
-<li><strong>Metro TV</strong> — Indonesia's first 24-hour news channel.</li>
-<li><strong>TV One</strong> — News and sports-focused Indonesian channel.</li>
-<li><strong>Kompas TV</strong> — Quality journalism from Indonesia's leading media group.</li>
-<li><strong>Trans TV</strong> — Popular entertainment channel with variety shows and films.</li>
+<li><strong><a href="/en/watch/indonesia/tvri-hd">TVRI</a></strong> — Indonesia's national public broadcaster with news and cultural programming.</li>
+<li><strong><a href="/en/watch/indonesia/metro-tv-indonesia">Metro TV</a></strong> — Indonesia's first 24-hour news channel.</li>
+<li><strong><a href="/en/watch/indonesia/tvone-hd">TV One</a></strong> — News and sports-focused Indonesian channel.</li>
+<li><strong><a href="/en/watch/indonesia/trans-tv-hd">Trans TV</a></strong> — Popular entertainment channel with variety shows and films.</li>
 </ul>
 
 <h2>Indonesian Soap Operas (Sinetron)</h2>
@@ -701,15 +816,21 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Watch Indonesian TV Worldwide</h2>
 <p>Whether you're an Indonesian living abroad or curious about Southeast Asian culture, Carto TV gives you free instant access to Indonesian channels from anywhere.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/indonesia">Indonesia</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-pakistan",
     title: "Best Free Pakistani TV Channels to Watch Online in 2026",
     description:
-      "Stream Pakistani TV channels free online. Watch ARY News, Geo TV, and more Pakistani channels live on Carto TV — enjoy Pakistani dramas worldwide.",
+      "Stream Pakistani TV channels free online. Watch ARY News, Hum TV, and more Pakistani channels live on Carto TV — enjoy Pakistani dramas worldwide.",
     date: "2026-05-01",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Pakistan", "Free TV", "Urdu", "Drama", "Streaming"],
     readingTime: 5,
     content: `
@@ -718,27 +839,32 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Pakistani Channels</h2>
 <ul>
-<li><strong>ARY News</strong> — One of Pakistan's leading 24-hour news channels.</li>
-<li><strong>Geo TV</strong> — Pakistan's most popular entertainment and news network.</li>
-<li><strong>Hum TV</strong> — Known for award-winning Pakistani drama series.</li>
-<li><strong>PTV (Pakistan Television)</strong> — Pakistan's national public broadcaster.</li>
-<li><strong>Samaa TV</strong> — Independent Pakistani news channel with comprehensive coverage.</li>
+<li><strong><a href="/en/watch/pakistan/ary-news">ARY News</a></strong> — One of Pakistan's leading 24-hour news channels.</li>
+<li><strong><a href="/en/watch/pakistan/hum-tv">Hum TV</a></strong> — Known for award-winning Pakistani drama series.</li>
+<li><strong><a href="/en/watch/pakistan/ptv-home">PTV (Pakistan Television)</a></strong> — Pakistan's national public broadcaster.</li>
+<li><strong><a href="/en/watch/pakistan/samaa-tv">Samaa TV</a></strong> — Independent Pakistani news channel with comprehensive coverage.</li>
 </ul>
 
 <h2>Pakistani Drama: A Global Phenomenon</h2>
 <p>Pakistani dramas are known for their compelling storytelling, strong female characters, and production quality. Series like "Humsafar" and "Zindagi Gulzar Hai" have gained fans worldwide.</p>
 
 <h2>Cricket Coverage</h2>
-<p>Cricket is Pakistan's most popular sport. PTV Sports and other channels offer live cricket coverage that Pakistani fans around the world can enjoy through Carto TV.</p>
+<p>Cricket is Pakistan's most popular sport. <a href="/en/watch/pakistan/ptv-sports">PTV Sports</a> and other channels offer live cricket coverage that Pakistani fans around the world can enjoy through Carto TV.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/pakistan">Pakistan</a> on the CartoTV globe. For a checked list with owners, official websites and what is on, see our <a href="/en/blog/pakistan-tv-channels-list">Pakistan TV channels list</a>.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
   {
     slug: "best-free-tv-channels-from-argentina",
     title: "Best Free Argentine TV Channels to Stream Online in 2026",
     description:
-      "Watch Argentine TV channels free online. Stream TN, Canal 13, and more Argentine channels live on Carto TV — experience South American media.",
+      "Watch Argentine TV channels free online. Stream TN, Telefe, and more Argentine channels live on Carto TV — experience South American media.",
     date: "2026-05-05",
-    author: "Carto TV",
+    dateModified: "2026-12-05",
+    author: "CartoTV Editorial Team",
+    authorSlug: "cartotv-editorial",
     tags: ["Argentina", "Free TV", "Spanish", "Football", "Streaming"],
     readingTime: 5,
     content: `
@@ -747,11 +873,9 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Top Free Argentine Channels</h2>
 <ul>
-<li><strong>TN (Todo Noticias)</strong> — Argentina's leading 24-hour news channel.</li>
-<li><strong>Canal 13</strong> — One of Argentina's oldest and most popular channels.</li>
-<li><strong>Telefe</strong> — ViacomCBS's Argentine channel with entertainment and news.</li>
-<li><strong>TV Pública</strong> — Argentina's public broadcaster with cultural programming.</li>
-<li><strong>C5N</strong> — Argentine news channel with live coverage and analysis.</li>
+<li><strong><a href="/en/watch/argentina/tn">TN (Todo Noticias)</a></strong> — Argentina's leading 24-hour news channel.</li>
+<li><strong><a href="/en/watch/argentina/telefe">Telefe</a></strong> — ViacomCBS's Argentine channel with entertainment and news.</li>
+<li><strong><a href="/en/watch/argentina/television-publica">TV Pública</a></strong> — Argentina's public broadcaster with cultural programming.</li>
 </ul>
 
 <h2>Argentine Football Coverage</h2>
@@ -759,9 +883,15 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Discover Argentine Culture</h2>
 <p>From tango to asado, Argentine television reflects the country's rich cultural heritage. Stream Argentine channels on Carto TV to immerse yourself in South American culture.</p>
+
+<h2>Keep exploring</h2>
+<p>Browse every free channel from <a href="/en/watch/argentina">Argentina</a> on the CartoTV globe.</p>
+<p><em>Updated 5 December 2026: we re-checked every channel named in this post against the CartoTV catalogue, linked each one to its channel page, and removed channels that are no longer in the catalogue or whose pages are no longer indexable.</em></p>
 `,
   },
 ];
+
+export const blogPosts: BlogPost[] = [...basePosts, ...guidePosts];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug);
