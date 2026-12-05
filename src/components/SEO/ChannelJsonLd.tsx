@@ -1,4 +1,4 @@
-import { getChannelEnrichment } from '@/data/channelEnrichment';
+import type { ChannelFacts } from '@/lib/channel-facts';
 
 interface ChannelJsonLdProps {
   channelName: string;
@@ -8,11 +8,13 @@ interface ChannelJsonLdProps {
   category?: string;
   logo?: string;
   lang: string;
+  /** iptv-org/Wikidata facts matched by tvg-id (never by name). */
+  facts?: ChannelFacts | null;
 }
 
 /**
  * Server-renders VideoObject + BroadcastEvent + BroadcastService + TVSeries + BreadcrumbList
- * JSON-LD for individual channel pages. Wikidata enrichment (when available) feeds
+ * JSON-LD for individual channel pages. Channel facts (iptv-org + Wikidata, when available) feed
  * description, owner, language, country, sameAs URLs — the highest-value entity signals
  * for Google Knowledge Graph matching.
  */
@@ -24,18 +26,30 @@ export const ChannelJsonLd = ({
   category,
   logo,
   lang,
+  facts,
 }: ChannelJsonLdProps) => {
   {
     const baseUrl = 'https://cartotv.com';
     const pageUrl = `${baseUrl}/${lang}/watch/${countrySlug}/${channelSlug}`;
-    const enrichment = getChannelEnrichment(channelSlug);
+    const qid = facts?.wiki?.qid ?? facts?.qid;
+    const enrichment = facts
+      ? {
+          qid,
+          description: facts.wiki?.description,
+          owner: facts.owners?.[0],
+          website: facts.website,
+          wikipedia: facts.wiki?.wikipedia,
+          language: facts.languages?.[0],
+          country: undefined as string | undefined,
+        }
+      : undefined;
 
     const description = enrichment?.description
       ? `${enrichment.description}. Watch ${channelName} live for free from ${countryName} on CartoTV.`
       : `Watch ${channelName} live for free from ${countryName}. Stream ${category || 'TV'} content online with no registration on CartoTV.`;
 
     const broadcasterName = enrichment?.owner || channelName;
-    const broadcastLanguage = enrichment?.language || 'en';
+    const broadcastLanguage = enrichment?.language;
     const broadcastCountry = enrichment?.country || countryName;
 
     const sameAs: string[] = [];
@@ -69,7 +83,7 @@ export const ChannelJsonLd = ({
           "name": `${channelName} Live`,
         },
         "potentialAction": { "@type": "WatchAction", "target": pageUrl },
-        "inLanguage": broadcastLanguage,
+        ...(broadcastLanguage && { "inLanguage": broadcastLanguage }),
         "isFamilyFriendly": true,
         ...(category && { "genre": category }),
       },
@@ -90,7 +104,7 @@ export const ChannelJsonLd = ({
         "@type": "BroadcastService",
         "name": channelName,
         "broadcastDisplayName": channelName,
-        "inLanguage": broadcastLanguage,
+        ...(broadcastLanguage && { "inLanguage": broadcastLanguage }),
         "areaServed": { "@type": "Country", "name": broadcastCountry },
         "broadcaster": {
           "@type": "Organization",
