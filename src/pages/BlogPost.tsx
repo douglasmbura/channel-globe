@@ -7,6 +7,36 @@ import { SideMenu } from "@/components/UI/SideMenu";
 import { GoogleAd } from "@/components/GoogleAd";
 import { getAuthor, authorPath } from "@/data/blog/authors";
 
+/** Plain text of an HTML fragment, for heading ids and the contents list. */
+const textOf = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;|&rsquo;/g, "’")
+    .replace(/&quot;/g, '"')
+    .trim();
+
+/** Gives every <h2> an id and returns the list of sections for "On this page". */
+function withSectionIds(html: string) {
+  const sections: { id: string; title: string }[] = [];
+  const used = new Set<string>();
+  const out = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+    const title = textOf(inner);
+    const base =
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "")
+        .slice(0, 60) || "section";
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    sections.push({ id, title });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  return { html: out, sections };
+}
+
 const BlogPost = () => {
   const { lang, slug } = useParams();
   const language = typeof lang === "string" ? lang : "en";
@@ -30,6 +60,14 @@ const BlogPost = () => {
   }
 
   const author = getAuthor(post.authorSlug);
+  const { html: contentHtml, sections } = withSectionIds(post.content);
+  const tocLabel =
+    {
+      es: "En esta página",
+      fr: "Sur cette page",
+      de: "Auf dieser Seite",
+      hi: "इस पेज पर",
+    }[language] ?? "On this page";
   const authorUrl = author
     ? `https://cartotv.com${authorPath("en", author.slug)}`
     : undefined;
@@ -75,18 +113,18 @@ const BlogPost = () => {
         </Link>
 
         {/* Article Header */}
-        <header className="mb-10">
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4 leading-tight">
+        <header className="mb-10 pb-8 border-b border-border">
+          <h1 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-5 leading-[1.15] tracking-tight">
             {post.title}
           </h1>
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
             <span className="flex items-center gap-1.5">
-              <User className="w-4 h-4" />
+              <User className="w-4 h-4 text-slate-400" aria-hidden="true" />
               {author ? (
                 <Link
                   to={authorPath(language, author.slug)}
                   rel="author"
-                  className="hover:text-primary hover:underline"
+                  className="font-medium text-cyan-300 hover:text-cyan-200 hover:underline underline-offset-4"
                 >
                   {author.name}
                 </Link>
@@ -95,7 +133,7 @@ const BlogPost = () => {
               )}
             </span>
             <span className="flex items-center gap-1.5">
-              <Calendar className="w-4 h-4" />
+              <Calendar className="w-4 h-4 text-slate-400" aria-hidden="true" />
               <time dateTime={post.date}>{fmt(post.date)}</time>
             </span>
             {post.dateModified && post.dateModified !== post.date && (
@@ -107,23 +145,32 @@ const BlogPost = () => {
               </span>
             )}
             <span className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4" />
+              <Clock className="w-4 h-4 text-slate-400" aria-hidden="true" />
               {post.readingTime} min read
             </span>
           </div>
         </header>
 
+        {/* Contents, for posts long enough to need it */}
+        {sections.length >= 4 && (
+          <nav className="blog-toc" aria-label={tocLabel}>
+            <p className="font-display text-sm font-semibold uppercase tracking-wide text-slate-200">
+              {tocLabel}
+            </p>
+            <ol>
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`}>{s.title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
         {/* Article Content */}
         <div
-          className="prose prose-invert prose-lg max-w-none
-            prose-headings:text-foreground prose-headings:font-semibold
-            prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-            prose-p:text-muted-foreground prose-p:leading-relaxed
-            prose-li:text-muted-foreground
-            prose-strong:text-foreground
-            prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-            prose-ul:my-4 prose-ol:my-4"
-          dangerouslySetInnerHTML={{ __html: post.content }}
+          className="blog-article"
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
         />
 
         {/* Tags */}
