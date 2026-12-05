@@ -119,30 +119,30 @@ const WatchCountryGenre = () => {
 
       <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-1 text-xs text-muted-foreground mb-4 flex-wrap" aria-label="Breadcrumb">
-          <Link to={`/${lang}`} className="hover:text-foreground">Home</Link>
+        <nav className="flex items-center gap-1 text-sm text-slate-400 mb-5 flex-wrap" aria-label="Breadcrumb">
+          <Link to={`/${lang}`} className="hover:text-cyan-200 hover:underline underline-offset-4">Home</Link>
           <ChevronRight className="w-3 h-3" />
-          <Link to={`/${lang}/watch`} className="hover:text-foreground">Watch</Link>
+          <Link to={`/${lang}/watch`} className="hover:text-cyan-200 hover:underline underline-offset-4">Watch</Link>
           <ChevronRight className="w-3 h-3" />
-          <Link to={`/${lang}/watch/${countrySlug}`} className="hover:text-foreground flex items-center gap-1">
+          <Link to={`/${lang}/watch/${countrySlug}`} className="hover:text-cyan-200 hover:underline underline-offset-4 flex items-center gap-1">
             <img src={countryData.flag} alt="" className="w-4 h-3 object-cover rounded-sm" />
             {countryData.name}
           </Link>
           <ChevronRight className="w-3 h-3" />
-          <span className="text-foreground">{localizedGenreName}</span>
+          <span className="text-slate-200" aria-current="page">{localizedGenreName}</span>
         </nav>
 
         {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <Button variant="ghost" size="icon" onClick={() => navigate(`/${lang}/watch/${countrySlug}`)}>
+        <div className="flex items-start gap-3 mb-8 pb-6 border-b border-border">
+          <Button variant="ghost" size="icon" className="mt-1 flex-shrink-0" aria-label="Back" onClick={() => navigate(`/${lang}/watch/${countrySlug}`)}>
             <ArrowLeft className="w-5 h-5" />
           </Button>
-          <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center">
+          <div className="w-10 h-10 mt-1 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0">
             <Icon className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{matrixH1}</h1>
-            <p className="text-sm text-muted-foreground flex items-center gap-2">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight text-foreground">{matrixH1}</h1>
+            <p className="mt-2 text-base text-slate-300 flex items-center gap-2">
               <img src={countryData.flag} alt="" className="w-4 h-3 object-cover rounded-sm" />
               {loading
                 ? <span className="inline-flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Loading…</span>
@@ -195,9 +195,9 @@ const WatchCountryGenre = () => {
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium truncate">{ch.name}</p>
-                <p className="text-xs text-muted-foreground flex items-center gap-2">
-                  {ch.category && <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary">{ch.category}</span>}
+                <p className="text-base font-medium text-slate-100 truncate group-hover:text-cyan-200 transition-colors">{ch.name}</p>
+                <p className="mt-0.5 text-xs text-slate-400 flex items-center gap-2">
+                  {ch.category && <span className="px-2 py-0.5 rounded bg-cyan-400/10 text-cyan-200">{ch.category}</span>}
                 </p>
               </div>
               <Play className="w-4 h-4 text-primary flex-shrink-0" />
@@ -206,7 +206,7 @@ const WatchCountryGenre = () => {
         </div>
 
         {/* Short factual summary instead of generated filler text. */}
-        <section className="mt-12 prose prose-sm prose-invert max-w-none">
+        <section className="mt-12 blog-article">
           <p>
             {genreChannels.length === 1
               ? `1 free ${genre.name.toLowerCase()} channel from ${countryData.name} is listed on CartoTV.`
@@ -219,7 +219,7 @@ const WatchCountryGenre = () => {
 
         {/* Other genres in this country */}
         <section className="mt-10">
-          <h2 className="text-sm font-semibold mb-3 text-muted-foreground">
+          <h2 className="font-display text-xl md:text-2xl font-semibold mb-4 text-foreground">
             Browse other genres in {countryData.name}
           </h2>
           <div className="flex flex-wrap gap-2">

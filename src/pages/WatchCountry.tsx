@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useLoaderData, Link as RouterLink } from '@tanstack/react-router';
 import { useParams, useNavigate, Link } from '@/lib/router-compat';
 import { useTranslation } from 'react-i18next';
-import { Search, Tv, Play, Loader2, Heart, Share2, Filter, ArrowLeft, Globe } from 'lucide-react';
+import { Search, Tv, Play, Loader2, Heart, Share2, Filter, ArrowLeft, Globe, ChevronRight, BookOpen } from 'lucide-react';
 import { VideoPlayer } from '@/components/UI/VideoPlayer';
 import { getCountryBySlug, toSlug } from '@/utils/countrySlug';
 import { countries, Country, Channel } from '@/data/countries';
@@ -16,6 +16,7 @@ import { GoogleAd } from '@/components/GoogleAd';
 import { getCountrySEO } from '@/data/seo';
 import { GENRES } from '@/data/genres';
 import { buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
+import { COUNTRY_GUIDE_SLUGS } from '@/data/blog/country-guides';
 
 const NO_CHANNELS: never[] = [];
 
@@ -225,20 +226,51 @@ const WatchCountry = () => {
       />
 
       <div className="max-w-4xl mx-auto px-4 py-8">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-1 text-sm text-slate-400 mb-5 flex-wrap" aria-label="Breadcrumb">
+          <Link to={`/${lang}`} className="hover:text-cyan-200 hover:underline underline-offset-4">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <Link to={`/${lang}/watch`} className="hover:text-cyan-200 hover:underline underline-offset-4">Watch</Link>
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="text-slate-200" aria-current="page">{countryData.name}</span>
+        </nav>
+
         {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <Button variant="ghost" size="icon" aria-label={t('common.back', { defaultValue: 'Back' })} onClick={() => navigate(`/${lang}/watch`)}>
+        <header className="flex items-start gap-3 mb-8 pb-6 border-b border-border">
+          <Button variant="ghost" size="icon" className="mt-1 flex-shrink-0" aria-label={t('common.back', { defaultValue: 'Back' })} onClick={() => navigate(`/${lang}/watch`)}>
             <ArrowLeft className="w-5 h-5" />
           </Button>
-          <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-10 h-7 object-cover rounded shadow-md" />
-          <div>
-            <h1 className="text-2xl font-bold">{localizedH1}</h1>
-            <p className="text-sm text-muted-foreground flex items-center gap-1">
-              <Tv className="w-3 h-3" />
+          <img src={countryData.flag} alt={`Flag of ${countryData.name}`} className="w-11 h-8 mt-2 object-cover rounded shadow-md flex-shrink-0" />
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight text-foreground">{localizedH1}</h1>
+            <p className="mt-2 text-base text-slate-300 flex items-center gap-1.5">
+              <Tv className="w-4 h-4 text-slate-400" aria-hidden="true" />
               {loading ? t('channels.loading') : t('countryPage.channelCount', { filtered: filteredChannels.length, total: channels.length })}
             </p>
           </div>
-        </div>
+        </header>
+
+        {/* Link to the matching country guide on the blog (English guides only). */}
+        {copyLang === 'en' && COUNTRY_GUIDE_SLUGS[countryData.name] && (
+          <Link
+            to={`/en/blog/${COUNTRY_GUIDE_SLUGS[countryData.name]}`}
+            className="group mb-8 flex items-center gap-3 rounded-xl border border-border bg-card p-4 hover:border-cyan-400/50 transition-colors"
+          >
+            <BookOpen className="w-5 h-5 text-cyan-300 flex-shrink-0" aria-hidden="true" />
+            <span className="text-base text-slate-200">
+              Read our guide:{' '}
+              <span className="font-semibold text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 group-hover:text-cyan-200 group-hover:decoration-current">
+                {countryData.name} TV channels list
+              </span>
+            </span>
+          </Link>
+        )}
+
+        {copyLang === 'en' && (
+          <h2 className="font-display text-xl md:text-2xl font-semibold text-foreground mb-4">
+            Free live TV channels from {countryData.name}
+          </h2>
+        )}
 
         {/* Search & Filter */}
         <div className="relative mb-4">
@@ -293,10 +325,10 @@ const WatchCountry = () => {
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium truncate">{ch.name}</p>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <p className="text-base font-medium text-slate-100 truncate group-hover:text-cyan-200 transition-colors">{ch.name}</p>
+                  <div className="mt-0.5 flex items-center gap-2 text-xs text-slate-400">
                     {ch.category && (
-                      <span className="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] truncate max-w-[80px]">
+                      <span className="px-2 py-0.5 rounded bg-cyan-400/10 text-cyan-200 text-xs truncate max-w-[140px]">
                         {ch.category}
                       </span>
                     )}
@@ -326,8 +358,8 @@ const WatchCountry = () => {
         {/* Hand-written country guide (English). Other languages are noindex and show
             no generated filler text. */}
         {copyLang === 'en' && getCountrySEO(countryData.name) && (
-          <section className="mt-12 prose prose-sm prose-invert max-w-none">
-            <div dangerouslySetInnerHTML={{ __html: getCountrySEO(countryData.name)! }} />
+          <section className="mt-16 pt-10 border-t border-border">
+            <div className="blog-article" dangerouslySetInnerHTML={{ __html: getCountrySEO(countryData.name)! }} />
           </section>
         )}
 
