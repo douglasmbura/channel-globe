@@ -17,7 +17,7 @@ import { getGenreBySlug } from "@/data/genres";
 import { getGenreSEO } from "@/data/seo/genres";
 import { blogPosts, getLocalizedPost } from "@/data/blog/posts";
 import { getAuthor } from "@/data/blog/authors";
-import { buildChannelMetaDescription } from "@/utils/channelCopy";
+import { buildFactsMetaDescription, channelPageTitle, type ChannelFacts } from "@/lib/channel-facts";
 import { buildLocalizedCopy, resolveCopyLang, worldTerm } from "@/utils/localizedCopy";
 
 export const SEO_BASE_URL = "https://cartotv.com";
@@ -474,6 +474,8 @@ export function countryGenreHead(
 /**
  * /:lang/watch/:country/:channel — channel pages consolidate onto their
  * English URL (canonicalLang="en") and localized duplicates are noindexed.
+ * A channel with no facts beyond name, country and category (see hasChannelFacts)
+ * is noindexed until iptv-org or Wikidata gives it some.
  */
 export function channelHead(
   lang: string,
@@ -481,29 +483,27 @@ export function channelHead(
   channelSlug: string,
   loaderData?: {
     channels?: { name: string; category?: string; geoBlocked?: boolean; notAlways?: boolean }[];
+    details?: { facts: ChannelFacts | null; hasFacts: boolean } | null;
   } | null,
 ) {
   const ssrChannel = loaderData?.channels?.[0];
   const channelName = ssrChannel?.name ?? channelNameFromSlug(channelSlug);
-  const category = ssrChannel?.category ?? "live TV";
+  const category = ssrChannel?.category;
   const countryName = countryNameFromSlug(countrySlug);
   const copyLang = resolveCopyLang(lang);
+  const facts = loaderData?.details?.facts ?? null;
 
   let title: string;
   let description: string;
   if (copyLang === "en") {
-    title = `${channelName} Live – ${countryName} | CartoTV`;
-    description = buildChannelMetaDescription({
-      channelName,
-      countryName,
-      category,
-    });
+    title = channelPageTitle(channelName);
+    description = buildFactsMetaDescription({ name: channelName, countryName, category, facts });
   } else {
     const copy = buildLocalizedCopy({
       lang: copyLang,
       pageType: "channel",
       seedKey: `watch/${countrySlug}/${channelSlug}`,
-      vars: { s: channelName, c: countryName, t: category.toLowerCase() },
+      vars: { s: channelName, c: countryName, t: (category ?? "live TV").toLowerCase() },
     });
     title = copy.title;
     description = copy.description;
@@ -515,8 +515,13 @@ export function channelHead(
     title,
     description,
     canonicalLang: "en",
-    // Geo-blocked and part-time streams fail for most visitors: keep them out of the index.
-    noindex: copyLang !== "en" || !!ssrChannel?.geoBlocked || !!ssrChannel?.notAlways,
+    // Geo-blocked and part-time streams fail for most visitors, and a page with no
+    // channel-specific facts is a thin duplicate: keep both out of the index.
+    noindex:
+      copyLang !== "en" ||
+      !!ssrChannel?.geoBlocked ||
+      !!ssrChannel?.notAlways ||
+      !loaderData?.details?.hasFacts,
   });
 }
 

@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "enrich:wikidata": "bun run scripts/fetch-wikidata-enrichment.ts",
     "check:sitemap": "bun run scripts/sitemap-check.ts",
-    "data:channels": "npx tsx scripts/build-channel-index.ts"
+    "data:channels": "npx tsx scripts/build-channel-index.ts",
+    "data:channel-wiki": "npx tsx scripts/fetch-channel-wiki.ts",
+    "check:channel-facts": "bun run scripts/verify-channel-facts.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.6",

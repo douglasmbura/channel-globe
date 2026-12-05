@@ -9,7 +9,8 @@ import { GENRES, matchesGenre, type Genre } from "@/data/genres";
 import { toSlug } from "@/utils/countrySlug";
 import type { Channel } from "@/lib/m3u";
 
-type Row = [name: string, slug: string, category: string, logo: string, flags: number];
+/** tvgId: iptv-org channel id without the feed ("BBCNews.uk"), "" when the playlist has none. */
+type Row = [name: string, slug: string, category: string, logo: string, flags: number, tvgId?: string];
 
 export interface CatalogChannel {
   name: string;
@@ -19,6 +20,8 @@ export interface CatalogChannel {
   countryName: string;
   countrySlug: string;
   countryFlag: string;
+  /** iptv-org channel id, e.g. "BBCNews.uk"; undefined when the playlist has none. */
+  tvgId?: string;
 }
 
 const index = data as unknown as { generatedAt: string; countries: Record<string, Row[]> };
@@ -34,6 +37,7 @@ const toChannel = (row: Row, country: Country): CatalogChannel => ({
   countryName: country.name,
   countrySlug: toSlug(country.name),
   countryFlag: country.flag,
+  ...(row[5] ? { tvgId: row[5] } : {}),
 });
 
 /** Indexable channels (24/7, not geo-blocked) of one country, from the snapshot. */
@@ -56,8 +60,14 @@ export function snapshotPlaylistFor(country: Country): Channel[] {
     logo: r[3],
     geoBlocked: (r[4] & 1) !== 0,
     notAlways: (r[4] & 2) !== 0,
+    ...(r[5] ? { tvgId: r[5] } : {}),
     legacySlugs: [],
   }));
+}
+
+/** Every watchable (24/7, not geo-blocked) channel of every country. */
+export function catalogAll(): CatalogChannel[] {
+  return countries.flatMap((country) => catalogChannelsFor(country));
 }
 
 /** Every indexable channel, grouped by country (countries with none are skipped). */

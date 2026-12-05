@@ -13,8 +13,8 @@ import { toast } from '@/hooks/use-toast';
 import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
 import { Toaster } from '@/components/ui/toaster';
 import { GoogleAd } from '@/components/GoogleAd';
-import { buildChannelMetaDescription } from '@/utils/channelCopy';
-import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
+import { buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
+import { buildAboutText, isPlaceholderCategory, websiteLabel } from '@/lib/channel-facts';
 import { GENRES, matchesGenre } from '@/data/genres';
 
 const channelRouteApi = getRouteApi('/$lang/watch/$country/$channel');
@@ -158,27 +158,24 @@ const WatchChannel = () => {
 
   const copyLang = resolveCopyLang(lang);
   const categoryLabel = (currentChannel.category || 'live TV').toLowerCase();
-  const localized = buildLocalizedCopy({
-    lang: copyLang,
-    pageType: 'channel',
-    seedKey: `watch/${countrySlug}/${channelSlug}`,
-    vars: { s: currentChannel.name, c: countryData.name, t: categoryLabel },
-  });
   const channelH1 = buildLocalizedHeading({
     lang: copyLang,
     pageType: 'channel',
     vars: { s: currentChannel.name, c: countryData.name, t: categoryLabel },
   });
-  const channelTitle = copyLang === 'en'
-    ? `${currentChannel.name} Live – ${countryData.name} | CartoTV`
-    : localized.title;
-  const channelDescription = copyLang === 'en'
-    ? buildChannelMetaDescription({
-        channelName: currentChannel.name,
-        countryName: countryData.name,
-        category: currentChannel.category,
-      })
-    : localized.description;
+
+  // Facts from iptv-org's channel database and Wikidata/Wikipedia, matched by tvg-id.
+  const details = loaderData?.details ?? null;
+  const facts = details?.facts ?? null;
+  const wiki = facts?.wiki;
+  const aboutText = buildAboutText({
+    name: currentChannel.name,
+    countryName: countryData.name,
+    category: currentChannel.category,
+    facts,
+  });
+  const sameLanguage = details?.sameLanguage ?? [];
+  const status = details?.status ?? null;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -191,6 +188,7 @@ const WatchChannel = () => {
         category={currentChannel.category}
         logo={currentChannel.logo}
         lang={lang || 'en'}
+        facts={facts}
       />
 
       <div className="max-w-5xl mx-auto px-4 py-6">
@@ -264,29 +262,94 @@ const WatchChannel = () => {
         </div>
 
 
-        {/* Facts about this stream, from the playlist itself. No generated filler text. */}
+        {/* Facts about this channel from iptv-org and Wikidata/Wikipedia. No generated filler text. */}
         <section className="prose prose-sm prose-invert max-w-none mb-8">
           <h2>About {currentChannel.name}</h2>
           <p>
-            {currentChannel.name} is a {categoryLabel} channel from {countryData.name}. CartoTV plays its free
-            public stream, listed in the community-maintained{' '}
-            <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener noreferrer">iptv-org</a> playlists.
+            {aboutText}
             {currentChannel.notAlways && ' This stream is not on air 24 hours a day, so it may be offline when you visit.'}
             {currentChannel.geoBlocked && ` The broadcaster limits this stream to viewers in ${countryData.name}.`}
           </p>
-          <dl className="not-prose grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs my-4">
-            <div><dt className="text-muted-foreground">Country</dt><dd className="font-medium">{countryData.name}</dd></div>
-            <div><dt className="text-muted-foreground">Category</dt><dd className="font-medium">{currentChannel.category || 'General'}</dd></div>
-            {currentChannel.quality && (
-              <div><dt className="text-muted-foreground">Stream quality</dt><dd className="font-medium">{currentChannel.quality}</dd></div>
+          {(wiki?.extract || wiki?.description) && (
+            <p>
+              {wiki.extract ?? `${wiki.description!.charAt(0).toUpperCase()}${wiki.description!.slice(1)}.`}{' '}
+              <span className="text-xs text-muted-foreground">
+                (Source:{' '}
+                <a href={wiki.extract && wiki.wikipedia ? wiki.wikipedia : wiki.source} target="_blank" rel="noopener noreferrer">
+                  {wiki.extract && wiki.wikipedia ? 'Wikipedia' : 'Wikidata'}
+                </a>
+                )
+              </span>
+            </p>
+          )}
+          <table className="not-prose w-full text-sm my-4 border-collapse">
+            <caption className="sr-only">{currentChannel.name} facts</caption>
+            <tbody className="[&_th]:py-1.5 [&_th]:pr-4 [&_th]:text-left [&_th]:font-normal [&_th]:text-muted-foreground [&_th]:align-top [&_td]:py-1.5 [&_tr]:border-b [&_tr]:border-border/40">
+              {facts?.owners?.length ? (
+                <tr><th scope="row">Owner</th><td>{facts.owners.join(', ')}</td></tr>
+              ) : null}
+              {facts?.languages?.length ? (
+                <tr><th scope="row">Language</th><td>{facts.languages.join(', ')}</td></tr>
+              ) : null}
+              {facts?.launched ? (
+                <tr><th scope="row">Launched</th><td>{facts.launched}</td></tr>
+              ) : null}
+              {facts?.website ? (
+                <tr>
+                  <th scope="row">Website</th>
+                  <td>
+                    <a href={facts.website} target="_blank" rel="nofollow noopener noreferrer" className="text-primary hover:underline">
+                      {websiteLabel(facts.website)}
+                    </a>
+                  </td>
+                </tr>
+              ) : null}
+              <tr><th scope="row">Country</th><td>{facts?.city ? `${facts.city}, ${countryData.name}` : countryData.name}</td></tr>
+              <tr>
+                <th scope="row">Category</th>
+                <td>
+                  {facts?.categories?.length
+                    ? facts.categories.join(', ')
+                    : isPlaceholderCategory(currentChannel.category)
+                      ? 'General'
+                      : currentChannel.category}
+                </td>
+              </tr>
+              {currentChannel.quality && (
+                <tr><th scope="row">Stream quality</th><td>{currentChannel.quality}</td></tr>
+              )}
+              <tr>
+                <th scope="row">Availability</th>
+                <td>{currentChannel.geoBlocked ? 'Geo-blocked' : currentChannel.notAlways ? 'Part-time' : '24/7'}</td>
+              </tr>
+            </tbody>
+          </table>
+          {status && (
+            <p className="text-xs text-muted-foreground">
+              Stream status: {status.online ? 'online' : 'offline'}, last checked{' '}
+              <time dateTime={status.checkedAt}>
+                {new Date(status.checkedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC
+              </time>
+            </p>
+          )}
+          <p className="text-xs text-muted-foreground">
+            {facts ? (
+              <>
+                Channel facts from the{' '}
+                <a href="https://github.com/iptv-org/database" target="_blank" rel="noopener noreferrer">iptv-org database</a>
+                {wiki && (
+                  <>
+                    {' '}and{' '}
+                    <a href={wiki.source} target="_blank" rel="noopener noreferrer">Wikidata</a>
+                  </>
+                )}
+                . The stream is listed in the community-maintained{' '}
+              </>
+            ) : (
+              <>The stream is listed in the community-maintained{' '}</>
             )}
-            <div>
-              <dt className="text-muted-foreground">Availability</dt>
-              <dd className="font-medium">
-                {currentChannel.geoBlocked ? 'Geo-blocked' : currentChannel.notAlways ? 'Part-time' : '24/7'}
-              </dd>
-            </div>
-          </dl>
+            <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener noreferrer">iptv-org</a> playlists.
+          </p>
           <h3>How to watch {currentChannel.name}</h3>
           <ol>
             <li>Press play on the stream embedded above — it starts instantly.</li>
@@ -294,7 +357,7 @@ const WatchChannel = () => {
             <li>Works on desktop, tablet and mobile browsers.</li>
             <li>Tap the heart to save {currentChannel.name} to your favorites for one-click access next visit.</li>
           </ol>
-          {matchedGenre && (
+          {matchedGenre && !isPlaceholderCategory(currentChannel.category) && (
             <p>
               Looking for more {matchedGenre.name.toLowerCase()} channels?{' '}
               <Link to={`/${lang}/watch/${countrySlug}/genre/${matchedGenre.slug}`} className="text-primary hover:underline">
@@ -391,6 +454,35 @@ const WatchChannel = () => {
             )}
           </div>
         </nav>
+
+        {/* Indexable channels in the same language (from the server-side catalog) */}
+        {sameLanguage.length > 0 && facts?.languages?.[0] && (
+          <section className="mb-8">
+            <h2 className="text-lg font-bold mb-3">More channels in {facts.languages[0]}</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {sameLanguage.map(ch => (
+                <li key={`${ch.countrySlug}-${ch.slug}`}>
+                  <Link
+                    to={`/${lang}/watch/${ch.countrySlug}/${ch.slug}`}
+                    className="group flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
+                  >
+                    <div className="w-10 h-10 rounded-md bg-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                      {ch.logo ? (
+                        <img src={ch.logo} alt={`${ch.name} logo`} className="w-full h-full object-cover" loading="lazy" />
+                      ) : (
+                        <Tv className="w-5 h-5 text-primary" />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium truncate">{ch.name}</p>
+                      <p className="text-xs text-muted-foreground truncate">{ch.countryName}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Related Channels */}
         {relatedChannels.length > 0 && (

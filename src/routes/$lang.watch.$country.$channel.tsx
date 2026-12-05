@@ -5,7 +5,7 @@ import { getCountryBySlug } from "@/utils/countrySlug";
 import { findChannel, type Channel } from "@/lib/m3u";
 import { getChannelsForCountry } from "@/lib/playlists";
 import { GENRES, matchesGenre } from "@/data/genres";
-import { getGenreChannels, getSnapshotChannels } from "@/lib/catalog.functions";
+import { getChannelFacts, getGenreChannels, getSnapshotChannels, type ChannelFactsResult } from "@/lib/catalog.functions";
 import { STATUS_OVERRIDE_HEADER } from "@/lib/site";
 import type { CatalogChannel } from "@/lib/channel-index";
 
@@ -24,6 +24,8 @@ export interface ChannelLoaderData {
   crossCountry: CatalogChannel[];
   /** The live playlist could not be loaded: channels come from the snapshot, without stream URLs. */
   unavailable: boolean;
+  /** iptv-org/Wikidata facts, same-language channels and stream status for the current channel. */
+  details: ChannelFactsResult | null;
 }
 
 export const Route = createFileRoute("/$lang/watch/$country/$channel")({
@@ -42,7 +44,7 @@ export const Route = createFileRoute("/$lang/watch/$country/$channel")({
     if (!found) {
       // During an outage a missing slug may be an old or new name the snapshot does not
       // know: answer 503 (retry later), never a 404 that could drop a real page.
-      if (unavailable) return { channels: [], crossCountry: [], unavailable };
+      if (unavailable) return { channels: [], crossCountry: [], unavailable, details: null };
       throw notFound();
     }
     const current = found.channel;
@@ -58,10 +60,15 @@ export const Route = createFileRoute("/$lang/watch/$country/$channel")({
     for (const ch of others.slice(0, 5)) picked.add(ch);
     // Same-genre channels from other countries, from the server-side catalog.
     const genre = GENRES.find((g) => matchesGenre(current.category, g));
-    const crossCountry = genre
-      ? await getGenreChannels({ data: { genre: genre.slug, limit: 3, excludeCountry: country.name } }).catch(() => [])
-      : [];
-    return { channels: [current, ...picked], crossCountry, unavailable };
+    const [crossCountry, details] = await Promise.all([
+      genre
+        ? getGenreChannels({ data: { genre: genre.slug, limit: 3, excludeCountry: country.name } }).catch(() => [])
+        : Promise.resolve([]),
+      getChannelFacts({ data: { tvgId: current.tvgId, slug: current.slug, countryName: country.name, category: current.category } }).catch(
+        () => null,
+      ),
+    ]);
+    return { channels: [current, ...picked], crossCountry, unavailable, details };
   },
   staleTime: 5 * 60_000,
   // Applied by src/server.ts: the router itself only answers 200, 404 or 500.
