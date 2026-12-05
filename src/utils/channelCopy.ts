@@ -14,6 +14,7 @@
  * dramatically increasing per-page uniqueness for popular channels.
  */
 import type { ChannelEnrichment } from '@/data/channelEnrichment';
+import { categoryPhrase } from '@/lib/channel-facts';
 
 // FNV-1a 32-bit; small, dependency-free, stable across JS engines.
 const hash = (s: string): number => {
@@ -188,5 +189,6 @@ export function buildChannelMetaDescription(params: {
     const s = `${channelName} (${enrichment.owner}, est. ${enrichment.founded}) live from ${countryName}. Free ${cat} stream on CartoTV.`;
     if (s.length <= 160) return s;
   }
-  return `Watch ${channelName} live free from ${countryName}. Stream ${cat} online — no sign-up needed. CartoTV.`.slice(0, 160);
+  // "Stream general online" read as broken English: name the kind of channel instead.
+  return `Watch ${channelName} live free from ${countryName}: ${categoryPhrase(category)} streaming online, no sign-up needed. CartoTV.`.slice(0, 160);
 }

@@ -3,6 +3,8 @@ import { z } from "zod";
 import { getGenreBySlug } from "@/data/genres";
 import { catalogGenreChannels, snapshotPlaylistFor, type CatalogChannel } from "@/lib/channel-index";
 import type { Channel } from "@/lib/m3u";
+import { channelFactsFor, sameLanguageChannels } from "@/lib/channel-details";
+import { hasChannelFacts, type ChannelFacts, type StreamStatus } from "@/lib/channel-facts";
 import { getCountryBySlug } from "@/utils/countrySlug";
 
 const genreSlug = z.enum(["news", "sports", "kids", "entertainment", "music", "movies"]);
@@ -32,4 +34,37 @@ export const getSnapshotChannels = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<Channel[]> => {
     const country = getCountryBySlug(data.country);
     return country ? snapshotPlaylistFor(country) : [];
+  });
+
+export interface ChannelFactsResult {
+  facts: ChannelFacts | null;
+  /** Facts beyond name, country and category: the page may be indexed. */
+  hasFacts: boolean;
+  /** Up to 6 indexable channels in the same language. */
+  sameLanguage: CatalogChannel[];
+  /** Last stream check, once the stream status checker exists; null until then. */
+  status: StreamStatus | null;
+}
+
+/** iptv-org + Wikidata facts for one channel, and related channels in its language. */
+export const getChannelFacts = createServerFn({ method: "GET" })
+  .inputValidator((data) =>
+    z
+      .object({
+        tvgId: z.string().max(120).optional(),
+        slug: z.string().min(1).max(160),
+        countryName: z.string().min(1).max(80),
+        category: z.string().max(120).optional(),
+      })
+      .parse(data),
+  )
+  .handler(async ({ data }): Promise<ChannelFactsResult> => {
+    const facts = channelFactsFor(data.tvgId);
+    return {
+      facts,
+      hasFacts: hasChannelFacts(facts),
+      sameLanguage: sameLanguageChannels(facts, { slug: data.slug, countryName: data.countryName, category: data.category }, 6),
+      // No stream status source yet: the page renders the "last checked" line only when this is set.
+      status: null,
+    };
   });

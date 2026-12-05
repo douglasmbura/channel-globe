@@ -1,8 +1,10 @@
 // Channel sitemap: built from the catalog snapshot (src/data/channel-index.json,
 // refreshed by scripts/build-channel-index.ts). English-only canonicals; geo-blocked
-// and part-time streams are excluded. Using the snapshot avoids fetching ~180
+// and part-time streams are excluded, and so are channels without facts (those pages
+// are noindex, see channelHead()). Using the snapshot avoids fetching ~180
 // playlists per request, which exceeds Cloudflare's subrequest limits.
 import { catalogByCountry } from "@/lib/channel-index";
+import { isIndexableCatalogChannel } from "@/lib/channel-details";
 import { SITE_URL } from "@/lib/site";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -15,6 +17,7 @@ export async function buildLiveChannelSitemap(): Promise<string> {
   const urls: string[] = [];
   for (const { channels } of catalogByCountry()) {
     for (const ch of channels) {
+      if (!isIndexableCatalogChannel(ch)) continue;
       const u = `${SITE_URL}/en/watch/${ch.countrySlug}/${ch.slug}`;
       if (seen.has(u) || urls.length >= 50000) continue;
       seen.add(u);
