@@ -12,7 +12,6 @@ import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
 import { ChannelJsonLd } from '@/components/SEO/ChannelJsonLd';
 import { Toaster } from '@/components/ui/toaster';
-import { GoogleAd } from '@/components/GoogleAd';
 import { buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 import { buildAboutText, isPlaceholderCategory, websiteLabel } from '@/lib/channel-facts';
 import { GENRES, matchesGenre } from '@/data/genres';
@@ -366,8 +365,6 @@ const WatchChannel = () => {
             </p>
           )}
         </section>
-
-        <GoogleAd />
 
         {/* Internal-link block — boosts crawl depth on long-tail */}
         <nav

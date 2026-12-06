@@ -2,7 +2,6 @@ import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
-import { GoogleAd } from '@/components/GoogleAd';
 
 const WhoWeAre = () => {
   const { t } = useTranslation();
@@ -69,7 +68,6 @@ const WhoWeAre = () => {
           </section>
         </div>
 
-        <GoogleAd />
       </div>
     </div>
   );

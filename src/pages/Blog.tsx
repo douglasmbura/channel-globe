@@ -3,7 +3,6 @@ import { Link, useParams } from '@/lib/router-compat';
 import { getAllPosts } from '@/data/blog/posts';
 import { Calendar, Clock, ArrowLeft, Tag } from 'lucide-react';
 import { SideMenu } from '@/components/UI/SideMenu';
-import { GoogleAd } from '@/components/GoogleAd';
 
 const Blog = () => {
   const { t } = useTranslation();
@@ -71,7 +70,6 @@ const Blog = () => {
           ))}
         </div>
 
-        <GoogleAd />
       </div>
     </div>
   );

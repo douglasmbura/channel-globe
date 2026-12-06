@@ -27,7 +27,6 @@ const CONSENT_KEY = "cartotv_consent";
 declare global {
   interface Window {
     OneSignalDeferred?: Array<(oneSignal: { init: (options: Record<string, unknown>) => Promise<void> }) => void | Promise<void>>;
-    adsbygoogle?: unknown[];
   }
 }
 

@@ -8,7 +8,6 @@ import { toSlug } from '@/utils/countrySlug';
 import { toChannelSlug } from '@/utils/channelSlug';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { GoogleAd } from '@/components/GoogleAd';
 
 interface GuideChannel extends Channel {
   countryName: string;
@@ -240,9 +239,6 @@ const TvGuide = () => {
           </section>
         )}
 
-        <div className="mt-10">
-          <GoogleAd />
-        </div>
       </div>
     </div>
   );
