@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { getLocalizedPost } from "@/data/blog/posts";
 import { Calendar, Clock, ArrowLeft, User } from "lucide-react";
 import { SideMenu } from "@/components/UI/SideMenu";
-import { GoogleAd } from "@/components/GoogleAd";
 import { getAuthor, authorPath } from "@/data/blog/authors";
 
 /** Plain text of an HTML fragment, for heading ids and the contents list. */
@@ -229,7 +228,6 @@ const BlogPost = () => {
           </Link>
         </div>
 
-        <GoogleAd />
       </article>
 
       {/* JSON-LD */}

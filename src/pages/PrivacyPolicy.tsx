@@ -2,7 +2,6 @@ import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
-import { GoogleAd } from '@/components/GoogleAd';
 
 const PrivacyPolicy = () => {
   const { t } = useTranslation();
@@ -111,7 +110,6 @@ const PrivacyPolicy = () => {
           </section>
         </div>
 
-        <GoogleAd />
       </div>
     </div>
   );

@@ -12,7 +12,6 @@ import { Input } from '@/components/ui/input';
 import { useFavorites } from '@/hooks/useFavorites';
 import { toast } from '@/hooks/use-toast';
 import { Toaster } from '@/components/ui/toaster';
-import { GoogleAd } from '@/components/GoogleAd';
 import { getCountrySEO } from '@/data/seo';
 import { GENRES } from '@/data/genres';
 import { buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
@@ -363,7 +362,6 @@ const WatchCountry = () => {
           </section>
         )}
 
-        <GoogleAd />
       </div>
       <Toaster />
     </div>

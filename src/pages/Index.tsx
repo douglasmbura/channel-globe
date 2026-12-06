@@ -11,7 +11,6 @@ import { ZoomControls } from '@/components/UI/ZoomControls';
 
 import { SideMenu } from '@/components/UI/SideMenu';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
-import { GlobeAdPanel } from '@/components/UI/GlobeAdPanel';
 import { HomeDirectory } from '@/components/SEO/HomeDirectory';
 import { useParams } from '@/lib/router-compat';
 import { Country, Channel } from '@/data/countries';
@@ -85,7 +84,6 @@ const Index = () => {
 
       <AffiliateButtons />
 
-      <GlobeAdPanel />
 
       <ZoomControls
         onZoomIn={handleZoomIn}

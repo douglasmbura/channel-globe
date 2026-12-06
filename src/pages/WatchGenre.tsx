@@ -11,7 +11,6 @@ import { toSlug } from '@/utils/countrySlug';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Toaster } from '@/components/ui/toaster';
-import { GoogleAd } from '@/components/GoogleAd';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang, worldTerm } from '@/utils/localizedCopy';
 
 const NO_CHANNELS: never[] = [];
@@ -271,7 +270,6 @@ const WatchGenre = () => {
           </div>
         </section>
 
-        <GoogleAd />
       </div>
       <Toaster />
     </div>

@@ -9,7 +9,6 @@ import { GENRES, getGenreBySlug, matchesGenre } from '@/data/genres';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Toaster } from '@/components/ui/toaster';
-import { GoogleAd } from '@/components/GoogleAd';
 import { buildLocalizedCopy, buildLocalizedHeading, resolveCopyLang } from '@/utils/localizedCopy';
 
 const NO_CHANNELS: never[] = [];
@@ -235,7 +234,6 @@ const WatchCountryGenre = () => {
           </div>
         </section>
 
-        <GoogleAd />
       </div>
       <Toaster />
     </div>
