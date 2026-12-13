@@ -11,11 +11,14 @@ import { ZoomControls } from '@/components/UI/ZoomControls';
 
 import { SideMenu } from '@/components/UI/SideMenu';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
+import { HomeDirectory } from '@/components/SEO/HomeDirectory';
+import { useParams } from '@/lib/router-compat';
 import { Country, Channel } from '@/data/countries';
 import { Toaster } from '@/components/ui/toaster';
 
 const Index = () => {
   const { t } = useTranslation();
+  const { lang = 'en' } = useParams<{ lang: string }>();
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [playingChannel, setPlayingChannel] = useState<Channel | null>(null);
   const sceneRef = useRef<SceneHandle>(null);
@@ -80,6 +83,9 @@ const Index = () => {
       />
 
       <AffiliateButtons />
+
+      {/* Country, genre and hub links, collapsed behind a button so the page never scrolls. */}
+      <HomeDirectory lang={lang} />
 
 
       <ZoomControls
