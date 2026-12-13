@@ -203,7 +203,7 @@ async function main() {
   console.log(`Wrote ${detailsFile}`);
 
   // Small list the browser can load: countries with at least one indexable channel
-  // (flags 0). The watch hub and home directory link only to these.
+  // (flags 0). The watch hub links only to these.
   const indexable = Object.entries(sorted)
     .filter(([, rows]) => rows.some((r) => r[4] === 0))
     .map(([name]) => name);

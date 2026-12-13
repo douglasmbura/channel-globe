@@ -11,14 +11,11 @@ import { ZoomControls } from '@/components/UI/ZoomControls';
 
 import { SideMenu } from '@/components/UI/SideMenu';
 import { AffiliateButtons } from '@/components/UI/AffiliateButtons';
-import { HomeDirectory } from '@/components/SEO/HomeDirectory';
-import { useParams } from '@/lib/router-compat';
 import { Country, Channel } from '@/data/countries';
 import { Toaster } from '@/components/ui/toaster';
 
 const Index = () => {
   const { t } = useTranslation();
-  const { lang = 'en' } = useParams<{ lang: string }>();
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [playingChannel, setPlayingChannel] = useState<Channel | null>(null);
   const sceneRef = useRef<SceneHandle>(null);
@@ -53,8 +50,8 @@ const Index = () => {
   };
 
   return (
-    <>
-    <div className="relative w-full h-screen overflow-hidden bg-background">
+    // One fixed viewport: the globe page has nothing below it to scroll to.
+    <div className="relative w-full h-dvh overflow-hidden overscroll-none bg-background">
       
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-[hsl(var(--space-dark))]" />
@@ -101,8 +98,6 @@ const Index = () => {
 
       <Toaster />
     </div>
-    <HomeDirectory lang={lang} />
-    </>
   );
 };
 
