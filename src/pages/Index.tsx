@@ -53,8 +53,8 @@ const Index = () => {
   };
 
   return (
-    <>
-    <div className="relative w-full h-screen overflow-hidden bg-background">
+    // One fixed viewport: the globe page has nothing below it to scroll to.
+    <div className="relative w-full h-dvh overflow-hidden overscroll-none bg-background">
       
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-[hsl(var(--space-dark))]" />
@@ -84,6 +84,9 @@ const Index = () => {
 
       <AffiliateButtons />
 
+      {/* Country, genre and hub links, collapsed behind a button so the page never scrolls. */}
+      <HomeDirectory lang={lang} />
+
 
       <ZoomControls
         onZoomIn={handleZoomIn}
@@ -101,8 +104,6 @@ const Index = () => {
 
       <Toaster />
     </div>
-    <HomeDirectory lang={lang} />
-    </>
   );
 };
 

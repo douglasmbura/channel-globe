@@ -1,5 +1,10 @@
 /**
- * Visible, server-rendered directory under the globe on the home page.
+ * Server-rendered directory on the home page, collapsed behind a "Browse all channels"
+ * button so the globe page stays one screen with no scrolling.
+ *
+ * It uses a native <details> disclosure: the links are always in the HTML (crawlers
+ * and screen readers get them), and anyone can open it with one click. Google treats
+ * collapsed, user-expandable content as normal content, unlike text hidden with CSS.
  *
  * The globe is WebGL, so clicking a country there is not a link search engines can
  * follow. This section gives every country, genre and hub page a real <a href> from
@@ -12,20 +17,30 @@ import { REGIONS } from '@/data/regions';
 import { GENRES } from '@/data/genres';
 import { toSlug } from '@/utils/countrySlug';
 import { hasIndexableChannels } from '@/data/indexableCountries';
+import { LayoutList, X } from 'lucide-react';
 
 export const HomeDirectory = ({ lang }: { lang: string }) => {
   const { i18n } = useTranslation();
   const t = i18n.getFixedT(lang);
 
   return (
+    <details className="group">
+      <summary
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-50 list-none [&::-webkit-details-marker]:hidden cursor-pointer glass-panel flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-foreground hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <LayoutList className="w-4 h-4 text-primary group-open:hidden" aria-hidden="true" />
+        <X className="w-4 h-4 text-primary hidden group-open:block" aria-hidden="true" />
+        <span className="group-open:hidden">{t('home.directory.open', { defaultValue: 'Browse all channels' })}</span>
+        <span className="hidden group-open:inline">{t('common.close', { defaultValue: 'Close' })}</span>
+      </summary>
     <section
       aria-labelledby="home-directory-heading"
-      className="relative bg-background text-foreground border-t border-border"
+      className="absolute inset-x-2 sm:inset-x-6 top-20 bottom-20 z-50 overflow-y-auto overscroll-contain rounded-xl bg-background/95 backdrop-blur-xl text-foreground border border-border shadow-2xl"
     >
-      <div className="max-w-6xl mx-auto px-4 py-10">
-        <h1 id="home-directory-heading" className="text-2xl font-bold mb-2">
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        <h2 id="home-directory-heading" className="text-2xl font-bold mb-2">
           {t('home.directory.title', { defaultValue: 'Free live TV channels from around the world' })}
-        </h1>
+        </h2>
         <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
           {t('seo.description')}
         </p>
@@ -88,5 +103,6 @@ export const HomeDirectory = ({ lang }: { lang: string }) => {
         </nav>
       </div>
     </section>
+    </details>
   );
 };
